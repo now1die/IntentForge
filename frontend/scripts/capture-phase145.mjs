@@ -1,0 +1,217 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { chromium } from "playwright";
+
+const base = process.argv[2] ?? "http://127.0.0.1:5173";
+const root = resolve(process.argv[3] ?? "audit/phase14_5");
+const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
+const pages = [["/","home"],["/compiler","compiler"],["/intention","intention"],["/research","research"],["/learn","learn"]];
+const problems = [];
+const report = {userAgent:"", viewports:[], measured:[], consoleErrors:problems};
+
+async function screenshot(page, category, name) {
+  const directory = join(root,"screenshots",category);
+  await mkdir(directory,{recursive:true});
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await Promise.allSettled(document.getAnimations().filter(animation=>animation.effect?.getTiming().iterations!==Infinity)
+      .map(animation=>animation.finished));
+  });
+  await page.screenshot({path:join(directory,`${name}.jpg`),type:"jpeg",quality:78});
+}
+
+async function open(page,url) {
+  await page.goto(new URL(url,base).href);
+  await page.locator(".product h1").waitFor();
+  if (url === "/") await page.locator("canvas[data-frame]").waitFor();
+  else if (url === "/learn") await page.locator(".lesson-cards").waitFor();
+  else await page.locator(".source-editor .view-lines").waitFor();
+}
+
+const scroll=(page,top)=>page.evaluate(y=>scrollTo({top:y,behavior:"instant"}),top);
+const primary=page=>page.getByRole("navigation",{name:"Primary navigation"});
+const nav=(page,label)=>primary(page).getByRole("link",{name:label,exact:true}).click();
+const captureDelay=(page,ms=280)=>page.waitForTimeout(ms);
+
+async function perf(page, name) {
+  const result=await page.evaluate(async()=>{
+    const samples=[];
+    const longTasks=window.__forgeLongTasks ?? [];
+    let previous=performance.now();
+    const start=previous;
+    await new Promise(resolve=>{
+      const frame=now=>{
+        samples.push(now-previous);
+        previous=now;
+        if (now-start<1300) requestAnimationFrame(frame); else resolve();
+      };
+      requestAnimationFrame(frame);
+    });
+    const ordered=samples.sort((a,b)=>a-b);
+    const navigation=performance.getEntriesByType("navigation")[0];
+    const assets=performance.getEntriesByType("resource");
+    return {
+      frames:samples.length,
+      longTasks:longTasks.length,
+      medianFrameMs:Number(ordered[Math.floor(ordered.length/2)].toFixed(2)),
+      p95FrameMs:Number(ordered[Math.floor(ordered.length*.95)].toFixed(2)),
+      responseMs:Math.round(navigation.responseEnd),
+      scripts:assets.filter(resource=>resource.name.endsWith(".js")).length,
+      monacoLoaded:assets.some(resource=>resource.name.includes("CodeEditor")&&!resource.name.endsWith(".css")),
+      particleFrame:Number(document.querySelector("canvas")?.dataset.frame ?? 0),
+      heapUsedBytes:performance.memory?.usedJSHeapSize ?? null,
+    };
+  });
+  report.measured.push({name,...result});
+}
+
+async function recording(page,name,run) {
+  const client=await page.context().newCDPSession(page);
+  const temp=await mkdtemp(join(tmpdir(),"forge-motion-"));
+  const output=join(root,"animations");
+  await mkdir(output,{recursive:true});
+  const frames=[];
+  const writes=[];
+  client.on("Page.screencastFrame",frame=>{
+    const path=join(temp,`frame-${frames.length}.jpg`);
+    frames.push({path,time:frame.metadata.timestamp ?? Date.now()/1000});
+    writes.push(writeFile(path,frame.data,"base64"));
+    void client.send("Page.screencastFrameAck",{sessionId:frame.sessionId}).catch(()=>{});
+  });
+  try {
+    await client.send("Page.startScreencast",{format:"jpeg",quality:55,maxWidth:900,maxHeight:650,everyNthFrame:2});
+    await run();
+    await captureDelay(page,350);
+    await client.send("Page.stopScreencast");
+    await Promise.all(writes);
+    assert(frames.length>4,`Insufficient frames for ${name}`);
+    const manifest=frames.map((frame,index)=>`file '${frame.path}'\nduration ${Math.max(.025,(frames[index+1]?.time ?? frame.time+.1)-frame.time).toFixed(3)}`).join("\n");
+    const list=join(temp,"frames.txt");
+    await writeFile(list,manifest+"\n");
+    const encode=spawnSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",list,
+      "-vf","fps=20,scale=trunc(iw/2)*2:trunc(ih/2)*2","-pix_fmt","yuv420p","-c:v","libx264","-crf","27",
+      "-movflags","+faststart",join(output,`${name}.mp4`)],{encoding:"utf8"});
+    if(encode.status!==0) throw new Error(encode.stderr||encode.error?.message);
+    console.log(name,frames.length,"timestamped browser frames");
+  } finally {
+    await client.detach();
+    await rm(temp,{recursive:true,force:true});
+  }
+}
+
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  await page.addInitScript(()=>{
+    window.__forgeLongTasks=[];
+    new PerformanceObserver(list=>window.__forgeLongTasks.push(...list.getEntries())).observe({type:"longtask",buffered:true});
+  });
+  report.userAgent=await page.evaluate(()=>navigator.userAgent);
+  page.on("pageerror",error=>problems.push(error.message));
+  page.on("console",message=>{if(message.type()==="error") problems.push(message.text());});
+  await open(page,"/");
+  await perf(page,"homepage with active sculpture");
+  for(const [width,height] of [[1920,1080],[1440,900],[1280,800],[768,1024],[390,844]]) {
+    await page.setViewportSize({width,height});
+    for(const [path,name] of pages) {
+      await open(page,path);
+      const observed=await page.evaluate(()=>document.documentElement.scrollWidth);
+      assert(observed<=width,`${name}: ${observed}px content at ${width}px`);
+      await screenshot(page,`viewport-${width}`,name);
+      report.viewports.push({name,width,height,documentWidth:observed});
+    }
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await open(page,"/");
+  await recording(page,"homepage",async()=>{
+    await captureDelay(page,550);
+    const field=await page.locator(".particle-field").boundingBox();
+    assert(field);
+    await page.mouse.move(field.x+field.width*.32,field.y+field.height*.40);
+    await page.mouse.move(field.x+field.width*.55,field.y+field.height*.52,{steps:2});
+    await page.mouse.click(field.x+field.width*.55,field.y+field.height*.52);
+    await captureDelay(page,490);
+    for (const label of ["AST","CFG","Intention","Repair"]) {
+      await page.getByRole("group",{name:"Particle structures"}).getByRole("button",{name:label,exact:true}).focus();
+      await captureDelay(page,490);
+      await screenshot(page,"states",`particles-${label.toLowerCase()}`);
+    }
+    await page.keyboard.press("Escape");
+    for(const position of [30,60,90,120,0,550,1100,1550,2010,2440]) {
+      await scroll(page,position);
+      await captureDelay(page,180);
+    }
+    await page.locator("#walkthrough").getByRole("button",{name:/Intention mismatch/}).click();
+    await captureDelay(page,290);
+    await page.locator("#walkthrough").getByRole("button",{name:/Explicit review/}).click();
+    await page.getByRole("button",{name:"Approve example repair"}).click();
+    await captureDelay(page,600);
+    await page.locator(".landing-footer").scrollIntoViewIfNeeded();
+  });
+  await recording(page,"workspaces",async()=>{
+    await nav(page,"Compiler");
+    await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+    await page.getByRole("heading",{name:"Compilation Successful",exact:true}).waitFor();
+    await screenshot(page,"desktop","compiler-success");
+    for(const label of ["Tokens","AST","Symbols","Diagnostics","Fixes","Overview"]) {
+      const tab=page.getByRole("tab",{name:new RegExp(`^${label}`)});
+      await tab.click();
+      await screenshot(page,"desktop",`compiler-${label.toLowerCase()}`);
+    }
+    await nav(page,"Learn");
+    await page.getByRole("searchbox",{name:"Search examples"}).fill("semicolon");
+    await page.getByText("Preview source",{exact:true}).click();
+    await screenshot(page,"desktop","learn-filtered-preview");
+    await page.getByRole("button",{name:"Try Example: Missing semicolon",exact:true}).click();
+    await page.locator(".compile-issues button").first().waitFor();
+    await page.locator(".compile-issues button").first().click();
+    await screenshot(page,"desktop","compiler-diagnostic");
+    await page.getByRole("button",{name:"Find compiler fixes"}).first().click();
+    await page.getByRole("tab",{name:"Fixes",exact:true}).waitFor();
+    await nav(page,"Learn");
+    await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+    await page.getByRole("heading",{name:"Test Cases (3)"}).waitFor();
+    await screenshot(page,"desktop","intention-expectations");
+    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+    await page.getByRole("button",{name:"Review Repair",exact:true}).waitFor();
+    await screenshot(page,"desktop","intention-candidate");
+    await page.getByRole("button",{name:"Review Repair",exact:true}).click();
+    await screenshot(page,"desktop","intention-review");
+    const apply=page.getByRole("button",{name:"Apply Reviewed Repair",exact:true});
+    if(await apply.isEnabled()) {
+      await apply.click();
+      await page.waitForFunction(()=>document.querySelector(".source-editor .view-lines")?.textContent.includes("a + b"));
+      await screenshot(page,"desktop","intention-approved");
+    } else await page.getByRole("button",{name:"Cancel",exact:true}).click();
+    await nav(page,"Research Lab");
+    await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+    const graph=page.getByRole("group",{name:"Control-flow graph"});
+    await graph.waitFor();
+    const exit=graph.getByRole("button",{name:/Exit/});
+    await exit.hover();
+    await exit.click();
+    await page.getByRole("button",{name:"Zoom in",exact:true}).click();
+    const bounds=await graph.boundingBox();
+    assert(bounds);
+    await page.mouse.move(bounds.x+bounds.width-20,bounds.y+bounds.height*.45);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x+bounds.width-78,bounds.y+bounds.height*.38,{steps:5});
+    await page.mouse.up();
+    await page.getByRole("button",{name:"Fit graph",exact:true}).click();
+    for(const label of ["AST","Program State","Dataflow","Program Relationships","Candidate Evidence","Verification Results","Benchmarks","Ablation Studies"]) {
+      await page.getByRole("group",{name:"Research sections"}).getByRole("button",{name:label,exact:true}).click();
+      await captureDelay(page,160);
+    }
+  });
+  await open(page,"/");
+  await scroll(page,1600);
+  const frame=page.locator("canvas[data-running=false]");
+  await frame.waitFor({state:"attached"});
+  await perf(page,"homepage offscreen sculpture");
+  await open(page,"/compiler");
+  await perf(page,"loaded compiler");
+  await writeFile(join(root,"browser-measurements.json"),JSON.stringify(report,null,2)+"\n");
+  assert.equal(problems.length,0,problems.join("\n"));
+} finally { await browser.close(); }

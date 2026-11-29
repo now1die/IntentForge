@@ -14,7 +14,7 @@ try {
   page.on("response", r => {
     if (r.ok() && r.request().resourceType() === "script") loaded.add(new URL(r.url()).pathname);
   });
-  await page.goto(`http://127.0.0.1:${port}/${product ? "" : "classic"}`);
+  await page.goto(`http://127.0.0.1:${port}/${product ? "compiler" : "classic"}`);
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
@@ -22,7 +22,7 @@ try {
   await page.locator(".source-editor .view-lines").waitFor();
   await page.getByText(offline ? "Backend offline" : "Backend connected", { exact: true }).waitFor();
   if (product) {
-    await page.getByRole("navigation",{name:"Workspace sidebar"}).getByRole("link",{name:"Examples & Learning"}).click();
+    await page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name:"Learn"}).click();
     await page.getByRole("button",{name:"Try Example: Addition or subtraction?"}).click();
     await page.getByRole("heading",{name:"Test Cases (3)"}).waitFor();
     if (!offline) {
