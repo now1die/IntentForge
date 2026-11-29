@@ -10,7 +10,9 @@ window.addEventListener("vite:preloadError", () => {
   console.error("A workbench asset failed to load. Inspect Network requests and reload the page.");
 });
 
-const App = lazy(() => import("./App"));
+const workbench = /^\/workbench\/?$/.test(window.location.pathname);
+const App = workbench ? lazy(() => import("./App")) : lazy(() => import("./components/Landing"));
+if (workbench) document.title = 'Mini-C | Compiler Workbench';
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>

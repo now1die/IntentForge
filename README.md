@@ -35,7 +35,7 @@ npm --prefix frontend ci
 npm --prefix frontend run dev
 ```
 
-Open <http://127.0.0.1:5173>. The browser uses the frontend's same-origin
+Open the project homepage at <http://127.0.0.1:5173> or go directly to the compiler at <http://127.0.0.1:5173/workbench>. The browser uses the frontend's same-origin
 `/api` route. In development and preview, Vite forwards it to FastAPI on port
 8000. Use `INTENTFORGE_BACKEND_PORT` in the Vite terminal to change that port.
 Set `VITE_API_BASE_URL` only when intentionally using a different API origin.
