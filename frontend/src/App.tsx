@@ -7,6 +7,7 @@ import { SharedEvidence } from "./components/SharedEvidence";
 import { IntentionPanel } from "./components/IntentionPanel";
 import { useEffect, useRef, useState } from "react";
 import { FileCode, X, ArrowRight } from "@phosphor-icons/react";
+import { SiteHeader, SiteHero, SiteSections } from "./components/SiteExperience";
 import { Toolbar } from "./components/Toolbar";
 import { CodeEditor, type EditorHandle } from "./components/CodeEditor";
 import { AnalysisPanel } from "./components/AnalysisPanel";
@@ -238,6 +239,9 @@ export default function App() {
 
   return (
     <main className="app-shell">
+      <SiteHeader />
+      <SiteHero onAnalyze={() => void run("analyze")} />
+      <div className="workspace-product" id="workspace">
       <Toolbar
         health={health}
         analysis={analysis}
@@ -398,6 +402,8 @@ export default function App() {
         </span>
         <span>{fullC ? "C / Clang" : "Mini-C language"} / Compiler Workbench</span>
       </footer>
+      </div>
+      <SiteSections />
     </main>
   );
 }
