@@ -22,6 +22,29 @@ const versions = ["13","12","115","11","105"] as const;
 const ratio = (m: {hits:number;total:number}) => `${m.hits} / ${m.total}`;
 const current = frozen.profiles["13"].metrics;
 
+function ResultBar({ metric }: { metric:{ hits:number; total:number } }) {
+  return <span className="research-result-value">{ratio(metric)}
+    <span aria-hidden="true" className="result-bar"><i style={{"--fraction":metric.total?metric.hits/metric.total:0} as React.CSSProperties}/></span>
+  </span>;
+}
+
+type ProgramFunction = NonNullable<IntentionResponse["program_analysis"]>["functions"][number];
+function Relationships({ functions, selected, onSelect }: {
+  functions: ProgramFunction[]; selected: string; onSelect: (name:string)=>void;
+}) {
+  const active=functions.find(fn=>fn.name===selected);
+  if(!active) return null;
+  const callers=functions.filter(fn=>fn.calls.includes(active.name));
+  const hasFunction=(name:string)=>functions.some(fn=>fn.name===name);
+  return <div className="relationships enter" key={active.name} aria-label="Direct function relationships">
+    <div><h4>Called by</h4>{callers.length ? callers.map(fn=><button key={fn.name} type="button" onClick={()=>onSelect(fn.name)}>{fn.name} →</button>)
+      : <p>No recorded callers.</p>}</div>
+    <div><h4>Selected function</h4><strong>{active.name}</strong><p><code>{active.parameters.map(param=>`${param.type} ${param.name}`).join(", ") || "()"} → {active.return_type}</code></p></div>
+    <div><h4>Calls</h4>{active.calls.length ? active.calls.map(name=>hasFunction(name)?
+      <button key={name} type="button" onClick={()=>onSelect(name)}>→ {name}</button>:<p key={name}>→ {name} · no summary</p>) : <p>No recorded calls.</p>}</div>
+  </div>;
+}
+
 export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
   const real = current["adapted-real-defect"];
   const authored = current["authored-injected"];
@@ -38,7 +61,7 @@ export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
       <div className="table-scroll"><table><thead><tr><th>Engine</th><th>Behavioral</th><th>Exact</th></tr></thead><tbody>
         {versions.map((version) => {
           const cases = frozen.profiles[version].metrics["adapted-real-defect"];
-          return <tr key={version}><th>{engineName(Number(version))}</th><td>{ratio(cases.behavioral)}</td><td>{ratio(cases.exact)}</td></tr>;
+          return <tr key={version}><th>{engineName(Number(version))}</th><td><ResultBar metric={cases.behavioral}/></td><td><ResultBar metric={cases.exact}/></td></tr>;
         })}
       </tbody></table></div>
     </section>
@@ -87,10 +110,11 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [fn,setFn] = useState("");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
+  const [activeDefinition,setDefinition]=useState<number | null>(null);
   const [graphState,setGraphState]=useState<{key:string; state:GraphState} | null>(null);
   const [traceSpan,setTraceSpan]=useState<Span|null>(null);
   const request = useRef<AbortController | null>(null);
-  useEffect(() => { request.current?.abort(); setBusy(false); setError(""); setFn(""); }, [code,fullC,engine,entry,expected]);
+  useEffect(() => { request.current?.abort(); setBusy(false); setError(""); setFn(""); setDefinition(null); }, [code,fullC,engine,entry,expected]);
   useEffect(() => () => request.current?.abort(), []);
   const result = last?.code === code && last.engine === engine && last.entry === entry && last.expected === expected ? last.result :
     engine === INTENTFORGE_ENGINE ? program : null;
@@ -148,24 +172,31 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       </>}
       {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}
       {section === "Program State" && <>{result?.program_analysis?.phase12 ?
-        <SemanticStateEvidence analysis={result.program_analysis.phase12} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}
+        <SemanticStateEvidence analysis={result.program_analysis.phase12} onLocate={locate} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}
         <SymbolTableView symbols={compiler?.symbols ?? null} /></>}
       {section === "Dataflow" && (active ? <>
         <h3>{active.name} · Reaching definitions for returns</h3>
         {active.returns.length ? <ul>{active.returns.map((row,i) => <li key={i}>Return on line {row.span.start.line}
-          <ul>{row.definitions.map((definition,j) => <li key={j}><button type="button" onClick={() => locate(definition.span)}>
-            {definition.name} · Block {definition.site} · Line {definition.span.start.line}</button></li>)}</ul>
+          <ul>{row.definitions.map((definition,j) => <li key={j}><button type="button" aria-pressed={definition.site===activeDefinition} onClick={() => {
+            setDefinition(definition.site); locate(definition.span);
+          }}>{definition.name} · Block {definition.site} · Line {definition.span.start.line}</button></li>)}</ul>
           {!row.definitions.length && <p>No reaching definition recorded.</p>}</li>)}</ul> : <p>No reachable return evidence recorded.</p>}
         {!!active.effects.length && <p>Analysis limits · {active.effects.join(" · ").replaceAll("_"," ")}</p>}
       </> : <p>Run research analysis to collect return dependencies.</p>)}
       {section === "Program Relationships" && (active ? <>
-        <p>Calls from {active.name} · {active.calls.join(", ") || "None recorded"}</p><p>Recursion · {active.recursion.toLowerCase()}</p>
+        {functions.length > 1 && <label>Relationship function <select value={active.name} onChange={e=>setFn(e.target.value)}>
+          {functions.map(row=><option key={row.name}>{row.name}</option>)}</select></label>}
+        <Relationships functions={functions} selected={active.name} onSelect={setFn}/>
+        <p>Recursion · {active.recursion.toLowerCase()}</p>
         {result?.program_analysis?.phase11 && <details><summary>Relational constraints</summary><pre>{JSON.stringify(result.program_analysis.phase11,null,2)}</pre></details>}
       </> : <p>Run analysis with a program-reasoning profile to inspect relationships.</p>)}
       {section === "Candidate Evidence" && <>
         {result?.candidates.length ? <><p>Candidate Ranking · {result.ranking}</p>{result.candidates.map(candidate => <details key={candidate.id}>
           <summary>{candidate.category.replaceAll("_"," ").toLowerCase()} · {candidate.id}</summary>
-          <p>{candidate.hypothesis}</p><ul>{[...candidate.evidence,...(candidate.counter_evidence ?? [])].map((fact,i) => <li key={i}>{fact.detail}</li>)}</ul>
+          <p>{candidate.hypothesis}</p><p>{candidate.compiler_valid ? "Compiler validation passed" : "Compiler diagnostics remain"}</p>
+          <p>{verification?.candidates.find(row=>row.source===candidate.proposed_code)?.behavior.status.replaceAll("_"," ").toLowerCase() ?? "No observed candidate result"}</p>
+          <ul>{[...candidate.evidence,...(candidate.counter_evidence ?? [])].map((fact,i) => <li key={i}>{fact.detail}
+            {fact.span && <button type="button" onClick={()=>locate(fact.span!)}>Line {fact.span.start.line}</button>}</li>)}</ul>
         </details>)}</> : <p>No candidate evidence on this source and profile.</p>}
         {!!result && <details><summary>Raw engine report</summary><pre>{JSON.stringify(result,null,2)}</pre></details>}
       </>}
@@ -180,7 +211,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         <table><thead><tr><th>Component</th><th>Behavioral</th><th>Exact</th></tr></thead><tbody>
         {(["state","logical","initialization","coordinate","12"] as const).map(version => {
           const cases = ablations.profiles[version].metrics["adapted-real-defect"];
-          return <tr key={version}><th>{version === "12" ? "Combined" : version}</th><td>{ratio(cases.behavioral)}</td><td>{ratio(cases.exact)}</td></tr>;
+          return <tr key={version}><th>{version === "12" ? "Combined" : version}</th><td><ResultBar metric={cases.behavioral}/></td><td><ResultBar metric={cases.exact}/></td></tr>;
         })}</tbody></table></>}
       </div>
     </div>

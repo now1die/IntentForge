@@ -252,3 +252,46 @@ test("reduced-motion mobile controls and representative routes fit",async({brows
     }
   } finally {await context.close();}
 });
+
+test("compiler pending and failed requests keep truthful states",async({page})=>{
+  await page.goto("/compiler");
+  await expect(page.getByText("Backend connected",{exact:true})).toBeVisible();
+  let finish=()=>{};
+  const held=new Promise<void>(resolve=>{finish=resolve;});
+  await page.route("**/api/analyze",async route=>{await held;await route.continue();},{times:1});
+  await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Checking source…"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Compilation Successful"})).toHaveCount(0);
+  await capture(page,"states","compiler-pending");
+  finish();
+  await expect(page.getByRole("heading",{name:"Compilation Successful"})).toBeVisible();
+  await page.route("**/api/analyze", route=>route.fulfill({status:500,json:{detail:"Fixture error"}}),{times:1});
+  await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+  await expect(page.getByRole("alert").filter({hasText:"The backend could not complete"})).toBeVisible();
+  await capture(page,"states","request-error");
+  await page.route("**/api/**",route=>route.abort());
+  await page.reload();
+  await expect(page.getByText("Backend offline",{exact:true})).toBeVisible();
+  await expect(page.locator(".source-editor .monaco-editor")).toBeVisible();
+  await capture(page,"states","backend-offline");
+});
+
+test("hero scheduler stops and resumes across document visibility changes",async({page})=>{
+  await page.goto("/");
+  const field=canvas(page);
+  await expect(field).toHaveAttribute("data-running","true");
+  await page.evaluate(()=>{
+    Object.defineProperty(document,"hidden",{value:true,configurable:true});
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(field).toHaveAttribute("data-running","false");
+  const paused=await field.getAttribute("data-frame");
+  await page.waitForTimeout(120);
+  await expect(field).toHaveAttribute("data-frame",paused!);
+  await page.evaluate(()=>{
+    Object.defineProperty(document,"hidden",{value:false,configurable:true});
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(field).toHaveAttribute("data-running","true");
+  await expect(field).not.toHaveAttribute("data-frame",paused!);
+});

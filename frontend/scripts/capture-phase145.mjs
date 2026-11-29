@@ -111,107 +111,128 @@ try {
   report.userAgent=await page.evaluate(()=>navigator.userAgent);
   page.on("pageerror",error=>problems.push(error.message));
   page.on("console",message=>{if(message.type()==="error") problems.push(message.text());});
-  await open(page,"/");
-  await perf(page,"homepage with active sculpture");
-  for(const [width,height] of [[1920,1080],[1440,900],[1280,800],[768,1024],[390,844]]) {
-    await page.setViewportSize({width,height});
-    for(const [path,name] of pages) {
-      await open(page,path);
-      const observed=await page.evaluate(()=>document.documentElement.scrollWidth);
-      assert(observed<=width,`${name}: ${observed}px content at ${width}px`);
-      await screenshot(page,`viewport-${width}`,name);
-      report.viewports.push({name,width,height,documentWidth:observed});
+  if (process.argv.includes("--startup")) {
+    // Network control keeps a real module pending for the duration of this fixture.
+    let release=()=>{};
+    const held=new Promise(resolve=>{release=resolve;});
+    await page.route(/\/src\/App\.tsx(?:\?|$)|\/assets\/App-[^/]+\.js$/,async route=>{await held;await route.continue();});
+    const frames=await page.context().newCDPSession(page);
+    await frames.send("Network.enable");
+    await frames.send("Network.setCacheDisabled",{cacheDisabled:true});
+    await frames.detach();
+    await recording(page,"startup",async()=>{
+      await page.goto(base,{waitUntil:"domcontentloaded"});
+      await page.getByRole("status",{name:"Loading IntentForge"}).waitFor();
+      await captureDelay(page,920);
+      release();
+      await primary(page).waitFor();
+      await captureDelay(page,550);
+    });
+  } else {
+    await open(page,"/");
+    await perf(page,"homepage with active sculpture");
+    for(const [width,height] of [[1920,1080],[1440,900],[1280,800],[768,1024],[390,844]]) {
+      await page.setViewportSize({width,height});
+      for(const [path,name] of pages) {
+        await open(page,path);
+        const observed=await page.evaluate(()=>document.documentElement.scrollWidth);
+        assert(observed<=width,`${name}: ${observed}px content at ${width}px`);
+        await screenshot(page,`viewport-${width}`,name);
+        report.viewports.push({name,width,height,documentWidth:observed});
+      }
     }
-  }
-  await page.setViewportSize({width:1440,height:900});
-  await open(page,"/");
-  await recording(page,"homepage",async()=>{
-    await captureDelay(page,550);
-    const field=await page.locator(".particle-field").boundingBox();
-    assert(field);
-    await page.mouse.move(field.x+field.width*.32,field.y+field.height*.40);
-    await page.mouse.move(field.x+field.width*.55,field.y+field.height*.52,{steps:2});
-    await page.mouse.click(field.x+field.width*.55,field.y+field.height*.52);
-    await captureDelay(page,490);
-    for (const label of ["AST","CFG","Intention","Repair"]) {
-      await page.getByRole("group",{name:"Particle structures"}).getByRole("button",{name:label,exact:true}).focus();
+    await page.setViewportSize({width:1440,height:900});
+    await open(page,"/");
+    await recording(page,"homepage",async()=>{
+      await captureDelay(page,550);
+      const field=await page.locator(".particle-field").boundingBox();
+      assert(field);
+      await page.mouse.move(field.x+field.width*.32,field.y+field.height*.40);
+      await page.mouse.move(field.x+field.width*.55,field.y+field.height*.52,{steps:2});
+      await page.mouse.click(field.x+field.width*.55,field.y+field.height*.52);
       await captureDelay(page,490);
-      await screenshot(page,"states",`particles-${label.toLowerCase()}`);
-    }
-    await page.keyboard.press("Escape");
-    for(const position of [30,60,90,120,0,550,1100,1550,2010,2440]) {
-      await scroll(page,position);
-      await captureDelay(page,180);
-    }
-    await page.locator("#walkthrough").getByRole("button",{name:/Intention mismatch/}).click();
-    await captureDelay(page,290);
-    await page.locator("#walkthrough").getByRole("button",{name:/Explicit review/}).click();
-    await page.getByRole("button",{name:"Approve example repair"}).click();
-    await captureDelay(page,600);
-    await page.locator(".landing-footer").scrollIntoViewIfNeeded();
-  });
-  await recording(page,"workspaces",async()=>{
-    await nav(page,"Compiler");
-    await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
-    await page.getByRole("heading",{name:"Compilation Successful",exact:true}).waitFor();
-    await screenshot(page,"desktop","compiler-success");
-    for(const label of ["Tokens","AST","Symbols","Diagnostics","Fixes","Overview"]) {
-      const tab=page.getByRole("tab",{name:new RegExp(`^${label}`)});
-      await tab.click();
-      await screenshot(page,"desktop",`compiler-${label.toLowerCase()}`);
-    }
-    await nav(page,"Learn");
-    await page.getByRole("searchbox",{name:"Search examples"}).fill("semicolon");
-    await page.getByText("Preview source",{exact:true}).click();
-    await screenshot(page,"desktop","learn-filtered-preview");
-    await page.getByRole("button",{name:"Try Example: Missing semicolon",exact:true}).click();
-    await page.locator(".compile-issues button").first().waitFor();
-    await page.locator(".compile-issues button").first().click();
-    await screenshot(page,"desktop","compiler-diagnostic");
-    await page.getByRole("button",{name:"Find compiler fixes"}).first().click();
-    await page.getByRole("tab",{name:"Fixes",exact:true}).waitFor();
-    await nav(page,"Learn");
-    await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
-    await page.getByRole("heading",{name:"Test Cases (3)"}).waitFor();
-    await screenshot(page,"desktop","intention-expectations");
-    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
-    await page.getByRole("button",{name:"Review Repair",exact:true}).waitFor();
-    await screenshot(page,"desktop","intention-candidate");
-    await page.getByRole("button",{name:"Review Repair",exact:true}).click();
-    await screenshot(page,"desktop","intention-review");
-    const apply=page.getByRole("button",{name:"Apply Reviewed Repair",exact:true});
-    if(await apply.isEnabled()) {
-      await apply.click();
-      await page.waitForFunction(()=>document.querySelector(".source-editor .view-lines")?.textContent.includes("a + b"));
-      await screenshot(page,"desktop","intention-approved");
-    } else await page.getByRole("button",{name:"Cancel",exact:true}).click();
-    await nav(page,"Research Lab");
-    await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
-    const graph=page.getByRole("group",{name:"Control-flow graph"});
-    await graph.waitFor();
-    const exit=graph.getByRole("button",{name:/Exit/});
-    await exit.hover();
-    await exit.click();
-    await page.getByRole("button",{name:"Zoom in",exact:true}).click();
-    const bounds=await graph.boundingBox();
-    assert(bounds);
-    await page.mouse.move(bounds.x+bounds.width-20,bounds.y+bounds.height*.45);
-    await page.mouse.down();
-    await page.mouse.move(bounds.x+bounds.width-78,bounds.y+bounds.height*.38,{steps:5});
-    await page.mouse.up();
-    await page.getByRole("button",{name:"Fit graph",exact:true}).click();
-    for(const label of ["AST","Program State","Dataflow","Program Relationships","Candidate Evidence","Verification Results","Benchmarks","Ablation Studies"]) {
-      await page.getByRole("group",{name:"Research sections"}).getByRole("button",{name:label,exact:true}).click();
-      await captureDelay(page,160);
-    }
-  });
-  await open(page,"/");
-  await scroll(page,1600);
-  const frame=page.locator("canvas[data-running=false]");
-  await frame.waitFor({state:"attached"});
-  await perf(page,"homepage offscreen sculpture");
-  await open(page,"/compiler");
-  await perf(page,"loaded compiler");
-  await writeFile(join(root,"browser-measurements.json"),JSON.stringify(report,null,2)+"\n");
-  assert.equal(problems.length,0,problems.join("\n"));
+      for (const label of ["AST","CFG","Intention","Repair"]) {
+        await page.getByRole("group",{name:"Particle structures"}).getByRole("button",{name:label,exact:true}).focus();
+        await captureDelay(page,490);
+        await screenshot(page,"states",`particles-${label.toLowerCase()}`);
+      }
+      await page.keyboard.press("Escape");
+      for(const position of [30,60,90,120,0,550,1100,1550,2010,2440]) {
+        await scroll(page,position);
+        await captureDelay(page,180);
+      }
+      await page.locator("#walkthrough").getByRole("button",{name:/Intention mismatch/}).click();
+      await captureDelay(page,290);
+      await page.locator("#walkthrough").getByRole("button",{name:/Explicit review/}).click();
+      await page.getByRole("button",{name:"Approve example repair"}).click();
+      await captureDelay(page,600);
+      await page.locator(".landing-footer").scrollIntoViewIfNeeded();
+    });
+    await recording(page,"workspaces",async()=>{
+      await nav(page,"Compiler");
+      await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+      await page.getByRole("heading",{name:"Compilation Successful",exact:true}).waitFor();
+      await screenshot(page,"desktop","compiler-success");
+      for(const label of ["Tokens","AST","Symbols","Diagnostics","Fixes","Overview"]) {
+        const tab=page.getByRole("tab",{name:new RegExp(`^${label}`)});
+        await tab.click();
+        await screenshot(page,"desktop",`compiler-${label.toLowerCase()}`);
+      }
+      await nav(page,"Learn");
+      await page.getByRole("searchbox",{name:"Search examples"}).fill("semicolon");
+      await page.getByText("Preview source",{exact:true}).click();
+      await screenshot(page,"desktop","learn-filtered-preview");
+      await page.getByRole("button",{name:"Try Example: Missing semicolon",exact:true}).click();
+      await page.locator(".compile-issues button").first().waitFor();
+      await page.locator(".compile-issues button").first().click();
+      await screenshot(page,"desktop","compiler-diagnostic");
+      await page.getByRole("button",{name:"Find compiler fixes"}).first().click();
+      await page.getByRole("tab",{name:"Fixes",exact:true}).waitFor();
+      await page.getByText("Choose how to correct your code",{exact:true}).waitFor({state:"hidden"});
+      await screenshot(page,"desktop","compiler-correction");
+      await nav(page,"Learn");
+      await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+      await page.getByRole("heading",{name:"Test Cases (3)"}).waitFor();
+      await screenshot(page,"desktop","intention-expectations");
+      await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+      await page.getByRole("button",{name:"Review Repair",exact:true}).waitFor();
+      await screenshot(page,"desktop","intention-candidate");
+      await page.getByRole("button",{name:"Review Repair",exact:true}).click();
+      await screenshot(page,"desktop","intention-review");
+      const apply=page.getByRole("button",{name:"Apply Reviewed Repair",exact:true});
+      if(await apply.isEnabled()) {
+        await apply.click();
+        await page.waitForFunction(()=>document.querySelector(".source-editor .view-lines")?.textContent.match(/a\s*\+\s*b/));
+        await screenshot(page,"desktop","intention-approved");
+      } else await page.getByRole("button",{name:"Cancel",exact:true}).click();
+      await nav(page,"Research Lab");
+      await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+      const graph=page.getByRole("group",{name:"Control-flow graph"});
+      await graph.waitFor();
+      const exit=graph.getByRole("button",{name:/Exit/});
+      await exit.hover();
+      await exit.click();
+      await page.getByRole("button",{name:"Zoom in",exact:true}).click();
+      const bounds=await graph.boundingBox();
+      assert(bounds);
+      await page.mouse.move(bounds.x+bounds.width-20,bounds.y+bounds.height*.45);
+      await page.mouse.down();
+      await page.mouse.move(bounds.x+bounds.width-78,bounds.y+bounds.height*.38,{steps:5});
+      await page.mouse.up();
+      await page.getByRole("button",{name:"Fit graph",exact:true}).click();
+      for(const label of ["AST","Program State","Dataflow","Program Relationships","Candidate Evidence","Verification Results","Benchmarks","Ablation Studies"]) {
+        await page.getByRole("group",{name:"Research sections"}).getByRole("button",{name:label,exact:true}).click();
+        await captureDelay(page,160);
+      }
+    });
+    await open(page,"/");
+    await scroll(page,1600);
+    const frame=page.locator("canvas[data-running=false]");
+    await frame.waitFor({state:"attached"});
+    await perf(page,"homepage offscreen sculpture");
+    await open(page,"/compiler");
+    await perf(page,"loaded compiler");
+    await writeFile(join(root,"browser-measurements.json"),JSON.stringify(report,null,2)+"\n");
+    assert.equal(problems.length,0,problems.join("\n"));
+  }
 } finally { await browser.close(); }

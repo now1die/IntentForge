@@ -400,3 +400,12 @@
 .lesson-meta { flex-wrap:wrap; }
 .lesson-card { min-width:0; }
 .guided-learning button { white-space:normal; }
+.research-result-value { display:grid; gap:3px; }
+.result-bar { height:3px; background:#e6edf8; border-radius:8px; min-width:30px; }
+.result-bar i { display:block; height:100%; background:#4780eb; width:calc(var(--fraction) * 100%); transform-origin:left; animation:bar-reveal 300ms var(--ease-out) both; }
+@keyframes bar-reveal { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.relationships { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); gap:8px; margin:13px 0; }
+.relationships > div { border:1px solid var(--line); min-width:0; padding:8px; border-radius:8px; overflow-wrap:anywhere; }
+.relationships > div:nth-child(2) { background:#eef4ff; border-color:#b0c6f0; }
+.relationships button { width:100%; margin-bottom:5px; white-space:normal; }
+.research-content button[aria-pressed=true] { border-color:#789cf0; background:#eef4ff; }

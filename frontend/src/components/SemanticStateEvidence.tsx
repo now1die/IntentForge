@@ -1,4 +1,4 @@
-import type { Phase12Analysis } from "../types/compiler";
+import type { Phase12Analysis, SourceSpan } from "../types/compiler";
 
 const labels = {
   initialization: "Initialization",
@@ -11,7 +11,7 @@ const labels = {
 };
 const words = (value: string) => value.toLowerCase().replaceAll("_", " ");
 
-export function SemanticStateEvidence({ analysis }: { analysis: Phase12Analysis }) {
+export function SemanticStateEvidence({ analysis, onLocate }: { analysis: Phase12Analysis; onLocate?: (span:SourceSpan)=>void }) {
   return <section className="guided-evidence" aria-label="Phase 12 semantic state evidence">
     <h4>Phase 12 semantic state evidence</h4>
     <p>{words(analysis.status)} · {analysis.compatible_candidates} discovery-compatible
@@ -19,6 +19,7 @@ export function SemanticStateEvidence({ analysis }: { analysis: Phase12Analysis 
     {analysis.facts.map((fact, index) => <details key={index} open={fact.kind !== "initialization"}>
       <summary>{labels[fact.kind]} · {fact.name ?? fact.binding}
         {fact.cell != null && `[${fact.cell}]`} · line {fact.span.start.line}</summary>
+      {onLocate && <button type="button" onClick={()=>onLocate(fact.span)}>Go to line {fact.span.start.line}</button>}
       <p><code>{fact.function}</code> · binding <code>{fact.binding}</code> · CFG site {fact.cfg_site}</p>
       {fact.initialization && <p>Initialization · {words(fact.initialization)}</p>}
       {fact.presence && <p>Optional presence · {words(fact.presence)}</p>}
