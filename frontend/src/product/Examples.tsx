@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useReducedMotion } from "./motion";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, MagnifyingGlass } from "@phosphor-icons/react";
 import { authoredDemos } from "../components/Phase12Demo";
 import { DEFAULT_CODE, examples } from "../constants/examples";
-import { Engraving, type Destination } from "./Shell";
+import { Code, GitBranch, ListChecks } from "@phosphor-icons/react";
 import type { ExampleCase } from "./Intention";
 
-type Lesson = { name:string; description:string; topic:string; level:"Beginner"|"Intermediate"|"Advanced";
+export type Lesson = { name:string; description:string; topic:string; level:"Beginner"|"Intermediate"|"Advanced";
   source:string; route:"compiler"|"intention"; entry?:string; tests?:ExampleCase[] };
 const demos = authoredDemos;
 const checks = (rows: (number | boolean)[][]): ExampleCase[] => rows.map(row => ({args:row.slice(0,-1),expected_return:row[row.length-1]}));
@@ -38,8 +39,28 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
   const topics = [...new Set(lessons.map(item => item.topic))];
   const results = lessons.filter(item => (!topic || item.topic === topic) && (!level || item.level === level)
     && `${item.name} ${item.description} ${item.topic}`.toLowerCase().includes(search.trim().toLowerCase()));
-  const art = (lesson: Lesson): Destination => lesson.topic === "Compiler" ? "compiler" : lesson.topic === "Repair evidence" ? "intention"
-    : lesson.topic === "Arrays & loops" ? "research" : "examples";
+  const cards = useRef<HTMLDivElement>(null);
+  const positions = useRef(new Map<string,DOMRect>());
+  const reduced = useReducedMotion();
+  useLayoutEffect(() => {
+    const previous=positions.current;
+    const next=new Map<string,DOMRect>();
+    const animations:Animation[]=[];
+    for (const card of cards.current?.querySelectorAll<HTMLElement>("[data-lesson]") ?? []) {
+      const key=card.dataset.lesson!;
+      const bounds=card.getBoundingClientRect();
+      next.set(key,bounds);
+      if (reduced) continue;
+      const old=previous.get(key);
+      if (!old) animations.push(card.animate([{opacity:.2,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:210,easing:"ease-out"}));
+      else if (old.left!==bounds.left || old.top!==bounds.top) {
+        animations.push(card.animate([{transform:`translate(${old.left-bounds.left}px,${old.top-bounds.top}px)`},{transform:"none"}],
+          {duration:220,easing:"cubic-bezier(.22,.75,.25,1)"}));
+      }
+    }
+    positions.current=next;
+    return ()=>{animations.forEach(animation=>animation.cancel());};
+  },[search,topic,level,reduced]);
   return <>
     <section className="paper-card example-filters" aria-label="Filter examples">
       <label><span><MagnifyingGlass size={17} /> Search examples</span><input type="search" value={search} onChange={event => setSearch(event.target.value)}
@@ -51,11 +72,11 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
     </section>
     <div className="learning-layout">
       <section aria-label="Example library">{!results.length && <p role="status">No examples match these filters.</p>}
-        <div className="lesson-cards">{results.map(item => <article className="paper-card lesson-card" key={item.name}>
-          <div className="lesson-art"><Engraving topic={art(item)} /></div>
+        <div className="lesson-cards" ref={cards}>{results.map(item => <article className="paper-card lesson-card" key={item.name} data-lesson={item.name}>
+          <div className="lesson-art" aria-hidden="true">{item.topic === "Compiler" ? <Code /> : item.topic === "Arrays & loops" ? <GitBranch /> : <ListChecks />}</div>
           <div className="lesson-meta"><span>{item.topic}</span><span className="p14-badge">{item.level}</span></div>
           <h2>{item.name}</h2><p>{item.description}</p>
-          <pre><code>{item.source.split("\n").slice(0,4).join("\n")}</code></pre>
+          <details className="lesson-details"><summary>Preview source</summary><pre><code>{item.source}</code></pre></details>
           <button type="button" onClick={() => load(item)} aria-label={`Try Example: ${item.name}`}>Try Example <ArrowRight size={17} /></button>
         </article>)}</div>
       </section>

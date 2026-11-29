@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CheckCircle, WarningCircle, PencilSimple, MagicWand } from "@phosphor-icons/react";
-import { CodeEditor } from "./CodeEditor";
+import { CodeEditor } from "./LazyCodeEditor";
 import type { CorrectionHistory, CorrectionOption, CorrectionOptionsResponse, CorrectionResponse } from "../types/compiler";
 import { candidateEdits, describeCandidate, describeEdit, unresolvedReason } from "../utils/correctionPresentation";
 

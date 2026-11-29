@@ -1,3 +1,4 @@
+import { Link } from "./routes";
 import { useEffect, useRef, useState } from "react";
 import { ChartBar, GitBranch, Stack, TreeStructure } from "@phosphor-icons/react";
 import { Evidence } from "../components/BehaviorDemo";
@@ -7,7 +8,8 @@ import { SymbolTableView } from "../components/SymbolTableView";
 import { SemanticStateEvidence } from "../components/SemanticStateEvidence";
 import { analyzeIntention } from "../services/api";
 import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/compiler";
-import { FlowDiagram } from "./Graph";
+import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
+import type { BehaviorEvidence, Span } from "../components/BehaviorDemo";
 import { INTENTFORGE_ENGINE, type ExampleCase } from "./Intention";
 import frozen from "../../../benchmarks/reports/phase13-static-v1.json";
 import ablations from "../../../benchmarks/reports/phase12-static-v1.json";
@@ -43,8 +45,39 @@ export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
   </>;
 }
 
-export function ResearchWorkspace({ code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification }: {
-  code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
+function TracePlayback({ result, onFrame }: { result:BehaviorEvidence | null; onFrame:(span:Span|null)=>void }) {
+  const [vector,setVector]=useState(0);
+  const [step,setStep]=useState(0);
+  const [playing,setPlaying]=useState(false);
+  const trace=result?.execution?.trace.filter(row=>row.vector===vector) ?? [];
+  const item=trace[step];
+  const span=item?.span ?? null;
+  useEffect(()=>{
+    onFrame(span);
+    return ()=>onFrame(null);
+  },[span,onFrame]);
+  useEffect(()=>{
+    if (!playing) return;
+    if (step>=trace.length-1) { setPlaying(false); return; }
+    const timeout=setTimeout(()=>setStep(step+1),420);
+    return ()=>clearTimeout(timeout);
+  },[step,playing,trace.length]);
+  if (!trace.length) return <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>;
+  return <section className="trace-player" aria-label="Execution trace playback">
+    <h3>Execution trace</h3>
+    <div className="action-row"><label>Input <select value={vector} onChange={event=>{setVector(Number(event.target.value));setStep(0);setPlaying(false);}}>
+      {result?.execution?.vectors.map((row,i)=><option value={i} key={i}>{JSON.stringify(row.arguments)}</option>)}</select></label>
+    <button type="button" disabled={step===0} onClick={()=>{setPlaying(false);setStep(step-1);}}>Previous step</button>
+    <button type="button" disabled={step>=trace.length-1} onClick={()=>{setPlaying(false);setStep(step+1);}}>Next step</button>
+    <button type="button" onClick={()=>{if(step===trace.length-1)setStep(0);setPlaying(!playing);}}>{playing?"Pause trace":"Play trace"}</button></div>
+    <label>Trace position <input type="range" min={0} max={trace.length-1} value={step} onChange={e=>{setPlaying(false);setStep(Number(e.target.value));}} /></label>
+    <p><code>{item?.kind} · step {item?.step}{span ? ` · source line ${span.start.line}` : ""}</code></p>
+    {result?.execution?.trace_truncated && <p>The worker truncated this trace at its recording limit.</p>}
+  </section>;
+}
+
+export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine }: {
+  sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
   expected: ExampleCase[]; entry: string; locate: (span: SourceSpan) => void;
   onCompiler: () => void; execution: string; verification: VerificationResponse | null;
 }) {
@@ -54,6 +87,8 @@ export function ResearchWorkspace({ code, fullC, compiler, program, expected, en
   const [fn,setFn] = useState("");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
+  const [graphState,setGraphState]=useState<{key:string; state:GraphState} | null>(null);
+  const [traceSpan,setTraceSpan]=useState<Span|null>(null);
   const request = useRef<AbortController | null>(null);
   useEffect(() => { request.current?.abort(); setBusy(false); setError(""); setFn(""); }, [code,fullC,engine,entry,expected]);
   useEffect(() => () => request.current?.abort(), []);
@@ -62,6 +97,9 @@ export function ResearchWorkspace({ code, fullC, compiler, program, expected, en
   const functions = result?.program_analysis?.functions ?? [];
   const active = functions.find(row => row.name === (fn || entry)) ?? functions[0];
   const graph = active?.cfg;
+  const graphKey=JSON.stringify([code,engine,active?.name]);
+  const trace=active?.name===verification?.original?.entry_point ? verification?.original ?? null : null;
+  const activeGraphState=graphState?.key===graphKey ? graphState.state : {selected:graph?.entry ?? 0,view:initialGraphView};
 
   async function inspect() {
     onCompiler();
@@ -81,6 +119,7 @@ export function ResearchWorkspace({ code, fullC, compiler, program, expected, en
       if (!controller.signal.aborted) setBusy(false);
     }
   }
+  if (!visible) return null;
   return <>
     <div className="paper-card research-controls">
       <div className="research-sections" role="group" aria-label="Research sections">
@@ -95,14 +134,19 @@ export function ResearchWorkspace({ code, fullC, compiler, program, expected, en
       {error && <p role="alert" className="p14-error">{error}</p>}
       {busy && <p role="status">Collecting evidence…</p>}
       {result?.program_analysis?.status === "ANALYSIS_LIMITED" && <p>Analysis reached a work or source limit. Completed evidence appears below.</p>}
+      <div className="research-content enter" key={section}>
       {section === "Control-flow graph" && <>
         {functions.length > 1 && <label>Graph function<select value={active?.name} onChange={e => setFn(e.target.value)}>
           {functions.map(row => <option key={row.name}>{row.name}</option>)}</select></label>}
-        {graph ? <FlowDiagram key={JSON.stringify([code,engine,active.name])} graph={graph} code={code} onLocate={locate} />
+        {graph ? <>
+          <FlowDiagram key={graphKey} graph={graph} code={code} onLocate={locate} line={sourceLine} traceLine={traceSpan?.start.line}
+            state={activeGraphState} onState={state=>setGraphState({key:graphKey,state})}/>
+          <TracePlayback key={trace?.execution?.trace.length ?? 0} result={trace} onFrame={setTraceSpan}/>
+        </>
           : <p>{fullC ? "Control-flow graphs are available for Mini-C." : result && !result.compiler_valid ? "Compiler errors prevent graph construction."
             : result ? "This profile or source did not return a graph." : "Run research analysis to build a graph for the current source."}</p>}
       </>}
-      {section === "AST" && <ASTView ast={compiler?.ast ?? null} />}
+      {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}
       {section === "Program State" && <>{result?.program_analysis?.phase12 ?
         <SemanticStateEvidence analysis={result.program_analysis.phase12} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}
         <SymbolTableView symbols={compiler?.symbols ?? null} /></>}
@@ -130,7 +174,7 @@ export function ResearchWorkspace({ code, fullC, compiler, program, expected, en
           <Evidence label="Original" result={verification.original} onNavigate={span => locate({start:{...span.start,offset:0},end:{...span.start,offset:0}})} />
           {verification.candidates.map(candidate => <Evidence key={candidate.id} label={`Candidate ${candidate.static_rank}`} result={candidate.behavior} />)}
         </> : <p>Run Intention with supplied expectations to collect observations for the current source.</p>}
-        <a href="#intention">Open Test Behavior</a></>}
+        <Link to="intention">Open Test Behavior</Link></>}
       {section === "Benchmarks" && <Benchmarks detailed />}
       {section === "Ablation Studies" && <><p>Phase 12 documented adaptations by enabled component, measured at freeze.</p>
         <table><thead><tr><th>Component</th><th>Behavioral</th><th>Exact</th></tr></thead><tbody>
@@ -138,6 +182,7 @@ export function ResearchWorkspace({ code, fullC, compiler, program, expected, en
           const cases = ablations.profiles[version].metrics["adapted-real-defect"];
           return <tr key={version}><th>{version === "12" ? "Combined" : version}</th><td>{ratio(cases.behavioral)}</td><td>{ratio(cases.exact)}</td></tr>;
         })}</tbody></table></>}
+      </div>
     </div>
     <div className="research-right"><Benchmarks />
       <section className="paper-card"><h2><TreeStructure /> Technical Data</h2>

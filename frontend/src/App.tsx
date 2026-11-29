@@ -1,8 +1,10 @@
-import { ProductShell, readDestination, type Destination } from "./product/Shell";
+import { ProductShell } from "./product/Shell";
+import { goTo, Link, readDestination, type Destination } from "./product/routes";
+import { useReducedMotion } from "./product/motion";
 import { CompileResult, Overview, getFunctions } from "./product/compiler";
 import { IntentionWorkspace, INTENTFORGE_ENGINE, type ExampleCase, type Expected } from "./product/Intention";
 import { ResearchWorkspace } from "./product/Research";
-import { ExamplesWorkspace } from "./product/Examples";
+import type { Lesson } from "./product/Examples";
 import type { ExecutionCapability, VerificationResponse } from "./components/InteractiveBehavior";
 import type { IntentionResponse, SourceSpan } from "./types/compiler";
 import "./product/product.css";
@@ -13,10 +15,11 @@ import { ClangEvidence } from "./components/ClangEvidence";
 import type { ClangAnalysis, ClangCapability, ClangSpan } from "./types/clang";
 import { SharedEvidence } from "./components/SharedEvidence";
 import { IntentionPanel } from "./components/IntentionPanel";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { FileCode, X, ArrowRight } from "@phosphor-icons/react";
 import { Toolbar } from "./components/Toolbar";
-import { CodeEditor, type EditorHandle } from "./components/CodeEditor";
+import { CodeEditor } from "./components/LazyCodeEditor";
+import type { EditorHandle } from "./components/CodeEditor";
 import { AnalysisPanel } from "./components/AnalysisPanel";
 import { DiagnosticList } from "./components/DiagnosticList";
 import { InspectorTabs, tabs, type Tab } from "./components/InspectorTabs";
@@ -48,6 +51,13 @@ import type {
   Token,
 } from "./types/compiler";
 
+const Landing = lazy(() => import("./product/Landing"));
+const ExamplesWorkspace = lazy(() => import("./product/Examples").then(module => ({default:module.ExamplesWorkspace})));
+
+function RouteSkeleton({ label }: {label:string}) {
+  return <section className="route-loading" role="status" aria-label={label}><span>{label}</span><i/><i/><i/></section>;
+}
+
 function initialClassicSource() {
   try {
     const value = sessionStorage.getItem("intentforge-classic-source");
@@ -66,7 +76,11 @@ export default function App() {
   const classic = window.location.pathname.replace(/\/$/, "") === "/classic";
   // Reading the one-time transfer must survive StrictMode's duplicate initializer.
   const initial = classic ? classicSource : {code:DEFAULT_CODE,fullC:false};
+  const [appliedLines, setAppliedLines] = useState<number[]>([]);
+  const [sourceLine, setSourceLine] = useState<number>();
   const [page, setPage] = useState<Destination>(readDestination);
+  const reduced = useReducedMotion();
+  const viewState = useRef<{source:string; value:ReturnType<EditorHandle["saveViewState"]>} | null>(null);
   const [execution, setExecution] = useState<ExecutionCapability | null>(null);
   const [expected, setExpected] = useState<Expected>({ key:0,entry:"",examples:[] });
   const [researchTests, setResearchTests] = useState<{ rows:ExampleCase[]; entry:string }>({rows:[],entry:""});
@@ -74,12 +88,19 @@ export default function App() {
   const [guided, setGuided] = useState<IntentionResponse | null>(null);
   const [verification, setVerification] = useState<VerificationResponse | null>(null);
   const [dirty, setDirty] = useState(false);
-  const [pendingExample, setPendingExample] = useState<Parameters<React.ComponentProps<typeof ExamplesWorkspace>["load"]>[0] | null>(null);
+  const [pendingExample, setPendingExample] = useState<Lesson | null>(null);
   const capabilityTask = useRef<AbortController | null>(null);
   useEffect(() => {
-    const navigate = () => setPage(readDestination());
-    window.addEventListener("hashchange",navigate);
-    return () => window.removeEventListener("hashchange",navigate);
+    const navigate = () => {
+      const next = readDestination();
+      const instance = editor.current;
+      if (instance && !instance.getModel()?.isDisposed()) {
+        viewState.current = {source:current.current, value:instance.saveViewState()};
+      }
+      setPage(next);
+    };
+    window.addEventListener("popstate", navigate);
+    return () => window.removeEventListener("popstate", navigate);
   }, []);
   function refreshConnections() {
     void refreshHealth();
@@ -165,6 +186,7 @@ export default function App() {
   }, [fullC]);
 
   function changeSource(value: string) {
+    setAppliedLines([]);
     if (current.current !== value) setDirty(true);
     setProgram(null);
     setGuided(null);
@@ -277,10 +299,11 @@ export default function App() {
   }
   function locate(span: SourceSpan) {
     const instance = editor.current;
-    instance?.revealLineInCenter(span.start.line);
+    instance?.revealLineInCenter(span.start.line, reduced ? 1 : 0);
     instance?.setSelection({startLineNumber:span.start.line, startColumn:span.start.column,
       endLineNumber:span.end.line,endColumn:span.end.column});
     instance?.focus();
+    setSourceLine(span.start.line);
   }
   function focusClang(span: ClangSpan) {
     editor.current?.revealLineInCenter(span.start.line);
@@ -290,7 +313,7 @@ export default function App() {
 
   function focusDiagnostic(d: Diagnostic) {
     setSelected(d);
-    editor.current?.revealLineInCenter(d.line);
+    editor.current?.revealLineInCenter(d.line, reduced ? 1 : 0);
     editor.current?.setPosition({ lineNumber: d.line, column: d.column });
     editor.current?.focus();
   }
@@ -301,9 +324,10 @@ export default function App() {
     void run("analyze", value);
   }
 
-  function applyIntention(original: string, proposed: string) {
+  function applyIntention(original: string, proposed: string, changedLines: number[] = []) {
     if (current.current !== original) return;
     changeSource(proposed);
+    setAppliedLines(changedLines);
     setNotice("Reviewed intention repair applied. Validating source…");
     void run("analyze", proposed);
   }
@@ -322,7 +346,7 @@ export default function App() {
     setExpected(previous => ({key: previous.key + 1,entry,examples:rows}));
     setResearchTests({rows,entry});
     setPendingExample(null);
-    window.location.hash = example.route;
+    goTo(example.route);
     if (health) void run("analyze", example.source, true);
   }
 
@@ -344,12 +368,16 @@ export default function App() {
             <CodeEditor
               code={code}
               editorial={!classic}
+              appliedLines={appliedLines}
               onChange={changeSource}
               diagnostics={diagnostics}
               fullC={fullC}
               clangDiagnostics={cResult?.units[0]?.diagnostics}
               onReady={(instance) => {
                 editor.current = instance;
+                if (viewState.current?.source === current.current && viewState.current.value) instance.restoreViewState(viewState.current.value);
+                if (!classic) instance.onDidChangeCursorPosition(event=>setSourceLine(event.position.lineNumber));
+                instance.onDidDispose(() => { if (editor.current === instance) editor.current = null; });
               }}
             />
           </div>
@@ -389,29 +417,34 @@ export default function App() {
     const worker = !health ? "Restricted worker status unavailable" : execution?.status === "available"
       ? "Restricted worker ready" : "Analysis only · restricted worker unavailable";
     return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections}>
+      {page === "home" && <Suspense fallback={<RouteSkeleton label="Loading homepage" />}><Landing /></Suspense>}
+      {page === "missing" && <section className="missing-page"><h1>This page could not be found</h1><Link to="home">Return to IntentForge</Link></section>}
+      {page !== "home" && page !== "missing" && <>
       {error && <div className="error-banner" role="alert">{error}<button type="button" onClick={() => setError(null)} aria-label="Dismiss error"><X /></button></div>}
       {!checking && !health && <div className="offline-banner" role="status">The backend is offline. You can keep editing or browse examples.
         <button type="button" onClick={refreshConnections}>Retry connection</button></div>}
+      </>}
       <div className="product-workspace" data-workspace={page}>
-        <section className="source-column" hidden={page === "examples"}>
+        {page !== "home" && page !== "missing" && page !== "examples" && <>
+        <section className="source-column">
           <div className="source-topline"><h2>Source Code</h2><label>Language <select value={language} onChange={(event) => {
             changeSource(current.current); setLanguage(event.target.value === "clang" ? "clang" : "mini"); setActive("Overview");
           }}><option value="mini">Mini-C</option><option value="clang">C / Clang</option></select></label></div>
           {sourceWorkspace}
         </section>
-        <div className="compiler-result-slot" hidden={page !== "compiler"}>
+        {page === "compiler" && <><div className="compiler-result-slot">
           {fullC ? clangControls : <CompileResult analysis={analysis} diagnostics={diagnostics} busy={busy} focus={focusDiagnostic}
             onFix={() => void run("correct")} correction={!!correction}
             technical={<AnalysisPanel analysis={analysis} correction={correction} selected={selected} />} />}
         </div>
-        <section className="paper-card compiler-inspector" hidden={page !== "compiler"} aria-label="Explore Analysis">
+        <section className="paper-card compiler-inspector" aria-label="Explore Analysis">
           {fullC ? <><ClangEvidence analysis={cResult} focus={focusClang} /><SharedEvidence key={JSON.stringify([language,standard,code])}
             code={code} language="c" standard={standard} discovering={clang===null} focus={focusClang} /></> : <>
             <InspectorTabs active={active} onChange={selectTab} count={diagnostics.length} product />
-            <div id="inspector-content" className="product-inspector-body" role="tabpanel" aria-labelledby={`tab-${tabs.indexOf(active)}`} tabIndex={0}>
+            <div id="inspector-content" key={active} className="product-inspector-body enter" role="tabpanel" aria-labelledby={`tab-${tabs.indexOf(active)}`} tabIndex={0}>
               {active === "Overview" && <Overview analysis={analysis} program={program?.program_analysis ?? null} code={code} locate={locate} />}
               {active === "Tokens" && (tokenLoading ? <p>Loading tokens…</p> : <TokenTable tokens={tokens} />)}
-              {active === "AST" && <ASTView ast={analysis?.ast ?? null} />}
+              {active === "AST" && <ASTView ast={analysis?.ast ?? null} onLocate={locate} />}
               {active === "Symbol Table" && <SymbolTableView symbols={analysis?.symbols ?? null} />}
               {active === "Diagnostics" && <DiagnosticList diagnostics={diagnostics} onSelect={focusDiagnostic} analyzed={!!analysis} />}
               {active === "Corrections" && <><CorrectionPanel editorial result={correction} options={correctionOptions}
@@ -420,30 +453,33 @@ export default function App() {
                   onClick={() => void run("correct")}>Find compiler fixes</button>}</>}
             </div>
           </>}
-        </section>
+        </section></>}
+        </>}
+        <div className="route-layer">
         <div className="intention-slot" hidden={page !== "intention"}>
-          <IntentionWorkspace code={code} fullC={fullC} functions={functions.filter(fn => ["int","bool"].includes(fn.result))}
+          <IntentionWorkspace visible={page === "intention"} code={code} fullC={fullC} functions={functions.filter(fn => ["int","bool"].includes(fn.result))}
             expected={expected} execution={execution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
             onTests={(rows,entry) => setResearchTests({rows,entry})} />
         </div>
         <div className="research-slot" hidden={page !== "research"}>
-          <ResearchWorkspace code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
+          <ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
             entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} />
-          <div className="research-source-evidence">
+          {page === "research" && <div className="research-source-evidence">
             <section className="paper-card"><h2>Program Evidence</h2><dl className="flow-facts">
               <dt>Compiler checks</dt><dd>{analysis?.success ? "Passed" : analysis ? "Issues" : "Pending"}</dd>
               <dt>Behavioral verification</dt><dd>{worker}</dd></dl>
-              <a href="#intention">View detailed evidence</a></section>
+              <Link to="intention">View detailed evidence</Link></section>
             <section className="paper-card"><h2>Expected Behavior</h2>
               {researchTests.rows.length > 0 ? <div className="table-scroll"><table><thead><tr><th>Inputs</th><th>Expected output</th></tr></thead>
                 <tbody>{researchTests.rows.map((row,index) => <tr key={index}><td><code>{JSON.stringify(row.args)}</code></td>
                   <td><code>{String(row.expected_return)}</code></td></tr>)}</tbody></table></div> : <p>No supplied cases.</p>}
             </section>
-          </div>
+          </div>}
         </div>
-        <div className="examples-slot" hidden={page !== "examples"}><ExamplesWorkspace load={example => {
+        {page === "examples" && <Suspense fallback={<RouteSkeleton label="Loading example library" />}><ExamplesWorkspace load={example => {
           if (dirty) setPendingExample(example); else loadExample(example);
-        }} /></div>
+        }} /></Suspense>}
+        </div>
       </div>
       {pendingExample && <dialog className="product-dialog" ref={(node) => { if (node && !node.open) node.showModal(); }}
         onClose={() => setPendingExample(null)} aria-label="Replace edited source">
@@ -451,8 +487,8 @@ export default function App() {
         <form method="dialog" className="action-row"><button type="submit">Cancel</button>
           <button className="primary" type="button" onClick={() => loadExample(pendingExample)}>Load Example</button></form>
       </dialog>}
-      <footer className="product-footer"><span role="status">{notice}</span>
-        <span>{fullC ? "Full C · analysis only" : worker}</span></footer>
+      {page !== "home" && page !== "missing" && <footer className="product-footer"><span role="status">{notice}</span>
+        <span>{fullC ? "Full C · analysis only" : worker}</span></footer>}
     </ProductShell>;
   }
 

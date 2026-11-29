@@ -33,24 +33,24 @@ monaco.editor.defineTheme("minic-dark", {
     "editorWarning.foreground": "#DCC58F",
   },
 });
-monaco.editor.defineTheme("intentforge-burgundy", {
+monaco.editor.defineTheme("intentforge-dark", {
   base: "vs-dark",
   inherit: true,
   rules: [
-    { token: "keyword", foreground: "E6A9C6" },
-    { token: "number", foreground: "F6CF90" },
-    { token: "comment", foreground: "C5A1AC" },
+    { token: "keyword", foreground: "A9BFFF" },
+    { token: "number", foreground: "E6C689" },
+    { token: "comment", foreground: "8C9AB2" },
   ],
   colors: {
-    "editor.background": "#301019",
-    "editorGutter.background": "#39131E",
-    "editor.foreground": "#FFF4E8",
-    "editorLineNumber.foreground": "#C09AA6",
-    "editorLineNumber.activeForeground": "#FFF4E8",
-    "editor.lineHighlightBackground": "#461923",
-    "editor.selectionBackground": "#714155",
-    "editorCursor.foreground": "#FFE2D1",
-    "editorIndentGuide.background1": "#643445",
+    "editor.background": "#151a25",
+    "editorGutter.background": "#171d29",
+    "editor.foreground": "#E6EDF9",
+    "editorLineNumber.foreground": "#8292AC",
+    "editorLineNumber.activeForeground": "#E6EDF9",
+    "editor.lineHighlightBackground": "#1C2638",
+    "editor.selectionBackground": "#253B66",
+    "editorCursor.foreground": "#ABC2FF",
+    "editorIndentGuide.background1": "#303B50",
     "editorError.foreground": "#EAA097",
     "editorWarning.foreground": "#DCC58F",
   },
@@ -65,6 +65,7 @@ export function CodeEditor({
   fullC = false,
   clangDiagnostics,
   editorial = false,
+  appliedLines,
 }: {
   code: string;
   onChange?: (value: string) => void;
@@ -74,6 +75,7 @@ export function CodeEditor({
   fullC?: boolean;
   clangDiagnostics?: ClangDiagnostic[];
   editorial?: boolean;
+  appliedLines?: number[];
 }) {
   const editorRef = useRef<EditorHandle | null>(null);
   const safeDiagnostics = diagnostics ?? [];
@@ -114,6 +116,20 @@ export function CodeEditor({
   useEffect(() => {
     if (editorRef.current) markers(editorRef.current);
   }, [diagnostics, fullC, clangDiagnostics]);
+  useEffect(() => {
+    if (!appliedLines?.length || !editorRef.current) return;
+    const editor = editorRef.current;
+    const model = editor.getModel();
+    if (!model) return;
+    const lines = appliedLines.filter(line=>line<=model.getLineCount());
+    if (!lines.length) return;
+    const decorations = editor.createDecorationsCollection(lines.map(line => ({
+      range: new monaco.Range(line,1,line,1), options:{isWholeLine:true,className:"repair-line-update"},
+    })));
+    editor.revealLineInCenter(lines[0],matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0);
+    const timer = window.setTimeout(()=>decorations.clear(),1600);
+    return ()=>{clearTimeout(timer);decorations.clear();};
+  },[code,appliedLines]);
   const onMount: OnMount = (editor) => {
     editorRef.current = editor;
     markers(editor);
@@ -123,7 +139,7 @@ export function CodeEditor({
     <Editor
       value={code}
       language="cpp"
-      theme={editorial ? "intentforge-burgundy" : "minic-dark"}
+      theme={editorial ? "intentforge-dark" : "minic-dark"}
       onChange={(value) => onChange?.(value ?? "")}
       onMount={onMount}
       loading={<div className="empty">Loading code editor…</div>}

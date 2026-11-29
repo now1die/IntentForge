@@ -1,0 +1,188 @@
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "./motion";
+
+const modes = ["AST", "CFG", "Intention", "Repair"] as const;
+type Mode = typeof modes[number];
+type Point = readonly [number, number];
+type Edge = readonly [number, number];
+const shapes: Record<Mode, { nodes: Point[]; edges: Edge[] }> = {
+  AST: { nodes: [[.5,.12],[.27,.34],[.73,.34],[.15,.59],[.38,.59],[.62,.59],[.85,.59],[.08,.83],[.23,.83],[.81,.83],[.93,.83]],
+    edges:[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[6,9],[6,10]] },
+  CFG: { nodes:[[.5,.11],[.5,.31],[.19,.56],[.81,.56],[.5,.75],[.5,.91]],
+    edges:[[0,1],[1,2],[1,3],[2,4],[3,4],[4,5],[3,1]] },
+  Intention: { nodes:[[.45,.47],[.14,.27],[.17,.72],[.50,.14],[.79,.26],[.82,.69],[.49,.86],[.66,.42],[.34,.67]],
+    edges:[[0,1],[0,2],[0,3],[0,5],[0,6],[1,8],[2,8],[3,7],[4,7],[5,7],[6,8],[7,8]] },
+  Repair: { nodes:[[.18,.22],[.42,.22],[.18,.43],[.37,.43],[.18,.64],[.42,.64],[.58,.34],[.85,.34],[.58,.55],[.81,.55],[.58,.76],[.85,.76]],
+    edges:[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[3,8]] },
+};
+const explanations: Record<Mode,string> = {
+  AST: "Abstract syntax tree · the hierarchy of the source",
+  CFG: "Control-flow graph · the paths a program can take",
+  Intention: "Intention · relationships between requirements and evidence",
+  Repair: "Repair · the current code alongside a proposed change",
+};
+
+function rand(i: number) {
+  const value = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return value - Math.floor(value);
+}
+
+function shapePoint(mode: Mode, index: number): Point {
+  const {nodes, edges} = shapes[mode];
+  const angle = rand(index+50) * Math.PI*2;
+  const scatter = rand(index+90);
+  if (index % 5 < 3) {
+    const center = nodes[index % nodes.length];
+    const radius = .014 + scatter * .038;
+    return [center[0] + Math.cos(angle)*radius, center[1] + Math.sin(angle)*radius];
+  }
+  const [start,end] = edges[index % edges.length];
+  const fraction = rand(index+1);
+  return [nodes[start][0] + (nodes[end][0] - nodes[start][0])*fraction + (scatter-.5)*.009,
+    nodes[start][1] + (nodes[end][1] - nodes[start][1])*fraction + Math.sin(angle)*.009];
+}
+
+export default function Particles() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const field = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<Mode | null>(null);
+  const [selected, setSelected] = useState<Mode | null>(null);
+  const reduced = useReducedMotion();
+  const modeRef = useRef<Mode | null>(null);
+  const wake = useRef<() => void>(() => undefined);
+  const active = mode ?? selected;
+  useEffect(() => { modeRef.current = active; wake.current(); }, [active]);
+  useEffect(() => {
+    const element = canvas.current;
+    const area = field.current;
+    const ctx = element?.getContext("2d", {alpha:true});
+    if (!element || !area || !ctx) return;
+    let w = 1, h = 1, ratio = 1, frame = 0, visible = false, ticks = 0;
+    let calm = 0, scroll = 0, startY = area.getBoundingClientRect().top + scrollY;
+    const pointer = {x:0,y:0,velocity:0,visible:false};
+    const ripple = {x:0,y:0,since:-10000};
+    const points = Array.from({length:(navigator.hardwareConcurrency ?? 4) < 4 ? 1800 : 3700}, (_, i) => ({
+      u:rand(i*3), v:rand(i*3+1), noise:rand(i*3+2), x:0, y:0, dx:0, dy:0,
+      morph:Object.fromEntries(modes.map(item => [item,shapePoint(item,i)])) as Record<Mode,Point>,
+    }));
+    const palette = ["#09142d","#18378e","#1757de","#3872eb","#7899e8","#9eafcc"];
+    const draw = (time: number, reset = false) => {
+      ticks++;
+      ctx.clearRect(0,0,w,h);
+      const targetMode = modeRef.current;
+      calm = reduced ? 0 : Math.min(1, Math.max(0, (scroll - startY + h*.24)/(h*.93)));
+      const t = reduced ? 0 : time * .00043;
+      const density = w < 420 ? Math.floor(points.length*.53) : points.length;
+      const age = time - ripple.since;
+      let energy = 0;
+      for (let i=0; i<density; i++) {
+        const p = points[i];
+        const theta = p.u * 2 * Math.PI;
+        const radius = .22 + p.v * .25;
+        const band = 1 + .23 * Math.sin(2*theta + p.v*5.4 + t);
+        const wave = Math.sin(theta*3 + t*1.65 + p.v*8.5);
+        const depth = Math.sin(theta + p.v * 6 - t);
+        const target = targetMode ? p.morph[targetMode] : null;
+        const bx = w * (target ? target[0] : .50 + Math.cos(theta)*radius*band*.87 + (p.noise-.5)*.046);
+        const by = h * (target ? target[1] : .51 + Math.sin(theta)*radius*.67 + wave*.108 + (p.v-.5)*.18);
+        const ex = bx + (p.u-.5)*w*calm*.32;
+        const ey = by + (p.v-.45)*h*calm*.42;
+        const offsetX = ex-pointer.x, offsetY = ey-pointer.y;
+        const distance = Math.hypot(offsetX,offsetY);
+        let fx=0, fy=0;
+        if (!reduced && pointer.visible && distance < 98 && distance > 1) {
+          const force = (1-distance/98)**2 * (27 + pointer.velocity*.75);
+          fx += offsetX/distance*force;
+          fy += offsetY/distance*force;
+        }
+        if (!reduced && age < 660) {
+          const rx=ex-ripple.x, ry=ey-ripple.y;
+          const rd=Math.hypot(rx,ry);
+          const force=Math.max(0,1-Math.abs(rd-age*.30)/52)*(1-age/660)*19;
+          if (rd > 1) { fx += rx/rd*force; fy+=ry/rd*force; }
+        }
+        p.dx += (fx-p.dx)*.15; p.dy += (fy-p.dy)*.15;
+        energy += Math.abs(p.dx)+Math.abs(p.dy);
+        const ease = reset || reduced ? 1 : target ? .095 : .062;
+        p.x += (ex+p.dx-p.x)*ease; p.y += (ey+p.dy-p.y)*ease;
+        ctx.fillStyle = palette[target ? i % 6 : Math.min(5,Math.floor((depth+1)*2.5 + p.noise))];
+        const size = 1.03 + (depth+1)*.42 + (i%17===0?.85:0);
+        ctx.globalAlpha = Math.max(.15,.85-calm*(p.noise+.08));
+        ctx.fillRect(p.x,p.y,size,size);
+      }
+      ctx.globalAlpha=1;
+      element.dataset.frame=String(ticks);
+      element.dataset.shape=targetMode ?? "wave";
+      element.dataset.dispersion=calm.toFixed(2);
+      element.dataset.ripple=String(age<660);
+      element.dataset.deflection=(energy/density).toFixed(3);
+    };
+    const stop = () => { cancelAnimationFrame(frame); frame=0; element.dataset.running="false"; };
+    const animate = (time:number) => {
+      frame=0;
+      if (!visible || document.hidden || reduced) return;
+      draw(time);
+      frame=requestAnimationFrame(animate);
+    };
+    const sync = () => {
+      if (!visible || document.hidden) { stop(); return; }
+      if (reduced) { stop(); draw(0,true); }
+      else if (!frame) { element.dataset.running="true"; frame=requestAnimationFrame(animate); }
+    };
+    wake.current=sync;
+    const resize = new ResizeObserver(() => {
+      w=Math.max(1,area.clientWidth); h=Math.max(1,area.clientHeight);
+      startY=area.getBoundingClientRect().top+scrollY;
+      ratio=Math.min(1.6,devicePixelRatio || 1);
+      element.width=Math.round(w*ratio); element.height=Math.round(h*ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      if (!document.hidden) draw(performance.now(),true);
+      sync();
+    });
+    resize.observe(area);
+    const intersection = new IntersectionObserver(([entry]) => { visible=entry.isIntersecting; sync(); });
+    intersection.observe(area);
+    const onScroll=()=> { scroll=scrollY; };
+    const move=(event:PointerEvent) => {
+      const box=area.getBoundingClientRect();
+      const x=event.clientX-box.left,y=event.clientY-box.top;
+      const speed=pointer.visible ? Math.hypot(pointer.x-x,pointer.y-y) : 0;
+      if (speed>36 && performance.now()-ripple.since>160) Object.assign(ripple,{x,y,since:performance.now()});
+      Object.assign(pointer,{x,y,visible:true,velocity:Math.min(65,speed)});
+    };
+    const leave=()=> { pointer.visible=false; pointer.velocity=0; };
+    const pulse=(event:PointerEvent) => {
+      const box=area.getBoundingClientRect();
+      Object.assign(ripple,{x:event.clientX-box.left,y:event.clientY-box.top,since:performance.now()});
+    };
+    onScroll();
+    document.addEventListener("visibilitychange",sync);
+    window.addEventListener("scroll",onScroll,{passive:true});
+    area.addEventListener("pointermove",move,{passive:true});
+    area.addEventListener("pointerleave",leave);
+    area.addEventListener("pointerdown",pulse,{passive:true});
+    return () => {
+      stop(); resize.disconnect(); intersection.disconnect();
+      document.removeEventListener("visibilitychange",sync);
+      window.removeEventListener("scroll",onScroll);
+      area.removeEventListener("pointermove",move);
+      area.removeEventListener("pointerleave",leave);
+      area.removeEventListener("pointerdown",pulse);
+      wake.current=()=>undefined;
+    };
+  }, [reduced]);
+
+  return <figure className="particle-figure" aria-label="Illustrative particle sculpture">
+    <div className="particle-field" ref={field}>
+      <canvas ref={canvas} aria-hidden="true" />
+    </div>
+    <figcaption>
+      <div className="particle-controls" aria-label="Particle structures" role="group">{modes.map(item => <button type="button" key={item}
+        aria-pressed={active===item} onMouseEnter={()=>setMode(item)} onMouseLeave={()=>setMode(null)}
+        onFocus={()=>setMode(item)} onBlur={()=>setMode(null)}
+        onClick={()=>setSelected(previous=>previous===item?null:item)}
+        onKeyDown={event=>{if(event.key==="Escape"){setMode(null);setSelected(null);}}}>{item}</button>)}</div>
+      <span className="particle-caption">{active ? explanations[active] : "Illustrative program structures"}</span>
+    </figcaption>
+  </figure>;
+}

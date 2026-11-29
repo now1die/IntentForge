@@ -1,3 +1,4 @@
+import { Link } from "./routes";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Flask, Check, Plus, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
@@ -48,7 +49,7 @@ const statusText: Record<string,string> = {
 
 function RepairDiff({ candidate, source }: { candidate: IntentionCandidate; source: string }) {
   const lines = source.split("\n");
-  return <div className="repair-diff" aria-label="Source changes">
+  return <div className="repair-diff enter" aria-label="Source changes">
     {candidate.edits.map((edit,index) => {
       const {start,end} = edit.span;
       const prefix = (lines[start.line-1] ?? "").slice(0,start.column-1);
@@ -67,9 +68,9 @@ function RepairDiff({ candidate, source }: { candidate: IntentionCandidate; sour
   </div>;
 }
 
-export function IntentionWorkspace({ code, fullC, functions, expected, execution, onApply, onEvidence, onVerification, onTests }: {
-  code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
-  execution: ExecutionCapability | null; onApply: (code: string, replacement: string) => void;
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, onApply, onEvidence, onVerification, onTests }: {
+  visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
+  execution: ExecutionCapability | null; onApply: (code: string, replacement: string, changedLines: number[]) => void;
   onEvidence: (analysis: IntentionResponse | null) => void; onVerification: (result: VerificationResponse | null) => void; onTests: (rows: ExampleCase[], entry: string) => void;
 }) {
   const [entry, setEntry] = useState(expected.entry);
@@ -83,7 +84,10 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const [raw, setRaw] = useState("[]");
-  const form = useRef<HTMLFormElement>(null);
+  const [fields, setFields] = useState<Record<string,string>>({});
+  const setField = (name:string, value:string) => setFields(old => ({...old,[name]:value}));
+  const fieldProps = (name:string) => ({name, value:fields[name] ?? "",
+    onChange:(event:React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setField(name,event.target.value)});
   const request = useRef<AbortController | null>(null);
   const signature = functions.find(fn => fn.name === entry) ?? (!entry ? functions[0] : undefined);
   const selectedEntry = entry || signature?.name || "";
@@ -112,7 +116,7 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
 
   useEffect(() => {
     setRows(draft(expected.examples)); setEntry(expected.entry); setMode(expected.examples.length ? "examples" : "code_only");
-    form.current?.reset();
+    setFields({});
     setRaw("[]");
   }, [expected]);
 
@@ -175,7 +179,7 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
       onTests(cases, selectedEntry);
       if (staticResult.compiler_valid && cases.length && selectedEntry && execution?.status === "available") {
         const verification = await verifyBehavior({
-          source:code, entry_point:selectedEntry, engine_version:INTENTFORGE_ENGINE, compare_candidates:true, trace:false,
+          source:code, entry_point:selectedEntry, engine_version:INTENTFORGE_ENGINE, compare_candidates:true, trace:fields.trace === "true",
           vectors:cases.map(row => ({arguments:row.args,expected:row.expected_return})),
           ...(advanced.input_domain ? {input_domain:advanced.input_domain} : {}),
           ...(requirement?.return_expression ? {return_expression:requirement.return_expression} : {}),
@@ -197,8 +201,14 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
   const canApply = !!choice?.compiler_valid && !contradicts && !ambiguous &&
     (!live?.original || (live.guided_evidence?.review === "REVIEW_MATCHING_REPAIR" &&
       live.guided_evidence.recommended_candidate === liveChoice?.id && verified));
+  const stage = approval || kept || live ? 3 : choice ? 2 : busy || current ? 1 : 0;
+  if (!visible) return null;
   return <>
-    <form className="p14-form" ref={form} aria-label="Expected behavior" onSubmit={(event) => void inspect(event)} onChange={() => invalidate()}>
+    <ol className="intention-steps" aria-label="Intention workflow">
+      {["Input & Examples","Analyze Intention","Review Repair","Verify & Decide"].map((step,i)=>
+        <li key={step} aria-current={i===stage?"step":undefined} data-complete={i<stage}><span>{String(i+1).padStart(2,"0")}</span>{step}</li>)}
+    </ol>
+    <form className="p14-form" aria-label="Expected behavior" onSubmit={(event) => void inspect(event)} onChange={() => invalidate()}>
       <section className="paper-card expectation-card">
         <h2><Target /> Expected Behavior</h2>
         {fullC ? <p>Full C supports compiler analysis. Intention analysis is available for Mini-C.</p> : <>
@@ -210,14 +220,14 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
             }}>{entry && !signature && <option disabled value={entry}>{entry} (choose a current function)</option>}
               {functions.map(fn => <option key={fn.name}>{fn.name}</option>)}</select>
             : <input maxLength={80} value={entry} onChange={e => setEntry(e.target.value)} placeholder="Analyze Code to discover functions" />}</label>
-          <label>Use for analysis<select value={mode} onChange={e => setMode(e.target.value as IntentionMode)}>
+          <label>Use for analysis<select aria-label="Use for analysis" value={mode} onChange={e => setMode(e.target.value as IntentionMode)}>
             <option value="examples">Input and output examples</option><option value="code_only">Source code only</option>
             <option value="explicit">Explicit expression</option><option value="natural_language">Supported requirement wording</option></select></label>
-          {mode === "natural_language" && <label>Requirement description<input name="description" maxLength={400} required placeholder="Return the maximum of left and right" />
+          {mode === "natural_language" && <label>Requirement description<input {...fieldProps("description")} maxLength={400} required placeholder="Return the maximum of left and right" />
             <small>Use a named operation or comparison. Free-form descriptions may be unsupported.</small></label>}
           {mode === "explicit" && <div className="field-pair">
-            <label>Return expression<input name="returnExpression" maxLength={160} /></label>
-            <label>Condition<input name="condition" maxLength={160} /></label>
+            <label>Return expression<input {...fieldProps("returnExpression")} maxLength={160} /></label>
+            <label>Condition<input {...fieldProps("condition")} maxLength={160} /></label>
           </div>}
         </>}
       </section>
@@ -245,11 +255,13 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
                 if (!rows.length) setRows([{args:Array(count).fill(""),expected:""}]);
                 else setRows(rows.map(row => ({...row,args:Array.from({length:count},(_,i) => row.args[i] ?? "")})));
               }} /></label>}
+            <label className="trace-option"><input type="checkbox" checked={fields.trace === "true"}
+              onChange={event=>setField("trace",String(event.target.checked))} /> Record runtime trace when available</label>
             <small>Verification accepts integer and Boolean arguments. Use scalar parameters to fill local arrays.</small>
-            <label>Input domain (JSON)<textarea name="domain" maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
-            <label>Partial inputs (JSON)<textarea name="partial" maxLength={2000} placeholder="[[2,3]]" /></label>
-            {mode === "explicit" && <div className="field-pair"><label>Return location<input name="returnLocation" type="number" min={1} max={3000} /></label>
-              <label>Condition location<input name="conditionLocation" type="number" min={1} max={3000} /></label></div>}
+            <label>Input domain (JSON)<textarea {...fieldProps("domain")} maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
+            <label>Partial inputs (JSON)<textarea {...fieldProps("partial")} maxLength={2000} placeholder="[[2,3]]" /></label>
+            {mode === "explicit" && <div className="field-pair"><label>Return location<input {...fieldProps("returnLocation")} type="number" min={1} max={3000} /></label>
+              <label>Condition location<input {...fieldProps("conditionLocation")} type="number" min={1} max={3000} /></label></div>}
             <label>Test cases (JSON)<textarea maxLength={4000} value={raw} onChange={e => setRaw(e.target.value)} spellCheck={false} /></label>
             <div className="action-row"><button type="button" onClick={importCases}>Import JSON</button>
               <button type="button" onClick={() => {try { setRaw(JSON.stringify(parseCases(rows,signature),null,2)); setError(null); }
@@ -260,7 +272,7 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
           <span className="engine-label">IntentForge Engine</span></div>
       </>}
     </form>
-    <section className="paper-card intent-result" aria-label="Intent and repair result">
+    <section className="paper-card intent-result enter" aria-label="Intent and repair result">
       <div className="card-heading"><h2><span className="heading-icon"><Target size={23} /></span> Intent &amp; Repair Result</h2>
         {choice && <span className={`p14-badge ${verified ? "success" : contradicts ? "error" : "unverified"}`}>
           {verified ? "Verified on supplied tests" : contradicts ? "Contradicted" : "Unverified"}</span>}</div>
@@ -281,7 +293,7 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
         }}>{current.staticResult.candidates.map((candidate,i) => <option key={candidate.id} value={candidate.id}>
           {i+1}. {candidateName(candidate.category)}</option>)}</select></label>}
         {choice && !kept && <>
-          <RepairDiff candidate={choice} source={current.source} />
+          <RepairDiff key={choice.id} candidate={choice} source={current.source} />
           <h3>Why this repair?</h3>
           <p>{choice.compiler_valid ? "Compiler-valid candidate." : "Compiler diagnostics remain."} {choice.evidence_basis === "supplied_examples" && "Static analysis used your supplied examples."}</p>
           <ul className="repair-evidence">{choice.evidence.slice(0,3).map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
@@ -291,18 +303,18 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
           <details className="p14-advanced"><summary>View Technical Evidence</summary>
             <p>{choice.hypothesis}</p><p>{choice.safety.reason}</p>
             <ul>{[...choice.evidence,...(choice.counter_evidence ?? [])].map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
-            <a href="#research">Explore Analysis</a>
+            <Link to="research">Explore Analysis</Link>
           </details>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
             <h2>Review source change</h2><p>{verified ? "The edited source matches the supplied runtime tests." :
               "This candidate has no passing runtime verification. Review every changed location before applying."}</p>
-            <RepairDiff candidate={choice} source={current.source} />
+            <RepairDiff key={choice.id} candidate={choice} source={current.source} />
             {!canApply && <p>Application is unavailable for this outcome. Add an expectation that distinguishes the candidate or edit the source manually.</p>}
             <details><summary>Complete proposed source</summary><pre>{choice.proposed_code}</pre></details>
             <form className="action-row" method="dialog"><button type="submit">Cancel</button>
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
-                onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code);}}>Apply Reviewed Repair</button></form>
+                onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}
         </>}
         {kept && <p role="status">Original source retained. <button type="button" onClick={() => setKept(false)}>Show suggestion</button></p>}

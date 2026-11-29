@@ -1,24 +1,17 @@
-import { useState, type ReactNode } from "react";
-import { ArrowClockwise, BookOpen, BracketsCurly, Code, Flask, Gear, Question, Target } from "@phosphor-icons/react";
-import illustration from "./engraving.svg";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowClockwise, ArrowUpRight, BracketsCurly, GearSix, GithubLogo, List, X } from "@phosphor-icons/react";
+import { Link, type Destination } from "./routes";
+import { StartupDeparture } from "../components/StartupBoundary";
+import { watchFrame } from "./motion";
 
-export const destinations = {
-  compiler: { label: "Compiler", description: "Find syntax and type errors, then explore how the compiler reads your code.", icon: Code },
-  intention: { label: "Intention", heading: "Intention Analysis", description: "Describe what your code should do and review changes supported by your examples.", icon: Target },
-  research: { label: "Research Lab", description: "Trace program paths, inspect evidence and compare recorded engine results.", icon: Flask },
-  examples: { label: "Examples & Learning", description: "Try a Mini-C program and learn how to interpret compiler and repair evidence.", icon: BookOpen },
+const destinations = {
+  compiler: { label: "Compiler", heading: "Compiler", description: "Check Mini-C source and inspect the evidence behind every diagnostic." },
+  intention: { label: "Intention", heading: "Intention Analysis", description: "Compare what your code does with the behavior you expect." },
+  research: { label: "Research Lab", heading: "Research Lab", description: "Inspect program structure, repair evidence, and reproducible benchmarks." },
+  examples: { label: "Learn", heading: "Examples & Learning", description: "Explore realistic Mini-C examples and the evidence behind their results." },
 };
-
-export type Destination = keyof typeof destinations;
-
-export function readDestination(): Destination {
-  const hash = window.location.hash.slice(1);
-  return Object.hasOwn(destinations, hash) ? hash as Destination : "compiler";
-}
-
-export function Engraving({ topic }: { topic: Destination }) {
-  return <svg className="engraving" viewBox="0 0 420 175" aria-hidden="true"><use href={`${illustration}#${topic}`} /></svg>;
-}
+const navItems = ["compiler", "intention", "research", "examples"] as const;
+export const repository = "https://github.com/now1die/IntentForge";
 
 export function ProductShell({ page, connection, execution, refresh, children }: {
   page: Destination;
@@ -27,50 +20,53 @@ export function ProductShell({ page, connection, execution, refresh, children }:
   refresh: () => void;
   children: ReactNode;
 }) {
-  const [dialog, setDialog] = useState<"settings" | "help" | null>(null);
-  const navigate = (sidebar: boolean) => Object.entries(destinations).map(([key, item]) => {
-    const Icon = item.icon;
-    return <a key={key} href={`#${key}`} aria-current={page === key ? "page" : undefined}
-      aria-label={sidebar ? item.label : undefined} title={sidebar ? item.label : undefined}>
-      <Icon size={sidebar ? 24 : 18} />{!sidebar && <span>{item.label}</span>}
-    </a>;
-  });
-  const active = destinations[page];
-  return <div className="product">
-    <a className="product-skip" href="#workspace-main" onClick={(event) => {
-      event.preventDefault();
-      document.getElementById("workspace-main")?.focus();
-    }}>Skip to workspace</a>
-    <header className="product-header">
-      <a href="#compiler" className="product-wordmark"><BracketsCurly size={30} weight="bold" />
-        <span><strong>IntentForge</strong><small>Code Understanding &amp; Intention-Based Repair</small></span>
-      </a>
-      <nav className="product-top-nav" aria-label="Primary navigation">{navigate(false)}</nav>
-      <div className="product-services">
-        <span className="product-connectivity" title={execution}><i className={connection === "Backend connected" ? "online" : ""} />{connection}</span>
-        <button type="button" aria-label="Settings" title="Settings" onClick={() => setDialog("settings")}><Gear size={22} /></button>
-        <button type="button" aria-label="Help" title="Help" onClick={() => setDialog("help")}><Question size={22} /></button>
-      </div>
-    </header>
-    <aside className="product-sidebar">
-      <nav aria-label="Workspace sidebar">{navigate(true)}</nav>
-      <button type="button" title="Workspace help" aria-label="Workspace help" onClick={() => setDialog("help")}><Question size={24} /></button>
-    </aside>
-    <main id="workspace-main" className="product-main" tabIndex={-1}>
-      <div className="product-intro" key={page}>
-        <div><h1>{"heading" in active ? active.heading : active.label}</h1><p>{active.description}</p></div>
-        <Engraving topic={page} />
-      </div>
+  const [dialog, setDialog] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => watchFrame(window, "scroll", () => {
+    header.current?.style.setProperty("--nav-progress", String(Math.min(1, Math.max(0, scrollY / 120))));
+  }), []);
+  useEffect(() => {
+    setMenu(false);
+    document.title = page in destinations
+      ? `${destinations[page as keyof typeof destinations].heading} · IntentForge`
+      : "IntentForge · Understand what code means";
+  }, [page]);
+  const workspace = page in destinations ? destinations[page as keyof typeof destinations] : null;
+  return <div className="product" data-page={page}>
+    <StartupDeparture/>
+    <a className="product-skip" href="#workspace-main">Skip to content</a>
+    <div className="nav-space">
+      <header className="product-header" ref={header} onKeyDown={event => {
+        if (event.key === "Escape" && menu) { setMenu(false); menuButton.current?.focus(); }
+      }}>
+        <Link to="home" className="product-wordmark" aria-label="IntentForge home"><BracketsCurly size={23} weight="bold" />IntentForge</Link>
+        <button type="button" ref={menuButton} className="mobile-nav-toggle" aria-label={menu ? "Close navigation" : "Open navigation"}
+          aria-controls="primary-nav" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <List size={21} />}</button>
+        <nav id="primary-nav" className="product-top-nav" data-open={menu} aria-label="Primary navigation">
+          {navItems.map(item => <Link key={item} to={item} aria-current={page === item ? "page" : undefined}
+            onClick={() => setMenu(false)}>{destinations[item].label}</Link>)}
+        </nav>
+        <div className="product-services">
+          <a href={repository} aria-label="IntentForge on GitHub" title="GitHub"><GithubLogo size={21} /></a>
+          {workspace ? <>
+            <span className="product-connectivity" title={execution}><i className={connection === "Backend connected" ? "online" : ""} />{connection}</span>
+            <button type="button" aria-label="Settings" title="Settings" onClick={() => setDialog(true)}><GearSix size={20} /></button>
+          </> : <Link to="compiler" className="launch-link">Launch Workbench <ArrowUpRight size={16} /></Link>}
+        </div>
+      </header>
+    </div>
+    <main id="workspace-main" className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
+      {workspace && <div className="product-intro" key={page}>
+        <h1>{workspace.heading}</h1><p>{workspace.description}</p>
+      </div>}
       {children}
     </main>
-    {dialog && <dialog className="product-dialog" ref={(node) => { if (node && !node.open) node.showModal(); }}
-      onClose={() => setDialog(null)} aria-labelledby="shell-dialog-title">
-      <h2 id="shell-dialog-title">{dialog === "settings" ? "Workspace settings" : "Working with IntentForge"}</h2>
-      {dialog === "settings" ? <><p>{connection}</p><p>{execution}</p>
-        <button type="button" onClick={refresh}><ArrowClockwise /> Refresh connections</button></>
-        : <><p>Start in Compiler. For a behavior problem, give Intention examples of the expected result.</p>
-          <p>Review every change before applying it. Runtime observations require the restricted Mini-C worker.</p>
-          <a href="#examples" onClick={() => setDialog(null)}>Open the learning guide</a></>}
+    {dialog && <dialog className="product-dialog" ref={node => { if (node && !node.open) node.showModal(); }}
+      onClose={() => setDialog(false)} aria-labelledby="shell-dialog-title">
+      <h2 id="shell-dialog-title">Workspace settings</h2><p>{connection}</p><p>{execution}</p>
+      <button type="button" onClick={refresh}><ArrowClockwise size={15} /> Refresh connections</button>
       <form method="dialog"><button type="submit">Close</button></form>
     </dialog>}
   </div>;

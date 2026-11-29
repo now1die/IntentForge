@@ -1,3 +1,4 @@
+import { Link } from "./routes";
 import { CheckCircle, Code, GitBranch, Stack, WarningCircle } from "@phosphor-icons/react";
 import type { AnalysisResponse, Diagnostic, IntentionResponse, Scope, SourceSpan } from "../types/compiler";
 import { FlowDiagram } from "./Graph";
@@ -26,14 +27,14 @@ export function CompileResult({ analysis, diagnostics, busy, focus, onFix, corre
 }) {
   const phases = [["lexical", "Lexical analysis", Code], ["syntax", "Syntax analysis", Stack],
     ["semantic", "Semantic analysis", GitBranch]] as const;
-  return <aside className="paper-card compile-status" aria-label="Compilation result">
+  return <aside className="paper-card compile-status" data-pending={!!busy} aria-label="Compilation result">
     <header><span className="heading-icon">{analysis?.success ? <CheckCircle size={26} /> : <Code size={26} />}</span>
       <div><h2>{busy ? "Checking source…" : !analysis ? "Compilation Result" : analysis.success ? "Compilation Successful"
         : `${diagnostics.length} compilation ${diagnostics.length === 1 ? "issue" : "issues"}`}</h2>
       <p>{analysis?.success ? "The source passed compiler checks. Use Intention to check expected behavior."
         : analysis ? "Open a diagnostic to inspect its source location." : "Analyze your source to see results here."}</p></div>
     </header>
-    <div className="pipeline-summary">{phases.map(([phase,title,Icon]) => {
+    <div className="pipeline-summary" key={analysis ? "completed" : busy ? "loading" : "idle"}>{phases.map(([phase,title,Icon]) => {
       const success = analysis?.[phase].success;
       return <div key={phase}><Icon size={18} /><span>{title}</span>
         <span className={`p14-badge ${success ? "success" : success === false ? "error" : ""}`}>
@@ -64,7 +65,7 @@ export function Overview({ analysis, program, code, locate }: {
         <div><dt>Variables</dt><dd>{analysis.symbols ? variableCount(analysis.symbols.root) : "—"}</dd></div>
         <div><dt>Return type{main ? ` (${main.name})` : ""}</dt><dd>{main?.result ?? "—"}</dd></div>
       </dl>}
-      {graph && <a href="#research">Explore Analysis <span aria-hidden="true">→</span></a>}
+      {graph && <Link to="research">Explore Analysis <span aria-hidden="true">→</span></Link>}
     </div>
     {graph && <FlowDiagram key={code} graph={graph} code={code} onLocate={locate} compact />}
   </div>;
