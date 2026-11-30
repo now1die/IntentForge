@@ -1,6 +1,6 @@
 import { CopyControl, Splitter, type WorkspaceSize } from "./WorkspaceControls";
 import { Link } from "./routes";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { CaretRight, ChartBar, ChartLine, CirclesThreePlus, Flask, GitBranch, Graph, ListChecks, Play, Stack, TreeStructure } from "@phosphor-icons/react";
 import { Evidence } from "../components/BehaviorDemo";
 import type { VerificationResponse } from "../components/InteractiveBehavior";
@@ -10,7 +10,8 @@ import { SemanticStateEvidence } from "../components/SemanticStateEvidence";
 import { analyzeIntention } from "../services/api";
 import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/compiler";
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
-import type { BehaviorEvidence, Span } from "../components/BehaviorDemo";
+import type { Cursor } from "./ExecutionPlayback";
+const ExecutionPlayback = lazy(()=>import("./ExecutionPlayback").then(module=>({default:module.ExecutionPlayback})));
 import { INTENTFORGE_ENGINE, type ExampleCase } from "./Intention";
 import frozen from "../../../benchmarks/reports/phase13-static-v1.json";
 import ablations from "../../../benchmarks/reports/phase12-static-v1.json";
@@ -70,37 +71,6 @@ export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
   </>;
 }
 
-function TracePlayback({ result, onFrame }: { result:BehaviorEvidence | null; onFrame:(span:Span|null)=>void }) {
-  const [vector,setVector]=useState(0);
-  const [step,setStep]=useState(0);
-  const [playing,setPlaying]=useState(false);
-  const trace=result?.execution?.trace.filter(row=>row.vector===vector) ?? [];
-  const item=trace[step];
-  const span=item?.span ?? null;
-  useEffect(()=>{
-    onFrame(span);
-    return ()=>onFrame(null);
-  },[span,onFrame]);
-  useEffect(()=>{
-    if (!playing) return;
-    if (step>=trace.length-1) { setPlaying(false); return; }
-    const timeout=setTimeout(()=>setStep(step+1),420);
-    return ()=>clearTimeout(timeout);
-  },[step,playing,trace.length]);
-  if (!trace.length) return <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>;
-  return <section className="trace-player" aria-label="Execution trace playback">
-    <h3>Execution trace <small>{step+1} / {trace.length}</small></h3>
-    <div className="action-row"><label>Input <select value={vector} onChange={event=>{setVector(Number(event.target.value));setStep(0);setPlaying(false);}}>
-      {result?.execution?.vectors.map((row,i)=><option value={i} key={i}>{JSON.stringify(row.arguments)}</option>)}</select></label>
-    <button type="button" disabled={step===0} onClick={()=>{setPlaying(false);setStep(step-1);}}>Previous step</button>
-    <button type="button" disabled={step>=trace.length-1} onClick={()=>{setPlaying(false);setStep(step+1);}}>Next step</button>
-    <button type="button" onClick={()=>{if(step===trace.length-1)setStep(0);setPlaying(!playing);}}>{playing?"Pause trace":step===trace.length-1?"Replay trace":"Play trace"}</button></div>
-    <label>Trace position <input type="range" min={0} max={trace.length-1} value={step} onChange={e=>{setPlaying(false);setStep(Number(e.target.value));}} /></label>
-    <p><code>{item?.kind} · step {item?.step}{span ? ` · source line ${span.start.line}` : ""}</code></p>
-    {result?.execution?.trace_truncated && <p>The worker truncated this trace at its recording limit.</p>}
-  </section>;
-}
-
 export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceLine }: {
   onTraceLine:(line:number|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
   expected: ExampleCase[]; entry: string; locate: (span: SourceSpan) => void;
@@ -114,11 +84,11 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [error,setError] = useState("");
   const [activeDefinition,setDefinition]=useState<number | null>(null);
   const [graphState,setGraphState]=useState<{key:string; state:GraphState} | null>(null);
-  const [traceSpan,setTraceSpan]=useState<Span|null>(null);
+  const [cursor,setCursor]=useState<Cursor|null>(null);
   const tabsRef=useRef<HTMLDivElement>(null);
-  const followTrace=useCallback((span:Span|null)=>{
-    setTraceSpan(span);
-    onTraceLine(span?.start.line);
+  const followTrace=useCallback((cursor:Cursor|null)=>{
+    setCursor(cursor);
+    onTraceLine(cursor?.span?.start.line);
   },[onTraceLine]);
   const request = useRef<AbortController | null>(null);
   useEffect(() => { request.current?.abort(); setBusy(false); setError(""); setFn(""); setDefinition(null); }, [code,fullC,engine,entry,expected]);
@@ -126,10 +96,13 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const result = last?.code === code && last.engine === engine && last.entry === entry && last.expected === expected ? last.result :
     engine === INTENTFORGE_ENGINE ? program : null;
   const functions = result?.program_analysis?.functions ?? [];
-  const active = functions.find(row => row.name === (fn || entry)) ?? functions[0];
+  const active = functions.find(row => row.name === (fn || cursor?.activeFunction || entry)) ?? functions[0];
   const graph = active?.cfg;
   const graphKey=JSON.stringify([code,engine,active?.name]);
-  const trace=active?.name===verification?.original?.entry_point ? verification?.original ?? null : null;
+  const trace=verification?.original ?? null;
+  const traceEvents = cursor?.frames.filter(item=>item.frame?.function === active?.name) ?? [];
+  const visitedBlocks = new Set(traceEvents.flatMap(item=>item.block ? [Number(item.block.split(":").at(-1))] : []));
+  const visitedEdges = new Set(traceEvents.flatMap(item=>item.edge ? [item.edge.split(":").slice(2).join(":")] : []));
   const SectionIcon = sectionIcons[sections.indexOf(section)];
   const activeGraphState=graphState?.key===graphKey ? graphState.state : {selected:graph?.entry ?? 0,view:initialGraphView};
 
@@ -192,12 +165,18 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         {functions.length > 1 && <label>Graph function<select value={active?.name} onChange={e => setFn(e.target.value)}>
           {functions.map(row => <option key={row.name}>{row.name}</option>)}</select></label>}
         {graph ? <>
-          <FlowDiagram key={graphKey} graph={graph} code={code} onLocate={locate} line={sourceLine} traceLine={traceSpan?.start.line}
+          <FlowDiagram key={graphKey} graph={graph} code={code} onLocate={locate} line={sourceLine} traceBlock={active?.name===cursor?.activeFunction ? cursor?.block : undefined}
+            visitedBlocks={visitedBlocks} visitedEdges={visitedEdges}
             state={activeGraphState} onState={state=>setGraphState({key:graphKey,state})}/>
-          <TracePlayback key={trace?.execution?.trace.length ?? 0} result={trace} onFrame={followTrace}/>
+
         </>
           : <div className="workspace-empty"><GitBranch size={26} aria-hidden="true"/><p>{fullC ? "Control-flow graphs are available for Mini-C." : result && !result.compiler_valid ? "Compiler errors prevent graph construction."
             : result ? "This profile or source did not return a graph." : "Run research analysis to build a graph for the current source."}</p></div>}
+        {trace?.execution && (trace.execution.trace.length || trace.execution.playback || trace.execution.issue) ?
+          <Suspense fallback={<p role="status">Loading execution trace…</p>}><ExecutionPlayback
+            key={JSON.stringify([trace.program,trace.execution.vectors,trace.execution.playback?.events.length])}
+            result={trace} onCursor={followTrace} onLocate={locate}/></Suspense>
+          : graph && <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>}
       </>}
       {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}
       {section === "Program State" && <>{result?.program_analysis?.phase12 ?

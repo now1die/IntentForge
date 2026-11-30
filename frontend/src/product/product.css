@@ -808,3 +808,17 @@ html:has(.product) { scroll-padding-top:94px; }
 .route-loading[data-destination=learn] span,.route-loading[data-destination=learn] i:first-of-type { grid-column:1/-1; }
 .route-loading[data-destination=learn] i:not(:first-of-type) { width:100%; height:145px; }
 @media(max-width:660px) { .route-loading[data-destination=learn] { grid-template-columns:minmax(0,1fr); } }
+
+.execution-player { display:grid; gap:.55rem; }
+.execution-player :is(h3,h4,p) { margin-bottom:.35rem; }
+.execution-player input[type="checkbox"] { min-height:0; accent-color:var(--brand-primary); }
+.execution-state { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:.75rem; }
+.execution-state section { border:1px solid var(--border-subtle); border-radius:9px; padding:.65rem; min-width:0; }
+.execution-state details { padding:.35rem; }
+.execution-state ol { padding-inline-start:1.6rem; }
+.execution-history { max-height:12rem; overflow:auto; }
+.execution-cells { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:.4rem; list-style:none; padding-inline-start:0 !important; }
+.execution-cells li { border:1px solid var(--border-subtle); border-radius:6px; padding:.35rem; }
+.execution-state [data-changed] { background:var(--rose); color:var(--focus-ink); }
+.graph-node[data-visited]:not([data-trace]) :is(rect,polygon) { stroke:var(--graph-observed); stroke-dasharray:3 2; }
+.graph-edge[data-traversed] path { stroke:var(--graph-observed); stroke-width:3; }

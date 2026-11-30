@@ -4,16 +4,16 @@ Each row tracks a numbered prompt requirement and its associated subfeatures. �
 
 | Module | Requirement | Implementation and supported behavior | Tests | Visual evidence | Limitation | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 4.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.2 Execution workspace | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.3 Playback controls | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.4 Exact CFG event mapping | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.5 Variable history | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.6 Array visualization | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.7 Function calls and recursion | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.8 Runtime diagnostic visualization | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.9 Backend trace architecture | Pending | Pending | Pending | — | Blocked |
-| 01 | 4.10 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
+| 01 | 4.1 Objective | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.2 Execution workspace | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.3 Playback controls | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.4 Exact CFG event mapping | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.5 Variable history | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.6 Array visualization | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.7 Function calls and recursion | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.8 Runtime diagnostic visualization | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.9 Backend trace architecture | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
+| 01 | 4.10 Acceptance criteria | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
 | 02 | 5.1 Objective | Pending | Pending | Pending | — | Blocked |
 | 02 | 5.2 Graph exploration | Pending | Pending | Pending | — | Blocked |
 | 02 | 5.3 Graph minimap | Pending | Pending | Pending | — | Blocked |

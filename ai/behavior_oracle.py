@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, model_
 
 from analysis_evidence.contract import Span
 from analysis_evidence.identity import source_revision
+from analysis_evidence.intelligence_contract import PlaybackTrace
 
 Scalar = StrictInt | StrictBool
 
@@ -77,6 +78,7 @@ class ExecutionDetails(BaseModel):
     issue: RuntimeIssue | None = None
     trace: tuple[TraceEvent, ...] = Field(default=(), max_length=64)
     trace_truncated: bool = False
+    playback: PlaybackTrace | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class BehaviorResult(BaseModel):
@@ -102,6 +104,8 @@ class BehaviorResult(BaseModel):
         ):
             raise ValueError("A mismatch needs an observed counterexample.")
         if self.execution is not None:
+            if self.execution.playback and self.execution.playback.source.revision != self.program:
+                raise ValueError("Playback belongs to another source revision.")
             expected = tuple(row.model_dump_json() for row in self.execution.vectors)
             observed = tuple(row.vector.model_dump_json() for row in self.observations)
             if observed != expected[:len(observed)] or len(self.execution.samples) < len(observed):

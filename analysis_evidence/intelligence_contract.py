@@ -52,6 +52,7 @@ class RuntimeChange(Record):
     binding: str
     frame: str | None = None
     name: str
+    type_name: str
     index: int | None = None
     length: int | None = None
     value: Value = None
@@ -61,7 +62,7 @@ class PlaybackEvent(Record):
     sequence: int = Field(ge=0)
     vector: int = Field(ge=0, lt=12)
     step: int = Field(ge=0)
-    kind: Literal["block", "edge", "enter", "return", "state", "fault", "expression"]
+    kind: Literal["block", "edge", "enter", "return", "leave", "state", "fault", "expression"]
     mapping: Literal["exact", "source", "none"]
     span: Span | None = None
     node: str | None = None

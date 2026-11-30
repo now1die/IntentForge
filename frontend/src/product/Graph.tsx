@@ -98,9 +98,9 @@ export const initialGraphView = { x: 0, y: 0, zoom: 1 };
 export type GraphView = typeof initialGraphView;
 export type GraphState = { selected:number; view:GraphView };
 
-export function FlowDiagram({ graph, code, onLocate, compact = false, state, onState, line, traceLine }: {
+export function FlowDiagram({ graph, code, onLocate, compact = false, state, onState, line, traceBlock, visitedBlocks, visitedEdges }: {
   graph: FlowGraph; code: string; onLocate: (span: SourceSpan) => void; compact?: boolean;
-  state?: GraphState; onState?: (state:GraphState)=>void; line?:number; traceLine?:number;
+  state?: GraphState; onState?: (state:GraphState)=>void; line?:number; traceBlock?:number; visitedBlocks?:ReadonlySet<number>; visitedEdges?:ReadonlySet<string>;
 }) {
   const [local, setLocal] = useState<GraphState>({selected:graph.entry,view:initialGraphView});
   const {selected,view}=state ?? local;
@@ -176,7 +176,7 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
           {graph.edges.map((edge, index) => {
             const route = routes[index];
             return <g key={index} className="graph-edge" data-linked={edge.source===focal||edge.target===focal||undefined}
-              style={{"--graph-delay":`${Math.min(index,16)*15}ms`} as React.CSSProperties} data-edge={edge.kind} data-from={edge.source} data-to={edge.target}>
+              style={{"--graph-delay":`${Math.min(index,16)*15}ms`} as React.CSSProperties} data-traversed={visitedEdges?.has(`${edge.source}:${edge.target}:${edge.kind}`) || undefined} data-edge={edge.kind} data-from={edge.source} data-to={edge.target}>
               <path d={route.path} pathLength="1" markerEnd={`url(#${arrow})`} />
               {["true", "false", "back"].includes(edge.kind) && <text x={route.label.x} y={route.label.y} textAnchor="middle">{label(edge.kind)}</text>}
             </g>;
@@ -188,7 +188,7 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
             const locatable=node.kind!=="entry"&&node.kind!=="exit";
             return <g key={node.id} className="graph-node" style={{"--graph-delay":`${Math.min(node.id,16)*18}ms`} as React.CSSProperties}
               data-relation={relation} data-source={locatable && line===node.span.start.line || undefined}
-              data-trace={locatable && traceLine===node.span.start.line || undefined} data-block={node.id} data-kind={node.kind} data-selected={node.id === block.id}
+              data-trace={traceBlock===node.id || undefined} data-visited={visitedBlocks?.has(node.id) || undefined} data-block={node.id} data-kind={node.kind} data-selected={node.id === block.id}
               data-unreachable={!node.reachable || undefined} transform={`translate(${p.x} ${p.y})`}
               role="button" tabIndex={0} aria-pressed={node.id === block.id} aria-label={`Block ${node.id}, ${names[node.kind] ?? node.kind}`}
               onPointerEnter={()=>setHover(node.id)} onPointerLeave={()=>setHover(null)}
