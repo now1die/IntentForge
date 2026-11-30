@@ -4,15 +4,15 @@ The PR extends merged Optimus Phase 14.5 with recorded Mini-C execution, scoped 
 
 | Module | Delivered | Evidence and open gates |
 | --- | --- | --- |
-| 01 | Recorded private worker paths and bounded state playback | Same-line AST/CFG mapping and no-rerun test. Specialized array and recursion captures require follow-up. [Execution](phase15_execution_visualization.md) |
-| 02 | Navigation, layout, minimap, subgraph controls, scoped dependence and exports | Actual CFG search, collapse and SVG/PNG tests. Complete-layout export is implemented for CFG. [Research graphs](phase15_research_graphs.md) |
+| 01 | Recorded private worker paths and bounded state playback | Same-line AST/CFG mapping and no-rerun test. Browser recordings include array history, a bounds fault and recursion. [Execution](phase15_execution_visualization.md) |
+| 02 | Navigation, layout, minimap, subgraph controls, scoped dependence and exports | Actual CFG search, collapse and SVG/PNG tests. CFG, syntax, dependency and call views support complete layout and viewport export. [Research graphs](phase15_research_graphs.md) |
 | 03 | Typed evidence graph and list, source links, abstention and validation | Real compiler and worker provenance. Coverage of every candidate and ambiguity presentation remains open. [Intention evidence](phase15_intention_evidence.md) |
 | 04 | Monaco diagnostics, lexical navigation, preview, import/export, bookmarks and optional recovery | Compiler and recovery paths tested. [Editor](phase15_intelligent_editor.md) |
 | 05 | Session history, comparison and explicit restore | Declined repair and fresh restoration tested. [Timeline](phase15_repair_timeline.md) |
 | 06 | Light, Dark, System and startup handling | Browser state, preference and viewport evidence. [Appearance](phase15_theme_system.md) |
 | 07 | Eight interactive categories with authored explanations and real checks | Compiler and worker capability determine grading. [Learning](phase15_interactive_learning.md) |
 | 08 | Cohort displays, comparisons, failures, ablations and report exports | Historical and diagnostic datasets stay distinct. [Dashboard](phase15_research_dashboard.md) |
-| 09 | Phase 14.5 motion plus evidence, playback, appearance and learning transitions | Ten browser walkthroughs. Some individual animation and interruption cases remain open. [Motion](phase15_motion_validation.md) |
+| 09 | Phase 14.5 motion plus evidence, playback, appearance and learning transitions | Twelve browser walkthroughs. Some individual animation and interruption cases remain open. [Motion](phase15_motion_validation.md) |
 | 10 | Versioned shared semantic representation and bounded arithmetic experiment | Source IDs, scoped binding and dependency tests. [Engine](phase15_unified_engine.md) · [Semantic evidence](phase15_semantic_representation.md) |
 | 11 | Authored training, frozen ranker and ablation configurations | Six training candidates. No calibration and no independent ranking advantage. [Model card](phase15_ml_audit_and_model_card.md) |
 | 12 | Protocol, replayable external diagnostics and developer test protocol | 0/2 recovered in both guided and code-only modes in each of two separate cohorts. A dateutil explicit contract yielded 1/1 behavioral recovery and 1/1 static control suggestions. The full independent cohort and human review remain pending. [Evaluation](phase15_independent_evaluation.md) |

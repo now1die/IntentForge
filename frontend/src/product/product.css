@@ -928,6 +928,11 @@ html:has(.product) { scroll-padding-top:94px; }
 .scoped-graph { display:block; background:var(--surface-warm); color:var(--graph-path); }
 .scoped-graph rect {fill:var(--background-paper);stroke:var(--graph-path);}
 .scoped-graph g {cursor:pointer;}
+.evidence-minimap svg { width:134px; height:75px; flex:none; cursor:crosshair;
+  border:1px solid var(--border-subtle); border-radius:5px; background:var(--surface-warm); }
+@media (prefers-reduced-motion:no-preference) {
+  .scoped-graph g { transition:transform var(--motion-medium, 240ms) var(--motion-ease, ease); }
+}
 .scoped-graph g:is([aria-pressed=true],:focus-visible) rect {stroke:var(--graph-active);stroke-width:3;}
 .scoped-graph g[data-filtered] {opacity:.25;}
 .scoped-graph text {fill:var(--ink);font:12px Geist,sans-serif;}

@@ -29,3 +29,12 @@ Production npm audit reported three findings, including a moderate DOMPurify fin
 ## Performance budget
 
 Report the same Chromium measurements before and after. The initial production entry, landing and deferred particle chunks were 61.91, 5.99 and 4.72 kB gzip. Keep their combined script budget within 83.6 kB, and avoid loading Monaco or Research on cold homepage entry. The active wave p95 was 33.3 ms, and the offscreen homepage and loaded compiler p95 were 16.8 ms. Budget 42 ms active and 22 ms offscreen. The recorded typing probe was 68 ms and the three route probes were 421 ms, 375 ms and 135 ms. Budget 90 ms for that typing probe and 540 ms, 480 ms and 175 ms for the route probes on comparable hardware. Retain zero offscreen wave frames and treat single-run timings as smoke thresholds. New playback and dashboard interactions need their own budgets and repeatable measurements.
+
+## Post-checkpoint verification
+
+- The worker-enabled Python suite passed 890 tests, including the compatibility fix. Phase 4, 4.5, 13 and both Phase 15 frozen evaluation replays passed locally. GitHub's full browser suite passed with the frozen-trace fix. The existing source-focus test passed on an isolated local rerun after a timeout during concurrent verification.
+- Populated dark-state screenshots and two additional real worker walkthroughs cover arrays, a bounds fault and recursive stack inspection. Chromium captured five routes at desktop, tablet and mobile widths in both themes. Every recorded viewport stayed within its page width.
+- The C follow-through extended layout, search, relationship navigation, minimaps and local SVG/PNG export to the bounded syntax, dependency and call graphs. The Dark benchmark comparison row now uses the shared theme surface.
+- The E follow-through makes bookmarks track line shifts, clears ambiguous anchors with an explanation, and enforces source-file types plus dirty-source confirmation during import.
+- The F follow-through records submission, generation, compiler validation, returned abstention and restoration events. Historical candidate comparisons reuse the token-level review diff and display backend source and analysis identities where available.
+- Some original subfeatures and full acceptance scenarios remain open. The performance sampling, independent cohort and human evaluation remain below the required evidence gates. The product retains shipped profile 13. Hosted verification and release approval remain pending.

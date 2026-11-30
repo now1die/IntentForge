@@ -1,6 +1,10 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { SourceSpan } from "../types/compiler";
 import { editorSpan, type EvidenceSpan, type ProgramEvidence, type ProgramFunction } from "../types/intelligence";
+
+import { exportGraph } from "./graphExport";
+
+const graphNames = {ast:"Syntax hierarchy",dependency:"Dependency graph",calls:"Call and argument graph"};
 
 type Item = {id:string;label:string;lane:number;span:EvidenceSpan;kind:string};
 type Link = {source:string;target:string;label:string};
@@ -10,7 +14,14 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
   const [search,setSearch]=useState("");
   const [selected,setSelected]=useState("");
   const [collapsed,setCollapsed]=useState<string[]>([]);
+  const [horizontal,setHorizontal]=useState(true);
+  const [scope,setScope]=useState<"graph"|"viewport">("graph");
+  const [exportError,setExportError]=useState("");
+  const [viewport,setViewport]=useState({x:0,y:0,width:0,height:0});
+  const scroll=useRef<HTMLDivElement>(null);
+  const svg=useRef<SVGSVGElement>(null);
   const id=useId();
+  const name=graphNames[mode];
   const {items,links,total}=useMemo(()=>{
     const nodes:Item[]=[],relations:Link[]=[];
     if (mode==="ast") {
@@ -54,28 +65,86 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
     const visible=new Set(shown.map(row=>row.id));
     return {items:shown,links:relations.filter(row=>visible.has(row.source)&&visible.has(row.target)).slice(0,160),total:nodes.length};
   },[evidence,fn,mode,collapsed]);
+  useEffect(()=>{
+    const frame=scroll.current;
+    if (!frame) return;
+    const observer=new ResizeObserver(readViewport);
+    observer.observe(frame);
+    return ()=>observer.disconnect();
+  },[items.length,horizontal]);
+
+  function readViewport() {
+    const frame=scroll.current;
+    if (!frame) return;
+    setViewport({
+      x:frame.scrollLeft,y:frame.scrollTop,
+      width:frame.clientWidth,height:frame.clientHeight,
+    });
+  }
   if (!items.length) return <p>No bounded graph relationships recorded here.</p>;
   const positions = new Map<string,{x:number;y:number}>();
   const rows=new Map<number,number>();
   for (const item of items) {
     const row=rows.get(item.lane) ?? 0;
     rows.set(item.lane,row+1);
-    positions.set(item.id,{x:100+item.lane*210,y:30+row*42});
+    positions.set(item.id,horizontal
+      ? {x:100+item.lane*210,y:36+row*42}
+      : {x:100+row*190,y:38+item.lane*86});
   }
-  const width=Math.max(260,(Math.max(...rows.keys())+1)*210),height=Math.max(106,Math.max(...rows.values())*42+24);
+  const laneCount=Math.max(...rows.keys())+1;
+  const longestLane=Math.max(...rows.values());
+  const width=Math.max(260,horizontal ? laneCount*210 : longestLane*190+10);
+  const height=Math.max(106,horizontal ? longestLane*42+22 : laneCount*86);
+  const currentView={
+    ...viewport,width:Math.max(0,Math.min(width-viewport.x,viewport.width)),
+    height:Math.max(0,Math.min(height-viewport.y,viewport.height)),
+  };
   const found=items.find(row=>row.id===selected);
   const query=search.trim().toLowerCase();
-  return <section className="program-evidence-graph" aria-label={mode==="ast"?"Syntax hierarchy":mode==="dependency"?"Dependency graph":"Call and argument graph"}>
-    <label>Find evidence node <input type="search" value={search} onChange={event=>setSearch(event.target.value)}/></label>
-    <div className="evidence-graph-scroll"><svg width={width} height={height} className="scoped-graph" viewBox={`0 0 ${width} ${height}`}
+  function selectNode(node:string) {
+    const point=positions.get(node);
+    const frame=scroll.current;
+    if (point && frame) frame.scrollTo(point.x-frame.clientWidth/2,point.y-frame.clientHeight/2);
+    setSelected(node);
+  }
+
+  async function download(format:"svg"|"png") {
+    if (!svg.current) return;
+    setExportError("");
+    try {
+      await exportGraph(svg.current,format,scope,`${name} · arrows show ${mode==="ast"?"child nodes":mode==="dependency"?"definition-to-use relationships":"call and argument relationships"}`,
+        `intentforge-${mode}`,currentView);
+    } catch {
+      setExportError("Could not export the evidence graph.");
+    }
+  }
+
+  return <section className="program-evidence-graph" aria-label={name}>
+    <div className="action-row">
+      <label>Find evidence node <input type="search" value={search} onChange={event=>setSearch(event.target.value)}/></label>
+      <button type="button" disabled={!query || !items.some(row=>row.label.toLowerCase().includes(query))}
+        onClick={()=>{
+          const matches=items.filter(row=>row.label.toLowerCase().includes(query));
+          selectNode(matches[(matches.findIndex(row=>row.id===selected)+1)%matches.length].id);
+        }}>Next evidence match</button>
+      <label>Evidence layout <select value={horizontal?"horizontal":"vertical"}
+        onChange={event=>setHorizontal(event.target.value==="horizontal")}>
+        <option value="horizontal">Left to right</option><option value="vertical">Top to bottom</option>
+      </select></label>
+    </div>
+    <div ref={scroll} className="evidence-graph-scroll" onScroll={readViewport}><svg ref={svg} width={width} height={height}
+      className="scoped-graph" viewBox={`0 0 ${width} ${height}`}
       role="group" aria-label="Program evidence graph">
       <defs><marker id={id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0 0L8 4 0 8Z" fill="currentColor"/></marker></defs>
       {links.map((row,index)=>{
         const start=positions.get(row.source)!,end=positions.get(row.target)!;
-        const x=start.x+84,y=end.x-84,mid=(x+y)/2;
+        const startX=start.x+84,endX=end.x-84,midX=(startX+endX)/2;
+        const startY=start.y+16,endY=end.y-16,midY=(startY+endY)/2;
+        const path=horizontal ? `M${startX} ${start.y} C${midX} ${start.y} ${midX} ${end.y} ${endX} ${end.y}`
+          : `M${start.x} ${startY} C${start.x} ${midY} ${end.x} ${midY} ${end.x} ${endY}`;
         return <path key={index} className="evidence-link" pathLength="1" markerEnd={`url(#${id})`}
-          d={`M${x} ${start.y} C${mid} ${start.y} ${mid} ${end.y} ${y} ${end.y}`}><title>{row.label}</title></path>;
+          d={path}><title>{row.label}</title></path>;
       })}
       {items.map(row=>{
         const point=positions.get(row.id)!;
@@ -88,12 +157,48 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
         </g>;
       })}
     </svg></div>
-    {found && <div className="action-row">
+    <div className="graph-minimap evidence-minimap">
+      <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={`${name} minimap`}
+        onClick={event=>{
+          const bounds=event.currentTarget.getBoundingClientRect();
+          const frame=scroll.current;
+          if (frame) frame.scrollTo(
+            (event.clientX-bounds.left)*width/bounds.width-frame.clientWidth/2,
+            (event.clientY-bounds.top)*height/bounds.height-frame.clientHeight/2,
+          );
+        }}>
+        {items.map(row=>{
+          const point=positions.get(row.id)!;
+          return <rect key={row.id} x={point.x-84} y={point.y-16} width="168" height="32" data-selected={selected===row.id}/>;
+        })}
+        <rect className="graph-viewport" x={currentView.x} y={currentView.y}
+          width={currentView.width} height={currentView.height}/>
+      </svg>
+      <div className="action-row">
+        <label>Evidence export scope <select value={scope} onChange={event=>setScope(event.target.value==="viewport"?"viewport":"graph")}>
+          <option value="graph">Complete layout</option><option value="viewport">Visible viewport</option>
+        </select></label>
+        <button type="button" disabled={scope==="viewport" && (!currentView.width || !currentView.height)}
+          onClick={()=>void download("svg")}>Export evidence SVG</button>
+        <button type="button" disabled={scope==="viewport" && (!currentView.width || !currentView.height)}
+          onClick={()=>void download("png")}>Export evidence PNG</button>
+      </div>
+    </div>
+    {exportError && <p role="alert">{exportError}</p>}
+    {found && <div className="relation-details"><div className="action-row">
       <button type="button" onClick={()=>onLocate(editorSpan(found.span))}>Source line {found.span.start.line}</button>
       {mode==="ast" && (collapsed.includes(found.id) || links.some(row=>row.source===found.id)) &&
         <button type="button" onClick={()=>setCollapsed(previous=>previous.includes(found.id)?
           previous.filter(row=>row!==found.id):[...previous,found.id])}>{collapsed.includes(found.id)?"Expand subtree":"Collapse subtree"}</button>}
       <span>{found.label}</span>
+    </div>
+      {links.filter(row=>row.source===found.id || row.target===found.id).map((row,index)=>{
+        const outgoing=row.source===found.id;
+        const neighbor=items.find(item=>item.id===(outgoing ? row.target : row.source))!;
+        return <button key={index} type="button" onClick={()=>selectNode(neighbor.id)}>
+          {outgoing ? "To" : "From"} {neighbor.label} · {row.label}
+        </button>;
+      })}
     </div>}
     {items.length<total && <p>Showing {items.length} of {total} graph nodes. The full bounded report remains available in the associated inspector.</p>}
   </section>;

@@ -105,11 +105,22 @@ test("records a declined repair and restores a history snapshot as a fresh draft
   await page.getByText(/Repair history \d+ events/).click();
   const timeline=page.getByRole("region",{name:"Repair timeline"});
   await expect(timeline.getByRole("button",{name:/Requirements/})).toBeVisible();
+  await expect(timeline.getByRole("button",{name:/Original snapshot/})).toBeVisible();
+  await expect(timeline.getByRole("button",{name:/Candidate generation/})).toBeVisible();
+  await timeline.getByRole("button",{name:/Compiler validation/}).click();
+  await timeline.getByText("Recorded analysis identity",{exact:true}).click();
+  await expect(timeline.getByText("Source revision",{exact:true})).toBeVisible();
+  const comparison=timeline.getByRole("combobox",{name:"Compare snapshot with"});
+  const candidate=await comparison.getByRole("option",{name:/Candidate 1/}).getAttribute("value");
+  await comparison.selectOption(candidate!);
+  await timeline.getByRole("button",{name:"Unified",exact:true}).click();
+  await expect(timeline.locator("mark").first()).toBeVisible();
   await timeline.getByRole("button",{name:/Original retained/}).click();
   await expect(timeline.getByText(/Declined candidate/)).toBeVisible();
   await timeline.getByRole("button",{name:"Restore snapshot"}).click();
   await expect(page.getByRole("status").filter({hasText:"Snapshot restored"})).toBeVisible();
   await expect(page.getByRole("button",{name:"Review Repair",exact:true})).toHaveCount(0);
+  await expect(timeline.getByRole("button",{name:/Snapshot restored/})).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
 });
 
@@ -208,4 +219,87 @@ test("checks loop repair and real observed values with the private worker",async
   await library.getByRole("radio",{name:"2",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
   await expect(library.getByRole("status")).toContainText("Observed 2, expected 8");
+});
+
+test("inspects and exports scoped program graphs with a movable viewport", async ({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int inc(int n){return n+1;} int f(int n){int value=inc(n);return value;}");
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"AST",exact:true}).click();
+  await page.getByText("Show syntax hierarchy",{exact:true}).click();
+  const section=page.getByRole("region",{name:"Syntax hierarchy",exact:true});
+  await expect(section.getByRole("img",{name:"Syntax hierarchy minimap"})).toBeVisible();
+  await section.getByLabel("Find evidence node").fill("FunctionDefinition");
+  await section.getByRole("button",{name:"Next evidence match"}).click();
+  const graph=section.getByRole("group",{name:"Program evidence graph"});
+  const match=graph.getByRole("button",{name:"FunctionDefinition",pressed:true,exact:true});
+  const original=await match.getAttribute("transform");
+  await section.getByLabel("Evidence layout").selectOption("vertical");
+  await expect(match).not.toHaveAttribute("transform",original!);
+  await expect(section.getByRole("button",{name:/To .* · child/}).first()).toBeVisible();
+  await section.getByRole("button",{name:"Collapse subtree",exact:true}).click();
+  await expect(section.getByRole("button",{name:"Expand subtree",exact:true})).toBeVisible();
+  await section.getByRole("button",{name:"Expand subtree",exact:true}).click();
+  const svg=page.waitForEvent("download");
+  await section.getByRole("button",{name:"Export evidence SVG",exact:true}).click();
+  expect((await svg).suggestedFilename()).toBe("intentforge-ast.svg");
+  await section.getByLabel("Evidence export scope").selectOption("viewport");
+  const png=page.waitForEvent("download");
+  await section.getByRole("button",{name:"Export evidence PNG",exact:true}).click();
+  const exported=await png;
+  expect(exported.suggestedFilename()).toBe("intentforge-ast.png");
+  expect(await exported.failure()).toBeNull();
+
+  await page.getByRole("button",{name:"Program Relationships",exact:true}).click();
+  await page.getByLabel("Relationship function").selectOption("f");
+  await page.getByText("Show call and argument graph",{exact:true}).click();
+  const calls=page.getByRole("region",{name:"Call and argument graph",exact:true});
+  await expect(calls.getByRole("img",{name:"Call and argument graph minimap"})).toBeVisible();
+  await calls.getByRole("button",{name:"Argument 1 → n",exact:true}).click();
+  await expect(calls.getByRole("button",{name:/From inc · parameter mapping/})).toBeVisible();
+
+  await page.getByRole("button",{name:"Dataflow",exact:true}).click();
+  await page.getByText("Show dependency graph",{exact:true}).click();
+  const dataflow=page.getByRole("region",{name:"Dependency graph",exact:true});
+  await expect(dataflow.getByRole("img",{name:"Dependency graph minimap"})).toBeVisible();
+  const dependency=page.waitForEvent("download");
+  await dataflow.getByRole("button",{name:"Export evidence SVG",exact:true}).click();
+  expect((await dependency).suggestedFilename()).toBe("intentforge-dependency.svg");
+});
+
+test("tracks bookmark line shifts and rejects unsupported source imports before replacing a draft", async ({page})=>{
+  await page.goto("/compiler");
+  const workspace=page.getByRole("region",{name:"Source workspace"});
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(){\n  return 4;\n}");
+  await page.keyboard.press("Control+Home");
+  await page.keyboard.press("ArrowDown");
+  await workspace.getByText("Editor tools",{exact:true}).click();
+  await workspace.getByRole("button",{name:"Toggle line bookmark"}).click();
+  await expect(workspace.getByRole("button",{name:"Bookmark 2",exact:true})).toBeVisible();
+  await editor.focus();
+  await page.keyboard.press("Control+Home");
+  await page.keyboard.insertText("// header\n");
+  await expect(workspace.getByRole("button",{name:"Bookmark 3",exact:true})).toBeVisible();
+
+  const file=workspace.locator('input[type="file"]');
+  await file.setInputFiles({name:"program.pdf",mimeType:"application/pdf",buffer:Buffer.from("int g(){return 0;}")});
+  await expect(page.getByRole("status").filter({hasText:"Select a .c, .mc or .txt source file"})).toBeVisible();
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return 4");
+
+  page.once("dialog",dialog=>dialog.dismiss());
+  await file.setInputFiles({name:"sample.mc",mimeType:"text/plain",buffer:Buffer.from("int keep(){return 7;}")});
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return 4");
+  page.once("dialog",dialog=>dialog.accept());
+  await file.setInputFiles({name:"sample.mc",mimeType:"text/plain",buffer:Buffer.from("int keep(){return 7;}")});
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return 7");
+  await expect(workspace.getByRole("button",{name:"Bookmark 3",exact:true})).toHaveCount(0);
+  const downloaded=page.waitForEvent("download");
+  await workspace.getByRole("button",{name:"Export source"}).click();
+  expect((await downloaded).suggestedFilename()).toBe("main.mc");
 });

@@ -1,14 +1,24 @@
 import { useState } from "react";
-import type { WorkspaceDraft } from "./workspaceDraft";
+import type { IntentionCandidate } from "../types/compiler";
+import { RepairDiff } from "./RepairDiff";
+import type { AuthoredIntention, WorkspaceDraft } from "./workspaceDraft";
+
+type RecordedIdentity = { analysis?:string; revision?:string };
+type RecordedCandidate = Pick<IntentionCandidate,"id"|"edits"|"proposed_code"|"compiler_valid"> & {label:string};
+
+export type HistoryRecorder = (event:HistoryEvent["event"],source:string,detail:string,
+  authored?:AuthoredIntention,candidates?:IntentionCandidate[],identity?:RecordedIdentity,snapshot?:WorkspaceDraft)=>void;
 
 export type HistoryEvent = {
   schemaVersion: 1;
   id: number;
-  event: "Requirements"|"Compiler analysis"|"Intention analysis"|"Behavioral verification"|"Repair approved"|"Original retained";
+  event: "Original snapshot"|"Requirements"|"Compiler analysis"|"Intention analysis"|"Candidate generation"|
+    "Compiler validation"|"Behavioral verification"|"Abstention"|"Repair approved"|"Original retained"|"Snapshot restored";
   at: number;
   detail: string;
   snapshot: WorkspaceDraft;
-  candidates?: {id:string;source:string;label:string}[];
+  identity?: RecordedIdentity;
+  candidates?: RecordedCandidate[];
 };
 
 function SnapshotDiff({ before, after }: { before:string;after:string }) {
@@ -33,8 +43,9 @@ export function RepairTimeline({ events, current, onRestore, onClear }: {
   const [eventFilter,setEventFilter]=useState("");
   const visible=eventFilter ? events.filter(row=>row.event===eventFilter) : events;
   const entry=visible.find(row=>row.id===selection) ?? visible.at(-1);
-  const left=entry?.candidates?.find(row=>row.id===reference)?.source ?? entry?.snapshot.code ?? "";
-  const difference=entry?.candidates?.find(row=>row.id===comparison)?.source ??
+  const selectedCandidate=entry?.candidates?.find(row=>row.id===comparison);
+  const left=entry?.candidates?.find(row=>row.id===reference)?.proposed_code ?? entry?.snapshot.code ?? "";
+  const difference=selectedCandidate?.proposed_code ??
     events.find(row=>String(row.id)===comparison)?.snapshot.code ?? current;
   if (!entry) return <p>No history recorded in this session.</p>;
   return <section aria-label="Repair timeline" className="repair-timeline">
@@ -51,6 +62,10 @@ export function RepairTimeline({ events, current, onRestore, onClear }: {
       </ol>
       <div className="timeline-inspector enter" key={entry.id}>
         <h4>{entry.event}</h4><p>{entry.detail}</p>
+        {entry.identity?.analysis && <details><summary>Recorded analysis identity</summary>
+          <dl><dt>Analysis</dt><dd><code>{entry.identity.analysis}</code></dd>
+            <dt>Source revision</dt><dd><code>{entry.identity.revision ?? "Unavailable"}</code></dd></dl>
+        </details>}
         {entry.snapshot.intention && <details><summary>Authored expectations</summary>
           <p>{entry.snapshot.intention.mode.replaceAll("_"," ")} · {entry.snapshot.intention.entry || "No selected function"} · {
             entry.snapshot.intention.rows.length} cases</p>
@@ -66,7 +81,10 @@ export function RepairTimeline({ events, current, onRestore, onClear }: {
           onChange={event=>setReference(event.target.value)}>
           <option value="">Recorded original</option>{entry.candidates?.map(row=>
             <option value={row.id} key={row.id}>{row.label}</option>)}</select></label>}
-        <SnapshotDiff before={left} after={difference}/>
+        {selectedCandidate && !reference ? <>
+          <p>{selectedCandidate.compiler_valid ? "Compiler validation passed for this recorded candidate." : "Compiler diagnostics remained for this recorded candidate."}</p>
+          <RepairDiff key={selectedCandidate.id} candidate={selectedCandidate} source={left} review/>
+        </> : <SnapshotDiff before={left} after={difference}/>}
         <div className="action-row">
           <button type="button" onClick={()=>onRestore(entry.snapshot)}>Restore snapshot</button>
           <button type="button" onClick={()=>{if(window.confirm("Clear this session's recorded repair history?"))onClear();}}>Clear session history</button>

@@ -133,6 +133,27 @@ try {
         }
       }
     }
+  } else if (mode==="--dark-states") {
+    await page.addInitScript(()=>localStorage.setItem("intentforge.theme","dark"));
+    await research();
+    await page.getByRole("group",{name:"Control-flow graph",exact:true}).scrollIntoViewIfNeeded();
+    await wait(450);
+    await capture("dark-states/control-flow");
+    await button("AST").click();
+    await page.getByText("Show syntax hierarchy",{exact:true}).click();
+    await page.getByLabel("Find evidence node").fill("FunctionDefinition");
+    await button("Next evidence match").click();
+    await page.getByRole("img",{name:"Syntax hierarchy minimap"}).scrollIntoViewIfNeeded();
+    await capture("dark-states/syntax-hierarchy");
+    await button("Benchmarks").click();
+    await heading("Benchmark explorer").waitFor();
+    await page.getByRole("img",{name:"Behavioral benchmark chart"}).scrollIntoViewIfNeeded();
+    await capture("dark-states/benchmark-chart");
+    await addition();
+    await button("Review Repair").click();
+    await page.getByRole("dialog",{name:"Review source change"}).waitFor();
+    await capture("dark-states/repair-review");
+    verification.push({name:"dark populated states",theme:await page.locator("html").getAttribute("data-theme")});
   } else {
     await record("01-homepage",async()=>{
       await open("/");
@@ -283,7 +304,7 @@ try {
   const verify=path.join(root,"verification");
   await mkdir(verify,{recursive:true});
   const filter=process.env.INTENTFORGE_CAPTURE_FILTER;
-  const report=mode==="--screenshots" ? "viewport-captures.json" : filter ? `motion-${filter}.json` : "motion-captures.json";
+  const report=mode==="--screenshots" ? "viewport-captures.json" : mode==="--dark-states" ? "dark-states.json" : filter ? `motion-${filter}.json` : "motion-captures.json";
   await writeFile(path.join(verify,report),JSON.stringify(verification,null,2)+"\n");
   if (verification.some(row=>row.status==="failed" || row.contentWidth>row.width)) process.exitCode=1;
 } finally {

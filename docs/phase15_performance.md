@@ -19,3 +19,26 @@ The tracked baseline and Phase 15 measurements are single-machine smoke samples.
 | Navigate to Learn | 135 ms | 215 ms | 175 ms |
 
 The wave pauses offscreen. Its offscreen browser frame interval measures the full browser event loop, including other host work. The 1920, 1440, 1280, 768 and 390 pixel width smoke found no page overflow. Large graph, relative heap and renderer-task samples use the separate profiling script. The budgets and remaining sustained-runtime verification are release review items.
+
+## Reduced-motion profiler
+
+Headless Chromium 156 used a 1440×900 viewport and reduced motion. The source and versioned environment details are in [baseline-probes.json](../audit/phase15/performance/baseline-probes.json) and [probes.json](../audit/phase15/performance/probes.json).
+
+| Probe | Merged Optimus | Phase 15 |
+| --- | ---: | ---: |
+| Cold home | 1,593 ms | 1,255 ms |
+| Renderer task time during 1.5 s idle | 48 ms | 1 ms |
+| Monaco ready | 2,493 ms | 771 ms |
+| Three-route navigation sequence | 1,790 ms | 1,366 ms |
+| Analyze and display a 50-statement graph | 417 ms | 313 ms |
+| Graph filter and find | — | 185 ms |
+| Dashboard chart filter and cohort selection | — | 61 ms |
+| Ten theme switches | — | 713 ms |
+
+Renderer heap and task time are included in the raw probes. The initial captures ran with different host workloads. Sustained resource behavior and comparative speed require repeat samples in a controlled environment.
+
+The patched production build measured 61.91 kB gzip for the entry, 5.99 kB for the landing and 4.83 kB for the deferred particle chunk, 72.73 kB combined within the 83.6 kB budget. The workbench was 75.34 kB versus 69.85 kB at baseline, and the lazy Monaco editor was 764.82 kB versus 757.84 kB. The separate dashboard chunk was 8.24 kB and the scoped graph chunk was 3.04 kB. The initial browser sample breached the offscreen frame, typing and Learn route budgets.
+
+## Sequential comparison
+
+A second pass ran the same two builds sequentially without other local browser or test processes. Both previews used the local API. Every original smoke budget passed in this run. The Phase 15 sample measured 16.8 ms active and offscreen frame intervals, 81 ms typing, and 452 ms, 465 ms and 99 ms for navigation to Compiler, Research Lab and Learn. The paired baseline measured 16.8 ms for both frame intervals, 64 ms typing and 466 ms, 375 ms and 96 ms for those routes. The initial concurrent-run overages remain recorded. [Baseline sample](../audit/phase15/performance/quiet-baseline.json) · [Phase 15 sample](../audit/phase15/performance/quiet-phase15.json)

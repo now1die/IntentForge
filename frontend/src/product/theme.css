@@ -146,3 +146,4 @@
 :root[data-theme=dark] .heading-icon {background:var(--hover-paper);color:var(--focus-ink);}
 :root[data-theme=dark] .workspace-art :is(rect,polygon):not([fill=none]) {fill:var(--surface-warm);stroke:var(--graph-path);}
 :root[data-theme=dark] .workspace-art text {fill:var(--ink);}
+:root[data-theme=dark] .engine-comparison tbody tr:first-child {background:var(--hover-paper);}

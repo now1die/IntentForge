@@ -2,7 +2,8 @@ import { Link } from "./routes";
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
-import { CopyControl, FocusRegion } from "./WorkspaceControls";
+import { RepairDiff } from "./RepairDiff";
+import type { HistoryRecorder } from "./RepairTimeline";
 import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
@@ -56,54 +57,6 @@ const modeDescription: Record<IntentionMode,string> = {
   natural_language:"Describe a supported operation or comparison in words.",
 };
 
-function RepairDiff({ candidate, source, review = false }: { candidate: IntentionCandidate; source: string; review?: boolean }) {
-  const [unified,setUnified] = useState(false);
-  const [expanded,setExpanded] = useState(false);
-  const lines = source.split("\n");
-  const contextSize = expanded ? 4 : 1;
-  const diff = (focus?: React.ReactNode) => <div className="repair-diff enter" aria-label="Source changes">
-    <div className="diff-toolbar">
-      <div role="group" aria-label="Comparison view">
-        <button type="button" aria-pressed={!unified} onClick={()=>setUnified(false)}>Side by side</button>
-        <button type="button" aria-pressed={unified} onClick={()=>setUnified(true)}>Unified</button>
-      </div>
-      <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Less context":"More context"}</button>
-      <CopyControl text={candidate.proposed_code} label="Copy proposed source"/>{focus}
-    </div>
-    {candidate.edits.map((edit,index) => {
-      const {start,end} = edit.span;
-      const before = lines.slice(Math.max(0,start.line-1-contextSize),start.line-1);
-      const after = lines.slice(end.line,end.line+contextSize);
-      const prefix = (lines[start.line-1] ?? "").slice(0,start.column-1);
-      const suffix = (lines[end.line-1] ?? "").slice(end.column-1);
-      const context = (text:string[],number:number,key:string) => text.map((line,i)=>
-        <span key={key+i}><span className="diff-line-number">{number+i}</span><span className="diff-sign"> </span>{line}</span>);
-      function changed(text:string,sign:string) {
-        const parts = text.split("\n");
-        return parts.map((part,i)=><span key={i} data-changed="true" data-sign={sign}>
-          <span className="diff-line-number">{start.line+i}</span><span className="diff-sign">{sign}</span>
-          {i===0 && prefix}<mark>{part}</mark>{i===parts.length-1 && suffix}
-        </span>);
-      }
-      const above = context(before,start.line-before.length,"above");
-      return <div key={index} className="repair-location">
-        <p>Line {start.line}, column {start.column}{end.line !== start.line && ` to line ${end.line}`}</p>
-        {unified ? <div className="repair-pair diff-unified"><div><strong>Before and after</strong>
-          <pre tabIndex={0}><code>{above}{changed(edit.original,"−")}{changed(edit.proposed,"+")}
-            {context(after,start.line+edit.proposed.split("\n").length,"below")}</code></pre></div></div> :
-          <div className="repair-pair">
-            {([["Before",edit.original,"−"],["After",edit.proposed,"+"]] as const).map(([label,text,sign])=>
-              <div key={label} className={label === "Before" ? "removed" : "added"}>
-                <strong>{label}</strong><pre tabIndex={0}><code>{above}{changed(text,sign)}
-                  {context(after,start.line+text.split("\n").length,"below")}</code></pre>
-              </div>)}
-          </div>}
-      </div>;
-    })}
-  </div>;
-  return review ? diff() : <FocusRegion label="Repair comparison">{diff}</FocusRegion>;
-}
-
 function CandidateEvidence({ candidate, observed, locate }: {
   candidate:IntentionCandidate; observed:string | undefined; locate:(span:SourceSpan)=>void;
 }) {
@@ -131,8 +84,7 @@ const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
 
 export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate, restored, onDraft, onPreview, onHistory }: {
-  onHistory: (event:"Requirements"|"Intention analysis"|"Behavioral verification"|"Repair approved"|"Original retained",
-    source:string, detail:string, authored:AuthoredIntention, candidates?:IntentionResponse["candidates"])=>void;
+  onHistory: HistoryRecorder;
   restored:{key:number; value:AuthoredIntention}|null; onDraft:(draft:AuthoredIntention)=>void;
   onPreview:(value:IntentionCandidate["edits"]|undefined)=>void;
   onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
@@ -248,14 +200,27 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         if (field("conditionLocation")) requirement.condition_ordinal = Number(field("conditionLocation"));
       }
       if (requirement && mode === "natural_language") requirement.description = field("description");
+      onHistory("Original snapshot",code,"Source submitted for intention analysis.",authored);
       onHistory("Requirements",code,`${mode.replaceAll("_"," ")} · ${cases.length} supplied cases`,authored);
       const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true");
       if (controller.signal.aborted) return;
       setResult({ source:code, staticResult, live:null });
       setSelected(staticResult.candidates[0]?.id ?? null);
       onEvidence(staticResult);
-      onHistory("Intention analysis",code,`${staticResult.finding.replaceAll("_"," ")} · ${staticResult.candidates.length} candidates · ${staticResult.candidates.filter(row=>row.compiler_valid).length} compiler-valid`,
-        authored,staticResult.candidates);
+      const identity = {
+        analysis: staticResult.presentation?.analysis,
+        revision: staticResult.presentation?.source.revision ?? staticResult.source_fingerprint,
+      };
+      onHistory("Intention analysis",code,staticResult.finding.replaceAll("_"," "),authored,undefined,identity);
+      if (staticResult.candidates.length) {
+        onHistory("Candidate generation",code,`${staticResult.candidates.length} candidate repairs recorded.`,authored,staticResult.candidates,identity);
+        onHistory("Compiler validation",code,
+          `${staticResult.candidates.filter(row=>row.compiler_valid).length} of ${staticResult.candidates.length} candidates passed compiler validation.`,
+          authored,staticResult.candidates,identity);
+      }
+      if (staticResult.recommendation === "ABSTAIN") {
+        onHistory("Abstention",code,"Analysis recommended abstaining on this source and supplied evidence.",authored,undefined,identity);
+      }
       onTests(cases, selectedEntry);
       if (staticResult.compiler_valid && cases.length && selectedEntry) {
         const capability = await waitForExecution();
@@ -271,7 +236,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         setResult({source:code, staticResult, live:verification});
         onVerification(verification);
         onHistory("Behavioral verification",code,
-          (verification.original?.status ?? verification.availability.status).replaceAll("_"," ").toLowerCase(),authored);
+          (verification.original?.status ?? verification.availability.status).replaceAll("_"," ").toLowerCase(),authored,undefined,identity);
         const recommended = verification.candidates.find(row => row.id === verification.guided_evidence?.recommended_candidate);
         if (recommended) setSelected(staticResult.candidates.find(row => row.proposed_code === recommended.source)?.id ?? staticResult.candidates[0]?.id ?? null);
       }
@@ -407,7 +372,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           <div className="action-row"><button type="button" className="primary" disabled={busy} onClick={() => setApproval(true)}>
             <Check /> Review Repair</button>
             <button type="button" onClick={() => {setApproval(false);setKept(true);
-              onHistory("Original retained",code,`Declined candidate ${choice.id}`,{entry:selectedEntry,mode,rows,fields},[choice]);}}>Keep Original</button></div>
+              onHistory("Original retained",code,`Declined candidate ${choice.id}`,{entry:selectedEntry,mode,rows,fields},[choice],
+                {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision});}}>Keep Original</button></div>
           <CandidateEvidence candidate={choice} observed={behavior} locate={onLocate}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
@@ -420,7 +386,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
             <form className="action-row" method="dialog"><button type="submit" autoFocus>Cancel</button>
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
                 onClick={() => {setApproval(false);
-                  onHistory("Repair approved",current.source,choice.id,{entry:selectedEntry,mode,rows,fields},[choice]);
+                  onHistory("Repair approved",current.source,choice.id,{entry:selectedEntry,mode,rows,fields},[choice],
+                    {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision});
                   onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}
         </>}

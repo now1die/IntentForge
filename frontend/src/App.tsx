@@ -6,7 +6,7 @@ import { CompileResult, Overview, TokenInspector, getFunctions } from "./product
 import { IntentionWorkspace, INTENTFORGE_ENGINE, type ExampleCase, type Expected } from "./product/Intention";
 import type { Lesson } from "./product/Examples";
 import type { ExecutionCapability, VerificationResponse } from "./components/InteractiveBehavior";
-import type { IntentionCandidate, IntentionResponse, SourceSpan } from "./types/compiler";
+import type { IntentionResponse, SourceSpan } from "./types/compiler";
 import "./product/product.css";
 import "./product/theme.css";
 import { Phase12Demo } from "./components/Phase12Demo";
@@ -22,10 +22,10 @@ import { Toolbar } from "./components/Toolbar";
 import { CodeEditor } from "./components/LazyCodeEditor";
 import type { EditorEvidence, InlinePreview } from "./components/editorEvidence";
 import type { RuntimeSpan } from "./product/ExecutionPlayback";
-import type { HistoryEvent } from "./product/RepairTimeline";
+import type { HistoryEvent, HistoryRecorder } from "./product/RepairTimeline";
 import { authoredIntention, clearWorkspaceDraft, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
   type AuthoredIntention, type WorkspaceDraft } from "./product/workspaceDraft";
-import type { EditorHandle } from "./components/CodeEditor";
+import type { EditorChanges, EditorHandle } from "./components/CodeEditor";
 import { AnalysisPanel } from "./components/AnalysisPanel";
 import { DiagnosticList } from "./components/DiagnosticList";
 import { InspectorTabs, tabs, type Tab } from "./components/InspectorTabs";
@@ -116,10 +116,12 @@ export default function App() {
   const [recoverable,setRecoverable] = useState(readWorkspaceDraft);
   const [editorEvidence,setEditorEvidence] = useState<EditorEvidence>();
   const [bookmarks,setBookmarks] = useState<number[]>([]);
+  const bookmarkLines=useRef<number[]>([]);
   const [minimap,setMinimap] = useState(false);
   const [preview,setPreview] = useState<InlinePreview>();
   const [showPreview,setShowPreview] = useState(false);
   const importInput = useRef<HTMLInputElement>(null);
+  const importSequence = useRef(0);
   const [workspaceAlert,setWorkspaceAlert] = useState("");
   const [pendingExample, setPendingExample] = useState<Lesson | null>(null);
   const capabilityTask = useRef<AbortController | null>(null);
@@ -250,8 +252,32 @@ export default function App() {
     return ()=>window.clearTimeout(timeout);
   },[draftEnabled,recoverable,classic,dirty,code,language,intentionDraft]);
 
-  function changeSource(value: string) {
-    setEditorEvidence(undefined);setPreview(undefined);setBookmarks([]);setShowPreview(false);setTraceSpan(undefined);
+  function changeSource(value: string, event?: EditorChanges) {
+    const previousBookmarks=bookmarkLines.current;
+    if (previousBookmarks.length) {
+      const mapped=event && !event.isFlush ? previousBookmarks.flatMap(line=>{
+        let shift=0;
+        for (const {range,text} of event.changes) {
+          if (range.startLineNumber>line) continue;
+          const added=text.split("\n").length-1;
+          const removed=range.endLineNumber-range.startLineNumber;
+          if (range.endLineNumber<line) {
+            shift+=added-removed;
+          } else if (range.startLineNumber===line && !removed) {
+            if (range.startColumn===1 && range.endColumn===1) shift+=added;
+          } else if (range.endLineNumber===line && range.endColumn===1 && (range.startColumn===1 || added)) {
+            shift+=added-removed;
+          } else {
+            return [];
+          }
+        }
+        return [line+shift];
+      }) : [];
+      if (mapped.length<previousBookmarks.length) setWorkspaceAlert("Bookmarks cleared where source locations could not be preserved.");
+      bookmarkLines.current=[...new Set(mapped)];
+      setBookmarks(bookmarkLines.current);
+    }
+    setEditorEvidence(undefined);setPreview(undefined);setShowPreview(false);setTraceSpan(undefined);
     setAppliedLines([]);
     if (current.current !== value) setDirty(true);
     setProgram(null);
@@ -291,16 +317,16 @@ export default function App() {
     setActive(tab);
     if (tab === "Tokens" && !tokens) void loadTokens();
   }
-  function recordHistory(event:HistoryEvent["event"],source:string,detail:string,
-    authored=intentionDraft,candidates?:IntentionCandidate[]) {
+  const recordHistory:HistoryRecorder = (event,source,detail,authored=intentionDraft,candidates,identity,snapshot) => {
     if (classic || source.length>24_000 || current.current!==source) return;
-    const item:HistoryEvent={schemaVersion:1,id:++historySequence.current,event,at:Date.now(),detail,
-      snapshot:{schema:1,code:source,language,intention:authored ? authoredIntention(authored) : undefined},
+    const item:HistoryEvent={schemaVersion:1,id:++historySequence.current,event,at:Date.now(),detail,identity,
+      snapshot:snapshot ?? {schema:1,code:source,language,intention:authored ? authoredIntention(authored) : undefined},
       candidates:candidates?.slice(0,8).filter(row=>row.proposed_code.length<=24_000).map((row,index)=>({
-        id:row.id,source:row.proposed_code,label:`Candidate ${index+1} · ${row.category.replaceAll("_"," ").toLowerCase()}`,
+        id:row.id,proposed_code:row.proposed_code,edits:row.edits.slice(0,12),compiler_valid:row.compiler_valid,
+        label:`Candidate ${index+1} · ${row.category.replaceAll("_"," ").toLowerCase()}`,
       }))};
     setHistory(rows=>[...rows.slice(-19),item]);
-  }
+  };
 
   async function run(mode: "analyze" | "correct", source = current.current, forceMini = false) {
     task.current?.abort();
@@ -443,20 +469,27 @@ export default function App() {
     setResearchTests({entry:"",rows:[]});
     setRestored(snapshot.intention ? {key:Date.now(),value:snapshot.intention} : null);
     setRecoverable(null);
+    if (fromHistory) recordHistory("Snapshot restored",snapshot.code,"Source restored as a fresh draft.",undefined,undefined,undefined,snapshot);
     setWorkspaceAlert(fromHistory ? "Snapshot restored. Analyze to collect fresh evidence." : "Draft restored. Analyze to collect fresh evidence.");
   }
 
   async function importSource(file?:File) {
     if (!file) return;
+    const revision=++importSequence.current;
+    const sourceBeforeRead=current.current;
+    if (!/\.(?:c|mc|txt)$/i.test(file.name)) {setWorkspaceAlert("Select a .c, .mc or .txt source file.");return;}
     if (file.size>48_000) {setWorkspaceAlert("Source files must be at most 48 KB.");return;}
     try {
-      const source=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+      const bytes=await file.arrayBuffer();
+      if (revision!==importSequence.current) return;
+      const source=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
       if (source.includes("\0") || source.length>24_000) throw new Error("Source must be a UTF-8 text file up to 24,000 characters.");
-      if (dirty && !window.confirm("Replace the current edited source with this file?")) return;
+      if ((dirty || current.current!==sourceBeforeRead) && !window.confirm("Replace the current edited source with this file?")) return;
       changeSource(source);
       setWorkspaceAlert("Source imported. Analyze the new source when ready.");
     } catch(failure) {
-      setWorkspaceAlert(failure instanceof Error ? failure.message : "Source import failed.");
+      if (revision===importSequence.current)
+        setWorkspaceAlert(failure instanceof TypeError ? "The selected file is not valid UTF-8 source." : failure instanceof Error ? failure.message : "Source import failed.");
     }
   }
 
@@ -469,7 +502,10 @@ export default function App() {
 
   function bookmark() {
     const line=editor.current?.getPosition()?.lineNumber;
-    if (line) setBookmarks(rows=>rows.includes(line) ? rows.filter(row=>row!==line) : [...rows,line].slice(-20).sort((a,b)=>a-b));
+    if (!line) return;
+    const rows=bookmarkLines.current;
+    bookmarkLines.current=rows.includes(line) ? rows.filter(row=>row!==line) : [...rows,line].slice(-20).sort((a,b)=>a-b);
+    setBookmarks(bookmarkLines.current);
   }
 
   function jumpBookmark(line:number) {

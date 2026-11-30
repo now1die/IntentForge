@@ -60,6 +60,7 @@ monaco.editor.defineTheme("intentforge-dark", {
   },
 });
 export type EditorHandle = monaco.editor.IStandaloneCodeEditor;
+export type EditorChanges = monaco.editor.IModelContentChangedEvent;
 export function CodeEditor({
   code,
   onChange,
@@ -73,7 +74,7 @@ export function CodeEditor({
   traceSpan, evidence, bookmarks, minimap, preview,
 }: {
   code: string;
-  onChange?: (value: string) => void;
+  onChange?: (value: string, event: EditorChanges) => void;
   diagnostics?: Diagnostic[];
   onReady?: (editor: EditorHandle) => void;
   readOnly?: boolean;
@@ -187,7 +188,7 @@ export function CodeEditor({
       value={code}
       language="cpp"
       theme={editorial ? "intentforge-dark" : "minic-dark"}
-      onChange={(value) => onChange?.(value ?? "")}
+      onChange={(value,event) => onChange?.(value ?? "",event)}
       onMount={onMount}
       loading={<div className="empty">Loading code editor…</div>}
       options={{
