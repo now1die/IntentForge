@@ -122,3 +122,86 @@
   .landing-hero { grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); }
   .landing-hero h1 { font-size:clamp(64px,5.6vw,105px); }
 }
+
+/* Landing composition */
+.landing { --landing-gutter:clamp(22px,5.3vw,96px); }
+.landing-main,.landing-hero { background-color:white; }
+.landing-hero {
+  min-height:0; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  padding-block:35px 22px;
+  background-image:linear-gradient(#e6eaf055 1px,transparent 1px),linear-gradient(90deg,#e6eaf055 1px,transparent 1px);
+  background-size:38px 38px;
+}
+.landing-hero::before { background:linear-gradient(100deg,#fff 12%,#fff9 43%,transparent 76%); }
+.technical-label { color:#242832; font-weight:600; }
+.hero-label span { width:38px; height:2px; }
+.landing-hero h1 { font-size:clamp(52px,5.2vw,98px); line-height:.96; color:var(--ink); font-weight:800; letter-spacing:-.077em; margin:18px 0 16px; }
+.landing-hero-copy > p:not(.hero-label) { margin-bottom:21px; max-width:43ch; }
+.hero-actions { gap:11px; }
+.product .quiet-link { border:1px solid var(--line); border-radius:8px; padding:8px 11px; background:white; }
+.landing-hero .particle-field,.landing-hero .particle-placeholder { height:clamp(350px,28vw,500px); }
+.particle-figure figcaption { position:absolute; inset:0; margin:0; pointer-events:none; }
+.particle-leaders { width:100%; height:100%; position:absolute; inset:0; color:#646872; overflow:visible; }
+.particle-leaders path { fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; }
+.particle-leaders circle { fill:white; stroke:currentColor; vector-effect:non-scaling-stroke; }
+.particle-leaders g { transition:color var(--motion-page); }
+.particle-leaders g[data-active=true] { color:var(--brand-primary); }
+.particle-leaders g[data-active=true] circle { fill:currentColor; }
+.particle-controls { position:absolute; inset:0; }
+.product .particle-controls button { position:absolute; background:#fffffff2; color:var(--ink); border-color:#dfe1e5; pointer-events:auto; transform:translateY(-50%); min-height:32px; padding:4px 9px; }
+.product .particle-controls button[data-structure=AST] { right:77.8%; top:20.9%; }
+.product .particle-controls button[data-structure=CFG] { right:82.3%; top:77.95%; }
+.product .particle-controls button[data-structure=Intention] { left:85.1%; top:19.1%; }
+.product .particle-controls button[data-structure=Repair] { left:82.6%; top:78.24%; }
+.particle-caption { position:absolute; bottom:0; width:100%; color:var(--ink-muted); font-size:11px; }
+.capability-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:15px var(--landing-gutter); margin:0; border-bottom:1px solid var(--line); }
+.capability-strip li { display:flex; align-items:baseline; gap:12px; padding:7px clamp(10px,1.65vw,26px); border-left:1px solid var(--line); }
+.capability-strip li:first-child { border:0; padding-left:0; }
+.capability-strip li > span { color:#66707b; font:12px "Geist Mono",monospace; }
+.product .capability-strip h2 { font-size:14px; letter-spacing:-.025em; margin:0 0 3px; }
+.capability-strip p { font-size:12px; line-height:1.35; margin:0; }
+.workflow-preview { display:grid; grid-template-columns:minmax(165px,.68fr) minmax(0,2.32fr); gap:24px; padding:32px var(--landing-gutter) 38px; border-bottom:1px solid var(--line); }
+.product .workflow-copy h2 { margin:8px 0; font-size:clamp(26px,3vw,50px); line-height:.99; letter-spacing:-.07em; }
+.workflow-copy a { display:inline-flex; gap:7px; align-items:center; font-weight:650; }
+.workflow-copy p,.workflow-preview li p { font-size:12px; margin:6px 0; }
+.workflow-preview ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; gap:27px; padding:0; margin:0; }
+.workflow-preview li { position:relative; min-width:0; }
+.workflow-preview li > h3 { font-size:13px; margin:9px 0 3px; }
+.workflow-preview li:not(:last-child)::after { content:"→"; position:absolute; top:45px; right:-20px; color:var(--ink-muted); }
+.workflow-preview[data-revealed] li::after { animation:enter 530ms var(--ease-out) both; }
+.workflow-art { border:1px solid var(--line); border-radius:8px; background:#f8fafc; height:108px; display:grid; align-content:center; overflow:hidden; }
+.workflow-art pre { padding:9px; margin:0; }
+.workflow-source { background:var(--editor-background); color:var(--editor-text); }
+.workflow-art svg { width:100%; max-height:104px; }
+.workflow-art svg path { stroke:#697180; fill:none; }
+.workflow-art svg rect { fill:white; stroke:#7e8696; }
+.workflow-art svg text { text-anchor:middle; fill:var(--ink); font:10px "Geist Mono",monospace; }
+.workflow-diff { padding:8px; }
+.workflow-preview[data-revealed] :is(.workflow-source pre,.workflow-diff code) { animation:enter 600ms var(--ease-out) both; }
+.workflow-preview[data-revealed] .workflow-diff code:last-child { animation-delay:140ms; }
+.workflow-preview[data-revealed] svg path { animation:workflow-edges 720ms var(--ease-out) both; }
+@keyframes workflow-edges { from { stroke-dasharray:1; stroke-dashoffset:1; } to { stroke-dasharray:1;stroke-dashoffset:0; } }
+.product .landing-heading h2 { font-weight:800; }
+.story-section { background:#f8fafc; }
+.story-rail article[data-current=true] { background:#fff; }
+@media(max-width:1100px) {
+  .landing-hero { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); }
+  .landing-hero h1 { font-size:clamp(45px,5.7vw,70px); }
+  .product .particle-controls button[data-structure=Intention] { left:80%; }
+}
+@media(max-width:760px) {
+  .capability-strip { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:8px; }
+  .capability-strip li:nth-child(odd) { border:0; padding-left:0; }
+  .workflow-preview { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:650px) {
+  .landing-hero { padding-block:31px 13px; }
+  .landing-hero h1 { font-size:clamp(44px,11vw,62px); }
+  .landing-hero .particle-field,.landing-hero .particle-placeholder { height:clamp(224px,62vw,320px); }
+  .product .particle-controls button { font-size:10px; padding-inline:6px; }
+  .product .particle-controls button[data-structure=Intention] { left:75%; top:14%; }
+  .product .particle-controls button[data-structure=CFG] { right:79%; }
+  .particle-caption { min-height:0; }
+  .workflow-preview ol { grid-template-columns:minmax(0,1fr); gap:11px; }
+  .workflow-preview li::after { display:none; }
+}

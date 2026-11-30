@@ -25,7 +25,7 @@ test("real Clang diagnostics, AST and declarations are tied to the editor snapsh
   await sourceLines.click();
   await page.keyboard.press("Control+A");
   await page.keyboard.insertText(source);
-  await expect(page.getByRole("status")).toContainText("Source changed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("Source changed");
   await page.getByRole("button", { name: "Analyze", exact: true }).click();
   await expect(page.getByText(/no member named 'missing'/)).toBeVisible();
   await expect(page.getByRole("button", { name: /^main.c:2:/ }).first()).toBeVisible();

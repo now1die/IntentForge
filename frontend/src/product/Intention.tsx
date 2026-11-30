@@ -1,6 +1,6 @@
 import { Link } from "./routes";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Flask, Check, Plus, Target, Trash, WarningCircle } from "@phosphor-icons/react";
+import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
 import type { IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
@@ -57,15 +57,42 @@ function RepairDiff({ candidate, source }: { candidate: IntentionCandidate; sour
       return <div key={index} className="repair-location">
         <p>Line {start.line}, column {start.column}{end.line !== start.line && ` to line ${end.line}`}</p>
         <div className="repair-pair">
-          {([["Before",edit.original],["After",edit.proposed]] as const).map(([label,text]) => <div key={label}
-            className={label === "Before" ? "removed" : "added"}>
-            <strong>{label}</strong><pre tabIndex={0}><code>{(prefix + text + suffix).split("\n").map((line,i) =>
-              `${start.line+i}  ${line}`).join("\n")}</code></pre>
-          </div>)}
+          {([["Before",edit.original],["After",edit.proposed]] as const).map(([label,text]) => {
+            const edited = (prefix + text + suffix).split("\n");
+            const context = [
+              ...(start.line > 1 ? [{number:start.line-1,text:lines[start.line-2],changed:false}] : []),
+              ...edited.map((line, offset) => ({number:start.line+offset,text:line,changed:true})),
+              ...(end.line < lines.length ? [{number:start.line+edited.length,text:lines[end.line],changed:false}] : []),
+            ];
+            return <div key={label} className={label === "Before" ? "removed" : "added"}>
+              <strong>{label}</strong><pre tabIndex={0}><code>{context.map(line=>
+                <span key={line.number} data-changed={line.changed}><span className="diff-line-number">{line.number}</span>{line.text}</span>)}</code></pre>
+            </div>;
+          })}
         </div>
       </div>;
     })}
   </div>;
+}
+
+function CandidateEvidence({ candidate, observed }: { candidate:IntentionCandidate; observed:string | undefined }) {
+  const flow = candidate.evidence.filter(point=>/^(LOOP_|RECURSIVE_.*GUARD|UNREACHABLE_|REACHING_)/.test(point.kind));
+  const missing = candidate.evidence.filter(point=>point.kind.startsWith("MISSING_"));
+  const facts = candidate.evidence.filter(point=>!flow.includes(point) && !missing.includes(point));
+  const groups = [
+    { title:"Control-Flow Evidence", Icon:GitBranch, details:flow.map(point=>point.detail) },
+    { title:"Static Analysis", Icon:Stack, details:[candidate.hypothesis, ...facts.map(point=>point.detail)] },
+    { title:"Behavioral Evidence", Icon:ListChecks, details:observed ? [observed.replaceAll("_"," ").toLowerCase()] : [] },
+    { title:"Missing Requirements", Icon:WarningCircle, details:missing.map(point=>point.detail) },
+    { title:"Contradicting Evidence", Icon:WarningCircle, details:candidate.counter_evidence?.map(point=>point.detail) ?? [] },
+  ];
+  return <details className="p14-advanced technical-evidence">
+    <summary>View Technical Evidence</summary>
+    <div className="evidence-groups">{groups.filter(group=>group.details.length).map(({title,Icon,details})=>
+      <section className="paper-card enter" key={title}><h4><Icon size={16}/> {title}</h4>
+        <ul>{details.map((detail,index)=><li key={index}>{detail}</li>)}</ul></section>)}</div>
+    <p>{candidate.safety.reason}</p><Link to="research">Explore Analysis</Link>
+  </details>;
 }
 
 export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, onApply, onEvidence, onVerification, onTests }: {
@@ -202,11 +229,16 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
     (!live?.original || (live.guided_evidence?.review === "REVIEW_MATCHING_REPAIR" &&
       live.guided_evidence.recommended_candidate === liveChoice?.id && verified));
   const stage = approval || kept || live ? 3 : choice ? 2 : busy || current ? 1 : 0;
+  const candidates = current?.staticResult.candidates ?? [];
+  const candidateIndex = candidates.findIndex(candidate=>candidate.id===selected);
+  function selectCandidate(id: string) {
+    setSelected(id); setApproval(false); setKept(false);
+  }
   if (!visible) return null;
   return <>
     <ol className="intention-steps" aria-label="Intention workflow">
       {["Input & Examples","Analyze Intention","Review Repair","Verify & Decide"].map((step,i)=>
-        <li key={step} aria-current={i===stage?"step":undefined} data-complete={i<stage}><span>{String(i+1).padStart(2,"0")}</span>{step}</li>)}
+        <li key={step} aria-current={i===stage?"step":undefined} data-complete={i<stage}><span>{i+1}</span>{step}</li>)}
     </ol>
     <form className="p14-form" aria-label="Expected behavior" onSubmit={(event) => void inspect(event)} onChange={() => invalidate()}>
       <section className="paper-card expectation-card">
@@ -232,7 +264,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         </>}
       </section>
       {!fullC && <>
-        {mode !== "code_only" && <section className="paper-card">
+        {mode !== "code_only" && <section className="paper-card intention-cases">
           <div className="card-heading"><h2><Flask /> Test Cases ({rows.length})</h2>
             <button type="button" disabled={rows.length >= 12} onClick={() => {invalidate(); setRows([...rows,{args:Array(argumentCount).fill(""),expected:""}]);}}><Plus /> Add case</button></div>
           {rows.length ? <div className="table-scroll"><table className="case-table">
@@ -288,10 +320,16 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         {live?.guided_evidence?.confirmed_fault && <p className="p14-error">Confirmed behavioral mismatch on supplied tests.</p>}
         {live?.guided_evidence?.original === "ORIGINAL_MATCHES_SUPPLIED_TESTS" && <p>Original matches supplied tests.</p>}
         {ambiguous && <p>More evidence may be needed to distinguish the alternatives.</p>}
-        {current.staticResult.candidates.length > 1 && <label>Candidate<select value={selected ?? ""} onChange={e => {
-          setSelected(e.target.value);setApproval(false);setKept(false);
-        }}>{current.staticResult.candidates.map((candidate,i) => <option key={candidate.id} value={candidate.id}>
-          {i+1}. {candidateName(candidate.category)}</option>)}</select></label>}
+        {candidates.length > 1 && <div className="candidate-picker">
+          <label>Candidate<select value={selected ?? ""} onChange={e => selectCandidate(e.target.value)}>
+            {candidates.map((candidate,i) => <option key={candidate.id} value={candidate.id}>{i+1}. {candidateName(candidate.category)}</option>)}
+          </select></label>
+          <div role="group" aria-label="Navigate candidates">
+            <button type="button" aria-label="Previous candidate" disabled={candidateIndex<=0} onClick={()=>selectCandidate(candidates[candidateIndex-1].id)}><CaretLeft size={16}/></button>
+            <span>{candidateIndex+1} / {candidates.length}</span>
+            <button type="button" aria-label="Next candidate" disabled={candidateIndex>=candidates.length-1} onClick={()=>selectCandidate(candidates[candidateIndex+1].id)}><CaretRight size={16}/></button>
+          </div>
+        </div>}
         {choice && !kept && <>
           <RepairDiff key={choice.id} candidate={choice} source={current.source} />
           <h3>Why this repair?</h3>
@@ -300,11 +338,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           <div className="action-row"><button type="button" className="primary" disabled={busy} onClick={() => setApproval(true)}>
             <Check /> Review Repair</button>
             <button type="button" onClick={() => {setApproval(false);setKept(true);}}>Keep Original</button></div>
-          <details className="p14-advanced"><summary>View Technical Evidence</summary>
-            <p>{choice.hypothesis}</p><p>{choice.safety.reason}</p>
-            <ul>{[...choice.evidence,...(choice.counter_evidence ?? [])].map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
-            <Link to="research">Explore Analysis</Link>
-          </details>
+          <CandidateEvidence candidate={choice} observed={behavior}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
             <h2>Review source change</h2><p>{verified ? "The edited source matches the supplied runtime tests." :

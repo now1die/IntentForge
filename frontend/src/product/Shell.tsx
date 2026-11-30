@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowClockwise, ArrowUpRight, BracketsCurly, GearSix, GithubLogo, List, X } from "@phosphor-icons/react";
+import { ArrowClockwise, ArrowUpRight, BookOpen, BracketsCurly, Code, Flask, GearSix, GithubLogo, List, Target, X } from "@phosphor-icons/react";
 import { Link, type Destination } from "./routes";
 import { StartupDeparture } from "../components/StartupBoundary";
+import { WorkspaceHeader } from "./WorkspaceHeader";
 import { watchFrame } from "./motion";
 
 const destinations = {
-  compiler: { label: "Compiler", heading: "Compiler", description: "Check Mini-C source and inspect the evidence behind every diagnostic." },
-  intention: { label: "Intention", heading: "Intention Analysis", description: "Compare what your code does with the behavior you expect." },
-  research: { label: "Research Lab", heading: "Research Lab", description: "Inspect program structure, repair evidence, and reproducible benchmarks." },
-  examples: { label: "Learn", heading: "Examples & Learning", description: "Explore realistic Mini-C examples and the evidence behind their results." },
+  compiler: { Icon: Code, section: "Compiler", label: "Compiler", heading: "Compiler", description: "Check Mini-C source and inspect the evidence behind every diagnostic." },
+  intention: { Icon: Target, section: "Intention analysis", label: "Intention", heading: "Intention Analysis", description: "Compare what your code does with the behavior you expect." },
+  research: { Icon: Flask, section: "Research & analysis", label: "Research Lab", heading: "Research Lab", description: "Inspect program structure, repair evidence, and reproducible benchmarks." },
+  examples: { Icon: BookOpen, section: "Examples & learning", label: "Learn", heading: "Practice, explore and learn.", description: "Explore realistic Mini-C examples and the evidence behind their results." },
 };
 const navItems = ["compiler", "intention", "research", "examples"] as const;
 export const repository = "https://github.com/now1die/IntentForge";
@@ -33,7 +34,8 @@ export function ProductShell({ page, connection, execution, refresh, children }:
       ? `${destinations[page as keyof typeof destinations].heading} · IntentForge`
       : "IntentForge · Understand what code means";
   }, [page]);
-  const workspace = page in destinations ? destinations[page as keyof typeof destinations] : null;
+  const workspacePage = page === "home" || page === "missing" ? null : page;
+  const workspace = workspacePage && destinations[workspacePage];
   return <div className="product" data-page={page}>
     <StartupDeparture/>
     <a className="product-skip" href="#workspace-main">Skip to content</a>
@@ -45,8 +47,11 @@ export function ProductShell({ page, connection, execution, refresh, children }:
         <button type="button" ref={menuButton} className="mobile-nav-toggle" aria-label={menu ? "Close navigation" : "Open navigation"}
           aria-controls="primary-nav" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <List size={21} />}</button>
         <nav id="primary-nav" className="product-top-nav" data-open={menu} aria-label="Primary navigation">
-          {navItems.map(item => <Link key={item} to={item} aria-current={page === item ? "page" : undefined}
-            onClick={() => setMenu(false)}>{destinations[item].label}</Link>)}
+          {navItems.map(item => {
+            const { Icon, label } = destinations[item];
+            return <Link key={item} to={item} aria-current={page === item ? "page" : undefined}
+              onClick={() => setMenu(false)}><Icon size={17} aria-hidden="true"/>{label}</Link>;
+          })}
         </nav>
         <div className="product-services">
           <a href={repository} aria-label="IntentForge on GitHub" title="GitHub"><GithubLogo size={21} /></a>
@@ -58,9 +63,8 @@ export function ProductShell({ page, connection, execution, refresh, children }:
       </header>
     </div>
     <main id="workspace-main" className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
-      {workspace && <div className="product-intro" key={page}>
-        <h1>{workspace.heading}</h1><p>{workspace.description}</p>
-      </div>}
+      {workspacePage && workspace && <WorkspaceHeader key={page} page={workspacePage} label={workspace.section}
+        heading={workspace.heading} description={workspace.description}/>}
       {children}
     </main>
     {dialog && <dialog className="product-dialog" ref={node => { if (node && !node.open) node.showModal(); }}

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { GitBranch, GitDiff, Target, TreeStructure } from "@phosphor-icons/react";
+import { wavePoint } from "./wave";
 import { useReducedMotion } from "./motion";
 
 const modes = ["AST", "CFG", "Intention", "Repair"] as const;
@@ -21,6 +23,13 @@ const explanations: Record<Mode,string> = {
   Intention: "Intention · relationships between requirements and evidence",
   Repair: "Repair · the current code alongside a proposed change",
 };
+
+const callouts = [
+  { mode: "AST", Icon: TreeStructure, line: "M151 71h50l60 56", x: 261, y: 127 },
+  { mode: "CFG", Icon: GitBranch, line: "M120 265h53l82-69", x: 255, y: 196 },
+  { mode: "Intention", Icon: Target, line: "M579 65h-43l-65 67", x: 471, y: 132 },
+  { mode: "Repair", Icon: GitDiff, line: "M562 266h-40l-44-48", x: 478, y: 218 },
+] as const;
 
 function rand(i: number) {
   const value = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -61,30 +70,32 @@ export default function Particles() {
     let calm = 0, scroll = 0, startY = area.getBoundingClientRect().top + scrollY;
     const pointer = {x:0,y:0,velocity:0,visible:false};
     const ripple = {x:0,y:0,since:-10000};
-    const points = Array.from({length:(navigator.hardwareConcurrency ?? 4) < 4 ? 1800 : 3700}, (_, i) => ({
-      u:rand(i*3), v:rand(i*3+1), noise:rand(i*3+2), x:0, y:0, dx:0, dy:0,
+    const columns = (navigator.hardwareConcurrency ?? 4) < 4 ? 76 : 126;
+    const points = Array.from({length:columns * 52}, (_, i) => ({
+      u:((i % columns) + rand(i*3)*.6) / columns,
+      v:i < columns*44 ? ((Math.floor(i / columns) % 22) + rand(i*3+1)*.65) / 22
+        : .63 + ((Math.floor(i / columns) % 8) + rand(i*3+1)*.6) * .024,
+      layer:i < columns*22 ? -.78 : i < columns*44 ? .65 : .13,
+      noise:rand(i*3+2), x:0, y:0, dx:0, dy:0,
       morph:Object.fromEntries(modes.map(item => [item,shapePoint(item,i)])) as Record<Mode,Point>,
     }));
-    const palette = ["#09142d","#18378e","#1757de","#3872eb","#7899e8","#9eafcc"];
+    const palette = ["#101114", "#424956", "#2563eb"];
+    const started = performance.now();
     const draw = (time: number, reset = false) => {
       ticks++;
       ctx.clearRect(0,0,w,h);
       const targetMode = modeRef.current;
       calm = reduced ? 0 : Math.min(1, Math.max(0, (scroll - startY + h*.24)/(h*.93)));
-      const t = reduced ? 0 : time * .00043;
-      const density = w < 420 ? Math.floor(points.length*.53) : points.length;
+      const t = reduced ? .36 : .36 + Math.sin((time - started) * .00075) * .47;
+      const stride = w < 420 ? 2 : 1;
       const age = time - ripple.since;
       let energy = 0;
-      for (let i=0; i<density; i++) {
+      for (let i=0; i<points.length; i+=stride) {
         const p = points[i];
-        const theta = p.u * 2 * Math.PI;
-        const radius = .22 + p.v * .25;
-        const band = 1 + .23 * Math.sin(2*theta + p.v*5.4 + t);
-        const wave = Math.sin(theta*3 + t*1.65 + p.v*8.5);
-        const depth = Math.sin(theta + p.v * 6 - t);
+        const [wx, wy] = wavePoint(p.u, p.v, p.layer, t);
         const target = targetMode ? p.morph[targetMode] : null;
-        const bx = w * (target ? target[0] : .50 + Math.cos(theta)*radius*band*.87 + (p.noise-.5)*.046);
-        const by = h * (target ? target[1] : .51 + Math.sin(theta)*radius*.67 + wave*.108 + (p.v-.5)*.18);
+        const bx = w * (target ? .12 + target[0] * .76 : wx);
+        const by = h * (target ? .08 + target[1] * .84 : wy);
         const ex = bx + (p.u-.5)*w*calm*.32;
         const ey = by + (p.v-.45)*h*calm*.42;
         const offsetX = ex-pointer.x, offsetY = ey-pointer.y;
@@ -105,9 +116,11 @@ export default function Particles() {
         energy += Math.abs(p.dx)+Math.abs(p.dy);
         const ease = reset || reduced ? 1 : target ? .095 : .062;
         p.x += (ex+p.dx-p.x)*ease; p.y += (ey+p.dy-p.y)*ease;
-        ctx.fillStyle = palette[target ? i % 6 : Math.min(5,Math.floor((depth+1)*2.5 + p.noise))];
-        const size = 1.03 + (depth+1)*.42 + (i%17===0?.85:0);
-        ctx.globalAlpha = Math.max(.15,.85-calm*(p.noise+.08));
+        const highlight = target ? p.noise > .73 : p.u > .62 && p.u < .84 && p.noise > .79;
+        ctx.fillStyle = palette[highlight ? 2 : p.layer < 0 ? 1 : 0];
+        const size = .72 + p.v * .94 + p.noise * .32;
+        const fade = target ? 1 : Math.min(1, .22 + Math.sin(Math.PI * p.u) * 2.4);
+        ctx.globalAlpha = (.38 + p.v * .59) * fade * (1 - calm * .55);
         ctx.fillRect(p.x,p.y,size,size);
       }
       ctx.globalAlpha=1;
@@ -115,7 +128,7 @@ export default function Particles() {
       element.dataset.shape=targetMode ?? "wave";
       element.dataset.dispersion=calm.toFixed(2);
       element.dataset.ripple=String(age<660);
-      element.dataset.deflection=(energy/density).toFixed(3);
+      element.dataset.deflection=(energy/(points.length/stride)).toFixed(3);
     };
     const stop = () => { cancelAnimationFrame(frame); frame=0; element.dataset.running="false"; };
     const animate = (time:number) => {
@@ -177,11 +190,16 @@ export default function Particles() {
       <canvas ref={canvas} aria-hidden="true" />
     </div>
     <figcaption>
-      <div className="particle-controls" aria-label="Particle structures" role="group">{modes.map(item => <button type="button" key={item}
-        aria-pressed={active===item} onMouseEnter={()=>setMode(item)} onMouseLeave={()=>setMode(null)}
+      <svg className="particle-leaders" viewBox="0 0 680 340" preserveAspectRatio="none" aria-hidden="true">
+        {callouts.map(({ mode: item, line, x, y }) => <g key={item} data-active={active===item}>
+          <path d={line}/><circle cx={x} cy={y} r="3"/>
+        </g>)}
+      </svg>
+      <div className="particle-controls" aria-label="Particle structures" role="group">{callouts.map(({ mode: item, Icon }) => <button type="button" key={item}
+        data-structure={item} aria-pressed={active===item} onMouseEnter={()=>setMode(item)} onMouseLeave={()=>setMode(null)}
         onFocus={()=>setMode(item)} onBlur={()=>setMode(null)}
         onClick={()=>setSelected(previous=>previous===item?null:item)}
-        onKeyDown={event=>{if(event.key==="Escape"){setMode(null);setSelected(null);}}}>{item}</button>)}</div>
+        onKeyDown={event=>{if(event.key==="Escape"){setMode(null);setSelected(null);}}}><Icon size={15}/>{item}</button>)}</div>
       <span className="particle-caption">{active ? explanations[active] : "Illustrative program structures"}</span>
     </figcaption>
   </figure>;

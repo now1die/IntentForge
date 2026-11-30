@@ -1,7 +1,7 @@
 import { ProductShell } from "./product/Shell";
 import { goTo, Link, readDestination, type Destination } from "./product/routes";
 import { useReducedMotion } from "./product/motion";
-import { CompileResult, Overview, getFunctions } from "./product/compiler";
+import { CompileResult, Overview, TokenInspector, getFunctions } from "./product/compiler";
 import { IntentionWorkspace, INTENTFORGE_ENGINE, type ExampleCase, type Expected } from "./product/Intention";
 import { ResearchWorkspace } from "./product/Research";
 import type { Lesson } from "./product/Examples";
@@ -16,7 +16,7 @@ import type { ClangAnalysis, ClangCapability, ClangSpan } from "./types/clang";
 import { SharedEvidence } from "./components/SharedEvidence";
 import { IntentionPanel } from "./components/IntentionPanel";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { FileCode, X, ArrowRight } from "@phosphor-icons/react";
+import { FileCode, X, ArrowRight, ArrowCounterClockwise, Play } from "@phosphor-icons/react";
 import { Toolbar } from "./components/Toolbar";
 import { CodeEditor } from "./components/LazyCodeEditor";
 import type { EditorHandle } from "./components/CodeEditor";
@@ -350,6 +350,18 @@ export default function App() {
     if (health) void run("analyze", example.source, true);
   }
 
+  const languageControl = <label>Language <select value={language} onChange={(event) => {
+    changeSource(current.current); setLanguage(event.target.value === "clang" ? "clang" : "mini"); setActive("Overview");
+  }}><option value="mini">Mini-C</option><option value="clang">C / Clang</option></select></label>;
+  const sourceActions = <>
+    <button className="primary analyze-source" type="button" disabled={!!busy || (fullC && clang?.status !== "available")}
+      onClick={() => void run("analyze")}><Play size={14} weight="fill" aria-hidden="true"/>{busy === "analyze" ? "Analyzing…" : "Analyze Code"}</button>
+    <button type="button" disabled={!!busy} onClick={() => {
+      changeSource(fullC ? "int main(void) { return 0; }\n" : DEFAULT_CODE);
+      setDirty(false); setNotice("Default source restored.");
+    }}><ArrowCounterClockwise size={14} aria-hidden="true"/> Reset</button>
+  </>;
+
   const sourceWorkspace = (
         <section className="editor-panel" aria-label="Source workspace">
           <div className="editor-heading">
@@ -385,14 +397,8 @@ export default function App() {
             <span>{code.split("\n").length} lines</span>
             <span>UTF-8</span>
             <span>Spaces: 4</span>
-            {classic ? <span className="editor-mode">Editing only</span> : <div className="source-tools">
-              <button className="primary" type="button" disabled={!!busy || (fullC && clang?.status !== "available")}
-                onClick={() => void run("analyze")}>{busy === "analyze" ? "Analyzing…" : "Analyze Code"}</button>
-              <button type="button" disabled={!!busy} onClick={() => {
-                changeSource(fullC ? "int main(void) { return 0; }\n" : DEFAULT_CODE);
-                setDirty(false); setNotice("Default source restored.");
-              }}>Reset</button>
-            </div>}
+            {classic ? <span className="editor-mode">Editing only</span> :
+              page !== "compiler" && <div className="source-tools">{sourceActions}</div>}
           </div>
         </section>
   );
@@ -426,10 +432,14 @@ export default function App() {
       </>}
       <div className="product-workspace" data-workspace={page}>
         {page !== "home" && page !== "missing" && page !== "examples" && <>
+        {page === "compiler" && <section className="paper-card compiler-commands" aria-label="Compiler commands">
+          <span className="command-file"><FileCode size={17} aria-hidden="true"/> <span>File</span><code>{fullC ? "main.c" : "main.mc"}</code></span>
+          {languageControl}
+          <div className="command-actions">{sourceActions}</div>
+          <span className="engine-label">{fullC ? "Clang · Analysis only" : "IntentForge Engine"}</span>
+        </section>}
         <section className="source-column">
-          <div className="source-topline"><h2>Source Code</h2><label>Language <select value={language} onChange={(event) => {
-            changeSource(current.current); setLanguage(event.target.value === "clang" ? "clang" : "mini"); setActive("Overview");
-          }}><option value="mini">Mini-C</option><option value="clang">C / Clang</option></select></label></div>
+          {page !== "compiler" && <div className="source-topline"><h2>Source Code</h2>{languageControl}</div>}
           {sourceWorkspace}
         </section>
         {page === "compiler" && <><div className="compiler-result-slot">
@@ -443,7 +453,7 @@ export default function App() {
             <InspectorTabs active={active} onChange={selectTab} count={diagnostics.length} product />
             <div id="inspector-content" key={active} className="product-inspector-body enter" role="tabpanel" aria-labelledby={`tab-${tabs.indexOf(active)}`} tabIndex={0}>
               {active === "Overview" && <Overview analysis={analysis} program={program?.program_analysis ?? null} code={code} locate={locate} />}
-              {active === "Tokens" && (tokenLoading ? <p>Loading tokens…</p> : <TokenTable tokens={tokens} />)}
+              {active === "Tokens" && (tokenLoading ? <p>Loading tokens…</p> : <TokenInspector tokens={tokens} analysis={analysis} />)}
               {active === "AST" && <ASTView ast={analysis?.ast ?? null} onLocate={locate} />}
               {active === "Symbol Table" && <SymbolTableView symbols={analysis?.symbols ?? null} />}
               {active === "Diagnostics" && <DiagnosticList diagnostics={diagnostics} onSelect={focusDiagnostic} analyzed={!!analysis} />}
@@ -602,7 +612,7 @@ export default function App() {
         <BehaviorDemo code={code} onLoad={changeSource} />
       </>}
       <footer className="statusbar">
-        <span role="status" aria-live="polite">
+        <span role="status" aria-label="Compiler status" aria-live="polite">
           {notice}
         </span>
         <span>{fullC ? "C / Clang" : "Mini-C language"} / Compiler Workbench</span>

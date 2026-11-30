@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, BracketsCurly, Check, GithubLogo, Pause, Play, Repeat } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, BracketsCurly, Check, GithubLogo, Pause, Play, Repeat } from "@phosphor-icons/react";
 import { Link } from "./routes";
 import { repository } from "./Shell";
 import { useReducedMotion, watchFrame } from "./motion";
@@ -9,6 +9,12 @@ const Particles = lazy(() => import("./Particles"));
 const original = "int add(int a, int b) {\n    return a - b;\n}";
 const proposed = original.replace("a - b","a + b");
 const stages = ["Source code","Compiler analysis","Intention mismatch","Repair proposal","Explicit review","Behavioral verification"];
+const capabilities = [
+  ["Compiler Analysis", "Inspect lexical, syntax and semantic checks."],
+  ["Intention Detection", "Compare actual behavior with your expectations."],
+  ["Specification-Guided Repair", "Review compiler-checked repair candidates."],
+  ["Behavioral Verification", "Evaluate supplied tests with the private Mini-C worker."],
+];
 const steps = ["Source","Compiler","Expectations","Candidate","Review","Verification"];
 const illustrations = [
   { title: "Compiler analysis", description: "See the exact syntax, type, or binding behind a diagnostic.", preview: "source → tokens → AST" },
@@ -120,6 +126,27 @@ function Story() {
   </section>;
 }
 
+function WorkflowPreview() {
+  return <section className="workflow-preview reveal" aria-labelledby="workflow-preview-title">
+    <div className="workflow-copy"><span className="technical-label">Illustrative workflow</span>
+      <h2 id="workflow-preview-title">From code to<br/>verified repair.</h2>
+      <p>Follow a source change from analysis to evidence and review.</p>
+      <Link to="compiler">Explore the Workbench <ArrowRight size={15}/></Link>
+    </div>
+    <ol>
+      <li><div className="workflow-art workflow-source"><pre><code>{original}</code></pre></div><h3>Analyze Code</h3><p>Inspect the source and compiler checks.</p></li>
+      <li><div className="workflow-art">
+        <svg viewBox="0 0 206 101" aria-label="Illustrative program graph">
+          <path d="M103 30v14m0 26v8H55v6m48-6h48v6" pathLength="1"/>
+          <rect x="75" y="10" width="56" height="20" rx="4"/><rect x="64" y="44" width="78" height="26" rx="4"/>
+          <text x="103" y="23">Entry</text><text x="103" y="61">a − b</text><text x="55" y="96">Actual</text><text x="151" y="96">Expected</text>
+        </svg></div><h3>Reason About Intention</h3><p>Compare the result with supplied cases.</p></li>
+      <li><div className="workflow-art workflow-diff demo-diff"><code>− return a - b;</code><code>+ return a + b;</code></div>
+        <h3>Review and Verify</h3><p>Inspect the proposed edit before applying it.</p></li>
+    </ol>
+  </section>;
+}
+
 export default function Landing() {
   const content=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -137,15 +164,22 @@ export default function Landing() {
   return <div className="landing" ref={content}>
     <section className="landing-hero" aria-labelledby="hero-title">
       <div className="landing-hero-copy">
-        <p className="technical-label hero-label"><span/> Program analysis &amp; repair</p>
+        <p className="technical-label hero-label"><span/> Program intention analysis</p>
         <h1 id="hero-title"><span>Understand what</span><span>code means<span className="hero-stop">.</span></span></h1>
         <p>IntentForge combines compiler analysis, semantic reasoning and behavioral evidence to uncover potential intention mismatches and propose verifiable program repairs.</p>
         <div className="hero-actions"><Link to="compiler" className="launch-link">Launch Workbench <ArrowUpRight size={17}/></Link>
           <a className="quiet-link" href={repository}><GithubLogo size={19}/> View on GitHub</a></div>
       </div>
       <Suspense fallback={<div className="particle-placeholder" aria-hidden="true"/>}><Particles/></Suspense>
-      <a href="#capabilities" className="hero-scroll" aria-label="Explore capabilities"><ArrowDown size={18}/></a>
+
     </section>
+    <ol className="capability-strip" aria-label="Product capabilities">
+      {capabilities.map(([title, description], index)=><li className="reveal" key={title}
+        style={{"--stagger":`${index*65}ms`} as React.CSSProperties}>
+        <span>{String(index+1).padStart(2,"0")}</span><div><h2>{title}</h2><p>{description}</p></div>
+      </li>)}
+    </ol>
+    <WorkflowPreview/>
     <section className="landing-section" id="capabilities" aria-labelledby="capabilities-title">
       <div className="landing-heading reveal"><span className="technical-label">Capabilities</span><h2 id="capabilities-title">From source to evidence.</h2></div>
       <div className="feature-grid">{illustrations.map((item,i)=><article className="landing-feature reveal" style={{"--stagger":`${(i%3)*75}ms`} as React.CSSProperties} key={item.title}>

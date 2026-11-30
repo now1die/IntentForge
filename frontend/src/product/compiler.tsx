@@ -1,6 +1,7 @@
 import { Link } from "./routes";
-import { CheckCircle, Code, GitBranch, Stack, WarningCircle } from "@phosphor-icons/react";
-import type { AnalysisResponse, Diagnostic, IntentionResponse, Scope, SourceSpan } from "../types/compiler";
+import { CheckCircle, Code, GitBranch, ListBullets, Sparkle, Stack, WarningCircle } from "@phosphor-icons/react";
+import type { AnalysisResponse, Diagnostic, IntentionResponse, Scope, SourceSpan, Token } from "../types/compiler";
+import { TokenTable, tokenClass } from "../components/TokenTable";
 import { FlowDiagram } from "./Graph";
 
 export function getFunctions(analysis: AnalysisResponse | null) {
@@ -28,17 +29,24 @@ export function CompileResult({ analysis, diagnostics, busy, focus, onFix, corre
   const phases = [["lexical", "Lexical analysis", Code], ["syntax", "Syntax analysis", Stack],
     ["semantic", "Semantic analysis", GitBranch]] as const;
   return <aside className="paper-card compile-status" data-pending={!!busy} aria-label="Compilation result">
-    <header><span className="heading-icon">{analysis?.success ? <CheckCircle size={26} /> : <Code size={26} />}</span>
+    <header><span className="heading-icon"><Code size={24} /></span>
       <div><h2>{busy ? "Checking source…" : !analysis ? "Compilation Result" : analysis.success ? "Compilation Successful"
         : `${diagnostics.length} compilation ${diagnostics.length === 1 ? "issue" : "issues"}`}</h2>
-      <p>{analysis?.success ? "The source passed compiler checks. Use Intention to check expected behavior."
+      <p>{analysis?.success ? "The source passed all compiler checks."
         : analysis ? "Open a diagnostic to inspect its source location." : "Analyze your source to see results here."}</p></div>
     </header>
     <div className="pipeline-summary" key={analysis ? "completed" : busy ? "loading" : "idle"}>{phases.map(([phase,title,Icon]) => {
-      const success = analysis?.[phase].success;
-      return <div key={phase}><Icon size={18} /><span>{title}</span>
-        <span className={`p14-badge ${success ? "success" : success === false ? "error" : ""}`}>
-          {success ? "Passed" : success === false ? "Issues" : analysis ? "Not run" : "Pending"}</span></div>;
+      const result = analysis?.[phase];
+      const success = result?.success;
+      const count = result?.errors.length ?? 0;
+      return <div key={phase}>{success ? <CheckCircle size={18} className="pipeline-pass" /> : <Icon size={18} />}<span>{title}</span>
+        <div className="pipeline-detail">
+          {phase === "lexical" && analysis?.token_count !== undefined && <small>{analysis.token_count} tokens</small>}
+          {phase !== "lexical" && success !== null && analysis && <small>{count} diagnostics</small>}
+          <span className={`p14-badge ${success ? "success" : success === false ? "error" : ""}`}>
+            {success ? "Passed" : success === false ? "Issues" : analysis ? "Not run" : "Pending"}</span>
+        </div>
+      </div>;
     })}</div>
     {!!diagnostics.length && <><ul className="compile-issues">{diagnostics.map(d => <li key={d.diagnostic_id}>
       <button type="button" onClick={() => focus(d)}><WarningCircle size={16} /><span>{d.message}</span><small>Line {d.line}</small></button>
@@ -68,5 +76,27 @@ export function Overview({ analysis, program, code, locate }: {
       {graph && <Link to="research">Explore Analysis <span aria-hidden="true">→</span></Link>}
     </div>
     {graph && <FlowDiagram key={code} graph={graph} code={code} onLocate={locate} compact />}
+  </div>;
+}
+
+export function TokenInspector({ tokens, analysis }: { tokens: Token[] | null; analysis: AnalysisResponse | null }) {
+  const totals = new Map<string,number>();
+  for (const token of tokens ?? []) {
+    const kind = tokenClass(token.type);
+    totals.set(kind, (totals.get(kind) ?? 0) + 1);
+  }
+  const functions = getFunctions(analysis);
+  return <div className="token-inspector">
+    <section aria-label="Token Stream">
+      <div className="card-heading"><h2><ListBullets size={19}/> Token Stream</h2>{tokens && <span className="p14-badge">{tokens.length} tokens</span>}</div>
+      <div className="table-scroll"><TokenTable tokens={tokens} product/></div>
+    </section>
+    <aside aria-label="Token Insight">
+      <h2><Sparkle size={19}/> Token Insight</h2>
+      {totals.size ? <dl>{Array.from(totals, ([kind,count])=><div key={kind}><dt>{kind}</dt><dd>{count}</dd></div>)}</dl>
+        : <p>No token classes to summarize.</p>}
+      {functions.length > 0 && <><h3>Functions in the parsed source</h3><ul>{functions.map(fn=>
+        <li key={fn.name}><code>{fn.result} {fn.name}({fn.parameters.map(param=>`${param.type} ${param.name}`).join(", ")})</code></li>)}</ul></>}
+    </aside>
   </div>;
 }

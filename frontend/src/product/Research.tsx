@@ -1,6 +1,6 @@
 import { Link } from "./routes";
 import { useEffect, useRef, useState } from "react";
-import { ChartBar, GitBranch, Stack, TreeStructure } from "@phosphor-icons/react";
+import { ChartBar, ChartLine, CirclesThreePlus, Flask, GitBranch, Graph, ListChecks, Play, Stack, TreeStructure } from "@phosphor-icons/react";
 import { Evidence } from "../components/BehaviorDemo";
 import type { VerificationResponse } from "../components/InteractiveBehavior";
 import { ASTView } from "../components/ASTView";
@@ -18,6 +18,7 @@ const engines = [2,3,4,5,55,6,65,7,75,8,85,9,95,10,105,11,115,12,13] as const;
 const engineName = (value: number) => value === 2 ? "Phase 2.5" : value === 3 ? "ML v3" : value === 4 ? "Phase 3.5"
   : value === 105 || value === 115 || (value >= 55 && value < 100) ? `Phase ${value / 10}` : `Phase ${value}`;
 const sections = ["Control-flow graph","AST","Program State","Dataflow","Program Relationships","Candidate Evidence","Verification Results","Benchmarks","Ablation Studies"] as const;
+const sectionIcons = [GitBranch, TreeStructure, Stack, Graph, CirclesThreePlus, Flask, ListChecks, ChartBar, ChartLine] as const;
 const versions = ["13","12","115","11","105"] as const;
 const ratio = (m: {hits:number;total:number}) => `${m.hits} / ${m.total}`;
 const current = frozen.profiles["13"].metrics;
@@ -123,6 +124,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const graph = active?.cfg;
   const graphKey=JSON.stringify([code,engine,active?.name]);
   const trace=active?.name===verification?.original?.entry_point ? verification?.original ?? null : null;
+  const SectionIcon = sectionIcons[sections.indexOf(section)];
   const activeGraphState=graphState?.key===graphKey ? graphState.state : {selected:graph?.entry ?? 0,view:initialGraphView};
 
   async function inspect() {
@@ -147,14 +149,17 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   return <>
     <div className="paper-card research-controls">
       <div className="research-sections" role="group" aria-label="Research sections">
-        {sections.map(item => <button key={item} type="button" aria-pressed={section===item}
-          onClick={() => setSection(item)}>{item}</button>)}
+        {sections.map((item,index) => {
+          const Icon = sectionIcons[index];
+          return <button key={item} type="button" aria-pressed={section===item}
+            onClick={() => setSection(item)}><Icon size={16} aria-hidden="true"/>{item}</button>;
+        })}
       </div>
       <label>Engine <select value={engine} onChange={event => setEngine(Number(event.target.value) as typeof engine)}>
         {engines.map(value => <option key={value} value={value}>{engineName(value)}{value === 13 ? " · current" : ""}</option>)}</select></label>
-      <button type="button" className="primary" disabled={busy} onClick={() => void inspect()}>{busy ? "Analyzing…" : "Run Research Analysis"}</button>
+      <button type="button" className="primary" disabled={busy} onClick={() => void inspect()}><Play size={14} weight="fill" aria-hidden="true"/>{busy ? "Analyzing…" : "Run Research Analysis"}</button>
     </div>
-    <div className="research-center paper-card"><h2><GitBranch /> {section === "Control-flow graph" ? "Control-Flow Graph (CFG)" : section}</h2>
+    <div className="research-center paper-card"><h2><SectionIcon /> {section === "Control-flow graph" ? "Control-Flow Graph (CFG)" : section}</h2>
       {error && <p role="alert" className="p14-error">{error}</p>}
       {busy && <p role="status">Collecting evidence…</p>}
       {result?.program_analysis?.status === "ANALYSIS_LIMITED" && <p>Analysis reached a work or source limit. Completed evidence appears below.</p>}
