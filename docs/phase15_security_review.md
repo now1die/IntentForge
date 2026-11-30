@@ -9,3 +9,5 @@ Baseline npm audits and the Python environment audit are under `audit/phase15`. 
 The deployed configuration and production runtime remain review gates. See the original worker boundary and trust model. [Existing isolation review](phase4_5_security.md)
 
 The archived upstream pilot includes separate license notices for QuixBugs, dateutil and more-itertools. The repository root currently has no standalone license file. Distribution licensing for the complete application remains a release review item.
+
+A production-only CycloneDX inventory generated from the frontend lockfile enumerated 13 components. It reported MIT, OFL-1.1, and DOMPurify's MPL-2.0 or Apache-2.0 terms. Regenerate with `npm --prefix frontend sbom --omit=dev --package-lock-only --sbom-format=cyclonedx`. Secure worker packaging includes the VM dependency. Keeping public execution disabled is configured and checked separately.
