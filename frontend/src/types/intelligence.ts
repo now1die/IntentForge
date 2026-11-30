@@ -29,3 +29,18 @@ export type ProgramEvidence = {
     extent: number | null; references: string[] }[];
   functions: ProgramFunction[]; limitations: string[];
 };
+
+export type EvidenceItem = {
+  id: string; kind: string; modality: string; label: string; provider: string;
+  span?: EvidenceSpan | null; candidate?: string | null;
+};
+export type EvidenceNetwork = {
+  schema_version: 1; source: {revision: string}; analysis: string; items: EvidenceItem[];
+  relations: {source: string; target: string; kind: string}[];
+};
+export type Experiment = {
+  profile: string; revision: string; status: string; trials: number;
+  candidates: {id: string; source: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string}[];
+    validation: string}[];
+  probes: {arguments: number[]; static_predictions: Record<string,number|null>}[];
+};

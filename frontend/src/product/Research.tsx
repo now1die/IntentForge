@@ -13,6 +13,8 @@ import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
 import type { ProgramEvidence } from "../types/intelligence";
 import { ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor } from "./ExecutionPlayback";
+const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
+const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
 const ExecutionPlayback = lazy(()=>import("./ExecutionPlayback").then(module=>({default:module.ExecutionPlayback})));
 import { INTENTFORGE_ENGINE, type ExampleCase } from "./Intention";
 import frozen from "../../../benchmarks/reports/phase13-static-v1.json";
@@ -85,6 +87,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [semantic,setSemantic] = useState<{code:string; evidence:ProgramEvidence}|null>(null);
   const [semanticError,setSemanticError] = useState("");
   const [busy,setBusy] = useState(false);
+  const [experiment,setExperiment] = useState(false);
   const [error,setError] = useState("");
   const [activeDefinition,setDefinition]=useState<number | null>(null);
   const [graphState,setGraphState]=useState<{key:string; state:GraphState} | null>(null);
@@ -132,7 +135,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
     try {
       const guided = [7,75,8,85,9,95,10,105,11,115,12,13].some(v => v === engine) && entry && expected.length > 0;
       const result = await analyzeIntention(code,guided ? {function:entry,examples:expected} : null,
-        guided ? "examples" : "code_only",controller.signal,engine,undefined,true);
+        guided ? "examples" : "code_only",controller.signal,engine,undefined,true,experiment && engine===13);
       if (!controller.signal.aborted) setLast({code,engine,entry,expected,result});
     } catch (failure) {
       if (!controller.signal.aborted) setError((failure as Error).message);
@@ -218,6 +221,12 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         {result?.program_analysis?.phase11 && <details><summary>Relational constraints</summary><pre>{JSON.stringify(result.program_analysis.phase11,null,2)}</pre></details>}
       </> : <p>Run analysis with a program-reasoning profile to inspect relationships.</p>)}
       {section === "Candidate Evidence" && <>
+        <label><input type="checkbox" checked={experiment} onChange={event=>setExperiment(event.target.checked)}/>
+          Include experimental arithmetic evidence on the next analysis</label>
+        {result?.presentation && <Suspense fallback={<p role="status">Loading evidence…</p>}>
+          <IntentionEvidence key={result.presentation.analysis} report={result} verification={verification} onLocate={locate}/>
+          {result.experiment && <ExperimentEvidence report={result.experiment} onLocate={locate}/>}
+        </Suspense>}
         {result?.candidates.length ? <><p>Candidate Ranking · {result.ranking}</p>{result.candidates.map(candidate => <details key={candidate.id}>
           <summary>{candidate.category.replaceAll("_"," ").toLowerCase()} · {candidate.id}</summary>
           <div className="evidence-actions"><CopyControl text={candidate.proposed_code} label="Copy candidate source"/></div>

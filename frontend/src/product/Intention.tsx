@@ -1,5 +1,5 @@
 import { Link } from "./routes";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
 import { CopyControl, FocusRegion } from "./WorkspaceControls";
@@ -126,6 +126,9 @@ function CandidateEvidence({ candidate, observed, locate }: {
   </details>;
 }
 
+const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
+const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
+
 export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate }: {
   onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
   execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
@@ -140,6 +143,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
   const [approval, setApproval] = useState(false);
   const [kept, setKept] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [evidenceOpen,setEvidenceOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const [raw, setRaw] = useState("[]");
@@ -230,7 +234,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         if (field("conditionLocation")) requirement.condition_ordinal = Number(field("conditionLocation"));
       }
       if (requirement && mode === "natural_language") requirement.description = field("description");
-      const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true);
+      const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true");
       if (controller.signal.aborted) return;
       setResult({ source:code, staticResult, live:null });
       setSelected(staticResult.candidates[0]?.id ?? null);
@@ -324,6 +328,9 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
               }} /></label>}
             <label className="trace-option"><input type="checkbox" checked={fields.trace === "true"}
               onChange={event=>setField("trace",String(event.target.checked))} /> Record runtime trace when available</label>
+          <label><input type="checkbox" checked={fields.experiment==="true"} onChange={event=>{
+            invalidate(true);setField("experiment",String(event.target.checked));
+          }}/> Include experimental arithmetic evidence</label>
             <small>Verification accepts integer and Boolean arguments. Use scalar parameters to fill local arrays.</small>
             <label>Input domain (JSON)<textarea {...fieldProps("domain")} maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
             <label>Partial inputs (JSON)<textarea {...fieldProps("partial")} maxLength={2000} placeholder="[[2,3]]" /></label>
@@ -345,6 +352,14 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           {verified ? "Verified on supplied tests" : contradicts ? "Contradicted" : "Unverified"}</span>}</div>
       {error && <p className="p14-error" role="alert">{error}</p>}
       {busy && <p role="status">{current ? "Testing behavior in the private worker…" : "Analyzing intention…"}</p>}
+      {current?.staticResult.presentation && <details open={evidenceOpen} onToggle={event=>setEvidenceOpen(event.currentTarget.open)}>
+        <summary>Intention evidence</summary>
+        {evidenceOpen && <Suspense fallback={<p role="status">Loading evidence…</p>}>
+          <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} verification={live}
+            onLocate={onLocate} onCandidate={selectCandidate}/>
+          {current.staticResult.experiment && <ExperimentEvidence report={current.staticResult.experiment} onLocate={onLocate}/>}
+        </Suspense>}
+      </details>}
       {!current && !busy && <p>{stale ? "Source changed since analysis. Analyze again to review a repair." :
         "Analyze your source and expectations to see whether a repair is supported."}</p>}
       {current && <>

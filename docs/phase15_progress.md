@@ -7,7 +7,8 @@
 - B: instrumented the existing VM and connected the lazy Research playback. Same-line control transfers, recursion, arrays, short-circuiting, bounds faults, and recording limits passed direct VM tests. Production build passed after freeing generated cache/output space. The private loopback worker returned the new versioned trace after its supervisor restarted with the matching contract. Both the existing trace browser test and the new no-rerun test passed. Next, extend the semantic report and graph controls for C while the merged browser baseline finishes.
 - C: added versioned Mini-C program evidence, conservative lexical def-use, source-linked call arguments, and graph search, filters, orientations, loop region collapse, minimap and SVG/PNG export. Twelve focused Python tests passed. Production build passed. Browser verification is in progress. Next, freeze the bounded experimental ranking/application settings and implement structured Intention evidence for D.
 - Pre-D experiment: implemented checked two-site arithmetic substitution and froze the small authored train/selection corpus and ordering configuration. The promotion policy remains fixed. No final outcomes have been opened.
-- D, E, F, G, H, I, J, K: pending.
+- D: added source-bound intention evidence API, graph/list views, candidate comparison and the opt-in experimental evidence view. Focused backend tests and TypeScript build passed. Browser interactions and review regressions still need replay. Next implement Monaco evidence navigation, import/export and opt-in draft recovery for E.
+- E, F, G, H, I, J, K: pending.
 
 ## Default-branch baseline
 

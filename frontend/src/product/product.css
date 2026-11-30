@@ -839,3 +839,20 @@ html:has(.product) { scroll-padding-top:94px; }
 .graph-minimap svg .graph-viewport { fill:var(--graph-active); fill-opacity:.1; stroke:var(--graph-active); stroke-width:5; }
 .relation-details { padding:.7rem 0; }
 .relation-details dl dd { margin:0 0 .4rem; }
+
+.intention-evidence { display:grid; gap:.65rem; margin-block:.6rem; }
+.evidence-graph-scroll { overflow:auto; border:1px solid var(--border-subtle); border-radius:10px; max-height:380px; }
+.evidence-graph { display:block; min-width:510px; width:100%; color:var(--ink-muted); background:var(--surface-warm); }
+.evidence-graph g { cursor:pointer; }
+.evidence-graph rect { fill:var(--background-paper); stroke:var(--graph-path); }
+.evidence-graph g[aria-pressed=true] rect,.evidence-graph g:focus-visible rect { stroke:var(--graph-active); stroke-width:3; }
+.evidence-graph g[data-kind=contradiction] rect { fill:var(--error-paper); stroke:var(--error-ink); }
+.evidence-graph g[data-kind=validation] rect { fill:var(--success-paper); stroke:var(--success-ink); }
+.evidence-graph g[data-kind=abstention] rect { fill:var(--warning-paper); stroke:var(--warning-ink); }
+.evidence-graph text { fill:var(--ink); font-size:11px; }
+.evidence-link { fill:none; stroke:var(--graph-path); stroke-width:1.5; }
+.evidence-link[data-relationship=contradicts] { stroke:var(--error-ink); stroke-dasharray:3 3; }
+.evidence-link[data-relationship=validates] { stroke:var(--success-ink); }
+.evidence-inspector { border:1px solid var(--border-subtle); border-radius:8px; padding:.7rem; overflow:auto; }
+.evidence-list { max-height:260px; overflow:auto; padding-inline-start:1.2rem; }
+.evidence-list button { margin-block:.2rem; text-align:left; }
