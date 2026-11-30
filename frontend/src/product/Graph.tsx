@@ -217,7 +217,7 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
     dialog.addEventListener("close",()=>requestAnimationFrame(()=>onLocate(span)),{once:true});
     dialog.close();
   }
-  const render = (focusAction?: React.ReactNode) => <div className={`flow-diagram ${compact ? "flow-compact" : ""}`}>
+  const render = (focusAction?: React.ReactNode) => <div className={`flow-diagram ${compact ? "flow-compact" : ""}`} data-orientation={horizontal?"horizontal":"vertical"}>
     <div className="flow-canvas">
       {!compact && <div className="graph-explorer action-row">
         <label>Find node <input type="search" value={query} onChange={event=>setQuery(event.target.value)} onKeyDown={event=>{
@@ -272,7 +272,7 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
         <defs><marker id={arrow} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
           <path d="M0 0L8 4 0 8Z" fill="#525b68" />
         </marker></defs>
-        <g data-graph-transform transform={`translate(${transformX} ${transformY}) scale(${view.zoom})`}>
+        <g data-graph-transform key={horizontal?"horizontal":"vertical"} transform={`translate(${transformX} ${transformY}) scale(${view.zoom})`}>
           {graph.edges.map((edge, index) => {
             const route = routes[index];
             return <g key={index} className="graph-edge" data-linked={edge.source===focal||edge.target===focal||undefined}

@@ -117,7 +117,8 @@ export default function Particles() {
       for (let i=0; i<points.length; i+=stride) {
         const p = points[i];
         const target = targetMode ? p.morph[targetMode] : null;
-        const bx = w * (target ? .12 + target[0] * .76 : p.home[0]);
+        const perspective = reduced || target ? 0 : (p.depth - .5) * (.055 + pointer.x / w * .025);
+        const bx = w * (target ? .12 + target[0] * .76 : p.home[0] + (p.u - .5) * perspective);
         const by = h * (target ? .08 + target[1] * .84 : p.home[1] + p.driftX*crest + p.driftY*trough);
         const ex = bx + (p.u-.5)*w*calm*.32;
         const ey = by + (p.depth-.45)*h*calm*.42;

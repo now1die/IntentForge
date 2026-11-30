@@ -97,7 +97,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         const y=26+index*37, value=row[metric];
         return <g key={row.name}><text x="12" y={y+15}>{displayName(row.name)}</text>
           <rect className="benchmark-track" x="166" y={y} width="350" height="20" rx="5"/>
-          <rect className="benchmark-bar" key={metric} x="166" y={y} width={row.faults ? (value/row.faults)*350 : 0} height="20" rx="5"/>
+          <rect className="benchmark-bar" x="166" y={y} width={row.faults ? (value/row.faults)*350 : 0} height="20" rx="5"/>
           <text x="527" y={y+15}>{ratio(value,row.faults)}</text></g>;
       })}
     </svg>

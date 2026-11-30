@@ -125,7 +125,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
   },[event,follow,current?.function,currentBlock?.block,frames,onCursor]);
   useEffect(()=>()=>onCursor(null),[onCursor]);
   useEffect(()=>{
-    if (!playing || position>=last) return;
+    if (!playing || position>=last || document.hidden) return;
     const stop = () => { if (document.hidden) setPlaying(false); };
     document.addEventListener("visibilitychange",stop);
     const timer = window.setTimeout(()=> {
@@ -160,7 +160,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     </div>
     {event && <>
       <label>Trace position <input type="range" min={0} max={last} value={position} onChange={e=>jump(Number(e.target.value))}/></label>
-      <p><code>{event.kind.replaceAll("_"," ").toLowerCase()} · step {event.step} · {event.mapping === "exact" ? "Exact CFG" : event.mapping}</code>
+      <p key={event.sequence} className="execution-position"><code>{event.kind.replaceAll("_"," ").toLowerCase()} · step {event.step} · {event.mapping === "exact" ? "Exact CFG" : event.mapping}</code>
         {event.detail && <> · {event.detail}</>}
         {event.outcome != null && <> · {String(event.outcome)}</>}
         {event.span && <button type="button" onClick={()=>onLocate(toSourceSpan(event.span!))}>Line {event.span.start.line}, column {event.span.start.column}</button>}

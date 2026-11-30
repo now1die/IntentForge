@@ -63,7 +63,10 @@ const Landing = lazy(() => import("./product/Landing"));
 const ExamplesWorkspace = lazy(() => import("./product/Examples").then(module => ({default:module.ExamplesWorkspace})));
 
 function RouteSkeleton({ label }: {label:string}) {
-  return <section className="route-loading" data-destination={label==="Loading example library"?"learn":"home"} role="status" aria-label={label}><span>{label}</span><i/><i/><i/></section>;
+  const destination=label==="Loading example library" ? "learn" : label.includes("research") ? "research" : "home";
+  return <section className="route-loading" data-destination={destination} role="status" aria-label={label}>
+    <span>{label}</span><i/><i/><i/>
+  </section>;
 }
 
 function initialClassicSource() {

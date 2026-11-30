@@ -13,7 +13,8 @@
 - G: added startup-safe Light, Dark and System preferences, theme-aware surfaces, graphics and particles. Production build passed. Next verify theme behavior in Chromium and implement the interactive learning checks for H.
 - H: added all eight exercise categories with actual compiler/analysis and private-worker checks, fallback, aids and local progress. Production build passed. Next implement benchmark comparison, exports and held-out evaluation for I.
 - I: connected the historical and external diagnostic reports to the benchmark dashboard, filters, case inspection, ablation views, exports and print. Build passed. The diagnostic replay scored 0/2 and does not meet independent evaluation or promotion gates. The shipped profile is unchanged. Next finish J motion and capture verification artifacts.
-- J, K: pending.
+- J: connected existing route, graph and particle motion with new evidence, cursor, diff, appearance, chart and learning transitions. Motion and responsive evidence capture now pending.
+- K: run final regressions, verify release gates, document outcomes and open the single PR.
 
 ## Default-branch baseline
 

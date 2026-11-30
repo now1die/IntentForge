@@ -83,7 +83,7 @@ export function ProductShell({ page, connection, execution, refresh, commands, s
         </div>
       </header>
     </div>
-    <main id="workspace-main" className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
+    <main id="workspace-main" data-destination={page} className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
       {workspacePage && workspace && <WorkspaceHeader key={page} page={workspacePage} label={workspace.section}
         heading={workspace.heading} description={workspace.description}/>}
       {children}
