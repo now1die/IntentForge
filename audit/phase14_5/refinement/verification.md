@@ -8,7 +8,7 @@
 | Focused production preview | 18 passed. The two worker-only flows passed separately with the local worker enabled. |
 | Focused additions | Live token counts, visible token selection, inert lesson exits and the resulting filter update passed. |
 | Analysis-only Python suite | 856 passed and 15 worker-dependent cases skipped. |
-| Restricted Python retest | Five targeted cases passed. The earlier suite running alongside browser capture had three failures involving runtime availability or short subprocess deadlines. |
+| Restricted-worker Python suite | 871 passed. A preliminary run overlapping browser capture had three failures involving runtime availability or short subprocess deadlines. Five focused cases passed on retest, then the complete suite passed without concurrent browser capture. |
 | Visual and motion evidence | All 25 responsive screenshots, five populated comparisons, navbar sequence, startup stages and four browser recordings. |
 
 The original browser failures on PR #28 and the branch isolated workflow both occurred in the stale-source checkpoint after closing the repair dialog. The artifact showed the edit never landed. The regression now waits for dialog removal and verifies Monaco focus and the changed text before checking the existing stale-result assertion. The named classic compiler status also resolves a local browser failure in which Monaco and the compiler each exposed a simultaneous status announcement.
