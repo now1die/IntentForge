@@ -95,9 +95,10 @@ function CandidateEvidence({ candidate, observed }: { candidate:IntentionCandida
   </details>;
 }
 
-export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, onApply, onEvidence, onVerification, onTests }: {
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests }: {
   visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
-  execution: ExecutionCapability | null; onApply: (code: string, replacement: string, changedLines: number[]) => void;
+  execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
+  onApply: (code: string, replacement: string, changedLines: number[]) => void;
   onEvidence: (analysis: IntentionResponse | null) => void; onVerification: (result: VerificationResponse | null) => void; onTests: (rows: ExampleCase[], entry: string) => void;
 }) {
   const [entry, setEntry] = useState(expected.entry);
@@ -204,7 +205,9 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
       setSelected(staticResult.candidates[0]?.id ?? null);
       onEvidence(staticResult);
       onTests(cases, selectedEntry);
-      if (staticResult.compiler_valid && cases.length && selectedEntry && execution?.status === "available") {
+      if (staticResult.compiler_valid && cases.length && selectedEntry) {
+        const capability = await waitForExecution();
+        if (controller.signal.aborted || capability?.status !== "available") return;
         const verification = await verifyBehavior({
           source:code, entry_point:selectedEntry, engine_version:INTENTFORGE_ENGINE, compare_candidates:true, trace:fields.trace === "true",
           vectors:cases.map(row => ({arguments:row.args,expected:row.expected_return})),
@@ -353,7 +356,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         </>}
         {kept && <p role="status">Original source retained. <button type="button" onClick={() => setKept(false)}>Show suggestion</button></p>}
         <section className="verification-summary"><h3>Test Behavior</h3>
-          {execution?.status !== "available" ? <p><WarningCircle size={17} /> {execution?.status === "disabled" && execution.detail.includes("Production preview")
+          {!execution ? <p>Checking restricted worker…</p> : execution.status !== "available" ? <p><WarningCircle size={17} /> {execution?.status === "disabled" && execution.detail.includes("Production preview")
             ? execution.detail : "Restricted worker unavailable. Runtime tests were unverified."}</p>
             : !live ? <p>{busy ? "Waiting for runtime observations." : "Add supplied test cases to run behavioral verification."}</p>
               : <><p>{live.availability.detail}</p>{live.guided_evidence?.recommended_candidate === liveChoice?.id && liveChoice &&

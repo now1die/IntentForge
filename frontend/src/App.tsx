@@ -90,6 +90,7 @@ export default function App() {
   const [dirty, setDirty] = useState(false);
   const [pendingExample, setPendingExample] = useState<Lesson | null>(null);
   const capabilityTask = useRef<AbortController | null>(null);
+  const pendingCapability = useRef<Promise<ExecutionCapability | null> | null>(null);
   useEffect(() => {
     const navigate = () => {
       const next = readDestination();
@@ -102,22 +103,36 @@ export default function App() {
     window.addEventListener("popstate", navigate);
     return () => window.removeEventListener("popstate", navigate);
   }, []);
+  async function waitForExecution() {
+    let pending = pendingCapability.current;
+    while (pending) {
+      const result = await pending;
+      if (pending === pendingCapability.current) return result;
+      pending = pendingCapability.current;
+    }
+    return null;
+  }
   function refreshConnections() {
     void refreshHealth();
     if (classic) return;
     capabilityTask.current?.abort();
     if (window.location.port === "4173") {
-      setExecution({status:"disabled",detail:"Production preview supports analysis. Use the local development workbench for runtime tests."});
+      const disabled = {status:"disabled",detail:"Production preview supports analysis. Use the local development workbench for runtime tests."};
+      pendingCapability.current = Promise.resolve(disabled);
+      setExecution(disabled);
       return;
     }
     const controller = new AbortController();
     capabilityTask.current = controller;
     setExecution(null);
-    getExecutionCapability(controller.signal).then(value => {
-      if (!controller.signal.aborted) setExecution(value);
-    }).catch(() => {
-      if (!controller.signal.aborted) setExecution({status:"worker_unavailable",detail:"The execution gateway is unavailable."});
-    });
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]);
+    pendingCapability.current = getExecutionCapability(signal)
+      .catch(() => ({status:"worker_unavailable",detail:"The execution gateway is unavailable."}))
+      .then(value => {
+        if (controller.signal.aborted) return null;
+        setExecution(value);
+        return value;
+      });
   }
   const [language, setLanguage] = useState<"mini" | "clang">(initial.fullC ? "clang" : "mini");
   const [standard, setStandard] = useState("c17");
@@ -420,7 +435,7 @@ export default function App() {
   if (!classic) {
     const functions = getFunctions(analysis);
     const connection = checking ? "Connecting…" : health ? "Backend connected" : "Backend offline";
-    const worker = !health ? "Restricted worker status unavailable" : execution?.status === "available"
+    const worker = !health ? "Restricted worker status unavailable" : !execution ? "Checking restricted worker…" : execution.status === "available"
       ? "Restricted worker ready" : "Analysis only · restricted worker unavailable";
     return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections}>
       {page === "home" && <Suspense fallback={<RouteSkeleton label="Loading homepage" />}><Landing /></Suspense>}
@@ -468,7 +483,7 @@ export default function App() {
         <div className="route-layer">
         <div className="intention-slot" hidden={page !== "intention"}>
           <IntentionWorkspace visible={page === "intention"} code={code} fullC={fullC} functions={functions.filter(fn => ["int","bool"].includes(fn.result))}
-            expected={expected} execution={execution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
+            expected={expected} execution={execution} waitForExecution={waitForExecution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
             onTests={(rows,entry) => setResearchTests({rows,entry})} />
         </div>
         <div className="research-slot" hidden={page !== "research"}>

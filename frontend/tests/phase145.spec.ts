@@ -218,11 +218,28 @@ test("research tabs use live graph structure and preserve selection and view",as
 
 test("runtime trace playback uses a genuine isolated result",async({page})=>{
   test.skip(!process.env.INTENTFORGE_VM_SOCKET || process.env.INTENTFORGE_PRODUCT_PREVIEW==="1","Direct development worker required");
+  let releaseCapability=()=>{};
+  const capability=new Promise<void>(resolve=>{releaseCapability=resolve;});
+  await page.route("**/api/v1/behavioral-verification/capability",async route=>{
+    await capability;
+    await route.continue();
+  });
   await page.goto("/learn");
   await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
   await page.getByText("Advanced Settings",{exact:true}).click();
   await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
   await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  const run=page.waitForResponse(response=>new URL(response.url()).pathname.endsWith("/v1/behavioral-verification") &&
+    response.request().method()==="POST",{timeout:20_000});
+  try {
+    await expect(page.getByRole("heading",{name:"Suggested Fixes"})).toBeVisible();
+    await expect(page.locator(".verification-summary")).toContainText("Checking restricted worker");
+  } finally {
+    releaseCapability();
+  }
+  const response=await run;
+  expect(response.ok()).toBe(true);
+  expect(response.request().postDataJSON().trace).toBe(true);
   await expect(page.getByText("Verified on supplied tests",{exact:true})).toBeVisible();
   await nav(page).getByRole("link",{name:"Research Lab",exact:true}).click();
   const playback=page.getByRole("region",{name:"Execution trace playback"});
