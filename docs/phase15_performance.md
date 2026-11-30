@@ -42,3 +42,7 @@ The patched production build measured 61.91 kB gzip for the entry, 5.99 kB for t
 ## Sequential comparison
 
 A second pass ran the same two builds sequentially without other local browser or test processes. Both previews used the local API. Every original smoke budget passed in this run. The Phase 15 sample measured 16.8 ms active and offscreen frame intervals, 81 ms typing, and 452 ms, 465 ms and 99 ms for navigation to Compiler, Research Lab and Learn. The paired baseline measured 16.8 ms for both frame intervals, 64 ms typing and 466 ms, 375 ms and 96 ms for those routes. The initial concurrent-run overages remain recorded. [Baseline sample](../audit/phase15/performance/quiet-baseline.json) · [Phase 15 sample](../audit/phase15/performance/quiet-phase15.json)
+
+## One-minute idle smoke
+
+Chromium DevTools reported 120 ms of renderer task time over 60.1 s with the home sculpture offscreen and 189 ms over 61.3 s with Monaco idle. The offscreen frame counter stayed at 7 in all four observations. The renderer heap fell from 8.72 to 5.50 MB on Home and from 13.56 to 11.75 MB in Compiler. This is one local smoke sample. A sustained, cross-device regression budget remains open. [Raw observations](../audit/phase15/performance/sustained-idle.json)
