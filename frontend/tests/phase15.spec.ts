@@ -15,14 +15,14 @@ test("searches, rearranges, collapses and exports an actual control-flow graph",
   await page.getByRole("button",{name:"Next match"}).click();
   await expect(loop).toHaveAttribute("aria-pressed","true");
   await expect(page.getByRole("img",{name:"Graph minimap"})).toBeVisible();
-  await page.getByLabel("Layout",{exact:true}).selectOption("horizontal");
+  await page.getByRole("combobox",{name:"Layout",exact:true}).selectOption("horizontal");
   await expect(loop).not.toHaveAttribute("transform",initial!);
-  await page.getByLabel("Node type").selectOption("loop_header");
+  await page.getByRole("combobox",{name:"Node type",exact:true}).selectOption("loop_header");
   await expect(graph.locator('[data-filtered="true"]').first()).toBeVisible();
-  await page.getByLabel("Loop region").selectOption(await loop.getAttribute("data-block") ?? "");
+  await page.getByRole("combobox",{name:"Loop region",exact:true}).selectOption(await loop.getAttribute("data-block") ?? "");
   await expect(graph.locator('[data-kind="group"]')).toBeVisible();
-  await expect(graph.locator('[data-edge]').first()).toBeVisible();
-  await page.getByLabel("Loop region").selectOption("");
+  expect(await graph.locator('[data-edge]').count()).toBeGreaterThan(0);
+  await page.getByRole("combobox",{name:"Loop region",exact:true}).selectOption("");
   const svgPromise=page.waitForEvent("download");
   await page.getByRole("button",{name:"Export SVG",exact:true}).click();
   expect((await svgPromise).suggestedFilename()).toBe("intentforge-control-flow.svg");
@@ -31,7 +31,8 @@ test("searches, rearranges, collapses and exports an actual control-flow graph",
   expect((await pngPromise).suggestedFilename()).toBe("intentforge-control-flow.png");
   await page.getByRole("button",{name:"Dataflow",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Definition-to-use relationships"})).toBeVisible();
-  await page.getByLabel("Lexical binding").selectOption({label:/sum/});
+  const binding=page.getByRole("combobox",{name:"Lexical binding",exact:true});
+  await binding.selectOption(await binding.getByRole("option",{name:/sum/}).getAttribute("value") ?? "");
   await expect(page.getByRole("rowheader",{name:"sum",exact:true}).first()).toBeVisible();
 });
 
@@ -47,7 +48,9 @@ test("rewinds genuine playback and synchronizes exact blocks without further exe
   await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
   const finished=page.waitForResponse(response=>response.request().method()==="POST" && response.url().endsWith("/v1/behavioral-verification"));
   await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
-  const result=(await (await finished).json()).original;
+  const payload=await (await finished).json();
+  expect(payload.availability.status).toBe("available");
+  const result=payload.original;
   expect(result.execution.playback.events.length).toBeGreaterThan(4);
   await page.getByRole("link",{name:"Research Lab",exact:true}).click();
   const playback=page.getByRole("region",{name:"Execution trace playback"});

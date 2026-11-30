@@ -1,0 +1,7 @@
+# Bounded intention experiment
+
+Profile 13 remains the customer default. The Phase 15 experiment is read-only. It uses the existing typed Mini-C analyses and checked arithmetic projection to consider one or two source-local edits on straight-line integer functions and supported small direct helpers. It uses two or more distinct typed integer examples. The search checks up to 160 coordinate combinations, retains up to eight validated candidates and can propose four differentiating probe inputs. A probe reports static output predictions, without guessing an expected result.
+
+The projection preserves the existing checked signed arithmetic and division semantics and rejects unsupported expression, state and control-flow shapes. Every emitted source passes the compiler. A satisfiable row means the finite supplied constraints agree. Worker behavior and approval remain separate. A time or candidate limit produces partial analysis. The shipped engine still handles its own explicit contracts, heuristics and supported guided repairs.
+
+The frozen experiment is `phase15-bounded-arithmetic-v1`. Its baseline order is the emitted finite-search order, its learned order uses the checked-in six-feature logistic weights, and its hybrid order groups by edit cost before using learned margins. Single-site generation is an ablation. The existing ranker can only reorder its eligible compiler-diagnostic groups, so it has no learned effect on this compiler-valid candidate pool. The experimental profile supplies no automatic recommendation or application.
