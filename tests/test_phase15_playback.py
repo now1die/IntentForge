@@ -8,7 +8,7 @@ from vm.behavioral_executor import MiniCOracle
 
 
 def run(source, args=(), expected=0, **limits):
-    return MiniCOracle(trace=True).verify(source, "f", (Vector(arguments=args, expected=expected),),
+    return MiniCOracle(trace=True, playback=True).verify(source, "f", (Vector(arguments=args, expected=expected),),
                                           ExecutionLimits(**limits))
 
 
@@ -81,3 +81,10 @@ def test_playback_source_revision_cannot_be_rebound():
     payload["execution"]["playback"]["source"]["revision"] = "0" * 64
     with pytest.raises(ValidationError, match="another source revision"):
         BehaviorResult.model_validate(payload)
+
+
+def test_legacy_trace_shape_stays_identical_without_playback_opt_in():
+    result = MiniCOracle(trace=True).verify("int f(){return 4;}", "f",
+                                           (Vector(arguments=(), expected=4),), ExecutionLimits())
+    assert result.execution.trace
+    assert "playback" not in result.execution.model_dump()

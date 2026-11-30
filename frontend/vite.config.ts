@@ -1,5 +1,6 @@
 import { defineConfig, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 
 const backendPort = Number(process.env.INTENTFORGE_BACKEND_PORT ?? 8000);
 if (!Number.isInteger(backendPort) || backendPort < 1 || backendPort > 65535) {
@@ -24,6 +25,11 @@ function forwardedHost(port: number): string[] {
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    // Monaco ships an internal DOMPurify copy alongside its npm dependency.
+    // Resolve that internal import to the locked, patched ES module as well.
+    alias: [{ find: /^\.\/dompurify\/dompurify\.js$/, replacement: fileURLToPath(import.meta.resolve("dompurify")) }],
+  },
   server: { port: 5173, strictPort: true, allowedHosts: forwardedHost(5173), proxy },
   preview: { port: 4173, strictPort: true, allowedHosts: forwardedHost(4173), proxy },
 });

@@ -43,6 +43,30 @@ async function addition({trace=false}={}) {
   await button("Analyze Intention").click();
   await heading("Suggested Fixes").waitFor();
 }
+async function lessonRun(name) {
+  await open("/learn");
+  await button("Try Example: "+name).click();
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+  const response=page.waitForResponse(item=>item.request().method()==="POST" &&
+    new URL(item.url()).pathname.endsWith("/v1/behavioral-verification"),{timeout:18_000});
+  await button("Analyze Intention").click();
+  const payload=await (await response).json();
+  if (!payload.original?.execution?.playback) throw new Error("The original lacks a recorded worker trace");
+  await nav("Research Lab").click();
+  const region=page.getByRole("region",{name:"Execution trace playback"});
+  await region.waitFor();
+  return {region,execution:payload.original.execution};
+}
+async function seek(region,execution,predicate) {
+  const index=execution.playback.events.filter(row=>row.vector===0).findIndex(predicate);
+  if(index<0) throw new Error("The required observation did not occur within recording limits");
+  const position=region.locator('input[type="range"]');
+  await position.focus();
+  await position.press("Home");
+  for(let count=0;count<index;count++) await position.press("ArrowRight");
+  await wait(220);
+}
 async function research() {
   await open("/research");
   await changeSource("int total(int n) {\n  int sum=0;\n  for(int i=0;i<n;i++){if(i==2)continue;sum+=i;}\n  return sum;\n}");
@@ -50,6 +74,8 @@ async function research() {
   await page.getByRole("group",{name:"Control-flow graph",exact:true}).waitFor();
 }
 async function record(name, run) {
+  const filter=process.env.INTENTFORGE_CAPTURE_FILTER;
+  if (filter && !name.startsWith(filter)) return;
   const client=await evidence.newCDPSession(page);
   const temp=await mkdtemp(path.join(tmpdir(),"intentforge-frames-"));
   const output=path.join(root,"animations");
@@ -143,6 +169,30 @@ try {
       await area.getByRole("button",{name:"Last event",exact:true}).click();
       await area.getByRole("button",{name:"First event",exact:true}).click();
     });
+    await record("03b-arrays-and-runtime-fault",async()=>{
+      const {region,execution}=await lessonRun("An exclusive loop bound");
+      await seek(region,execution,row=>row.changes.some(change=>change.operation==="write" && change.name==="a" && change.index===2));
+      await region.locator("details summary").filter({hasText:/a · int\[\]/}).click();
+      await capture("execution/array-and-variable-history");
+      await seek(region,execution,row=>row.kind==="fault");
+      await region.getByText("ARRAY_BOUNDS",{exact:true}).first().waitFor();
+      await capture("execution/runtime-fault");
+    });
+    await record("03c-recursive-frames",async()=>{
+      const {region,execution}=await lessonRun("Recursive factorial");
+      await region.getByRole("combobox",{name:"Input"}).selectOption("1");
+      for(const event of execution.playback.events) {
+        if(event.vector===1 && event.kind==="enter" && event.frame?.parent) {
+          const position=region.locator('input[type="range"]');
+          const index=execution.playback.events.filter(row=>row.vector===1).indexOf(event);
+          await position.focus();await position.press("Home");
+          for(let count=0;count<index;count++) await position.press("ArrowRight");
+          await capture("execution/recursive-call-stack");
+          break;
+        }
+      }
+      await region.getByRole("button",{name:"Last event",exact:true}).click();
+    });
     await record("04-research-graph",async()=>{
       await research();
       await page.getByRole("searchbox",{name:"Find node"}).fill("loop condition");
@@ -232,7 +282,9 @@ try {
   }
   const verify=path.join(root,"verification");
   await mkdir(verify,{recursive:true});
-  await writeFile(path.join(verify,mode==="--screenshots"?"viewport-captures.json":"motion-captures.json"),JSON.stringify(verification,null,2)+"\n");
+  const filter=process.env.INTENTFORGE_CAPTURE_FILTER;
+  const report=mode==="--screenshots" ? "viewport-captures.json" : filter ? `motion-${filter}.json` : "motion-captures.json";
+  await writeFile(path.join(verify,report),JSON.stringify(verification,null,2)+"\n");
   if (verification.some(row=>row.status==="failed" || row.contentWidth>row.width)) process.exitCode=1;
 } finally {
   await browser.close();

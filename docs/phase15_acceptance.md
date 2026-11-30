@@ -1,117 +1,117 @@
 # Phase 15 acceptance matrix
 
-Each row tracks a numbered prompt requirement and its associated subfeatures. “Blocked” at initialization means the implementation and verification have yet to be delivered. The ledger records active work and concrete blockers.
+Each row tracks a numbered requirement. The recorded outcome applies to the stated supported domain. Known gaps stay open even when the surrounding module is working.
 
 | Module | Requirement | Implementation and supported behavior | Tests | Visual evidence | Limitation | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 4.1 Objective | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.2 Execution workspace | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.3 Playback controls | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.4 Exact CFG event mapping | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.5 Variable history | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.6 Array visualization | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.7 Function calls and recursion | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.8 Runtime diagnostic visualization | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.9 Backend trace architecture | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 01 | 4.10 Acceptance criteria | Restricted VM instrumentation and Research playback (`vm/playback.py`, `frontend/src/product/ExecutionPlayback.tsx`) | `tests/test_phase15_playback.py` | Pending | Worker/browser and fine-grained coverage pending | Implemented, verification incomplete |
-| 02 | 5.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.2 Graph exploration | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.3 Graph minimap | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.4 Graph layout options | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.5 Collapsible subgraphs | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.6 Advanced dataflow exploration | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.7 Program relationship graphs | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.8 Graph exports | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.9 Research workspace organization | Pending | Pending | Pending | — | Blocked |
-| 02 | 5.10 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.2 Intention-evidence graph | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.3 Evidence provenance | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.4 Semantic visual language | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.5 Interactive evidence inspection | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.6 Multiple candidate comparison | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.7 Uncertainty and abstention | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.8 Graph and list views | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.9 Backend evidence representation | Pending | Pending | Pending | — | Blocked |
-| 03 | 6.10 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.2 Inline diagnostics | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.3 Evidence hover | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.4 CodeLens | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.5 Symbol navigation | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.6 Editor minimap | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.7 Inline repair previews | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.8 Source bookmarks | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.9 Import and export source | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.10 Opt-in draft recovery | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.11 Keyboard shortcuts and command palette | Pending | Pending | Pending | — | Blocked |
-| 04 | 7.12 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.2 Timeline stages | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.3 History data model | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.4 Session history | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.5 Snapshot comparisons | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.6 Snapshot restoration | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.7 Persistence and privacy | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.8 Timeline motion | Pending | Pending | Pending | — | Blocked |
-| 05 | 8.9 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.2 Light theme | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.3 Dark theme | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.4 Theme coverage | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.5 Semantic colors | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.6 Theme selection | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.7 Theme-switching animation | Pending | Pending | Pending | — | Blocked |
-| 06 | 9.8 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.2 Learning structure | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.3 Exercise types | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.4 Exercise interface | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.5 Hints and explanations | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.6 Exercise checking | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.7 Learning progress | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.8 Learning library improvements | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.9 Content quality | Pending | Pending | Pending | — | Blocked |
-| 07 | 10.10 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.2 Research overview | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.3 Interactive engine comparison | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.4 Interactive charts | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.5 Dataset and defect-family filtering | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.6 Failed-case inspection | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.7 Ablation studies | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.8 Research exports | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.9 Research performance | Pending | Pending | Pending | — | Blocked |
-| 08 | 11.10 Acceptance criteria | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.1 Objective | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.2 Hero particles — improved perspective and depth | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.3 Coordinated route transitions | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.4 Progressive graph construction | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.5 Animated intention-evidence relationships | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.6 Synchronized execution animations | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.7 Animated repair differences | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.8 Theme-switching animation | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.9 Research chart animations | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.10 Destination-specific loading skeletons | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.11 Interactive learning animations | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.12 Preserve all existing animations | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.13 Centralized motion architecture | Pending | Pending | Pending | — | Blocked |
-| 09 | 12.14 Motion acceptance | Pending | Pending | Pending | — | Blocked |
-| 10 | 12A.1 Objective and scope | Pending | Pending | Pending | — | Blocked |
-| 10 | 12A.2 Unified semantic representation | Pending | Pending | Pending | — | Blocked |
-| 10 | 12A.3 Intention hypotheses and contracts | Pending | Pending | Pending | — | Blocked |
-| 10 | 12A.4 Bounded constraint-based repair | Pending | Pending | Pending | — | Blocked |
-| 10 | 12A.5 Integration and promotion gate | Pending | Pending | Pending | — | Blocked |
-| 11 | 12B.1 Audit before training | Pending | Pending | Pending | — | Blocked |
-| 11 | 12B.2 Data and features | Pending | Pending | Pending | — | Blocked |
-| 11 | 12B.3 Experiments and calibration | Pending | Pending | Pending | — | Blocked |
-| 11 | 12B.4 Promotion and reproducibility | Pending | Pending | Pending | — | Blocked |
-| 12 | 12C.1 Freeze a credible evaluation plan | Pending | Pending | Pending | — | Blocked |
-| 12 | 12C.2 Independent defects and controls | Pending | Pending | Pending | — | Blocked |
-| 12 | 12C.3 Like-for-like measurement | Pending | Pending | Pending | — | Blocked |
-| 12 | 12C.4 Independent developer evaluation | Pending | Pending | Pending | — | Blocked |
-| 13 | 12D.1 Production readiness audit | Pending | Pending | Pending | — | Blocked |
-| 13 | 12D.2 Reliability, privacy and security | Pending | Pending | Pending | — | Blocked |
-| 13 | 12D.3 Deployment and performance verification | Pending | Pending | Pending | — | Blocked |
-| 13 | 12D.4 Versioned release preparation | Pending | Pending | Pending | — | Blocked |
-| 13 | 12D.5 Final decision gates | Pending | Pending | Pending | — | Blocked |
+| 01 | 4.1 Objective | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented and verified |
+| 01 | 4.2 Execution workspace | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented, verification incomplete |
+| 01 | 4.3 Playback controls | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented and verified |
+| 01 | 4.4 Exact CFG event mapping | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented and verified |
+| 01 | 4.5 Variable history | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented, verification incomplete |
+| 01 | 4.6 Array visualization | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented, verification incomplete |
+| 01 | 4.7 Function calls and recursion | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented, verification incomplete |
+| 01 | 4.8 Runtime diagnostic visualization | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented, verification incomplete |
+| 01 | 4.9 Backend trace architecture | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented and verified |
+| 01 | 4.10 Acceptance criteria | Restricted trace and execution player | VM, identity and no-rerun playback tests | [Capture](../audit/phase15/screenshots/execution/exact-event.jpg) | Statement-level edges. Larger trace and frame cases use automated evidence. | Implemented, verification incomplete |
+| 02 | 5.1 Objective | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Implemented and verified |
+| 02 | 5.2 Graph exploration | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Implemented and verified |
+| 02 | 5.3 Graph minimap | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Implemented and verified |
+| 02 | 5.4 Graph layout options | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Partially supported |
+| 02 | 5.5 Collapsible subgraphs | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Partially supported |
+| 02 | 5.6 Advanced dataflow exploration | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Implemented, verification incomplete |
+| 02 | 5.7 Program relationship graphs | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Partially supported |
+| 02 | 5.8 Graph exports | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Implemented and verified |
+| 02 | 5.9 Research workspace organization | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Implemented and verified |
+| 02 | 5.10 Acceptance criteria | CFG navigation, scoped dependencies and AST/call graphs | Graph browser test and scoped semantic tests | [Capture](../audit/phase15/screenshots/research/search-and-minimap.jpg) | Other graph types do not export or use the CFG minimap. | Partially supported |
+| 03 | 6.1 Objective | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented and verified |
+| 03 | 6.2 Intention-evidence graph | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented and verified |
+| 03 | 6.3 Evidence provenance | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented and verified |
+| 03 | 6.4 Semantic visual language | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented, verification incomplete |
+| 03 | 6.5 Interactive evidence inspection | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented, verification incomplete |
+| 03 | 6.6 Multiple candidate comparison | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Partially supported |
+| 03 | 6.7 Uncertainty and abstention | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented, verification incomplete |
+| 03 | 6.8 Graph and list views | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented and verified |
+| 03 | 6.9 Backend evidence representation | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Implemented and verified |
+| 03 | 6.10 Acceptance criteria | Shared typed graph/list with compiler and worker provenance | Evidence API and browser graph/list tests | [Capture](../audit/phase15/screenshots/intention/evidence.jpg) | Graph visible node count is bounded. | Partially supported |
+| 04 | 7.1 Objective | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented and verified |
+| 04 | 7.2 Inline diagnostics | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented and verified |
+| 04 | 7.3 Evidence hover | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 04 | 7.4 CodeLens | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented and verified |
+| 04 | 7.5 Symbol navigation | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 04 | 7.6 Editor minimap | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented and verified |
+| 04 | 7.7 Inline repair previews | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 04 | 7.8 Source bookmarks | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 04 | 7.9 Import and export source | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 04 | 7.10 Opt-in draft recovery | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented and verified |
+| 04 | 7.11 Keyboard shortcuts and command palette | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 04 | 7.12 Acceptance criteria | Monaco diagnostics, CodeLens, lexical navigation, imports and recovery | Monaco and recovery browser tests | [Capture](../audit/phase15/screenshots/compiler/editor-tools.jpg) | Fine-grained definition/reference, import and inline preview walkthroughs need verification. | Implemented, verification incomplete |
+| 05 | 8.1 Objective | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Implemented and verified |
+| 05 | 8.2 Timeline stages | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Implemented, verification incomplete |
+| 05 | 8.3 History data model | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Partially supported |
+| 05 | 8.4 Session history | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Implemented and verified |
+| 05 | 8.5 Snapshot comparisons | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Partially supported |
+| 05 | 8.6 Snapshot restoration | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Implemented and verified |
+| 05 | 8.7 Persistence and privacy | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Implemented and verified |
+| 05 | 8.8 Timeline motion | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Implemented, verification incomplete |
+| 05 | 8.9 Acceptance criteria | Bounded session history, decisions, comparison and fresh restore | Restore browser test and existing approval regression | [Capture](../audit/phase15/screenshots/intention/history.jpg) | History stays in the current tab. Diff highlights changed lines. | Partially supported |
+| 06 | 9.1 Objective | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Implemented, verification incomplete |
+| 06 | 9.2 Light theme | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Implemented and verified |
+| 06 | 9.3 Dark theme | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Implemented and verified |
+| 06 | 9.4 Theme coverage | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Partially supported |
+| 06 | 9.5 Semantic colors | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Partially supported |
+| 06 | 9.6 Theme selection | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Implemented and verified |
+| 06 | 9.7 Theme-switching animation | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Implemented, verification incomplete |
+| 06 | 9.8 Acceptance criteria | Startup, Light/Dark/System tokens and canvas palette | Theme preservation, persistence and system change browser test | [Capture](../audit/phase15/screenshots/dark/1440/compiler.jpg) | Compatibility Classic retains its earlier interface theme. | Partially supported |
+| 07 | 10.1 Objective | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.2 Learning structure | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.3 Exercise types | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.4 Exercise interface | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.5 Hints and explanations | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.6 Exercise checking | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.7 Learning progress | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented, verification incomplete |
+| 07 | 10.8 Learning library improvements | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented, verification incomplete |
+| 07 | 10.9 Content quality | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented and verified |
+| 07 | 10.10 Acceptance criteria | Eight exercises, actual checks, hints and local progress | Structured and private-worker learning tests | [Capture](../audit/phase15/screenshots/learn/cfg-feedback.jpg) | Worker checks are unavailable in analysis-only deployments. | Implemented, verification incomplete |
+| 08 | 11.1 Objective | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Implemented and verified |
+| 08 | 11.2 Research overview | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Implemented and verified |
+| 08 | 11.3 Interactive engine comparison | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Implemented and verified |
+| 08 | 11.4 Interactive charts | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Partially supported |
+| 08 | 11.5 Dataset and defect-family filtering | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Implemented and verified |
+| 08 | 11.6 Failed-case inspection | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Implemented and verified |
+| 08 | 11.7 Ablation studies | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Partially supported |
+| 08 | 11.8 Research exports | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Implemented and verified |
+| 08 | 11.9 Research performance | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Partially supported |
+| 08 | 11.10 Acceptance criteria | Cohort comparisons, filters, failure drilldown and report exports | Benchmark replay and filter/export browser test | [Capture](../audit/phase15/screenshots/research/benchmark-dashboard.jpg) | Calibration is unavailable. Ablation list does not interpolate cross-cohort rankings. | Partially supported |
+| 09 | 12.1 Objective | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.2 Hero particles — improved perspective and depth | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.3 Coordinated route transitions | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Partially supported |
+| 09 | 12.4 Progressive graph construction | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.5 Animated intention-evidence relationships | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.6 Synchronized execution animations | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.7 Animated repair differences | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.8 Theme-switching animation | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.9 Research chart animations | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.10 Destination-specific loading skeletons | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.11 Interactive learning animations | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented, verification incomplete |
+| 09 | 12.12 Preserve all existing animations | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Implemented and verified |
+| 09 | 12.13 Centralized motion architecture | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Partially supported |
+| 09 | 12.14 Motion acceptance | Optimus animations and new evidence, trace, theme, diff and chart motion | Phase 14.5 motion and Phase 15 interaction tests | [Recordings](../audit/phase15/animations/) | All required rapid-interruption permutations are not yet measured. | Partially supported |
+| 10 | 12A.1 Objective and scope | Scoped program schema, typed evidence and bounded two-site search | Program, identity and checked experiment tests | [Capture](../audit/phase15/screenshots/research/dependencies.jpg) | Recursive and array constraint synthesis retain shipped support only. | Partially supported |
+| 10 | 12A.2 Unified semantic representation | Scoped program schema, typed evidence and bounded two-site search | Program, identity and checked experiment tests | [Capture](../audit/phase15/screenshots/research/dependencies.jpg) | Recursive and array constraint synthesis retain shipped support only. | Implemented and verified |
+| 10 | 12A.3 Intention hypotheses and contracts | Scoped program schema, typed evidence and bounded two-site search | Program, identity and checked experiment tests | [Capture](../audit/phase15/screenshots/research/dependencies.jpg) | Recursive and array constraint synthesis retain shipped support only. | Partially supported |
+| 10 | 12A.4 Bounded constraint-based repair | Scoped program schema, typed evidence and bounded two-site search | Program, identity and checked experiment tests | [Capture](../audit/phase15/screenshots/research/dependencies.jpg) | Recursive and array constraint synthesis retain shipped support only. | Implemented and verified |
+| 10 | 12A.5 Integration and promotion gate | Scoped program schema, typed evidence and bounded two-site search | Program, identity and checked experiment tests | [Capture](../audit/phase15/screenshots/research/dependencies.jpg) | Recursive and array constraint synthesis retain shipped support only. | Partially supported |
+| 11 | 12B.1 Audit before training | Versioned authored groups, logistic model and frozen comparisons | Reproducible training and diagnostic replay | — | Six training candidates. Calibration is unsupported. | Partially supported |
+| 11 | 12B.2 Data and features | Versioned authored groups, logistic model and frozen comparisons | Reproducible training and diagnostic replay | — | Six training candidates. Calibration is unsupported. | Partially supported |
+| 11 | 12B.3 Experiments and calibration | Versioned authored groups, logistic model and frozen comparisons | Reproducible training and diagnostic replay | — | Six training candidates. Calibration is unsupported. | Partially supported |
+| 11 | 12B.4 Promotion and reproducibility | Versioned authored groups, logistic model and frozen comparisons | Reproducible training and diagnostic replay | — | Six training candidates. Calibration is unsupported. | Implemented and verified |
+| 12 | 12C.1 Freeze a credible evaluation plan | Pre-registered protocol and pinned external diagnostic replay | Archive hash and held-out adaptation replay | — | The two-project pilot is below the preregistered cohort size. Independent human review is pending. | Implemented and verified |
+| 12 | 12C.2 Independent defects and controls | Pre-registered protocol and pinned external diagnostic replay | Archive hash and held-out adaptation replay | — | The two-project pilot is below the preregistered cohort size. Independent human review is pending. | Partially supported |
+| 12 | 12C.3 Like-for-like measurement | Pre-registered protocol and pinned external diagnostic replay | Archive hash and held-out adaptation replay | — | The two-project pilot is below the preregistered cohort size. Independent human review is pending. | Partially supported |
+| 12 | 12C.4 Independent developer evaluation | Documented usability protocol | Independent participants pending | — | The two-project pilot is below the preregistered cohort size. Independent human review is pending. | Blocked |
+| 13 | 12D.1 Production readiness audit | Local analysis-only preview, isolation, dependency audit and rollback plan | Public smoke, isolated worker and dependency audits | — | Hosted verification and independent review are pending. | Partially supported |
+| 13 | 12D.2 Reliability, privacy and security | Local analysis-only preview, isolation, dependency audit and rollback plan | Public smoke, isolated worker and dependency audits | — | Hosted verification and independent review are pending. | Partially supported |
+| 13 | 12D.3 Deployment and performance verification | Local analysis-only preview, isolation, dependency audit and rollback plan | Public smoke, isolated worker and dependency audits | — | Hosted verification and independent review are pending. | Partially supported |
+| 13 | 12D.4 Versioned release preparation | Local analysis-only preview, isolation, dependency audit and rollback plan | Public smoke, isolated worker and dependency audits | — | Hosted verification and independent review are pending. | Partially supported |
+| 13 | 12D.5 Final decision gates | Local analysis-only preview, isolation, dependency audit and rollback plan | Public smoke, isolated worker and dependency audits | — | Hosted verification and independent review are pending. | Partially supported |

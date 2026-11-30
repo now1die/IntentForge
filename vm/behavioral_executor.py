@@ -20,8 +20,9 @@ def compatible(value, type_name):
 
 
 class MiniCOracle:
-    def __init__(self, *, trace: bool = False, budget: WorkBudget | None = None):
+    def __init__(self, *, trace: bool = False, playback: bool = False, budget: WorkBudget | None = None):
         self.trace = trace
+        self.playback = playback and trace
         self.budget = budget
 
     def verify(
@@ -53,7 +54,7 @@ class MiniCOracle:
         try:
             if too_many:
                 raise RuntimeFault("VERIFICATION_BUDGET", "At most twelve vectors are allowed.")
-            record = self.trace and candidate_id is None
+            record = self.playback and candidate_id is None
             program = prepare(source, retain_context=record)
             if record:
                 playback = Playback(program.context, mapper, digest)

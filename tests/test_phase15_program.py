@@ -40,7 +40,7 @@ def test_call_parameters_global_effects_and_recursion():
 def test_analysis_and_worker_share_the_same_graph_identities():
     source = "int f(){ int a[2]; a[1]=4; return a[1]; }"
     evidence = inspect(source)
-    result = MiniCOracle(trace=True).verify(source, "f", (Vector(arguments=(), expected=4),), ExecutionLimits())
+    result = MiniCOracle(trace=True, playback=True).verify(source, "f", (Vector(arguments=(), expected=4),), ExecutionLimits())
     trace = result.execution.playback
     assert trace.source == evidence.source
     function, = evidence.functions

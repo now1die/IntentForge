@@ -63,7 +63,7 @@ def filter_witness():
 
 def run_batch(batch):
     shared = WorkBudget(ORACLE_STEPS)
-    oracle = MiniCOracle(trace=batch.trace, budget=shared)
+    oracle = MiniCOracle(trace=batch.trace, playback=batch.trace, budget=shared)
     vectors = tuple(Vector(arguments=row.arguments, expected=row.expected) for row in batch.vectors)
     runs = []
     eligible = []

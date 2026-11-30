@@ -3,6 +3,7 @@ import type { Lesson } from "./Examples";
 import phase13 from "../../../benchmarks/reports/phase13-static-v1.json";
 import phase12 from "../../../benchmarks/reports/phase12-static-v1.json";
 import diagnostic from "../../../benchmarks/reports/phase15-external-diagnostic-v1.json";
+import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
 const PASS="MATCHES_SUPPLIED_TESTS";
@@ -21,8 +22,9 @@ function historicalData():Row[] {
       examples:data?.vectors};
   }));
 }
-function diagnosticData(mode:string):Row[] {
-  return diagnostic.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
+function phase15Data(dataset:"diagnostic"|"documented",mode:string):Row[] {
+  const report=dataset==="documented" ? documented : diagnostic;
+  return report.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
     id:row.id,family:row.family,cohort:row.cohort,name,actual:row.original,any:score.any_held_out,top:score.top1_held_out,
     exact:score.exact,generated:score.candidate_count>0,supplied:score.candidates.length>0 && (score.candidates as {supplied_status:string}[]).some(candidate=>candidate.supplied_status===PASS),
     source:row.source,entry:row.entry,examples:row.examples,
@@ -39,7 +41,7 @@ const ratio=(a:number,b:number)=>b ? `${a}/${b}` : "Unavailable";
 const displayName=(key:string)=>/^\d+$/.test(key)?"Profile "+key:key.replaceAll("-"," ");
 
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
-  const [dataset,setDataset]=useState<"historical"|"diagnostic">("historical");
+  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented">("historical");
   const [mode,setMode]=useState("examples");
   const [family,setFamily]=useState("");
   const [cohort,setCohort]=useState("");
@@ -48,7 +50,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [metric,setMetric]=useState<"behavior"|"top"|"exact">("behavior");
   const [exportState,setExportState]=useState("");
   const chart=useRef<SVGSVGElement>(null);
-  const rows=useMemo(()=>dataset==="historical" ? historicalData() : diagnosticData(mode),[dataset,mode]);
+  const rows=useMemo(()=>dataset==="historical" ? historicalData() : phase15Data(dataset,mode),[dataset,mode]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
     && (!profile || row.name===profile)),[rows,family,cohort,profile]);
   const profiles=[...new Set(rows.map(row=>row.name))];
@@ -74,13 +76,16 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   return <section className="research-dashboard" aria-label="Benchmark dashboard">
     <h3>Benchmark explorer</h3>
     <p>{dataset==="historical" ? "Phase 13 frozen replay. The historical profile IDs share the same cases and supplied examples."
-      : "Externally sourced injected diagnostics. Two cases from one project. The promotion gate remains closed."}</p>
+      : dataset==="diagnostic" ? "Externally sourced injected diagnostics. Two cases from one project."
+      : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
     <div className="dashboard-controls action-row">
-      <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);clearFilters();}}>
-        <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option></select></label>
-      {dataset==="diagnostic" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
+      <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);setMode("examples");clearFilters();}}>
+        <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option>
+        <option value="documented">Phase 15 documented pilot</option></select></label>
+      {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);setFailure("");}}>
-        <option value="examples">Supplied examples</option><option value="code_only">Code only</option></select></label>}
+        <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
+        {dataset==="documented" && <option value="explicit">Explicit contract</option>}</select></label>}
       <label>Cohort <select aria-label="Benchmark cohort" value={cohort} onChange={event=>setCohort(event.target.value)}>
         <option value="">All cohorts</option>{[...new Set(rows.map(row=>row.cohort))].map(value=><option key={value}>{value}</option>)}</select></label>
       <label>Defect family <select aria-label="Defect family" value={family} onChange={event=>setFamily(event.target.value)}>
@@ -103,12 +108,12 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
     </svg>
     <div className="table-scroll"><table aria-label="Benchmark metrics">
       <thead><tr><th>Profile</th><th>Exact</th><th>Held-out recall</th><th>Top-ranked precision</th><th>Supplied agreement</th>
-        <th>False alerts</th><th>Abstentions</th></tr></thead><tbody>
+        <th>Control suggestions</th><th>Abstentions</th></tr></thead><tbody>
         {summaries.map(row=><tr key={row.name}><th>{displayName(row.name)}</th><td>{ratio(row.exact,row.faults)}</td>
           <td>{ratio(row.behavior,row.faults)}</td><td>{ratio(row.top,row.proposed)}</td><td>{ratio(row.supplied,row.faults)}</td>
           <td>{ratio(row.falseAlerts,row.controls)}</td><td>{ratio(row.abstain,row.cases)}</td></tr>)}
       </tbody></table></div>
-    <p>Precision is the share of proposed fault cases whose top candidate passed held-out tests. A missing denominator is shown as unavailable. No calibrated probabilities are reported.</p>
+    <p>Precision is the share of proposed fault cases whose top candidate passed held-out tests. Control suggestions include static alternatives surfaced on already matching sources. A missing denominator is shown as unavailable.</p>
     <details><summary>Ablation comparison</summary>
       {dataset==="historical" ? <><p>Phase 12 frozen documented cohort. Only the variants in this table share its dataset.</p>
         <ul>{(["state","logical","initialization","coordinate","12"] as const).map(value=>{
