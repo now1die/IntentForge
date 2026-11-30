@@ -1,17 +1,17 @@
 """Versioned contract for trusted Mini-C execution evidence."""
 from enum import StrEnum
-from hashlib import sha256
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, model_validator
 
 from analysis_evidence.contract import Span
+from analysis_evidence.identity import source_revision
 
 Scalar = StrictInt | StrictBool
 
 
 def program_identity(source: str) -> str:
-    return sha256(source.encode()).hexdigest()
+    return source_revision(source)
 
 
 class Status(StrEnum):

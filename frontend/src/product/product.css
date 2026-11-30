@@ -1,4 +1,10 @@
 :root {
+  --canvas: #fafbfc;
+  --action-ink: #fff;
+  --action-hover: #30343e;
+  --graph-path: #65758b;
+  --graph-active: #2563eb;
+  --graph-observed: #18724b;
   --brand-primary: #2563eb;
   --motion-ui: 150ms;
   --motion-page: 220ms;
@@ -34,7 +40,7 @@
   --surface: var(--background-paper);
   --accent: var(--brand-primary);
   color: var(--ink);
-  background: #fafbfc;
+  background: var(--canvas);
   color-scheme: light;
   font: 14px/1.55 "Geist", sans-serif;
   min-height: 100dvh;
@@ -59,7 +65,7 @@
 .product button:not(:disabled):active { scale: .98; }
 .product button:disabled { opacity: .6; cursor: not-allowed; }
 .product button.primary { color: var(--background-paper); border-color: var(--ink); background: var(--ink); font-weight: 750; }
-.product button.primary:not(:disabled):hover { background: #30343e; }
+.product button.primary:not(:disabled):hover { background: var(--action-hover); }
 .product input, .product select, .product textarea { min-height: 36px; padding: .35rem .64rem; min-width: 0; max-width: 100%; }
 .product label { font-size: 13px; font-weight: 700; }
 .product label small { display: block; color: var(--ink-muted); font-weight: 450; }
