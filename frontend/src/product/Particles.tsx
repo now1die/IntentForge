@@ -41,14 +41,14 @@ function shapePoint(mode: Mode, index: number): Point {
   const angle = rand(index+50) * Math.PI*2;
   const scatter = rand(index+90);
   if (index % 5 < 3) {
-    const center = nodes[index % nodes.length];
-    const radius = .014 + scatter * .038;
+    const center = nodes[Math.floor(rand(index+17) * nodes.length)];
+    const radius = .006 + scatter * .024;
     return [center[0] + Math.cos(angle)*radius, center[1] + Math.sin(angle)*radius];
   }
-  const [start,end] = edges[index % edges.length];
+  const [start,end] = edges[Math.floor(rand(index+23) * edges.length)];
   const fraction = rand(index+1);
-  return [nodes[start][0] + (nodes[end][0] - nodes[start][0])*fraction + (scatter-.5)*.009,
-    nodes[start][1] + (nodes[end][1] - nodes[start][1])*fraction + Math.sin(angle)*.009];
+  return [nodes[start][0] + (nodes[end][0] - nodes[start][0])*fraction + (scatter-.5)*.004,
+    nodes[start][1] + (nodes[end][1] - nodes[start][1])*fraction + Math.sin(angle)*.004];
 }
 
 export default function Particles() {
@@ -70,41 +70,57 @@ export default function Particles() {
     let calm = 0, scroll = 0, startY = area.getBoundingClientRect().top + scrollY;
     const pointer = {x:0,y:0,velocity:0,visible:false};
     const ripple = {x:0,y:0,since:-10000};
+    const palette = ["#101114", "#424956", "#2563eb"] as const;
     const columns = (navigator.hardwareConcurrency ?? 4) < 4 ? 76 : 126;
-    const points = Array.from({length:columns * 52}, (_, i) => ({
-      u:((i % columns) + rand(i*3)*.6) / columns,
-      v:i < columns*44 ? ((Math.floor(i / columns) % 22) + rand(i*3+1)*.65) / 22
-        : .63 + ((Math.floor(i / columns) % 8) + rand(i*3+1)*.6) * .024,
-      layer:i < columns*22 ? -.78 : i < columns*44 ? .65 : .13,
-      noise:rand(i*3+2), x:0, y:0, dx:0, dy:0,
-      morph:Object.fromEntries(modes.map(item => [item,shapePoint(item,i)])) as Record<Mode,Point>,
-    }));
-    const palette = ["#101114", "#424956", "#2563eb"];
+    const points = Array.from({length:columns * 52}, (_, i) => {
+      const u = ((i % columns) + rand(i*3)*.6) / columns;
+      const depth = i < columns*44 ? ((Math.floor(i / columns) % 22) + rand(i*3+1)*.65) / 22
+        : .63 + ((Math.floor(i / columns) % 8) + rand(i*3+1)*.6) * .024;
+      const layer = i < columns*22 ? -.78 : i < columns*44 ? .65 : .13;
+      const noise = rand(i*3+2);
+      return {
+        u, depth, x:0, y:0, dx:0, dy:0,
+        home:wavePoint(u, depth, layer, .36),
+        morph:Object.fromEntries(modes.map(item => [item,shapePoint(item,i)])) as Record<Mode,Point>,
+        driftX:Math.cos(u*10.4 + depth*2.45) * .036,
+        driftY:Math.sin(u*10.4 + depth*2.45) * .036,
+        waveInk:palette[u > .62 && u < .84 && noise > .79 ? 2 : layer < 0 ? 1 : 0],
+        morphInk:palette[noise > .73 ? 2 : layer < 0 ? 1 : 0],
+        halfShadow:Math.min(1, .22 + Math.sin(Math.PI * u) * 2.4),
+        opacity:.38 + depth * .59,
+        size:.72 + depth * .94 + noise * .32,
+      };
+    });
     const started = performance.now();
     const draw = (time: number, reset = false) => {
       ticks++;
       ctx.clearRect(0,0,w,h);
       const targetMode = modeRef.current;
       calm = reduced ? 0 : Math.min(1, Math.max(0, (scroll - startY + h*.24)/(h*.93)));
-      const t = reduced ? .36 : .36 + Math.sin((time - started) * .00075) * .47;
+      const phase = (time - started) * .00115;
+      const crest = reduced ? 0 : Math.sin(phase);
+      const trough = reduced ? 0 : (Math.cos(phase) - 1) * .5;
+      const fade = 1 - calm * .55;
       const stride = w < 420 ? 2 : 1;
       const age = time - ripple.since;
-      let energy = 0;
+      let energy = 0, morphError = 0;
       for (let i=0; i<points.length; i+=stride) {
         const p = points[i];
-        const [wx, wy] = wavePoint(p.u, p.v, p.layer, t);
         const target = targetMode ? p.morph[targetMode] : null;
-        const bx = w * (target ? .12 + target[0] * .76 : wx);
-        const by = h * (target ? .08 + target[1] * .84 : wy);
+        const bx = w * (target ? .12 + target[0] * .76 : p.home[0]);
+        const by = h * (target ? .08 + target[1] * .84 : p.home[1] + p.driftX*crest + p.driftY*trough);
         const ex = bx + (p.u-.5)*w*calm*.32;
-        const ey = by + (p.v-.45)*h*calm*.42;
-        const offsetX = ex-pointer.x, offsetY = ey-pointer.y;
-        const distance = Math.hypot(offsetX,offsetY);
+        const ey = by + (p.depth-.45)*h*calm*.42;
         let fx=0, fy=0;
-        if (!reduced && pointer.visible && distance < 98 && distance > 1) {
-          const force = (1-distance/98)**2 * (27 + pointer.velocity*.75);
-          fx += offsetX/distance*force;
-          fy += offsetY/distance*force;
+        if (!reduced && pointer.visible) {
+          const offsetX = ex-pointer.x, offsetY = ey-pointer.y;
+          const distanceSquared = offsetX*offsetX + offsetY*offsetY;
+          if (distanceSquared < 98*98 && distanceSquared > 1) {
+            const distance = Math.sqrt(distanceSquared);
+            const force = (1-distance/98)**2 * (27 + pointer.velocity*.75) / distance;
+            fx += offsetX*force;
+            fy += offsetY*force;
+          }
         }
         if (!reduced && age < 660) {
           const rx=ex-ripple.x, ry=ey-ripple.y;
@@ -114,18 +130,17 @@ export default function Particles() {
         }
         p.dx += (fx-p.dx)*.15; p.dy += (fy-p.dy)*.15;
         energy += Math.abs(p.dx)+Math.abs(p.dy);
-        const ease = reset || reduced ? 1 : target ? .095 : .062;
+        const ease = reset || reduced ? 1 : target ? .13 : .062;
         p.x += (ex+p.dx-p.x)*ease; p.y += (ey+p.dy-p.y)*ease;
-        const highlight = target ? p.noise > .73 : p.u > .62 && p.u < .84 && p.noise > .79;
-        ctx.fillStyle = palette[highlight ? 2 : p.layer < 0 ? 1 : 0];
-        const size = .72 + p.v * .94 + p.noise * .32;
-        const fade = target ? 1 : Math.min(1, .22 + Math.sin(Math.PI * p.u) * 2.4);
-        ctx.globalAlpha = (.38 + p.v * .59) * fade * (1 - calm * .55);
-        ctx.fillRect(p.x,p.y,size,size);
+        if (target) morphError += Math.abs(ex+p.dx-p.x) + Math.abs(ey+p.dy-p.y);
+        ctx.fillStyle = target ? p.morphInk : p.waveInk;
+        ctx.globalAlpha = p.opacity * (target ? 1 : p.halfShadow) * fade;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
       }
       ctx.globalAlpha=1;
       element.dataset.frame=String(ticks);
       element.dataset.shape=targetMode ?? "wave";
+      element.dataset.morphError=targetMode ? (morphError/(points.length/stride)).toFixed(2) : "";
       element.dataset.dispersion=calm.toFixed(2);
       element.dataset.ripple=String(age<660);
       element.dataset.deflection=(energy/(points.length/stride)).toFixed(3);

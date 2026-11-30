@@ -14,3 +14,19 @@ The first browser pass exposed a global headline rule that shrank nested text an
 | Pending, offline, and particle modes | [State captures](../audit/phase14_5/screenshots/states) |
 
 Screenshot and video sampling is reproducible from a running preview using `node frontend/scripts/capture-phase145.mjs http://127.0.0.1:4173 audit/phase14_5`. The development-only trace and test fixtures are captured by setting `INTENTFORGE_PHASE145_CAPTURES` and running the Phase 14.5 browser spec.
+
+## Approved reference refinement
+
+The November 30 refinement uses the seven approved images from the Phase 14.5 attachment. The comparison starts with fresh 1440 × 900 captures of PR #28 at `4877b109`. The refined screenshots were captured at the same size. Each sheet also includes the supplied reference at its original aspect ratio. The workspaces use the shared top bar and the application’s actual status, analysis data, evidence, and lesson counts.
+
+| Workspace | Three-column comparison | Captured state |
+| --- | --- | --- |
+| Landing | [Compare](../audit/phase14_5/refinement/comparisons/home.jpg) | Default layered wave, four callouts, capabilities and workflow |
+| Compiler | [Compare](../audit/phase14_5/refinement/comparisons/compiler.jpg) | Successful Mini-C analysis and token stream |
+| Intention | [Compare](../audit/phase14_5/refinement/comparisons/intention.jpg) | Addition example and a compiler-valid candidate in analysis-only mode |
+| Research Lab | [Compare](../audit/phase14_5/refinement/comparisons/research.jpg) | Analyzed branch graph with the conditional block selected |
+| Learn | [Compare](../audit/phase14_5/refinement/comparisons/learn.jpg) | Actual lessons and guided learning |
+
+The responsive capture includes five routes at [1920 × 1080](../audit/phase14_5/refinement/screenshots/viewport-1920), [1440 × 900](../audit/phase14_5/refinement/screenshots/viewport-1440), [1280 × 800](../audit/phase14_5/refinement/screenshots/viewport-1280), [768 × 1024](../audit/phase14_5/refinement/screenshots/viewport-768) and [390 × 844](../audit/phase14_5/refinement/screenshots/viewport-390). The browser checks document width. The visual review also checked editor sizing, heading wraps, filter and tab access, and clipping.
+
+Use `node frontend/scripts/capture-phase145.mjs http://127.0.0.1:4173 audit/phase14_5/refinement` for the responsive and interaction captures. Run the same command with `--startup` for stages recorded while the App chunk is pending. Set `INTENTFORGE_PHASE145_CAPTURES` for browser-test screenshots and `INTENTFORGE_PRODUCT_CAPTURES` for the Phase 14 verification flows.

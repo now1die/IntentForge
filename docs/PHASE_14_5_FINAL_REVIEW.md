@@ -1,6 +1,6 @@
 # Phase 14.5 final review
 
-**Complete with limitations.** The five independent routes share one scroll-responsive navigation bar, the existing application state and the Phase 14 protections around verification and approval. This implementation starts at PR #25 head `fb4d6328f3b20ad833368f3e31fabce660f914e8` and targets the Phase 14 feature branch. The public Optimus reference and the written brief guided an original interface. [Architecture](phase14_5_architecture.md) · [Visual validation](phase14_5_visual_validation.md)
+**Phase 14.5 product experience.** The five independent routes share one scroll-responsive navigation bar, the existing application state and the Phase 14 protections around verification and approval. This implementation starts at PR #25 head `fb4d6328f3b20ad833368f3e31fabce660f914e8` and targets the Phase 14 feature branch. The public Optimus reference and the written brief guided an original interface. [Architecture](phase14_5_architecture.md) · [Visual validation](phase14_5_visual_validation.md)
 
 ## Acceptance matrix
 
@@ -40,12 +40,27 @@
 | Real source trace playback | Research, Intention | Genuine worker capture and step change. [Trace](../audit/phase14_5/screenshots/research/trace.jpg) | Complete and verified for source events. Exact traversed CFG edges are unsupported by the current API. |
 | Benchmarks and ablations | Research, frozen reports | Static replays, metrics render and both section tests | Complete and verified. No new research scores. |
 | Learn filters, previews, guided learning and source transfer | [Examples](../frontend/src/product/Examples.tsx) | Search, filter, confirmation and example loading tests. [Filtered](../audit/phase14_5/screenshots/desktop/learn-filtered-preview.jpg) | Complete and verified for core actions. |
-| Learn motion and interactive cues | Examples and shared CSS | Video inspection and reduced-motion hook | Implemented and partially verified. Exiting cards are removed immediately. |
+| Learn motion and interactive cues | Examples and shared CSS | Video inspection and reduced-motion hook | The baseline entered and repositioned lessons. The refinement adds and checks inert exit animations. |
 | Five viewport sizes and browser performance | [Capture script](../frontend/scripts/capture-phase145.mjs) | Width and layout inspection, active/paused sampling, console monitoring. [Measurements](../audit/phase14_5/browser-measurements.json) | Complete and verified on the recorded machine. Long-term memory and idle CPU unmeasured. |
-| Real screenshots and motion evidence | Capture script and Playwright specs | Representative screenshots plus compressed browser recordings | Complete and verified for listed artifacts. Private v0 and the absent mockups could not be inspected. |
+| Real screenshots and motion evidence | Capture script and Playwright specs | Representative screenshots plus compressed browser recordings | The original pass used the public reference. The refinement below adds the supplied IntentForge mockups. |
 
 ## Performance and regression evidence
 
 The local Chromium production-preview capture recorded a median frame interval of 16.7 ms for the active hero and a 16.7 ms 95th percentile in that sample. The recorded interaction walkthrough emitted zero page or console errors. The homepage did not request Monaco. Local workbench builds preserve the lazy Monaco worker. The measurements include page loads, browser heap snapshots and the selected viewport widths. No universal FPS or memory claim follows from these samples. [Raw measurements](../audit/phase14_5/browser-measurements.json)
 
 The local restricted-worker Python suite passed 871 tests. The focused production-preview suite passed 16 cases and skipped its two development-only runtime cases. The compiler suite passed 220 cases. Keyboard and array verification had zero unexpected outcomes. The stress suite completed 3,758 cases, including 3,498 observational cases. Static and restricted-worker benchmark checks replay the frozen cohorts. Browser regressions cover the redesigned product and the preserved historical route. [Motion validation](phase14_5_motion_validation.md) · [Known limitations](phase14_5_known_limitations.md)
+
+## Approved reference refinement
+
+The refinement continues PR #28 from `4877b109`. It uses the newly supplied IntentForge references and fresh matching browser states from that commit. The refinements preserve the Phase 14 API, compiler, repair and runtime boundary. [PR #28](https://github.com/now1die/IntentForge/pull/28) · [All five comparison sheets](../audit/phase14_5/refinement/comparisons)
+
+| Acceptance criterion | Refined implementation and evidence |
+| --- | --- |
+| Homepage and global navigation | A horizontally flowing two-layer wave with a densely sampled crest, technical connector labels, a compact capabilities strip and an illustrative source-to-diff workflow. The navbar continues to morph the same element at all five routes. [Homepage](../audit/phase14_5/refinement/animations/homepage.mp4) |
+| Shared headers and responsive layouts | Four route-specific projected waves in the shared header. Five routes captured at five representative viewport sizes. [Visual validation](phase14_5_visual_validation.md) |
+| Compiler and Intention | A dedicated toolbar, real counts and a visible inspector indicator. Intention adds responsive input panels, numbered stages, contextual diffs and structured candidate evidence. [Populated views](../audit/phase14_5/refinement/after) |
+| Research | The larger CFG distinguishes block types and branch labels. Selected blocks expose source, reachability and incoming and outgoing edges. All nine sections use the same toolbar and existing results. [Research states](../audit/phase14_5/refinement/screenshots/research) |
+| Learn | Code and line numbers appear on each result. The lesson path connects all five steps, and both supported destinations accept a selected lesson. The new browser test measures the inert exit frames and checks the current result. [Filtered capture](../audit/phase14_5/refinement/screenshots/desktop/learn-filtered-preview.jpg) |
+| Startup and motion | Captures follow real component loading. The delayed chunk fixture records gathering, brace formation, wordmark and departure. [Motion validation](phase14_5_motion_validation.md) |
+
+See the [refinement verification report](../audit/phase14_5/refinement/verification.md) for the latest local and production-preview checks. [GitHub checks](https://github.com/now1die/IntentForge/pull/28/checks)

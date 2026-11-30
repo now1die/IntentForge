@@ -134,6 +134,23 @@ try {
       if (await page.locator(".startup-exit").count()) await screenshot(page,"startup","departure",false);
       await captureDelay(page,560);
     });
+  } else if (process.argv.includes("--trace")) {
+    await open(page,"/learn");
+    await recording(page,"restricted-trace",async()=>{
+      await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+      await page.getByText("Advanced Settings",{exact:true}).click();
+      await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+      await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+      await page.getByText("Verified on supplied tests",{exact:true}).waitFor();
+      await page.getByText("Verification Results",{exact:true}).click();
+      await screenshot(page,"desktop","intention-verified");
+      await nav(page,"Research Lab");
+      const playback=page.getByRole("region",{name:"Execution trace playback"});
+      await playback.getByRole("button",{name:"Next step",exact:true}).click();
+      await screenshot(page,"research","worker-trace");
+      await playback.getByRole("button",{name:"Play trace",exact:true}).click();
+      await captureDelay(page,1550);
+    });
   } else {
     await open(page,"/");
     await perf(page,"homepage with active sculpture");
@@ -160,7 +177,10 @@ try {
       await captureDelay(page,490);
       for (const label of ["AST","CFG","Intention","Repair"]) {
         await page.getByRole("group",{name:"Particle structures"}).getByRole("button",{name:label,exact:true}).focus();
-        await captureDelay(page,490);
+        await page.waitForFunction(target=>{
+          const data=document.querySelector("canvas")?.dataset;
+          return data?.shape===target && Number(data.morphError)<1.5;
+        },label);
         await screenshot(page,"states",`particles-${label.toLowerCase()}`);
       }
       await page.keyboard.press("Escape");

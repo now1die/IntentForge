@@ -56,6 +56,7 @@ test("one continuous measured navbar morph and reversal", async ({page})=>{
 
 test("particle geometry responds to pointer, ripple, modes and visibility", async({page})=>{
   await page.goto("/");
+  await nav(page).waitFor({timeout:15_000});
   const field=canvas(page);
   await expect(field).toHaveAttribute("data-shape","wave");
   const sample=()=>field.evaluate((element:HTMLCanvasElement)=>element.toDataURL());
@@ -76,6 +77,7 @@ test("particle geometry responds to pointer, ripple, modes and visibility", asyn
     const wave=await sample();
     await button.focus();
     await expect(field).toHaveAttribute("data-shape",mode);
+    await expect.poll(async()=>Number(await field.getAttribute("data-morph-error"))).toBeLessThan(1.5);
     await expect.poll(sample).not.toBe(wave);
     await expect(button).toHaveAttribute("aria-pressed","true");
     await button.press("Escape");

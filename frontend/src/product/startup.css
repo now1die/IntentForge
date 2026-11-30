@@ -18,6 +18,6 @@
 .startup-experience circle { fill:#101114; animation-duration:600ms; animation-delay:calc(var(--i) * 4ms); }
 .startup-experience circle:nth-of-type(3n) { fill:#2563eb; }
 .startup-braces { fill:none; stroke:#101114; stroke-width:2.4; stroke-linecap:round; animation:boot-word 220ms ease 390ms both; }
-.startup-brand { font-weight:800; font-size:37px; animation-delay:490ms; }
+.startup-brand { font-weight:800; font-size:37px; animation-delay:650ms; }
 .startup-exit .startup-braces,.startup-exit .startup-brand { animation:none; }
 @keyframes boot-word { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:none; } }

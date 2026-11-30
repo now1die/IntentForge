@@ -101,7 +101,7 @@ test("typed table, real suggestion and source-bound approval", async ({page}) =>
   await expect(review).toBeVisible();
   await review.getByRole("button",{name:"Cancel",exact:true}).click();
   // Closing a native dialog restores focus before the next editor interaction.
-  await expect(review).toHaveCount(0);
+  await expect(page.locator(".repair-dialog")).toHaveCount(0);
   await replaceSource(page,"int add(int a, int b) { return 0; }");
   await expect(page.locator(".source-editor .view-lines")).toContainText("return 0;");
   await expect(page.getByText("Source changed since analysis.",{exact:false})).toBeVisible();
