@@ -295,3 +295,46 @@ test("hero scheduler stops and resumes across document visibility changes",async
   await expect(field).toHaveAttribute("data-running","true");
   await expect(field).not.toHaveAttribute("data-frame",paused!);
 });
+
+test("visible lesson code and filtered cards remain usable during exit motion",async({page})=>{
+  await page.goto("/learn");
+  const library=page.getByRole("region",{name:"Example library"});
+  const cards=library.locator("[data-lesson]");
+  await expect(cards.first().locator(".lesson-preview .syntax-keyword").first()).toBeVisible();
+  await expect(cards.first().locator(".lesson-preview .line-number").first()).toHaveText("1");
+  await expect(page.locator(".monaco-editor")).toHaveCount(0);
+  const cardList=library.locator(".lesson-cards");
+  await cardList.evaluate(list=>{
+    const observer=new MutationObserver(()=>{
+      const leaving=list.querySelector<HTMLElement>(".lesson-exit");
+      if(!leaving) return;
+      observer.disconnect();
+      list.setAttribute("data-exit-checked", String(leaving.inert && leaving.getAttribute("aria-hidden")==="true" &&
+        leaving.getAnimations().some(animation=>animation.playState==="running")));
+    });
+    observer.observe(list,{childList:true});
+  });
+  await page.getByRole("searchbox",{name:"Search examples"}).fill("semicolon");
+  await expect(cards).toHaveCount(1);
+  await expect(cardList).toHaveAttribute("data-exit-checked","true");
+  await expect(library.locator(".lesson-exit")).toHaveCount(0);
+  await expect(library.getByRole("heading",{name:"Examples Library (1)"})).toBeVisible();
+  await expect(library.getByRole("button",{name:"Try Example: Missing semicolon"})).toBeVisible();
+});
+
+test("token insight reports actual API classes and a visible active indicator",async({page})=>{
+  await page.goto("/compiler");
+  await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Compilation Successful"})).toBeVisible();
+  const tab=page.getByRole("tab",{name:"Tokens",exact:true});
+  await tab.click();
+  const table=page.getByRole("table",{name:"Compiler token stream"});
+  const insight=page.getByRole("complementary",{name:"Token Insight"});
+  await expect(table.locator('[data-class="Literal"]').first()).toBeVisible();
+  await expect(insight.locator("li")).toContainText("int main()");
+  const expectedRows=await table.locator("tbody tr").count();
+  const counted=await insight.locator("dd").allTextContents();
+  expect(counted.reduce((sum,entry)=>sum+Number(entry),0)).toBe(expectedRows);
+  await expect(tab).toHaveAttribute("aria-selected","true");
+  await expect.poll(()=>tab.evaluate(node=>getComputedStyle(node,"::after").transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
+});

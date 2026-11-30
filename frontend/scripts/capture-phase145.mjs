@@ -12,14 +12,15 @@ const pages = [["/","home"],["/compiler","compiler"],["/intention","intention"],
 const problems = [];
 const report = {userAgent:"", viewports:[], measured:[], consoleErrors:problems};
 
-async function screenshot(page, category, name) {
+async function screenshot(page, category, name, settle = true) {
   const directory = join(root,"screenshots",category);
   await mkdir(directory,{recursive:true});
-  await page.evaluate(async()=>{
+  await page.evaluate(async(wait)=>{
     await document.fonts.ready;
+    if (!wait) return;
     await Promise.allSettled(document.getAnimations().filter(animation=>animation.effect?.getTiming().iterations!==Infinity)
       .map(animation=>animation.finished));
-  });
+  },settle);
   await page.screenshot({path:join(directory,`${name}.jpg`),type:"jpeg",quality:78});
 }
 
@@ -123,10 +124,15 @@ try {
     await recording(page,"startup",async()=>{
       await page.goto(base,{waitUntil:"domcontentloaded"});
       await page.getByRole("status",{name:"Loading IntentForge"}).waitFor();
-      await captureDelay(page,920);
+      await screenshot(page,"startup","gathering",false);
+      await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector(".startup-braces")).opacity)>.88);
+      await screenshot(page,"startup","formation",false);
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector(".startup-brand")).opacity==="1");
+      await screenshot(page,"startup","wordmark",false);
       release();
       await primary(page).waitFor();
-      await captureDelay(page,550);
+      if (await page.locator(".startup-exit").count()) await screenshot(page,"startup","departure",false);
+      await captureDelay(page,560);
     });
   } else {
     await open(page,"/");
@@ -145,6 +151,7 @@ try {
     await open(page,"/");
     await recording(page,"homepage",async()=>{
       await captureDelay(page,550);
+      await screenshot(page,"navigation","000");
       const field=await page.locator(".particle-field").boundingBox();
       assert(field);
       await page.mouse.move(field.x+field.width*.32,field.y+field.height*.40);
@@ -157,9 +164,17 @@ try {
         await screenshot(page,"states",`particles-${label.toLowerCase()}`);
       }
       await page.keyboard.press("Escape");
-      for(const position of [30,60,90,120,0,550,1100,1550,2010,2440]) {
+      for(const position of [30,60,90,120,0]) {
         await scroll(page,position);
-        await captureDelay(page,180);
+        await captureDelay(page,145);
+        await screenshot(page,"navigation",position===0 ? "returned" : String(position).padStart(3,"0"));
+      }
+      const chapterPositions=await page.locator(".story-rail article").evaluateAll(elements=>
+        elements.map(element=>Math.max(0,element.getBoundingClientRect().top+scrollY-innerHeight*.42)));
+      const featureTop=await page.locator("#capabilities").evaluate(element=>element.getBoundingClientRect().top+scrollY);
+      for(const position of [featureTop-360,featureTop-20,featureTop+240,...chapterPositions]) {
+        await page.evaluate(top=>scrollTo({top,behavior:"smooth"}),position);
+        await captureDelay(page,570);
       }
       await page.locator("#walkthrough").getByRole("button",{name:/Intention mismatch/}).click();
       await captureDelay(page,290);
@@ -180,7 +195,9 @@ try {
       }
       await nav(page,"Learn");
       await page.getByRole("searchbox",{name:"Search examples"}).fill("semicolon");
-      await page.getByText("Preview source",{exact:true}).click();
+      const lesson=page.locator("[data-lesson]").filter({has:page.getByRole("heading",{name:"Missing semicolon",exact:true})});
+      await page.getByRole("heading",{name:"Examples Library (1)",exact:true}).waitFor();
+      await lesson.getByText("Preview source",{exact:true}).click();
       await screenshot(page,"desktop","learn-filtered-preview");
       await page.getByRole("button",{name:"Try Example: Missing semicolon",exact:true}).click();
       await page.locator(".compile-issues button").first().waitFor();
@@ -196,6 +213,7 @@ try {
       await screenshot(page,"desktop","intention-expectations");
       await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
       await page.getByRole("button",{name:"Review Repair",exact:true}).waitFor();
+      await scroll(page,0);
       await screenshot(page,"desktop","intention-candidate");
       await page.getByRole("button",{name:"Review Repair",exact:true}).click();
       await screenshot(page,"desktop","intention-review");
@@ -212,6 +230,7 @@ try {
       const exit=graph.getByRole("button",{name:/Exit/});
       await exit.hover();
       await exit.click();
+      await screenshot(page,"research","cfg-selected");
       await page.getByRole("button",{name:"Zoom in",exact:true}).click();
       const bounds=await graph.boundingBox();
       assert(bounds);
@@ -219,10 +238,12 @@ try {
       await page.mouse.down();
       await page.mouse.move(bounds.x+bounds.width-78,bounds.y+bounds.height*.38,{steps:5});
       await page.mouse.up();
+      await screenshot(page,"research","cfg-pan-and-zoom");
       await page.getByRole("button",{name:"Fit graph",exact:true}).click();
       for(const label of ["AST","Program State","Dataflow","Program Relationships","Candidate Evidence","Verification Results","Benchmarks","Ablation Studies"]) {
         await page.getByRole("group",{name:"Research sections"}).getByRole("button",{name:label,exact:true}).click();
-        await captureDelay(page,160);
+        await captureDelay(page,180);
+        await screenshot(page,"research",label.toLowerCase().replaceAll(" ","-"));
       }
     });
     await open(page,"/");

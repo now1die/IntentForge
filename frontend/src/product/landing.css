@@ -4,7 +4,7 @@
   padding: 30px var(--landing-gutter) 76px; isolation:isolate; border-bottom:1px solid var(--line); overflow:clip;
   background-image: linear-gradient(#dce5f15c 1px,transparent 1px),linear-gradient(90deg,#dce5f15c 1px,transparent 1px); background-size: 48px 48px; }
 .landing-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#fcfdff 1%,#fcfdffbb 35%,transparent 70%); }
-.landing-hero-copy { position:relative; z-index:1; max-width: 650px; }
+.landing-hero-copy { position:relative; z-index:1; min-width:0; }
 .technical-label { font: 500 11px/1.35 "Geist Mono", monospace; text-transform:uppercase; letter-spacing:.11em; color:#3155a0; }
 .hero-label { display:flex; align-items:center; gap:10px; animation:enter var(--motion-page) ease both; }
 .hero-label span { width:21px; height:1px; background:var(--brand-primary); }
@@ -135,7 +135,7 @@
 .landing-hero::before { background:linear-gradient(100deg,#fff 12%,#fff9 43%,transparent 76%); }
 .technical-label { color:#242832; font-weight:600; }
 .hero-label span { width:38px; height:2px; }
-.landing-hero h1 { font-size:clamp(52px,5.2vw,98px); line-height:.96; color:var(--ink); font-weight:800; letter-spacing:-.077em; margin:18px 0 16px; }
+.landing-hero h1 { font-size:clamp(52px,5.2vw,90px); line-height:.96; color:var(--ink); font-weight:800; letter-spacing:-.077em; margin:18px 0 16px; }
 .landing-hero-copy > p:not(.hero-label) { margin-bottom:21px; max-width:43ch; }
 .hero-actions { gap:11px; }
 .product .quiet-link { border:1px solid var(--line); border-radius:8px; padding:8px 11px; background:white; }

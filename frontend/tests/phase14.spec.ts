@@ -24,7 +24,9 @@ async function open(page: Page) {
 }
 
 async function replaceSource(page: Page, source: string) {
-  await page.getByRole("textbox",{name:"Mini-C source editor",exact:true}).focus();
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await expect(editor).toBeFocused();
   await page.keyboard.press("Control+A");
   await page.keyboard.insertText(source);
 }
@@ -95,9 +97,13 @@ test("typed table, real suggestion and source-bound approval", async ({page}) =>
     "Production preview supports analysis." : "Restricted worker unavailable.",{exact:false})).toBeVisible();
   await capture(page,"intention-suggestion");
   await page.getByRole("button",{name:"Review Repair",exact:true}).click();
-  await expect(page.getByRole("dialog",{name:"Review source change"})).toBeVisible();
-  await page.getByRole("button",{name:"Cancel",exact:true}).click();
+  const review=page.getByRole("dialog",{name:"Review source change"});
+  await expect(review).toBeVisible();
+  await review.getByRole("button",{name:"Cancel",exact:true}).click();
+  // Closing a native dialog restores focus before the next editor interaction.
+  await expect(review).toHaveCount(0);
   await replaceSource(page,"int add(int a, int b) { return 0; }");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return 0;");
   await expect(page.getByText("Source changed since analysis.",{exact:false})).toBeVisible();
   await expect(page.getByRole("button",{name:"Apply Reviewed Repair"})).toHaveCount(0);
   await navigate(page,"Learn");
