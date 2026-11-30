@@ -14,7 +14,7 @@ function groupEdges(edges:FlowGraph["edges"], field:"source"|"target") {
   return groups;
 }
 
-export function layout(graph: FlowGraph) {
+export function layout(graph: FlowGraph, horizontal=false) {
   const levels = new Map<number, number>([[graph.entry, 0]]);
   const queue = [graph.entry];
   const outbound = groupEdges(graph.edges,"source");
@@ -71,7 +71,19 @@ export function layout(graph: FlowGraph) {
     return { path:rounded([from,{x:from.x,y:middle},{x:to.x,y:middle},to]),
       label:{x: branch ? from.x+(to.x-from.x)*.68+(Math.abs(from.x-to.x)<19?22:0) : to.x,y:middle-6} };
   });
-  return { points, width, height, routes };
+  if (!horizontal) return { points,width,height,routes };
+  const transposed = new Map([...points].map(([key,p])=>[key,{x:p.y*1.85+40,y:p.x}]));
+  const newRoutes=graph.edges.map((edge,index)=>{
+    const a=transposed.get(edge.source)!, b=transposed.get(edge.target)!;
+    const back=b.x<=a.x;
+    const from={x:a.x+78,y:a.y}, to={x:b.x-78,y:b.y};
+    const middle=(from.x+to.x)/2;
+    const lane=Math.min(a.y,b.y)-34-(index%3)*10;
+    const path=back ? rounded([from,{x:from.x+9,y:from.y},{x:from.x+9,y:lane},{x:to.x-9,y:lane},{x:to.x-9,y:to.y},to])
+      : rounded([from,{x:middle,y:from.y},{x:middle,y:to.y},to]);
+    return {path,label:{x:middle,y:back?lane-5:(from.y+to.y)/2-7}};
+  });
+  return {points:transposed,width:height*1.85+60,height:width,routes:newRoutes};
 }
 
 type Point = {x:number; y:number};
@@ -91,17 +103,50 @@ function rounded(points: Point[]) {
   }).join("");
 }
 
-const names: Record<string, string> = { entry: "Entry", exit: "Exit", loop_header: "Loop condition", loop_latch: "Loop update",
+const names: Record<string, string> = { group:"Collapsed loop", entry: "Entry", exit: "Exit", loop_header: "Loop condition", loop_latch: "Loop update",
   branch: "Conditional", return: "Return", statement: "Statement", break: "Break", continue: "Continue" };
 export const initialGraphView = { x: 0, y: 0, zoom: 1 };
 
 export type GraphView = typeof initialGraphView;
 export type GraphState = { selected:number; view:GraphView };
 
-export function FlowDiagram({ graph, code, onLocate, compact = false, state, onState, line, traceBlock, visitedBlocks, visitedEdges }: {
+function loopRegion(graph:FlowGraph, header:number) {
+  const walk = (field:"source"|"target", next:"source"|"target") => {
+    const adjacent=groupEdges(graph.edges,field);
+    const seen = new Set([header]);
+    for (const site of seen) {
+      for (const edge of adjacent.get(site) ?? []) seen.add(edge[next]);
+    }
+    return seen;
+  };
+  const forward=walk("source","target"), backward=walk("target","source");
+  return new Set([...forward].filter(site=>backward.has(site)));
+}
+
+function collapsedGraph(graph:FlowGraph, header:number, members:Set<number>):FlowGraph {
+  const key = (id:number) => members.has(id) ? header : id;
+  const edges=graph.edges.flatMap(row=>{
+    const source=key(row.source),target=key(row.target);
+    return source===target && members.has(row.source) && members.has(row.target) ? [] : [{...row,source,target}];
+  });
+  const unique=new Map(edges.map(row=>[`${row.source}:${row.target}:${row.kind}`,row]));
+  return {...graph,blocks:graph.blocks.filter(row=>key(row.id)===row.id).map(row=>row.id===header?{...row,kind:"group"}:row),
+    edges:[...unique.values()]};
+}
+
+export function FlowDiagram({ graph:original, code, onLocate, compact = false, state, onState, line, traceBlock, visitedBlocks, visitedEdges }: {
   graph: FlowGraph; code: string; onLocate: (span: SourceSpan) => void; compact?: boolean;
   state?: GraphState; onState?: (state:GraphState)=>void; line?:number; traceBlock?:number; visitedBlocks?:ReadonlySet<number>; visitedEdges?:ReadonlySet<string>;
 }) {
+  const [query,setQuery] = useState("");
+  const [kind,setKind] = useState("");
+  const [horizontal,setHorizontal] = useState(false);
+  const [minimap,setMinimap] = useState(true);
+  const [collapsed,setCollapsed] = useState<number|null>(null);
+  const [exportScope,setExportScope] = useState<"graph"|"viewport">("graph");
+  const [exportError,setExportError] = useState("");
+  const members = useMemo(()=>collapsed==null ? new Set<number>() : loopRegion(original,collapsed),[original,collapsed]);
+  const graph = useMemo(()=>collapsed==null ? original : collapsedGraph(original,collapsed,members),[original,collapsed,members]);
   const [local, setLocal] = useState<GraphState>({selected:graph.entry,view:initialGraphView});
   const {selected,view}=state ?? local;
   const update=onState ?? setLocal;
@@ -111,7 +156,7 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
   const pan = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
   const arrow = useId();
   const svg = useRef<SVGSVGElement>(null);
-  const { points, width, height, routes } = useMemo(()=>layout(graph),[graph]);
+  const { points, width, height, routes } = useMemo(()=>layout(graph,horizontal),[graph,horizontal]);
   const block = graph.blocks.find(({id}) => id === selected) ?? graph.blocks[0];
   const focal = hover ?? block.id;
   const front = new Set(graph.edges.filter(e=>e.source===focal).map(e=>e.target));
@@ -119,6 +164,14 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
   useEffect(()=>{ setHover(null); },[graph]);
   const incoming = graph.edges.filter(edge => edge.target === block.id);
   const outgoing = graph.edges.filter(edge => edge.source === block.id);
+  const normalized=query.trim().toLowerCase();
+  const matches=graph.blocks.filter(row=>(!kind || row.kind===kind) && (!normalized ||
+    `b${row.id} ${names[row.kind] ?? row.kind} ${row.kind==="entry" || row.kind==="exit" ? "" :
+      code.slice(row.span.start.offset,row.span.end.offset)}`.toLowerCase().includes(normalized)));
+  const matchedIds = new Set(matches.map(row=>row.id));
+  const selectionPoint = points.get(block.id);
+  const transformX = view.x + width*(1-view.zoom)/2;
+  const transformY = view.y + height*(1-view.zoom)/2;
   const locatableBlock = block.kind !== "entry" && block.kind !== "exit";
   const codeLines = code.split("\n");
   const label = (kind: string) => kind === "back" ? "Loop back" : kind.charAt(0).toUpperCase() + kind.slice(1);
@@ -136,6 +189,28 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
     setSelection(id);
     svg.current?.querySelector<SVGGElement>(`[data-block="${id}"]`)?.focus({preventScroll:true});
   }
+  function center(p:Point, zoom=view.zoom) {
+    setView({zoom,x:(width/2-p.x)*zoom,y:(height/2-p.y)*zoom});
+  }
+  function searchResult() {
+    if (!matches.length) return;
+    const index=matches.findIndex(row=>row.id===block.id);
+    const node=matches[(index+1)%matches.length];
+    const point=points.get(node.id)!;
+    const zoom=Math.max(1.25,view.zoom);
+    update({selected:node.id,view:{zoom,x:(width/2-point.x)*zoom,y:(height/2-point.y)*zoom}});
+  }
+  function minimapMove(event:React.PointerEvent<SVGSVGElement>) {
+    const rect=event.currentTarget.getBoundingClientRect();
+    center({x:(event.clientX-rect.left)*width/rect.width,y:(event.clientY-rect.top)*height/rect.height},Math.max(view.zoom,1.25));
+  }
+  async function exportImage(origin:HTMLElement,format:"svg"|"png") {
+    setExportError("");
+    const graph = origin.closest(".flow-canvas")?.querySelector<SVGSVGElement>("svg[data-cfg]");
+    if (!graph) return;
+    try { await (await import("./graphExport")).exportGraph(graph,format,exportScope); }
+    catch { setExportError("The browser could not export this visualization."); }
+  }
   function locate(span:SourceSpan, origin:Element) {
     const dialog=origin.closest<HTMLDialogElement>(".focus-region:modal");
     if (!dialog) { onLocate(span); return; }
@@ -144,6 +219,31 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
   }
   const render = (focusAction?: React.ReactNode) => <div className={`flow-diagram ${compact ? "flow-compact" : ""}`}>
     <div className="flow-canvas">
+      {!compact && <div className="graph-explorer action-row">
+        <label>Find node <input type="search" value={query} onChange={event=>setQuery(event.target.value)} onKeyDown={event=>{
+          if (event.key==="Enter"){event.preventDefault();searchResult();}
+        }}/></label>
+        <button type="button" onClick={searchResult} disabled={!matches.length}>Next match</button>
+        {(normalized || kind) && <output>{matches.length} matches</output>}
+        <label>Node type <select value={kind} onChange={event=>setKind(event.target.value)}>
+          <option value="">All nodes</option>{[...new Set(graph.blocks.map(row=>row.kind))].map(value=>
+            <option value={value} key={value}>{names[value] ?? value}</option>)}</select></label>
+        <label>Layout <select value={horizontal?"horizontal":"vertical"} onChange={event=>{
+          setHorizontal(event.target.value==="horizontal");setView(initialGraphView);
+        }}><option value="vertical">Top to bottom</option><option value="horizontal">Left to right</option></select></label>
+        {original.blocks.some(row=>row.kind==="loop_header") && <label>Loop region <select value={collapsed ?? ""} onChange={event=>{
+          const value=event.target.value;
+          setCollapsed(value==="" ? null : Number(value));
+        }}>
+          <option value="">Expanded</option>{original.blocks.filter(row=>row.kind==="loop_header").map(row=>
+            <option value={row.id} key={row.id}>Collapse loop B{row.id}</option>)}</select></label>}
+        {graph.blocks.length>=8 && <button type="button" aria-pressed={minimap} onClick={()=>setMinimap(!minimap)}>Minimap</button>}
+        <label>Export scope <select value={exportScope} onChange={event=>setExportScope(event.target.value as typeof exportScope)}>
+          <option value="graph">Complete layout</option><option value="viewport">Current viewport</option></select></label>
+        <button type="button" onClick={event=>void exportImage(event.currentTarget,"svg")}>Export SVG</button>
+        <button type="button" onClick={event=>void exportImage(event.currentTarget,"png")}>Export PNG</button>
+        {exportError && <p role="alert">{exportError}</p>}
+      </div>}
       {!compact && <div className="graph-tools" role="group" aria-label="Graph controls">
         <button type="button" title="Zoom in" aria-label="Zoom in" onClick={() => zoomBy(.25)}><Plus size={16} /></button>
         <button type="button" title="Zoom out" aria-label="Zoom out" onClick={() => zoomBy(-.25)}><Minus size={16} /></button>
@@ -151,7 +251,7 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
         <button type="button" title="Reset graph" aria-label="Reset graph" onClick={() => update({selected:graph.entry,view:initialGraphView})}><ArrowCounterClockwise size={16} /></button>
         {focusAction}<output aria-label="Graph zoom">{Math.round(view.zoom*100)}%</output>
       </div>}
-      <svg ref={svg} role="group" aria-label="Control-flow graph" viewBox={`0 0 ${width} ${height}`} data-zoom={view.zoom} data-pan-x={view.x} tabIndex={compact ? undefined : 0}
+      <svg ref={svg} data-cfg role="group" aria-label="Control-flow graph" viewBox={`0 0 ${width} ${height}`} data-zoom={view.zoom} data-pan-x={view.x} tabIndex={compact ? undefined : 0}
         onKeyDown={event=>{
           if (event.currentTarget!==event.target || compact) return;
           const offset={ArrowLeft:[18,0],ArrowRight:[-18,0],ArrowUp:[0,18],ArrowDown:[0,-18]}[event.key];
@@ -172,11 +272,11 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
         <defs><marker id={arrow} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
           <path d="M0 0L8 4 0 8Z" fill="#525b68" />
         </marker></defs>
-        <g transform={`translate(${view.x + width * (1 - view.zoom) / 2} ${view.y + height * (1 - view.zoom) / 2}) scale(${view.zoom})`}>
+        <g data-graph-transform transform={`translate(${transformX} ${transformY}) scale(${view.zoom})`}>
           {graph.edges.map((edge, index) => {
             const route = routes[index];
             return <g key={index} className="graph-edge" data-linked={edge.source===focal||edge.target===focal||undefined}
-              style={{"--graph-delay":`${Math.min(index,16)*15}ms`} as React.CSSProperties} data-traversed={visitedEdges?.has(`${edge.source}:${edge.target}:${edge.kind}`) || undefined} data-edge={edge.kind} data-from={edge.source} data-to={edge.target}>
+              style={{"--graph-delay":`${Math.min(index,16)*15}ms`} as React.CSSProperties} data-traversed={collapsed==null && visitedEdges?.has(`${edge.source}:${edge.target}:${edge.kind}`) || undefined} data-edge={edge.kind} data-from={edge.source} data-to={edge.target}>
               <path d={route.path} pathLength="1" markerEnd={`url(#${arrow})`} />
               {["true", "false", "back"].includes(edge.kind) && <text x={route.label.x} y={route.label.y} textAnchor="middle">{label(edge.kind)}</text>}
             </g>;
@@ -188,12 +288,18 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
             const locatable=node.kind!=="entry"&&node.kind!=="exit";
             return <g key={node.id} className="graph-node" style={{"--graph-delay":`${Math.min(node.id,16)*18}ms`} as React.CSSProperties}
               data-relation={relation} data-source={locatable && line===node.span.start.line || undefined}
-              data-trace={traceBlock===node.id || undefined} data-visited={visitedBlocks?.has(node.id) || undefined} data-block={node.id} data-kind={node.kind} data-selected={node.id === block.id}
+              data-trace={collapsed==null && traceBlock===node.id || undefined}
+              data-visited={collapsed==null && visitedBlocks?.has(node.id) || undefined}
+              data-filtered={!matchedIds.has(node.id) || undefined} data-block={node.id} data-kind={node.kind} data-selected={node.id === block.id}
               data-unreachable={!node.reachable || undefined} transform={`translate(${p.x} ${p.y})`}
               role="button" tabIndex={0} aria-pressed={node.id === block.id} aria-label={`Block ${node.id}, ${names[node.kind] ?? node.kind}`}
               onPointerEnter={()=>setHover(node.id)} onPointerLeave={()=>setHover(null)}
               onClick={() => setSelection(node.id)} onDoubleClick={event=>locate(node.span,event.currentTarget)} onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelection(node.id); }
+                if (event.key==="ArrowLeft" || event.key==="ArrowRight") {
+                  const edge=graph.edges.find(row=>event.key==="ArrowLeft"?row.target===node.id:row.source===node.id);
+                  if (edge){event.preventDefault();selectRelated(event.key==="ArrowLeft"?edge.source:edge.target);}
+                }
               }}>
               {conditional ? <polygon points="0,-30 84,0 0,30 -84,0" className="graph-conditional" />
                 : <rect x="-73" y="-25" width="146" height="50" rx={locatable ? 7 : 17} />}
@@ -203,6 +309,19 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
           })}
         </g>
       </svg>
+      {!compact && minimap && graph.blocks.length>=8 && <div className="graph-minimap">
+        <span>Graph overview · {horizontal?"horizontal":"vertical"}</span>
+        <svg role="img" aria-label="Graph minimap" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none"
+          onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);minimapMove(event);}}
+          onPointerMove={event=>{if (event.currentTarget.hasPointerCapture(event.pointerId)) minimapMove(event);}}>
+          {graph.edges.map((_,index)=><path key={index} d={routes[index].path}/>)}
+          {graph.blocks.map(row=>{const p=points.get(row.id)!;return <rect key={row.id} x={p.x-17} y={p.y-13}
+            width="34" height="26" data-selected={row.id===block.id}/>;})}
+          <rect className="graph-viewport" x={-transformX/view.zoom} y={-transformY/view.zoom}
+            width={width/view.zoom} height={height/view.zoom}/>
+        </svg>
+        <button type="button" disabled={!selectionPoint} onClick={()=>selectionPoint&&center(selectionPoint,1.5)}>Center selected</button>
+      </div>}
       {!compact && <div className="graph-legend" aria-label="Node types">
         <strong>Node type</strong><span><i data-kind="entry"/> Entry/Exit</span><span><i data-kind="statement"/> Statement</span>
         <span><i data-kind="branch"/> Condition</span><span><i data-kind="loop_latch"/> Loop update</span>
@@ -219,6 +338,7 @@ export function FlowDiagram({ graph, code, onLocate, compact = false, state, onS
         <dt>Predecessors</dt><dd>{incoming.map((edge,i)=><button type="button" key={i} onClick={()=>selectRelated(edge.source)}>B{edge.source}</button>)}{!incoming.length && "—"}</dd>
         <dt>Successors</dt><dd>{outgoing.map((edge,i)=><button type="button" key={i} onClick={()=>selectRelated(edge.target)}>B{edge.target}</button>)}{!outgoing.length && "—"}</dd>
         <dt>Reachable</dt><dd>{block.reachable ? "Yes" : "No"}</dd>
+        {block.kind==="group" && <><dt>Collapsed blocks</dt><dd>{members.size} · external transfers preserved</dd></>}
       </dl>
       {outgoing.some(edge=>edge.kind !== "normal") && <><h4>Outgoing edges</h4><ul>{outgoing.map((edge,index)=>
         <li key={index}>{label(edge.kind)} → B{edge.target}</li>)}</ul></>}

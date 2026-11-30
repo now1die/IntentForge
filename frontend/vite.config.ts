@@ -8,7 +8,7 @@ if (!Number.isInteger(backendPort) || backendPort < 1 || backendPort > 65535) {
 
 // Match only public workbench routes. The backend still owns execution access.
 const proxy: Record<string, ProxyOptions> = {
-  "^/api/(?:health|analyze|correct|correction-options|validate-correction|tokens|ast|symbols|v1/(?:intention-analysis|compiler-evidence|c-analysis(?:/capability)?|behavioral-verification(?:/capability)?))/?(?:\\?.*)?$": {
+  "^/api/(?:health|analyze|correct|correction-options|validate-correction|tokens|ast|symbols|v1/(?:intention-analysis|compiler-evidence|program-evidence|c-analysis(?:/capability)?|behavioral-verification(?:/capability)?))/?(?:\\?.*)?$": {
     target: `http://127.0.0.1:${backendPort}`,
     rewrite: (path) => path.slice(4),
   },

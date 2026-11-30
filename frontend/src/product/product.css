@@ -822,3 +822,20 @@ html:has(.product) { scroll-padding-top:94px; }
 .execution-state [data-changed] { background:var(--rose); color:var(--focus-ink); }
 .graph-node[data-visited]:not([data-trace]) :is(rect,polygon) { stroke:var(--graph-observed); stroke-dasharray:3 2; }
 .graph-edge[data-traversed] path { stroke:var(--graph-observed); stroke-width:3; }
+
+.graph-explorer { align-items:end; padding:.55rem; border-bottom:1px solid var(--border-subtle); }
+.graph-explorer label { display:grid; gap:.18rem; }
+.graph-explorer input[type=search] { width:11rem; }
+.graph-explorer output { color:var(--muted); align-self:center; }
+.graph-node[data-filtered] { opacity:.23; }
+.graph-node[data-filtered]:focus-visible { opacity:1; }
+.graph-minimap { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; padding:.45rem .65rem;
+  color:var(--muted); font-size:.77rem; border-top:1px solid var(--border-subtle); }
+.flow-canvas .graph-minimap svg[aria-label] { width:134px; height:75px; touch-action:none; cursor:grab;
+  border:1px solid var(--border-subtle); border-radius:5px; background:var(--surface-warm); }
+.graph-minimap svg path { fill:none; stroke:var(--graph-path); stroke-width:4; }
+.graph-minimap svg rect { fill:var(--graph-path); }
+.graph-minimap svg rect[data-selected=true] { fill:var(--graph-active); }
+.graph-minimap svg .graph-viewport { fill:var(--graph-active); fill-opacity:.1; stroke:var(--graph-active); stroke-width:5; }
+.relation-details { padding:.7rem 0; }
+.relation-details dl dd { margin:0 0 .4rem; }

@@ -1,0 +1,7 @@
+# Program evidence schema 1
+
+Send `{"language":"mini-c","code":"..."}` to `POST /api/v1/program-evidence`. The endpoint is analysis-only and uses the existing bounded Mini-C parser, checker, statement CFG, reaching definitions, state propagation and interprocedural summaries. Source revisions are SHA-256 over the exact UTF-8 source. AST and CFG ordinals are stable within a revision and schema. Scope-bound bindings are distinct even when names appear identical. Source positions carry UTF-16 line/column and UTF-8 byte offsets.
+
+Definition-to-use edges are conservative may facts. The entry block can represent a parameter, a global, or an unknown reaching definition. Array extents describe physical allocation, and dependency analysis conservatively merges cells. Initialization state distinguishes must, may and uninitialized for supported bindings within completed state propagation. Path assumptions identify a binding, predicate and source block. Unknown effects and exceeded budgets produce partial analysis. Existing versioned profiles and research artifacts keep their original schemas.
+
+Call summaries include direct sites, actual-to-formal argument dependencies, may-return dependencies, recursion classification and transitive possible global effects. Call summaries and path facts inherit their existing bounded fixed-point implementations. This schema does not imply whole-program proof, inferred intent, or observed execution.

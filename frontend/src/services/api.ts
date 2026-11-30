@@ -93,3 +93,6 @@ export async function getExecutionCapability(signal: AbortSignal) {
 }
 export const verifyBehavior = (payload: unknown, signal: AbortSignal) =>
   request<import("../components/InteractiveBehavior").VerificationResponse>("/v1/behavioral-verification", payload, signal);
+
+export const inspectProgram = (code: string, signal: AbortSignal) =>
+  request<import("../types/intelligence").ProgramEvidence>("/v1/program-evidence", {language:"mini-c",code}, signal);

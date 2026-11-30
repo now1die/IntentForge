@@ -7,9 +7,11 @@ import type { VerificationResponse } from "../components/InteractiveBehavior";
 import { ASTView } from "../components/ASTView";
 import { SymbolTableView } from "../components/SymbolTableView";
 import { SemanticStateEvidence } from "../components/SemanticStateEvidence";
-import { analyzeIntention } from "../services/api";
+import { analyzeIntention, inspectProgram } from "../services/api";
 import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/compiler";
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
+import type { ProgramEvidence } from "../types/intelligence";
+import { ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor } from "./ExecutionPlayback";
 const ExecutionPlayback = lazy(()=>import("./ExecutionPlayback").then(module=>({default:module.ExecutionPlayback})));
 import { INTENTFORGE_ENGINE, type ExampleCase } from "./Intention";
@@ -80,6 +82,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [engine,setEngine] = useState<typeof engines[number]>(INTENTFORGE_ENGINE);
   const [last,setLast] = useState<{code:string; engine:number; entry:string; expected:ExampleCase[]; result:IntentionResponse} | null>(null);
   const [fn,setFn] = useState("");
+  const [semantic,setSemantic] = useState<{code:string; evidence:ProgramEvidence}|null>(null);
+  const [semanticError,setSemanticError] = useState("");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [activeDefinition,setDefinition]=useState<number | null>(null);
@@ -98,6 +102,18 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const functions = result?.program_analysis?.functions ?? [];
   const active = functions.find(row => row.name === (fn || cursor?.activeFunction || entry)) ?? functions[0];
   const graph = active?.cfg;
+  const semanticEvidence = semantic?.code===code ? semantic.evidence : undefined;
+  const activeEvidence = semanticEvidence?.functions.find(row=>row.name===active?.name);
+  const showsSemantic = section==="Dataflow" || section==="Program Relationships";
+  useEffect(()=>{
+    if (!visible || !showsSemantic || fullC || !result || semanticEvidence) return;
+    const controller = new AbortController();
+    setSemanticError("");
+    void inspectProgram(code,controller.signal).then(evidence=>{
+      if (!controller.signal.aborted) setSemantic({code,evidence});
+    }).catch(()=>{ if (!controller.signal.aborted) setSemanticError("Program dependencies are unavailable for this request."); });
+    return ()=>controller.abort();
+  },[visible,showsSemantic,fullC,result,semanticEvidence,code]);
   const graphKey=JSON.stringify([code,engine,active?.name]);
   const trace=verification?.original ?? null;
   const traceEvents = cursor?.frames.filter(item=>item.frame?.function === active?.name) ?? [];
@@ -182,7 +198,9 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       {section === "Program State" && <>{result?.program_analysis?.phase12 ?
         <SemanticStateEvidence analysis={result.program_analysis.phase12} onLocate={locate} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}
         <SymbolTableView symbols={compiler?.symbols ?? null} /></>}
+      {showsSemantic && semanticError && <p role="status">{semanticError}</p>}
       {section === "Dataflow" && (active ? <>
+        {activeEvidence && semanticEvidence && <ProgramDependencies key={activeEvidence.id} evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>}
         <h3>{active.name} · Reaching definitions for returns</h3>
         {active.returns.length ? <ul>{active.returns.map((row,i) => <li key={i}>Return on line {row.span.start.line}
           <ul>{row.definitions.map((definition,j) => <li key={j}><button type="button" aria-pressed={definition.site===activeDefinition} onClick={() => {
@@ -194,6 +212,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       {section === "Program Relationships" && (active ? <>
         {functions.length > 1 && <label>Relationship function <select value={active.name} onChange={e=>setFn(e.target.value)}>
           {functions.map(row=><option key={row.name}>{row.name}</option>)}</select></label>}
+        {activeEvidence && semanticEvidence && <ProgramDependencies key={activeEvidence.id} evidence={semanticEvidence} fn={activeEvidence} onLocate={locate} relationships/>}
         <Relationships functions={functions} selected={active.name} onSelect={setFn}/>
         <p>Recursion · {active.recursion.toLowerCase()}</p>
         {result?.program_analysis?.phase11 && <details><summary>Relational constraints</summary><pre>{JSON.stringify(result.program_analysis.phase11,null,2)}</pre></details>}

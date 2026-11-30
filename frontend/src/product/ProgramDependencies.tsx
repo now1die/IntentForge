@@ -1,0 +1,45 @@
+import { useState } from "react";
+import { editorSpan, type ProgramEvidence, type ProgramFunction } from "../types/intelligence";
+import type { SourceSpan } from "../types/compiler";
+
+export function ProgramDependencies({ evidence, fn, onLocate, relationships = false }: {
+  evidence: ProgramEvidence; fn: ProgramFunction; onLocate: (span:SourceSpan)=>void; relationships?: boolean;
+}) {
+  const [binding,setBinding] = useState("");
+  const symbols = new Map(evidence.bindings.map(symbol=>[symbol.id,symbol]));
+  const blocks = new Map(fn.blocks.map(block=>[block.id,block]));
+  const name = (id: string) => symbols.get(id)?.name ?? id;
+  const dependencies = fn.dependencies.filter(row=>!binding || row.binding===binding);
+  if (relationships) return <section className="relation-details">
+    <h3>Call sites and arguments</h3><p>{fn.complete ? "Bounded call summaries" : "Partial call summaries"} · {fn.recursion.toLowerCase()}</p>
+    {fn.call_sites.map((call,index)=><details key={index}><summary>{fn.name} → {call.target ?? "unknown target"}</summary>
+      <button type="button" onClick={()=>onLocate(editorSpan(call.span))}>Source line {call.span.start.line}</button>
+      <ul>{call.arguments.map(arg=><li key={arg.position}>Argument {arg.position+1} → {arg.parameter ?? "unknown parameter"}
+        {arg.dependencies.length>0 && <> · uses {arg.dependencies.map(name).join(", ")}</>}</li>)}</ul>
+      <p>{call.feeds_return ? "May contribute to the return value." : "No return dependency recorded."}</p>
+    </details>)}
+    {!fn.call_sites.length && <p>No reachable call sites in this summary.</p>}
+    <dl><dt>Possible global reads</dt><dd>{fn.global_reads.map(name).join(", ") || "None recorded"}</dd>
+      <dt>Possible global writes</dt><dd>{fn.global_writes.map(name).join(", ") || "None recorded"}</dd>
+      <dt>Return may depend on arguments</dt><dd>{fn.return_parameter_inputs.map(index=>index+1).join(", ") || "None recorded"}</dd></dl>
+  </section>;
+  return <section className="relation-details">
+    <h3>Definition-to-use relationships</h3>
+    <p>Conservative may relationships · {fn.complete ? "bounded analysis complete" : "partial analysis"}</p>
+    <label>Lexical binding <select value={binding} onChange={event=>setBinding(event.target.value)}>
+      <option value="">All referenced bindings</option>
+      {[...new Set(fn.dependencies.map(dep=>dep.binding))].map(id=><option key={id} value={id}>
+        {name(id)} · {symbols.get(id)?.scope}</option>)}
+    </select></label>
+    <div className="table-scroll"><table><thead><tr><th>Binding</th><th>Definition</th><th>Use</th><th>At use</th></tr></thead><tbody>
+      {dependencies.map(({definition,use,binding},index)=>{
+        const from=blocks.get(definition)!;
+        const to=blocks.get(use)!;
+        return <tr key={index}><th>{name(binding)}</th><td><button type="button" onClick={()=>onLocate(editorSpan(from.span))}>
+          B{from.ordinal} · {from.kind==="entry" ? "entry or unknown" : `line ${from.span.start.line}`}</button></td>
+          <td><button type="button" onClick={()=>onLocate(editorSpan(to.span))}>B{to.ordinal} · line {to.span.start.line}</button></td>
+          <td>{to.initialization[binding]?.replaceAll("_"," ").toLowerCase() ?? "Unknown"}</td></tr>;
+      })}
+    </tbody></table></div>{!dependencies.length && <p>No reaching definitions recorded for this selection.</p>}
+  </section>;
+}

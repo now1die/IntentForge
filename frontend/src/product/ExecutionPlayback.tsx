@@ -169,7 +169,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     {(recorded?.truncated ?? execution?.trace_truncated) && <p>Recording reached its limit. Later events may be unavailable.</p>}
     {issue ? <p className="p14-error"><strong>{issue.code}</strong> · {issue.message}
       {issue.span && <button type="button" onClick={()=>onLocate(toSourceSpan(issue.span!))}>Show runtime location</button>}</p>
-      : observation && <p>Observed <code>{String(observation.actual)}</code> · expected <code>{String(observation.vector.expected)}</code></p>}
+      : observation && <p>Observed <strong>{String(observation.actual)}</strong> · expected <strong>{String(observation.vector.expected)}</strong></p>}
     {recorded && <div className="execution-state">
       <section><h4>Call stack</h4>
         {recovered.frames.length ? <ol>{recovered.frames.map(frame=><li key={frame.id}>
