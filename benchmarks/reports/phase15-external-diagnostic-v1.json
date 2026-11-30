@@ -1,0 +1,1031 @@
+{
+  "default": "13",
+  "metrics": {
+    "correct-controls/code_only/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/code_only/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/code_only/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/code_only/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/code_only/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/code_only/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/code_only/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/examples/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/examples/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/examples/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/examples/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/examples/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "external-injected/examples/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    }
+  },
+  "partition": "final-external-injected-diagnostic",
+  "promotion": {
+    "passed": false,
+    "reasons": [
+      "Two externally sourced injected defects from one project.",
+      "No eligible independent documented upstream-defect cohort.",
+      "Two related controls, below the registered threshold."
+    ]
+  },
+  "rows": [
+    {
+      "cohort": "external-injected",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ],
+      "experimental_status": "insufficient_examples",
+      "family": "recursive-argument-order",
+      "fidelity": [],
+      "id": "gcd-argument-order",
+      "mode": "code_only",
+      "original": "EXECUTION_LIMITED",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }"
+    },
+    {
+      "cohort": "external-injected",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "recursive-argument-order",
+      "fidelity": [
+        {
+          "expected": 4,
+          "inputs": [
+            12,
+            8
+          ],
+          "old": "CALL_DEPTH"
+        },
+        {
+          "expected": 7,
+          "inputs": [
+            21,
+            14
+          ],
+          "old": "CALL_DEPTH"
+        },
+        {
+          "expected": 12,
+          "inputs": [
+            12,
+            0
+          ],
+          "old": 12
+        },
+        {
+          "expected": 1,
+          "inputs": [
+            5,
+            3
+          ],
+          "old": "CALL_DEPTH"
+        },
+        {
+          "expected": 27,
+          "inputs": [
+            81,
+            27
+          ],
+          "old": "CALL_DEPTH"
+        },
+        {
+          "expected": 4,
+          "inputs": [
+            0,
+            4
+          ],
+          "old": "CALL_DEPTH"
+        },
+        {
+          "expected": 1,
+          "inputs": [
+            24,
+            13
+          ],
+          "old": "CALL_DEPTH"
+        },
+        {
+          "expected": 0,
+          "inputs": [
+            0,
+            0
+          ],
+          "old": 0
+        }
+      ],
+      "id": "gcd-argument-order",
+      "mode": "examples",
+      "original": "EXECUTION_LIMITED",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ],
+      "experimental_status": "insufficient_examples",
+      "family": "recursive-argument-order",
+      "fidelity": [],
+      "id": "gcd-argument-order",
+      "mode": "code_only",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "recursive-argument-order",
+      "fidelity": [],
+      "id": "gcd-argument-order",
+      "mode": "examples",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }"
+    },
+    {
+      "cohort": "external-injected",
+      "entry": "max_sublist_sum",
+      "examples": [
+        {
+          "arguments": [
+            -2,
+            3,
+            2
+          ],
+          "expected": 5
+        },
+        {
+          "arguments": [
+            4,
+            -8,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            3,
+            2,
+            -5
+          ],
+          "expected": 5
+        }
+      ],
+      "experimental_status": "insufficient_examples",
+      "family": "accumulator-reset",
+      "fidelity": [],
+      "id": "max-sublist-nonempty-prefix",
+      "mode": "code_only",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int max_sublist_sum(int x,int y,int z){ int a[3]; a[0]=x; a[1]=y; a[2]=z; int ending=0; int result=0; for(int i=0;i<3;i++){ ending=ending+a[i]; if(ending>result)result=ending; } return result; }"
+    },
+    {
+      "cohort": "external-injected",
+      "entry": "max_sublist_sum",
+      "examples": [
+        {
+          "arguments": [
+            -2,
+            3,
+            2
+          ],
+          "expected": 5
+        },
+        {
+          "arguments": [
+            4,
+            -8,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            3,
+            2,
+            -5
+          ],
+          "expected": 5
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "accumulator-reset",
+      "fidelity": [
+        {
+          "expected": 5,
+          "inputs": [
+            -2,
+            3,
+            2
+          ],
+          "old": 3
+        },
+        {
+          "expected": 7,
+          "inputs": [
+            4,
+            -8,
+            7
+          ],
+          "old": 4
+        },
+        {
+          "expected": 5,
+          "inputs": [
+            3,
+            2,
+            -5
+          ],
+          "old": 5
+        },
+        {
+          "expected": 0,
+          "inputs": [
+            -1,
+            -2,
+            -3
+          ],
+          "old": 0
+        },
+        {
+          "expected": 5,
+          "inputs": [
+            3,
+            -4,
+            5
+          ],
+          "old": 4
+        },
+        {
+          "expected": 8,
+          "inputs": [
+            -3,
+            0,
+            8
+          ],
+          "old": 5
+        },
+        {
+          "expected": 3,
+          "inputs": [
+            1,
+            1,
+            1
+          ],
+          "old": 3
+        },
+        {
+          "expected": 0,
+          "inputs": [
+            0,
+            0,
+            0
+          ],
+          "old": 0
+        }
+      ],
+      "id": "max-sublist-nonempty-prefix",
+      "mode": "examples",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int max_sublist_sum(int x,int y,int z){ int a[3]; a[0]=x; a[1]=y; a[2]=z; int ending=0; int result=0; for(int i=0;i<3;i++){ ending=ending+a[i]; if(ending>result)result=ending; } return result; }"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "max_sublist_sum",
+      "examples": [
+        {
+          "arguments": [
+            -2,
+            3,
+            2
+          ],
+          "expected": 5
+        },
+        {
+          "arguments": [
+            4,
+            -8,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            3,
+            2,
+            -5
+          ],
+          "expected": 5
+        }
+      ],
+      "experimental_status": "insufficient_examples",
+      "family": "accumulator-reset",
+      "fidelity": [],
+      "id": "max-sublist-nonempty-prefix",
+      "mode": "code_only",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int max_sublist_sum(int x,int y,int z){ int a[3]; a[0]=x; a[1]=y; a[2]=z; int ending=0; int result=0; for(int i=0;i<3;i++){ ending=ending+a[i]; if(ending<0)ending=0; if(ending>result)result=ending; } return result; }"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "max_sublist_sum",
+      "examples": [
+        {
+          "arguments": [
+            -2,
+            3,
+            2
+          ],
+          "expected": 5
+        },
+        {
+          "arguments": [
+            4,
+            -8,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            3,
+            2,
+            -5
+          ],
+          "expected": 5
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "accumulator-reset",
+      "fidelity": [],
+      "id": "max-sublist-nonempty-prefix",
+      "mode": "examples",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int max_sublist_sum(int x,int y,int z){ int a[3]; a[0]=x; a[1]=y; a[2]=z; int ending=0; int result=0; for(int i=0;i<3;i++){ ending=ending+a[i]; if(ending<0)ending=0; if(ending>result)result=ending; } return result; }"
+    }
+  ],
+  "schema_version": 1
+}

@@ -894,3 +894,16 @@ html:has(.product) { scroll-padding-top:94px; }
 .exercise-feedback { padding:.65rem; border-radius:8px; background:var(--warning-paper);color:var(--warning-ink)!important; }
 .exercise-feedback[data-feedback=success] {background:var(--success-paper);color:var(--success-ink)!important;}
 @media(max-width:690px) { .exercise-layout { grid-template-columns:1fr; } }
+
+.research-dashboard { display:grid; gap:.6rem; }
+.dashboard-controls label { display:grid; gap:.15rem; }
+.benchmark-chart { width:100%; min-height:130px; border:1px solid var(--border-subtle); border-radius:9px; background:var(--surface-warm); }
+.benchmark-chart text { fill:var(--ink); font:13px Geist,sans-serif; }
+.benchmark-track { fill:var(--border-subtle); }
+.benchmark-bar { fill:var(--graph-active); transform-box:fill-box; transform-origin:left; transition:width var(--motion-page); }
+@media print {
+  body:has(.research-dashboard) :is(.product-header,.product-intro,.source-column,.research-right,.research-controls,
+    .research-source-evidence,.dashboard-controls,.research-dashboard .action-row,.product-skip) { display:none!important; }
+  body:has(.research-dashboard) .product-workspace { display:block!important; }
+  body:has(.research-dashboard) .research-dashboard { color:#111; background:white; }
+}

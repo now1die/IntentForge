@@ -10,11 +10,13 @@ import { SemanticStateEvidence } from "../components/SemanticStateEvidence";
 import { analyzeIntention, inspectProgram } from "../services/api";
 import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/compiler";
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
+import type { Lesson } from "./Examples";
 import type { ProgramEvidence } from "../types/intelligence";
 import { ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor } from "./ExecutionPlayback";
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
+const ResearchDashboard = lazy(()=>import("./ResearchDashboard").then(module=>({default:module.ResearchDashboard})));
 const ExecutionPlayback = lazy(()=>import("./ExecutionPlayback").then(module=>({default:module.ExecutionPlayback})));
 import { INTENTFORGE_ENGINE, type ExampleCase } from "./Intention";
 import frozen from "../../../benchmarks/reports/phase13-static-v1.json";
@@ -75,8 +77,8 @@ export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
   </>;
 }
 
-export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceLine }: {
-  onTraceLine:(line:number|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
+export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceLine, onLoadCase }: {
+  onLoadCase:(lesson:Lesson)=>void; onTraceLine:(line:number|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
   expected: ExampleCase[]; entry: string; locate: (span: SourceSpan) => void;
   onCompiler: () => void; execution: string; verification: VerificationResponse | null;
 }) {
@@ -245,7 +247,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           {verification.candidates.map(candidate => <Evidence key={candidate.id} label={`Candidate ${candidate.static_rank}`} result={candidate.behavior} />)}
         </> : <p>Run Intention with supplied expectations to collect observations for the current source.</p>}
         <Link to="intention">Open Test Behavior</Link></>}
-      {section === "Benchmarks" && <Benchmarks detailed />}
+      {section === "Benchmarks" && <Suspense fallback={<p role="status">Loading benchmark datasets…</p>}>
+        <ResearchDashboard onLoad={onLoadCase}/></Suspense>}
       {section === "Ablation Studies" && <><p>Phase 12 documented adaptations by enabled component, measured at freeze.</p>
         <table><thead><tr><th>Component</th><th>Behavioral</th><th>Exact</th></tr></thead><tbody>
         {(["state","logical","initialization","coordinate","12"] as const).map(version => {
