@@ -856,3 +856,11 @@ html:has(.product) { scroll-padding-top:94px; }
 .evidence-inspector { border:1px solid var(--border-subtle); border-radius:8px; padding:.7rem; overflow:auto; }
 .evidence-list { max-height:260px; overflow:auto; padding-inline-start:1.2rem; }
 .evidence-list button { margin-block:.2rem; text-align:left; }
+
+.editor-intelligence { padding:.35rem .6rem; background:var(--surface-warm); color:var(--ink); }
+.editor-intelligence summary { cursor:pointer; font-size:.82rem; font-weight:650; }
+.editor-intelligence .action-row { padding-block:.5rem; }
+.editor-bookmark { width:4px !important; left:2px; background:#7ca5ff; border-radius:4px; }
+.inline-repair-preview { background:#45619b80; border-bottom:2px dashed #a4bffb; }
+.draft-settings { margin:.8rem 0; padding:.7rem; border:1px solid var(--border-subtle); border-radius:8px; }
+.draft-settings input[type=checkbox] { min-height:0; margin-inline-end:.38rem; }

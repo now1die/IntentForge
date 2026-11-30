@@ -62,3 +62,37 @@ test("rewinds genuine playback and synchronizes exact blocks without further exe
   await expect(playback.getByRole("button",{name:"Previous step"})).toBeDisabled();
   expect(runs).toBe(1);
 });
+
+test("shows the same scoped intention evidence in graph and list views", async ({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await page.getByText("Intention evidence",{exact:true}).click();
+  const graph=page.getByRole("group",{name:"Intention evidence graph"});
+  await expect(graph).toBeVisible();
+  await expect(graph.locator("[data-relationship=supports]").first()).toBeAttached();
+  await page.getByRole("button",{name:"List view",exact:true}).click();
+  await page.getByRole("button",{name:/validation · Candidate passed compiler validation/}).first().click();
+  await expect(page.getByRole("region",{name:"Selected intention evidence"})).toContainText("mini-c-compiler");
+});
+
+test("stores drafts only with consent and restores without an analysis or approval", async ({page})=>{
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int localDraft(){return 3;}");
+  expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await page.getByRole("checkbox",{name:"Save source and authored expectations on this browser"}).check();
+  await expect.poll(()=>page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toContain("localDraft");
+  await page.reload();
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await page.getByRole("button",{name:"Restore saved source draft",exact:true}).click();
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(page.locator(".source-editor .view-lines")).toContainText("localDraft");
+  await expect(page.getByRole("status").filter({hasText:"Draft restored"})).toBeVisible();
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await page.getByRole("button",{name:"Clear saved draft",exact:true}).click();
+  expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
+});

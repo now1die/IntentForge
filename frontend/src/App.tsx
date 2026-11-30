@@ -19,6 +19,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { FileCode, X, ArrowRight, ArrowCounterClockwise, Play } from "@phosphor-icons/react";
 import { Toolbar } from "./components/Toolbar";
 import { CodeEditor } from "./components/LazyCodeEditor";
+import type { EditorEvidence, InlinePreview } from "./components/editorEvidence";
+import { clearWorkspaceDraft, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
+  type AuthoredIntention, type WorkspaceDraft } from "./product/workspaceDraft";
 import type { EditorHandle } from "./components/CodeEditor";
 import { AnalysisPanel } from "./components/AnalysisPanel";
 import { DiagnosticList } from "./components/DiagnosticList";
@@ -40,6 +43,7 @@ import {
   correctCode,
   getCorrectionOptions,
   getTokens,
+  inspectProgram,
   validateCorrection,
 } from "./services/api";
 import type {
@@ -96,6 +100,17 @@ export default function App() {
   const [guided, setGuided] = useState<IntentionResponse | null>(null);
   const [verification, setVerification] = useState<VerificationResponse | null>(null);
   const [dirty, setDirty] = useState(false);
+  const [intentionDraft,setIntentionDraft] = useState<AuthoredIntention>();
+  const [restored,setRestored] = useState<{key:number;value:AuthoredIntention}|null>(null);
+  const [draftEnabled,setDraftEnabled] = useState(draftConsent);
+  const [recoverable,setRecoverable] = useState(readWorkspaceDraft);
+  const [editorEvidence,setEditorEvidence] = useState<EditorEvidence>();
+  const [bookmarks,setBookmarks] = useState<number[]>([]);
+  const [minimap,setMinimap] = useState(false);
+  const [preview,setPreview] = useState<InlinePreview>();
+  const [showPreview,setShowPreview] = useState(false);
+  const importInput = useRef<HTMLInputElement>(null);
+  const [workspaceAlert,setWorkspaceAlert] = useState("");
   const [pendingExample, setPendingExample] = useState<Lesson | null>(null);
   const capabilityTask = useRef<AbortController | null>(null);
   const pendingCapability = useRef<Promise<ExecutionCapability | null> | null>(null);
@@ -208,7 +223,25 @@ export default function App() {
     return () => controller.abort();
   }, [fullC]);
 
+  useEffect(()=>{
+    if (classic || fullC || !analysis?.success || !(page==="compiler" || page==="intention" || page==="research")) return;
+    const controller = new AbortController();
+    void inspectProgram(code,controller.signal).then(program=>{
+      if (!controller.signal.aborted) setEditorEvidence({code,program});
+    }).catch(()=>{ /* The editor keeps core editing available when the optional evidence endpoint fails. */ });
+    return ()=>controller.abort();
+  },[analysis,code,fullC,page,classic]);
+  useEffect(()=>{
+    if (!draftEnabled || recoverable || classic || (!dirty && !intentionDraft?.rows.length && !Object.keys(intentionDraft?.fields ?? {}).length)) return;
+    const timeout=window.setTimeout(()=>{
+      const saved=writeWorkspaceDraft({schema:1,code,language,intention:intentionDraft});
+      if (!saved) setWorkspaceAlert("Local recovery could not save this draft. The browser storage or draft size limit may have been reached.");
+    },350);
+    return ()=>window.clearTimeout(timeout);
+  },[draftEnabled,recoverable,classic,dirty,code,language,intentionDraft]);
+
   function changeSource(value: string) {
+    setEditorEvidence(undefined);setPreview(undefined);setBookmarks([]);setShowPreview(false);setTraceLine(undefined);
     setAppliedLines([]);
     if (current.current !== value) setDirty(true);
     setProgram(null);
@@ -373,6 +406,55 @@ export default function App() {
     if (health) void run("analyze", example.source, true);
   }
 
+  function toggleDraft(enabled:boolean) {
+    if (!setDraftConsent(enabled)){setWorkspaceAlert("Browser storage is unavailable.");return;}
+    setDraftEnabled(enabled);
+    if (!enabled) setRecoverable(null);
+  }
+
+  function restoreDraft(snapshot:WorkspaceDraft) {
+    if (dirty && !window.confirm("Replace the current edited source and require fresh analysis?")) return;
+    changeSource(snapshot.code);
+    setLanguage(snapshot.language);
+    setExpected(old=>({key:old.key+1,entry:"",examples:[]}));
+    setResearchTests({entry:"",rows:[]});
+    setRestored(snapshot.intention ? {key:Date.now(),value:snapshot.intention} : null);
+    setRecoverable(null);
+    setWorkspaceAlert("Draft restored. Analyze to collect fresh evidence.");
+  }
+
+  async function importSource(file?:File) {
+    if (!file) return;
+    if (file.size>48_000) {setWorkspaceAlert("Source files must be at most 48 KB.");return;}
+    try {
+      const source=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+      if (source.includes("\0") || source.length>24_000) throw new Error("Source must be a UTF-8 text file up to 24,000 characters.");
+      if (dirty && !window.confirm("Replace the current edited source with this file?")) return;
+      changeSource(source);
+      setWorkspaceAlert("Source imported. Analyze the new source when ready.");
+    } catch(failure) {
+      setWorkspaceAlert(failure instanceof Error ? failure.message : "Source import failed.");
+    }
+  }
+
+  async function exportSource() {
+    try {
+      const {saveFile}=await import("./product/graphExport");
+      saveFile(new Blob([current.current],{type:"text/plain;charset=utf-8"}),fullC?"main.c":"main.mc");
+    } catch {setWorkspaceAlert("Source export failed.");}
+  }
+
+  function bookmark() {
+    const line=editor.current?.getPosition()?.lineNumber;
+    if (line) setBookmarks(rows=>rows.includes(line) ? rows.filter(row=>row!==line) : [...rows,line].slice(-20).sort((a,b)=>a-b));
+  }
+
+  function jumpBookmark(line:number) {
+    editor.current?.revealLineInCenter(line);
+    editor.current?.setPosition({lineNumber:line,column:1});
+    editor.current?.focus();
+  }
+
   const languageControl = <label>Language <select value={language} onChange={(event) => {
     changeSource(current.current); setLanguage(event.target.value === "clang" ? "clang" : "mini"); setActive("Overview");
   }}><option value="mini">Mini-C</option><option value="clang">C / Clang</option></select></label>;
@@ -406,6 +488,8 @@ export default function App() {
               editorial={!classic}
               appliedLines={appliedLines}
               traceLine={page === "research" ? traceLine : undefined}
+              evidence={editorEvidence?.code===code ? editorEvidence : undefined} bookmarks={bookmarks} minimap={minimap}
+              preview={showPreview && page==="intention" ? preview : undefined}
               onChange={changeSource}
               diagnostics={diagnostics}
               fullC={fullC}
@@ -418,6 +502,22 @@ export default function App() {
               }}
             />
           </div>
+          {!classic && <details className="editor-intelligence">
+            <summary>Editor tools</summary>
+            <div className="action-row">
+              <button type="button" aria-pressed={minimap} onClick={()=>setMinimap(!minimap)}>Minimap</button>
+              <button type="button" onClick={bookmark}>Toggle line bookmark</button>
+              {preview?.length && page==="intention" ? <button type="button" aria-pressed={showPreview}
+                onClick={()=>setShowPreview(!showPreview)}>Inline repair preview</button> : null}
+              <button type="button" onClick={()=>importInput.current?.click()}>Import source</button>
+              <button type="button" onClick={()=>void exportSource()}>Export source</button>
+              <input ref={importInput} type="file" accept=".c,.mc,.txt,text/plain" hidden onChange={event=>{
+                const file=event.target.files?.[0];event.target.value="";void importSource(file);
+              }}/>
+              {bookmarks.map(line=><button key={line} type="button" onClick={()=>jumpBookmark(line)}>Bookmark {line}</button>)}
+            </div>
+            {editorEvidence && <p>F12 opens the lexical definition. Shift+F12 lists references for a scoped symbol.</p>}
+          </details>}
           <div className="editor-footer">
             <span>{code.split("\n").length} lines</span>
             <span>UTF-8</span>
@@ -453,12 +553,24 @@ export default function App() {
     const commands = [
       { label:"Focus source editor", available:hasEditor, run:()=>document.querySelector<HTMLButtonElement>('button[aria-label="Focus source editor"]')?.click() },
       { label:"Analyze current source", available:hasEditor && !busy && (!fullC || clang?.status === "available"), run:()=>void run("analyze") },
+      { label:"Toggle line bookmark", available:hasEditor,run:bookmark },
+      { label:"Import source", available:hasEditor,run:()=>importInput.current?.click() },
+      { label:"Export source", available:hasEditor,run:()=>void exportSource() },
       { label:"Focus control-flow graph", available:()=>page === "research" && !!document.querySelector('button[aria-label="Focus control-flow graph"]'), run:graphFocus },
     ];
-    return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections} commands={commands}>
+    return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections} commands={commands} settings={<section className="draft-settings">
+      <label><input type="checkbox" checked={draftEnabled} onChange={event=>toggleDraft(event.target.checked)}/>
+        Save source and authored expectations on this browser</label>
+      <p>Recovery is optional. Saved drafts stay in this browser and require fresh analysis.</p>
+      {recoverable && <button type="button" onClick={()=>restoreDraft(recoverable)}>Restore saved source draft</button>}
+      {draftEnabled && <button type="button" onClick={()=>{clearWorkspaceDraft();setRecoverable(null);setDraftConsent(false);setDraftEnabled(false);}}>
+        Clear saved draft</button>}
+    </section>}>
       {page === "home" && <Suspense fallback={<RouteSkeleton label="Loading homepage" />}><Landing /></Suspense>}
       {page === "missing" && <section className="missing-page"><h1>This page could not be found</h1><Link to="home">Return to IntentForge</Link></section>}
       {page !== "home" && page !== "missing" && <>
+      {workspaceAlert && <div className="offline-banner" role="status">{workspaceAlert}
+        <button type="button" onClick={()=>setWorkspaceAlert("")}>Dismiss</button></div>}
       {error && <div className="error-banner" role="alert">{error}<button type="button" onClick={() => setError(null)} aria-label="Dismiss error"><X /></button></div>}
       {!checking && !health && <div className="offline-banner" role="status">The backend is offline. You can keep editing or browse examples.
         <button type="button" onClick={refreshConnections}>Retry connection</button></div>}
@@ -506,6 +618,7 @@ export default function App() {
         <div className="intention-slot" hidden={page !== "intention"}>
           <IntentionWorkspace visible={page === "intention"} code={code} fullC={fullC} functions={functions.filter(fn => ["int","bool"].includes(fn.result))}
             expected={expected} execution={execution} waitForExecution={waitForExecution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
+            restored={restored} onDraft={setIntentionDraft} onPreview={setPreview}
             onLocate={locate} onTests={(rows,entry) => setResearchTests({rows,entry})} />
         </div>
         <div className="research-slot" hidden={page !== "research"}>

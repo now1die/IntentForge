@@ -6,6 +6,7 @@ import { CopyControl, FocusRegion } from "./WorkspaceControls";
 import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
+import type { AuthoredIntention } from "./workspaceDraft";
 import type { getFunctions } from "./compiler";
 
 export const INTENTFORGE_ENGINE = 13;
@@ -129,7 +130,9 @@ function CandidateEvidence({ candidate, observed, locate }: {
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
 
-export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate }: {
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate, restored, onDraft, onPreview }: {
+  restored:{key:number; value:AuthoredIntention}|null; onDraft:(draft:AuthoredIntention)=>void;
+  onPreview:(value:IntentionCandidate["edits"]|undefined)=>void;
   onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
   execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
   onApply: (code: string, replacement: string, changedLines: number[]) => void;
@@ -182,6 +185,14 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
     setFields({});
     setRaw("[]");
   }, [expected]);
+
+  useEffect(()=>{
+    if (!restored) return;
+    setEntry(restored.value.entry);setRows(restored.value.rows);setMode(restored.value.mode);
+    setFields(restored.value.fields);setRaw("[]");invalidate();
+  },[restored]);
+  useEffect(()=>onDraft({entry,rows,mode,fields}),[entry,rows,mode,fields,onDraft]);
+  useEffect(()=>onPreview(visible ? choice?.edits : undefined),[choice,visible,onPreview]);
 
   function changeRow(index: number, column: number | "expected", text: string) {
     setRows((old) => old.map((row,i) => {

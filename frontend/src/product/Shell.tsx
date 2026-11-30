@@ -15,12 +15,13 @@ const destinations = {
 const navItems = ["compiler", "intention", "research", "examples"] as const;
 export const repository = "https://github.com/now1die/IntentForge";
 
-export function ProductShell({ page, connection, execution, refresh, commands, children }: {
+export function ProductShell({ page, connection, execution, refresh, commands, settings, children }: {
   page: Destination;
   connection: string;
   execution: string;
   refresh: () => void;
   commands: {label:string; run:()=>void; available?:boolean|(()=>boolean)}[];
+  settings?: ReactNode;
   children: ReactNode;
 }) {
   const [dialog, setDialog] = useState(false);
@@ -87,7 +88,7 @@ export function ProductShell({ page, connection, execution, refresh, commands, c
     </main>
     {dialog && <dialog className="product-dialog" ref={node => { if (node && !node.open) node.showModal(); }}
       onClose={() => setDialog(false)} aria-labelledby="shell-dialog-title">
-      <h2 id="shell-dialog-title">Workspace settings</h2><p>{connection}</p><p>{execution}</p>
+      <h2 id="shell-dialog-title">Workspace settings</h2><p>{connection}</p><p>{execution}</p>{settings}
       <button type="button" onClick={refresh}><ArrowClockwise size={15} /> Refresh connections</button>
       <form method="dialog"><button type="submit">Close</button></form>
     </dialog>}

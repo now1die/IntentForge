@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Editor, { loader, type OnMount } from "@monaco-editor/react";
 // Editor core plus a visual colorizer only. No language services are imported.
 import * as monaco from "monaco-editor/editor/editor.api";
@@ -6,6 +6,9 @@ import "monaco-editor/languages/definitions/cpp/register";
 // The hover widget renders messages attached to backend-owned markers. It does
 // not register a language service or infer diagnostics in the browser.
 import "monaco-editor/editor/contrib/hover/browser/hoverContribution";
+import "monaco-editor/editor/contrib/codelens/browser/codelensController";
+import "monaco-editor/editor/contrib/gotoSymbol/browser/goToCommands";
+import { registerEvidence, type EditorEvidence, type InlinePreview } from "./editorEvidence";
 import EditorWorker from "monaco-editor/editor/editor.worker?worker";
 import type { ClangDiagnostic } from "../types/clang";
 import type { Diagnostic } from "../types/compiler";
@@ -66,7 +69,7 @@ export function CodeEditor({
   clangDiagnostics,
   editorial = false,
   appliedLines,
-  traceLine,
+  traceLine, evidence, bookmarks, minimap, preview,
 }: {
   code: string;
   onChange?: (value: string) => void;
@@ -78,8 +81,35 @@ export function CodeEditor({
   editorial?: boolean;
   appliedLines?: number[];
   traceLine?: number;
+  evidence?: EditorEvidence;
+  bookmarks?: number[];
+  minimap?: boolean;
+  preview?: InlinePreview;
 }) {
   const editorRef = useRef<EditorHandle | null>(null);
+  const command = useId();
+  const [mounted,setMounted] = useState(false);
+  useEffect(()=>{
+    const editor=editorRef.current;
+    if (!mounted || !editor || !evidence || evidence.code!==code || fullC || readOnly) return;
+    return registerEvidence(editor,evidence,`intentforge.editor.${command}`);
+  },[mounted,code,evidence,fullC,readOnly,command]);
+  useEffect(()=>{
+    const editor=editorRef.current;
+    if (!mounted || !editor) return;
+    const limit=editor.getModel()?.getLineCount() ?? 0;
+    const decorations=editor.createDecorationsCollection([
+      ...(bookmarks ?? []).filter(line=>line<=limit).map(line=>({
+        range:new monaco.Range(line,1,line,1),options:{isWholeLine:true,linesDecorationsClassName:"editor-bookmark"},
+      })),
+      ...(preview ?? []).slice(0,12).map(edit=>({
+        range:new monaco.Range(edit.span.start.line,edit.span.start.column,edit.span.end.line,edit.span.end.column),
+        options:{inlineClassName:"inline-repair-preview",hoverMessage:{value:`Proposed literal text: ${edit.proposed.replace(/[<>&*`]/g," ")}`,
+          isTrusted:false,supportHtml:false}},
+      })),
+    ]);
+    return ()=>decorations.clear();
+  },[code,mounted,bookmarks,preview]);
   const safeDiagnostics = diagnostics ?? [];
   const markers = (editor: EditorHandle) => {
     const model = editor.getModel();
@@ -144,6 +174,7 @@ export function CodeEditor({
   },[traceLine,code]);
   const onMount: OnMount = (editor) => {
     editorRef.current = editor;
+    setMounted(true);
     markers(editor);
     onReady?.(editor);
   };
@@ -168,7 +199,7 @@ export function CodeEditor({
         tabSize: 4,
         insertSpaces: true,
         lineNumbers: "on",
-        minimap: { enabled: false },
+        minimap: { enabled: !!minimap },
         scrollBeyondLastLine: false,
         overviewRulerLanes: 0,
         renderLineHighlight: "line",
@@ -180,7 +211,7 @@ export function CodeEditor({
         parameterHints: { enabled: false },
         inlineSuggest: { enabled: false },
         lightbulb: { enabled: monaco.editor.ShowLightbulbIconMode.Off },
-        codeLens: false,
+        codeLens: !!evidence && !readOnly,
         autoClosingBrackets: "never",
         autoClosingQuotes: "never",
         autoClosingComments: "never",

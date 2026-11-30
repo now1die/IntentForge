@@ -8,7 +8,8 @@
 - C: added versioned Mini-C program evidence, conservative lexical def-use, source-linked call arguments, and graph search, filters, orientations, loop region collapse, minimap and SVG/PNG export. Twelve focused Python tests passed. Production build passed. Browser verification is in progress. Next, freeze the bounded experimental ranking/application settings and implement structured Intention evidence for D.
 - Pre-D experiment: implemented checked two-site arithmetic substitution and froze the small authored train/selection corpus and ordering configuration. The promotion policy remains fixed. No final outcomes have been opened.
 - D: added source-bound intention evidence API, graph/list views, candidate comparison and the opt-in experimental evidence view. Focused backend tests and TypeScript build passed. Browser interactions and review regressions still need replay. Next implement Monaco evidence navigation, import/export and opt-in draft recovery for E.
-- E, F, G, H, I, J, K: pending.
+- E: added compiler-backed Monaco hovers, CodeLens, scoped navigation, inline preview, bookmarks, minimap, bounded import/export and explicit local recovery. TypeScript/production build passed. Browser verification is in progress. Next wire session history and source-bound snapshot restoration.
+- F, G, H, I, J, K: pending.
 
 ## Default-branch baseline
 
