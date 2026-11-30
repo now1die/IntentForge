@@ -1,11 +1,12 @@
-import { useState } from "react";
-import { ArrowRight, BookOpen, MagnifyingGlass } from "@phosphor-icons/react";
+import { CopyControl } from "./WorkspaceControls";
+import { useReducedMotion } from "./motion";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowRight, BookOpen, Code, MagnifyingGlass, Target } from "@phosphor-icons/react";
 import { authoredDemos } from "../components/Phase12Demo";
 import { DEFAULT_CODE, examples } from "../constants/examples";
-import { Engraving, type Destination } from "./Shell";
 import type { ExampleCase } from "./Intention";
 
-type Lesson = { name:string; description:string; topic:string; level:"Beginner"|"Intermediate"|"Advanced";
+export type Lesson = { name:string; description:string; topic:string; level:"Beginner"|"Intermediate"|"Advanced";
   source:string; route:"compiler"|"intention"; entry?:string; tests?:ExampleCase[] };
 const demos = authoredDemos;
 const checks = (rows: (number | boolean)[][]): ExampleCase[] => rows.map(row => ({args:row.slice(0,-1),expected_return:row[row.length-1]}));
@@ -31,15 +32,81 @@ export const lessons: Lesson[] = [
     source:demos[2].source,route:"intention",entry:"demo",tests:demos[2].examples},
 ];
 
+const levels = ["Beginner","Intermediate","Advanced"] as const;
+
+const learningSteps = [
+  { name:"Understand the program", description:"Read the source and follow its return paths.", lesson:0 },
+  { name:"Analyze compiler errors", description:"Find the diagnostic and review the proposed fix.", lesson:1 },
+  { name:"Detect behavioral mismatches", description:"Compare the return value with supplied outcomes.", lesson:2 },
+  { name:"Review suggested repairs", description:"Inspect a local edit before deciding whether to apply it.", lesson:9 },
+  { name:"Inspect technical evidence", description:"Compare candidates that agree on the supplied examples.", lesson:7 },
+];
+
+function CodePreview({ source, expanded = false }: { source: string; expanded?: boolean }) {
+  const lines = source.trimEnd().split("\n");
+  return <pre className="lesson-code"><code>{(expanded ? lines : lines.slice(0,4)).map((line,index)=>
+    <span className="lesson-line" key={index}><span aria-hidden="true" className="line-number">{index+1}</span>
+      <span>{line.split(/(\/\/.*|\b(?:int|float|char|bool|void|if|else|for|while|return|break|continue)\b|\b(?:\d+|true|false)\b)/g).map((part,i)=>
+        i%2 ? <span className={part.startsWith("//") ? "syntax-comment" : /^(?:\d|true$|false$)/.test(part) ? "syntax-value" : "syntax-keyword"} key={i}>{part}</span> : part)}</span></span>)}
+  </code></pre>;
+}
+
 export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
   const [search,setSearch] = useState("");
   const [topic,setTopic] = useState("");
   const [level,setLevel] = useState("");
+  const [sort,setSort] = useState("recommended");
+  const [practice,setPractice] = useState(0);
   const topics = [...new Set(lessons.map(item => item.topic))];
   const results = lessons.filter(item => (!topic || item.topic === topic) && (!level || item.level === level)
     && `${item.name} ${item.description} ${item.topic}`.toLowerCase().includes(search.trim().toLowerCase()));
-  const art = (lesson: Lesson): Destination => lesson.topic === "Compiler" ? "compiler" : lesson.topic === "Repair evidence" ? "intention"
-    : lesson.topic === "Arrays & loops" ? "research" : "examples";
+  if (sort==="title") results.sort((a,b)=>a.name.localeCompare(b.name));
+  if (sort==="difficulty") results.sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
+  const cards = useRef<HTMLDivElement>(null);
+  const positions = useRef(new Map<string,{node:HTMLElement; bounds:DOMRect}>());
+  const reduced = useReducedMotion();
+  useLayoutEffect(() => {
+    const container = cards.current;
+    if (!container) return;
+    const previous = positions.current;
+    const next = new Map<string,{node:HTMLElement; bounds:DOMRect}>();
+    const animations:Animation[] = [];
+    const exits:HTMLElement[] = [];
+    for (const card of container.querySelectorAll<HTMLElement>("[data-lesson]")) {
+      const key = card.dataset.lesson!;
+      const bounds = card.getBoundingClientRect();
+      next.set(key,{node:card,bounds});
+      if (reduced) continue;
+      const old = previous.get(key)?.bounds;
+      if (!old) animations.push(card.animate([{opacity:.2,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:210,easing:"ease-out"}));
+      else if (old.left!==bounds.left || old.top!==bounds.top) {
+        animations.push(card.animate([{transform:`translate(${old.left-bounds.left}px,${old.top-bounds.top}px)`},{transform:"none"}],
+          {duration:220,easing:"cubic-bezier(.22,.75,.25,1)"}));
+      }
+    }
+    if (!reduced) {
+      const origin = container.getBoundingClientRect();
+      for (const [key,{node,bounds}] of previous) {
+        if (next.has(key)) continue;
+        const ghost = node.cloneNode(true) as HTMLElement;
+        ghost.removeAttribute("data-lesson");
+        ghost.setAttribute("aria-hidden","true");
+        ghost.inert = true;
+        ghost.classList.add("lesson-exit");
+        Object.assign(ghost.style,{left:`${bounds.left-origin.left}px`,top:`${bounds.top-origin.top}px`,width:`${bounds.width}px`});
+        container.append(ghost);
+        exits.push(ghost);
+        const animation = ghost.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(7px)"}],{duration:145,easing:"ease-in",fill:"both"});
+        animation.onfinish=()=>ghost.remove();
+        animations.push(animation);
+      }
+    }
+    positions.current=next;
+    return ()=>{
+      animations.forEach(animation=>animation.cancel());
+      exits.forEach(ghost=>ghost.remove());
+    };
+  },[search,topic,level,sort,reduced]);
   return <>
     <section className="paper-card example-filters" aria-label="Filter examples">
       <label><span><MagnifyingGlass size={17} /> Search examples</span><input type="search" value={search} onChange={event => setSearch(event.target.value)}
@@ -47,23 +114,45 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
       <label>Topic<select aria-label="Topic" value={topic} onChange={e => setTopic(e.target.value)}><option value="">All topics</option>
         {topics.map(item => <option key={item}>{item}</option>)}</select></label>
       <label>Difficulty<select aria-label="Difficulty" value={level} onChange={e => setLevel(e.target.value)}><option value="">All levels</option>
-        {["Beginner","Intermediate","Advanced"].map(item => <option key={item}>{item}</option>)}</select></label>
+        {levels.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>Sort by<select value={sort} onChange={event=>setSort(event.target.value)}>
+        <option value="recommended">Recommended</option><option value="difficulty">Difficulty</option><option value="title">Title</option>
+      </select></label>
     </section>
     <div className="learning-layout">
-      <section aria-label="Example library">{!results.length && <p role="status">No examples match these filters.</p>}
-        <div className="lesson-cards">{results.map(item => <article className="paper-card lesson-card" key={item.name}>
-          <div className="lesson-art"><Engraving topic={art(item)} /></div>
-          <div className="lesson-meta"><span>{item.topic}</span><span className="p14-badge">{item.level}</span></div>
+      <section aria-label="Example library"><h2 className="library-heading">Examples Library <span>({results.length})</span></h2>{!results.length && <div className="workspace-empty"><p role="status">No examples match these filters.</p>
+        <button type="button" onClick={()=>{setSearch("");setTopic("");setLevel("");}}>Clear filters</button></div>}
+        <div className="lesson-cards" ref={cards}>{results.map(item => <article className="paper-card lesson-card" key={item.name} data-lesson={item.name}>
+          <div className="lesson-meta"><span><code>{String(lessons.indexOf(item)+1).padStart(2,"0")}</code> {item.topic}</span><span className="p14-badge">{item.level}</span></div>
           <h2>{item.name}</h2><p>{item.description}</p>
-          <pre><code>{item.source.split("\n").slice(0,4).join("\n")}</code></pre>
+          <div className="lesson-preview"><CodePreview source={item.source}/></div>
+          <details className="lesson-details"><summary>Preview source</summary><CodePreview source={item.source} expanded/>
+            <div className="lesson-expanded"><span>{item.route==="compiler"?"Compiler":"Intention"}</span>
+              <CopyControl label={`Copy full source for ${item.name}`} text={item.source}/>
+            </div>
+            {!!item.tests?.length && <div className="table-scroll"><table><caption>Supplied examples</caption>
+              <thead><tr><th>Inputs</th><th>Expected</th></tr></thead><tbody>{item.tests.map((test,index)=>
+                <tr key={index}><td><code>{JSON.stringify(test.args)}</code></td><td>{String(test.expected_return)}</td></tr>)}</tbody>
+            </table></div>}
+          </details>
+          <span className="preview-length">{Math.min(4,item.source.trimEnd().split("\n").length)} of {item.source.trimEnd().split("\n").length} lines shown</span>
           <button type="button" onClick={() => load(item)} aria-label={`Try Example: ${item.name}`}>Try Example <ArrowRight size={17} /></button>
         </article>)}</div>
       </section>
       <aside className="paper-card guided-learning"><h2><BookOpen /> Guided Learning</h2>
-        <ol>{[["Understand the program",0],["Analyze compiler errors",1],["Detect behavioral mismatches",2],
-          ["Review suggested repairs",9],["Inspect technical evidence",7]].map(([label,index]) =>
-          <li key={label}><button type="button" onClick={() => load(lessons[Number(index)])}>{label}</button></li>)}</ol>
-        <p>Each exercise loads its source and any supplied expectations.</p>
+        <ol>{learningSteps.map((step,index) =>
+          <li key={step.name}><button type="button" onClick={() => load(lessons[step.lesson])}>
+            <span className="learning-number" aria-hidden="true">{index+1}</span>
+            <span><strong>{step.name}</strong><small>{step.description}</small></span>
+          </button></li>)}</ol>
+        <section className="practice-destination">
+          <h3>Use an example with</h3>
+          <label><span className="sr-only">Practice example</span><select value={practice} onChange={event=>setPractice(Number(event.target.value))}>
+            {lessons.map((lesson,index)=><option value={index} key={lesson.name}>{lesson.name}</option>)}
+          </select></label>
+          <button type="button" onClick={()=>load({...lessons[practice],route:"compiler"})}><Code size={16}/> Compiler <ArrowRight size={14}/></button>
+          <button type="button" onClick={()=>load({...lessons[practice],route:"intention"})}><Target size={16}/> Intention <ArrowRight size={14}/></button>
+        </section>
       </aside>
     </div>
   </>;

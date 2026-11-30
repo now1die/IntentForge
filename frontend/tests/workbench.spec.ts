@@ -5,7 +5,7 @@ async function enterExample(page: Page, name: keyof typeof examples) {
   await page.locator(".source-editor .view-lines").click();
   await page.keyboard.press("Control+A");
   await page.keyboard.insertText(examples[name]);
-  await expect(page.getByRole("status")).toContainText("Source changed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("Source changed");
 }
 
 test("lowercase a remains normal Monaco input and never runs Analyze", async ({
@@ -26,7 +26,7 @@ test("lowercase a remains normal Monaco input and never runs Analyze", async ({
   await page.keyboard.press("a");
 
   await expect(page.locator(".source-editor .view-lines")).toHaveText("a");
-  await expect(page.getByRole("status")).toContainText("Source changed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("Source changed");
   expect(analyzeRequests).toBe(0);
 });
 
@@ -39,7 +39,7 @@ test("real backend analysis, Monaco markers, and all data inspectors", async ({
   ).toBeVisible();
   await expect(page.locator(".source-editor .monaco-editor")).toBeVisible();
   await page.getByRole("button", { name: "Analyze", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("All checks passed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("All checks passed");
   await page.getByRole("tab", { name: "Tokens" }).click();
   await expect(
     page.getByRole("cell", { name: "INTEGER_LITERAL", exact: true }).first(),
@@ -56,7 +56,7 @@ test("real backend analysis, Monaco markers, and all data inspectors", async ({
   // Invalid source has no squiggles before a backend response.
   await expect(page.locator(".source-editor .squiggly-error")).toHaveCount(0);
   await page.getByRole("button", { name: "Analyze", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Diagnostics available");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("Diagnostics available");
   await expect(
     page.locator(".source-editor .squiggly-error").first(),
   ).toBeVisible();
@@ -88,7 +88,7 @@ test("real ML correction is reviewed before explicitly applying", async ({
   await expect(
     page.getByRole("button", { name: "Apply Corrected Code" }),
   ).toBeEnabled();
-  await expect(page.getByRole("status")).toContainText(
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText(
     "Source has not changed",
   );
   await expect(page.locator(".history")).toContainText('Insert ")"');
@@ -106,7 +106,7 @@ test("real ML correction is reviewed before explicitly applying", async ({
     fullPage: true,
   });
   await page.getByRole("button", { name: "Apply Corrected Code" }).click();
-  await expect(page.getByRole("status")).toContainText("All checks passed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("All checks passed");
   await expect(page.locator(".source-editor .squiggly-error")).toHaveCount(0);
 });
 
@@ -482,7 +482,7 @@ test("reset cancels stale analysis and clears markers", async ({ page }) => {
   await page.getByRole("button", { name: "Analyze", exact: true }).click();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await page.waitForTimeout(1500);
-  await expect(page.getByRole("status")).toContainText(
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText(
     "Default example restored",
   );
   await expect(page.locator(".source-editor .squiggly-error")).toHaveCount(0);
@@ -525,7 +525,7 @@ test("semantic-only analysis keeps compiler correction unavailable", async ({
   await page.getByRole("button", { name: "Analyze", exact: true }).click();
 
   const correct = page.getByRole("button", { name: "Correct", exact: true });
-  await expect(page.getByRole("status")).toContainText("Diagnostics available");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("Diagnostics available");
   await expect(page.locator(".analysis-panel")).toContainText("semantic");
   await expect(correct).toBeDisabled();
   await expect(correct).toHaveAttribute(
@@ -587,7 +587,7 @@ test("multiple deterministic fixes form a numbered correction history", async ({
 test("backend tables expose accessible captions", async ({ page }) => {
   await page.goto("/classic");
   await page.getByRole("button", { name: "Analyze", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("All checks passed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("All checks passed");
   await page.getByRole("tab", { name: "Tokens" }).click();
   await expect(
     page.getByRole("cell", { name: "INTEGER_LITERAL", exact: true }).first(),
@@ -608,14 +608,14 @@ test("a behavior-changing operator stays in review until the user selects and ap
   await page.keyboard.insertText("int main(){ int a,b; if(a.b){return 0;} }");
   await page.getByRole("button", { name: "Correct", exact: true }).click();
 
-  await expect(page.getByRole("status")).toContainText("Source has not changed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("Source has not changed");
   await expect(page.locator(".source-editor .view-lines")).toContainText("a.b");
   await expect(page.getByRole("button", { name: "Apply Corrected Code" })).toBeDisabled();
   await expect(page.locator(".history")).toContainText("Review required");
   await page.getByRole("button", { name: /Option.*a>b/ }).first().click();
   await page.getByRole("button", { name: "Apply Selected", exact: true }).click();
   await expect(page.locator(".source-editor .view-lines")).toContainText("a>b");
-  await expect(page.getByRole("status")).toContainText("All checks passed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("All checks passed");
 });
 
 test("specification-supported intention repair is previewed and applied only on approval", async ({ page }) => {
@@ -635,7 +635,7 @@ test("specification-supported intention repair is previewed and applied only on 
   await expect(page.locator(".source-editor .view-lines")).toContainText("n+n");
   await page.getByRole("button", { name: "Apply Reviewed Intention Repair" }).click();
   await expect(page.locator(".source-editor .view-lines")).toContainText("n * n");
-  await expect(page.getByRole("status")).toContainText("All checks passed");
+  await expect(page.getByRole("status", { name: "Compiler status" })).toContainText("All checks passed");
 });
 
 test("a changed requirement invalidates an intention preview", async ({ page }) => {

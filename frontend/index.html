@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#800020"/><title>IntentForge | Code Understanding &amp; Repair</title></head><body><div id="root"><main role="status" style="max-width:40rem;margin:12vh auto;padding:1rem;font:16px system-ui;color:#f4f5f6;background:#151819"><h1>Loading Compiler Workbench…</h1><p>If this message stays visible, check the browser Network panel for a failed JavaScript request, then reload.</p><a href="" style="color:#a6d8ff">Reload workbench</a></main></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <title>IntentForge | Code Understanding &amp; Repair</title>
+  <style>
+    body:has(#initial-workbench) {
+      margin:0;
+      color:#101114;
+      background:#fff;
+      background-image:linear-gradient(#e6eaf077 1px,transparent 1px),linear-gradient(90deg,#e6eaf077 1px,transparent 1px);
+      background-size:30px 30px;
+    }
+    #initial-workbench {
+      min-height:100dvh;
+      box-sizing:border-box;
+      display:grid;
+      place-content:center;
+      justify-items:center;
+      padding:24px;
+      text-align:center;
+      font:15px/1.5 system-ui,sans-serif;
+    }
+    #initial-workbench h1 { font-size:24px; margin:6px 0; }
+    #initial-workbench p { max-width:48ch; margin:0 0 12px; }
+    #initial-workbench a { color:#1648b9; }
+    #initial-workbench strong { font:700 28px/1.1 monospace; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <main id="initial-workbench" role="status">
+      <strong aria-hidden="true">{ }</strong>
+      <h1>Loading Compiler Workbench…</h1>
+      <p>If this message stays visible, check the browser Network panel for a failed JavaScript request, then reload.</p>
+      <a href="">Reload workbench</a>
+    </main>
+  </div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

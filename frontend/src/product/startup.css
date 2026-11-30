@@ -1,0 +1,26 @@
+.startup-experience { position: fixed; inset:0; z-index:50; display:grid; place-content:center; justify-items:center; text-align:center;
+  background-color:#f8fafc; background-image:linear-gradient(#dfe7f277 1px,transparent 1px),linear-gradient(90deg,#dfe7f277 1px,transparent 1px); background-size:32px 32px; color:#101828; }
+.startup-experience svg { width:112px; height:83px; overflow:visible; }
+.startup-experience circle { fill:#2563eb; transform-box:fill-box; animation:boot-gather 850ms cubic-bezier(.18,.65,.2,1) both; animation-delay:calc(var(--i) * 7ms); }
+.startup-experience circle:nth-child(3n) { fill:#142747; }
+.startup-brand { font:650 29px/1.3 Geist,sans-serif; letter-spacing:-.05em; animation:boot-word 290ms ease both; }
+.startup-status { font:12px/1.5 "Geist Mono",monospace; color:#475569; }
+@keyframes boot-gather { from { transform:translate(var(--x),var(--y)); opacity:.08; } to { transform:none; opacity:1; } }
+@keyframes boot-word { from { opacity:.3; transform:translateY(3px); } }
+@media(prefers-reduced-motion:reduce){ .startup-experience *, .startup-experience { animation:none !important; } }
+.startup-exit { pointer-events:none; animation:boot-exit .24s ease-out both; }
+.startup-exit circle { animation:boot-release .24s ease-out both; }
+.startup-exit .startup-brand { animation:none; }
+@keyframes boot-exit { to {opacity:0;} }
+@keyframes boot-release { to { transform:translate(var(--x),var(--y)); opacity:0; } }
+.startup-experience { background-color:#fff; color:#101114; background-size:30px 30px; }
+.startup-experience svg { width:143px; height:110px; }
+.startup-experience circle { fill:#101114; animation-duration:600ms; animation-delay:calc(var(--i) * 4ms); }
+.startup-experience circle:nth-of-type(3n) { fill:#2563eb; }
+.startup-braces { fill:none; stroke:#101114; stroke-width:2.4; stroke-linecap:round; animation:boot-word 220ms ease 390ms both; }
+.startup-brand { font-weight:800; font-size:37px; animation-delay:650ms; }
+.startup-exit .startup-braces,.startup-exit .startup-brand { animation:none; }
+@keyframes boot-word { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:none; } }
+.startup-experience circle:nth-of-type(3n) { fill:#1d55c5; }
+.startup-brand { font-weight:700; letter-spacing:-.035em; }
+.startup-exit { animation-timing-function:cubic-bezier(.32,.05,.3,1); }

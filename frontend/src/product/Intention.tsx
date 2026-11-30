@@ -1,7 +1,9 @@
+import { Link } from "./routes";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Flask, Check, Plus, Target, Trash, WarningCircle } from "@phosphor-icons/react";
+import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
-import type { IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
+import { CopyControl, FocusRegion } from "./WorkspaceControls";
+import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
 import type { getFunctions } from "./compiler";
@@ -46,30 +48,88 @@ const statusText: Record<string,string> = {
   BUDGET_EXHAUSTED: "Analysis reached its work limit",
 };
 
-function RepairDiff({ candidate, source }: { candidate: IntentionCandidate; source: string }) {
+const modeDescription: Record<IntentionMode,string> = {
+  examples:"Supply inputs and expected return values to constrain the analysis.",
+  code_only:"Look for possible issues using source evidence. A hypothesis may need examples or a requirement.",
+  explicit:"Give a return expression or condition the function should satisfy.",
+  natural_language:"Describe a supported operation or comparison in words.",
+};
+
+function RepairDiff({ candidate, source, review = false }: { candidate: IntentionCandidate; source: string; review?: boolean }) {
+  const [unified,setUnified] = useState(false);
+  const [expanded,setExpanded] = useState(false);
   const lines = source.split("\n");
-  return <div className="repair-diff" aria-label="Source changes">
+  const contextSize = expanded ? 4 : 1;
+  const diff = (focus?: React.ReactNode) => <div className="repair-diff enter" aria-label="Source changes">
+    <div className="diff-toolbar">
+      <div role="group" aria-label="Comparison view">
+        <button type="button" aria-pressed={!unified} onClick={()=>setUnified(false)}>Side by side</button>
+        <button type="button" aria-pressed={unified} onClick={()=>setUnified(true)}>Unified</button>
+      </div>
+      <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Less context":"More context"}</button>
+      <CopyControl text={candidate.proposed_code} label="Copy proposed source"/>{focus}
+    </div>
     {candidate.edits.map((edit,index) => {
       const {start,end} = edit.span;
+      const before = lines.slice(Math.max(0,start.line-1-contextSize),start.line-1);
+      const after = lines.slice(end.line,end.line+contextSize);
       const prefix = (lines[start.line-1] ?? "").slice(0,start.column-1);
       const suffix = (lines[end.line-1] ?? "").slice(end.column-1);
+      const context = (text:string[],number:number,key:string) => text.map((line,i)=>
+        <span key={key+i}><span className="diff-line-number">{number+i}</span><span className="diff-sign"> </span>{line}</span>);
+      function changed(text:string,sign:string) {
+        const parts = text.split("\n");
+        return parts.map((part,i)=><span key={i} data-changed="true" data-sign={sign}>
+          <span className="diff-line-number">{start.line+i}</span><span className="diff-sign">{sign}</span>
+          {i===0 && prefix}<mark>{part}</mark>{i===parts.length-1 && suffix}
+        </span>);
+      }
+      const above = context(before,start.line-before.length,"above");
       return <div key={index} className="repair-location">
         <p>Line {start.line}, column {start.column}{end.line !== start.line && ` to line ${end.line}`}</p>
-        <div className="repair-pair">
-          {([["Before",edit.original],["After",edit.proposed]] as const).map(([label,text]) => <div key={label}
-            className={label === "Before" ? "removed" : "added"}>
-            <strong>{label}</strong><pre tabIndex={0}><code>{(prefix + text + suffix).split("\n").map((line,i) =>
-              `${start.line+i}  ${line}`).join("\n")}</code></pre>
-          </div>)}
-        </div>
+        {unified ? <div className="repair-pair diff-unified"><div><strong>Before and after</strong>
+          <pre tabIndex={0}><code>{above}{changed(edit.original,"−")}{changed(edit.proposed,"+")}
+            {context(after,start.line+edit.proposed.split("\n").length,"below")}</code></pre></div></div> :
+          <div className="repair-pair">
+            {([["Before",edit.original,"−"],["After",edit.proposed,"+"]] as const).map(([label,text,sign])=>
+              <div key={label} className={label === "Before" ? "removed" : "added"}>
+                <strong>{label}</strong><pre tabIndex={0}><code>{above}{changed(text,sign)}
+                  {context(after,start.line+text.split("\n").length,"below")}</code></pre>
+              </div>)}
+          </div>}
       </div>;
     })}
   </div>;
+  return review ? diff() : <FocusRegion label="Repair comparison">{diff}</FocusRegion>;
 }
 
-export function IntentionWorkspace({ code, fullC, functions, expected, execution, onApply, onEvidence, onVerification, onTests }: {
-  code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
-  execution: ExecutionCapability | null; onApply: (code: string, replacement: string) => void;
+function CandidateEvidence({ candidate, observed, locate }: {
+  candidate:IntentionCandidate; observed:string | undefined; locate:(span:SourceSpan)=>void;
+}) {
+  const flow = candidate.evidence.filter(point=>/^(LOOP_|RECURSIVE_.*GUARD|UNREACHABLE_|REACHING_)/.test(point.kind));
+  const missing = candidate.evidence.filter(point=>point.kind.startsWith("MISSING_"));
+  const facts = candidate.evidence.filter(point=>!flow.includes(point) && !missing.includes(point));
+  const groups = [
+    { title:"Control-Flow Evidence", Icon:GitBranch, details:flow },
+    { title:"Static Analysis", Icon:Stack, details:[{detail:candidate.hypothesis,span:null}, ...facts] },
+    { title:"Behavioral Evidence", Icon:ListChecks, details:observed ? [{detail:observed.replaceAll("_"," ").toLowerCase(),span:null}] : [] },
+    { title:"Missing Requirements", Icon:WarningCircle, details:missing },
+    { title:"Contradicting Evidence", Icon:WarningCircle, details:candidate.counter_evidence ?? [] },
+  ];
+  return <details className="p14-advanced technical-evidence">
+    <summary>View Technical Evidence</summary>
+    <div className="evidence-groups">{groups.filter(group=>group.details.length).map(({title,Icon,details})=>
+      <section className="paper-card enter" key={title}><h4><Icon size={16}/> {title}</h4>
+        <ul>{details.map(({detail,span},index)=><li key={index}>{detail} {span &&
+          <button type="button" onClick={()=>locate(span)}>Line {span.start.line}</button>}</li>)}</ul></section>)}</div>
+    <p>{candidate.safety.reason}</p><Link to="research">Explore Analysis</Link>
+  </details>;
+}
+
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate }: {
+  onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
+  execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
+  onApply: (code: string, replacement: string, changedLines: number[]) => void;
   onEvidence: (analysis: IntentionResponse | null) => void; onVerification: (result: VerificationResponse | null) => void; onTests: (rows: ExampleCase[], entry: string) => void;
 }) {
   const [entry, setEntry] = useState(expected.entry);
@@ -83,7 +143,10 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const [raw, setRaw] = useState("[]");
-  const form = useRef<HTMLFormElement>(null);
+  const [fields, setFields] = useState<Record<string,string>>({});
+  const setField = (name:string, value:string) => setFields(old => ({...old,[name]:value}));
+  const fieldProps = (name:string) => ({name, value:fields[name] ?? "",
+    onChange:(event:React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setField(name,event.target.value)});
   const request = useRef<AbortController | null>(null);
   const signature = functions.find(fn => fn.name === entry) ?? (!entry ? functions[0] : undefined);
   const selectedEntry = entry || signature?.name || "";
@@ -112,7 +175,7 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
 
   useEffect(() => {
     setRows(draft(expected.examples)); setEntry(expected.entry); setMode(expected.examples.length ? "examples" : "code_only");
-    form.current?.reset();
+    setFields({});
     setRaw("[]");
   }, [expected]);
 
@@ -173,9 +236,11 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
       setSelected(staticResult.candidates[0]?.id ?? null);
       onEvidence(staticResult);
       onTests(cases, selectedEntry);
-      if (staticResult.compiler_valid && cases.length && selectedEntry && execution?.status === "available") {
+      if (staticResult.compiler_valid && cases.length && selectedEntry) {
+        const capability = await waitForExecution();
+        if (controller.signal.aborted || capability?.status !== "available") return;
         const verification = await verifyBehavior({
-          source:code, entry_point:selectedEntry, engine_version:INTENTFORGE_ENGINE, compare_candidates:true, trace:false,
+          source:code, entry_point:selectedEntry, engine_version:INTENTFORGE_ENGINE, compare_candidates:true, trace:fields.trace === "true",
           vectors:cases.map(row => ({arguments:row.args,expected:row.expected_return})),
           ...(advanced.input_domain ? {input_domain:advanced.input_domain} : {}),
           ...(requirement?.return_expression ? {return_expression:requirement.return_expression} : {}),
@@ -197,8 +262,19 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
   const canApply = !!choice?.compiler_valid && !contradicts && !ambiguous &&
     (!live?.original || (live.guided_evidence?.review === "REVIEW_MATCHING_REPAIR" &&
       live.guided_evidence.recommended_candidate === liveChoice?.id && verified));
+  const stage = approval || kept || live ? 3 : choice ? 2 : busy || current ? 1 : 0;
+  const candidates = current?.staticResult.candidates ?? [];
+  const candidateIndex = candidates.findIndex(candidate=>candidate.id===selected);
+  function selectCandidate(id: string) {
+    setSelected(id); setApproval(false); setKept(false);
+  }
+  if (!visible) return null;
   return <>
-    <form className="p14-form" ref={form} aria-label="Expected behavior" onSubmit={(event) => void inspect(event)} onChange={() => invalidate()}>
+    <ol className="intention-steps" aria-label="Intention workflow" style={{"--stage":stage} as React.CSSProperties}>
+      {["Input & Examples","Analyze Intention","Review Repair","Verify & Decide"].map((step,i)=>
+        <li key={step} aria-current={i===stage?"step":undefined} data-complete={i<stage}><span>{i+1}</span>{step}</li>)}
+    </ol>
+    <form className="p14-form" aria-label="Expected behavior" onSubmit={(event) => void inspect(event)} onChange={() => invalidate()}>
       <section className="paper-card expectation-card">
         <h2><Target /> Expected Behavior</h2>
         {fullC ? <p>Full C supports compiler analysis. Intention analysis is available for Mini-C.</p> : <>
@@ -210,19 +286,20 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
             }}>{entry && !signature && <option disabled value={entry}>{entry} (choose a current function)</option>}
               {functions.map(fn => <option key={fn.name}>{fn.name}</option>)}</select>
             : <input maxLength={80} value={entry} onChange={e => setEntry(e.target.value)} placeholder="Analyze Code to discover functions" />}</label>
-          <label>Use for analysis<select value={mode} onChange={e => setMode(e.target.value as IntentionMode)}>
+          <label>Use for analysis<select aria-label="Use for analysis" value={mode} onChange={e => setMode(e.target.value as IntentionMode)}>
             <option value="examples">Input and output examples</option><option value="code_only">Source code only</option>
             <option value="explicit">Explicit expression</option><option value="natural_language">Supported requirement wording</option></select></label>
-          {mode === "natural_language" && <label>Requirement description<input name="description" maxLength={400} required placeholder="Return the maximum of left and right" />
+          <p className="mode-description enter" key={mode}>{modeDescription[mode]}</p>
+          {mode === "natural_language" && <label>Requirement description<input {...fieldProps("description")} maxLength={400} required placeholder="Return the maximum of left and right" />
             <small>Use a named operation or comparison. Free-form descriptions may be unsupported.</small></label>}
           {mode === "explicit" && <div className="field-pair">
-            <label>Return expression<input name="returnExpression" maxLength={160} /></label>
-            <label>Condition<input name="condition" maxLength={160} /></label>
+            <label>Return expression<input {...fieldProps("returnExpression")} maxLength={160} /></label>
+            <label>Condition<input {...fieldProps("condition")} maxLength={160} /></label>
           </div>}
         </>}
       </section>
       {!fullC && <>
-        {mode !== "code_only" && <section className="paper-card">
+        {mode !== "code_only" && <section className="paper-card intention-cases">
           <div className="card-heading"><h2><Flask /> Test Cases ({rows.length})</h2>
             <button type="button" disabled={rows.length >= 12} onClick={() => {invalidate(); setRows([...rows,{args:Array(argumentCount).fill(""),expected:""}]);}}><Plus /> Add case</button></div>
           {rows.length ? <div className="table-scroll"><table className="case-table">
@@ -245,11 +322,13 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
                 if (!rows.length) setRows([{args:Array(count).fill(""),expected:""}]);
                 else setRows(rows.map(row => ({...row,args:Array.from({length:count},(_,i) => row.args[i] ?? "")})));
               }} /></label>}
+            <label className="trace-option"><input type="checkbox" checked={fields.trace === "true"}
+              onChange={event=>setField("trace",String(event.target.checked))} /> Record runtime trace when available</label>
             <small>Verification accepts integer and Boolean arguments. Use scalar parameters to fill local arrays.</small>
-            <label>Input domain (JSON)<textarea name="domain" maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
-            <label>Partial inputs (JSON)<textarea name="partial" maxLength={2000} placeholder="[[2,3]]" /></label>
-            {mode === "explicit" && <div className="field-pair"><label>Return location<input name="returnLocation" type="number" min={1} max={3000} /></label>
-              <label>Condition location<input name="conditionLocation" type="number" min={1} max={3000} /></label></div>}
+            <label>Input domain (JSON)<textarea {...fieldProps("domain")} maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
+            <label>Partial inputs (JSON)<textarea {...fieldProps("partial")} maxLength={2000} placeholder="[[2,3]]" /></label>
+            {mode === "explicit" && <div className="field-pair"><label>Return location<input {...fieldProps("returnLocation")} type="number" min={1} max={3000} /></label>
+              <label>Condition location<input {...fieldProps("conditionLocation")} type="number" min={1} max={3000} /></label></div>}
             <label>Test cases (JSON)<textarea maxLength={4000} value={raw} onChange={e => setRaw(e.target.value)} spellCheck={false} /></label>
             <div className="action-row"><button type="button" onClick={importCases}>Import JSON</button>
               <button type="button" onClick={() => {try { setRaw(JSON.stringify(parseCases(rows,signature),null,2)); setError(null); }
@@ -260,7 +339,7 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
           <span className="engine-label">IntentForge Engine</span></div>
       </>}
     </form>
-    <section className="paper-card intent-result" aria-label="Intent and repair result">
+    <section className="paper-card intent-result enter" aria-label="Intent and repair result">
       <div className="card-heading"><h2><span className="heading-icon"><Target size={23} /></span> Intent &amp; Repair Result</h2>
         {choice && <span className={`p14-badge ${verified ? "success" : contradicts ? "error" : "unverified"}`}>
           {verified ? "Verified on supplied tests" : contradicts ? "Contradicted" : "Unverified"}</span>}</div>
@@ -276,38 +355,41 @@ export function IntentionWorkspace({ code, fullC, functions, expected, execution
         {live?.guided_evidence?.confirmed_fault && <p className="p14-error">Confirmed behavioral mismatch on supplied tests.</p>}
         {live?.guided_evidence?.original === "ORIGINAL_MATCHES_SUPPLIED_TESTS" && <p>Original matches supplied tests.</p>}
         {ambiguous && <p>More evidence may be needed to distinguish the alternatives.</p>}
-        {current.staticResult.candidates.length > 1 && <label>Candidate<select value={selected ?? ""} onChange={e => {
-          setSelected(e.target.value);setApproval(false);setKept(false);
-        }}>{current.staticResult.candidates.map((candidate,i) => <option key={candidate.id} value={candidate.id}>
-          {i+1}. {candidateName(candidate.category)}</option>)}</select></label>}
+        {candidates.length > 1 && <div className="candidate-picker">
+          <label>Candidate<select value={selected ?? ""} onChange={e => selectCandidate(e.target.value)}>
+            {candidates.map((candidate,i) => <option key={candidate.id} value={candidate.id}>{i+1}. {candidateName(candidate.category)}</option>)}
+          </select></label>
+          <div role="group" aria-label="Navigate candidates">
+            <button type="button" aria-label="Previous candidate" disabled={candidateIndex<=0} onClick={()=>selectCandidate(candidates[candidateIndex-1].id)}><CaretLeft size={16}/></button>
+            <span>{candidateIndex+1} / {candidates.length}</span>
+            <button type="button" aria-label="Next candidate" disabled={candidateIndex>=candidates.length-1} onClick={()=>selectCandidate(candidates[candidateIndex+1].id)}><CaretRight size={16}/></button>
+          </div>
+        </div>}
         {choice && !kept && <>
-          <RepairDiff candidate={choice} source={current.source} />
+          <RepairDiff key={choice.id} candidate={choice} source={current.source} />
           <h3>Why this repair?</h3>
           <p>{choice.compiler_valid ? "Compiler-valid candidate." : "Compiler diagnostics remain."} {choice.evidence_basis === "supplied_examples" && "Static analysis used your supplied examples."}</p>
           <ul className="repair-evidence">{choice.evidence.slice(0,3).map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
           <div className="action-row"><button type="button" className="primary" disabled={busy} onClick={() => setApproval(true)}>
             <Check /> Review Repair</button>
             <button type="button" onClick={() => {setApproval(false);setKept(true);}}>Keep Original</button></div>
-          <details className="p14-advanced"><summary>View Technical Evidence</summary>
-            <p>{choice.hypothesis}</p><p>{choice.safety.reason}</p>
-            <ul>{[...choice.evidence,...(choice.counter_evidence ?? [])].map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
-            <a href="#research">Explore Analysis</a>
-          </details>
+          <CandidateEvidence candidate={choice} observed={behavior} locate={onLocate}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
             <h2>Review source change</h2><p>{verified ? "The edited source matches the supplied runtime tests." :
               "This candidate has no passing runtime verification. Review every changed location before applying."}</p>
-            <RepairDiff candidate={choice} source={current.source} />
+            <p className="change-summary">{choice.edits.length} changed {choice.edits.length===1?"location":"locations"}</p>
+            <RepairDiff key={choice.id} candidate={choice} source={current.source} review/>
             {!canApply && <p>Application is unavailable for this outcome. Add an expectation that distinguishes the candidate or edit the source manually.</p>}
             <details><summary>Complete proposed source</summary><pre>{choice.proposed_code}</pre></details>
-            <form className="action-row" method="dialog"><button type="submit">Cancel</button>
+            <form className="action-row" method="dialog"><button type="submit" autoFocus>Cancel</button>
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
-                onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code);}}>Apply Reviewed Repair</button></form>
+                onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}
         </>}
         {kept && <p role="status">Original source retained. <button type="button" onClick={() => setKept(false)}>Show suggestion</button></p>}
         <section className="verification-summary"><h3>Test Behavior</h3>
-          {execution?.status !== "available" ? <p><WarningCircle size={17} /> {execution?.status === "disabled" && execution.detail.includes("Production preview")
+          {!execution ? <p>Checking restricted worker…</p> : execution.status !== "available" ? <p><WarningCircle size={17} /> {execution?.status === "disabled" && execution.detail.includes("Production preview")
             ? execution.detail : "Restricted worker unavailable. Runtime tests were unverified."}</p>
             : !live ? <p>{busy ? "Waiting for runtime observations." : "Add supplied test cases to run behavioral verification."}</p>
               : <><p>{live.availability.detail}</p>{live.guided_evidence?.recommended_candidate === liveChoice?.id && liveChoice &&

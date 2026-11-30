@@ -8,14 +8,15 @@ General detection of specification-level logic errors remains unsupported.
 
 ## Workspaces
 
-- **Compiler** analyzes Mini-C and, where available, Full C through Clang. Review diagnostics, tokens, AST, symbols and compiler fixes.
-- **Intention** uses typed expected behavior to surface supported repairs. Review the diff and approve against the current source.
-- **Research Lab** shows the current program's control-flow graph, engine evidence and frozen benchmarks. The historical workbench retains earlier profiles and advanced tools.
-- **Examples & Learning** opens prefilled exercises with source and expected behavior.
+- **Home** at `/` describes the product and includes an illustrative repair walkthrough.
+- **Compiler** at `/compiler` analyzes Mini-C and optional Full C with Clang. It provides diagnostics, tokens, an AST, symbols and compiler fixes. `/workbench` also opens Compiler.
+- **Intention** at `/intention` accepts typed examples and supported specifications. Review and explicitly approve source changes.
+- **Research Lab** at `/research` shows real Mini-C control flow, program evidence, recorded traces and versioned benchmarks. The historical workbench is available at `/classic`.
+- **Learn** at `/learn` opens prefilled exercises in the appropriate workspace.
 
-![Compiler workspace after analysis](audit/phase14/compiler-success.png)
+![IntentForge homepage in Chromium](audit/phase14_5/screenshots/viewport-1440/home.jpg)
 
-See the [workspace screenshot gallery](docs/phase14_visual_validation.md) and [Phase 14 review](docs/PHASE_14_FINAL_REVIEW.md).
+[Phase 14.5 review](docs/PHASE_14_5_FINAL_REVIEW.md) · [Visual validation](docs/phase14_5_visual_validation.md) · [Motion evidence](docs/phase14_5_motion_validation.md)
 
 ## Demonstrate IntentForge
 

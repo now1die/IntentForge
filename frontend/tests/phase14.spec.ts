@@ -14,34 +14,36 @@ async function capture(page: Page, name: string) {
 }
 
 async function navigate(page: Page, label: string) {
-  await page.getByRole("navigation", {name:"Workspace sidebar"}).getByRole("link",{name:label,exact:true}).click();
+  await page.getByRole("navigation", {name:"Primary navigation"}).getByRole("link",{name:label,exact:true}).click();
 }
 
 async function open(page: Page) {
-  await page.goto("/");
+  await page.goto("/compiler");
   await expect(page.getByText("Backend connected",{exact:true})).toBeVisible({timeout:15000});
   await expect(page.locator(".source-editor .monaco-editor")).toBeVisible();
 }
 
 async function replaceSource(page: Page, source: string) {
-  await page.getByRole("textbox",{name:"Mini-C source editor",exact:true}).focus();
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await expect(editor).toBeFocused();
   await page.keyboard.press("Control+A");
   await page.keyboard.insertText(source);
 }
 
 async function example(page: Page, label: string) {
-  await navigate(page,"Examples & Learning");
+  await navigate(page,"Learn");
   await page.getByRole("button",{name:`Try Example: ${label}`,exact:true}).click();
 }
 
 test("compiler evidence, four routes, and preserved Monaco source", async ({page}) => {
   await open(page);
   const primary = page.getByRole("navigation",{name:"Primary navigation"});
-  const sidebar = page.getByRole("navigation",{name:"Workspace sidebar"});
-  for (const route of ["Compiler","Intention","Research Lab","Examples & Learning","Compiler"]) {
+  await expect(page.getByRole("navigation",{name:"Primary navigation"})).toHaveCount(1);
+  for (const route of ["Compiler","Intention","Research Lab","Learn","Compiler"]) {
     await navigate(page,route);
     await expect(primary.getByRole("link",{name:route,exact:true})).toHaveAttribute("aria-current","page");
-    await expect(sidebar.getByRole("link",{name:route,exact:true})).toHaveAttribute("aria-current","page");
+    await expect(page).toHaveURL(/\/(compiler|intention|research|learn)$/);
   }
   await replaceSource(page,"int square(int x) {\n    return x * x;\n}");
   await navigate(page,"Intention");
@@ -95,12 +97,16 @@ test("typed table, real suggestion and source-bound approval", async ({page}) =>
     "Production preview supports analysis." : "Restricted worker unavailable.",{exact:false})).toBeVisible();
   await capture(page,"intention-suggestion");
   await page.getByRole("button",{name:"Review Repair",exact:true}).click();
-  await expect(page.getByRole("dialog",{name:"Review source change"})).toBeVisible();
-  await page.getByRole("button",{name:"Cancel",exact:true}).click();
+  const review=page.getByRole("dialog",{name:"Review source change"});
+  await expect(review).toBeVisible();
+  await review.getByRole("button",{name:"Cancel",exact:true}).click();
+  // Closing a native dialog restores focus before the next editor interaction.
+  await expect(page.locator(".repair-dialog")).toHaveCount(0);
   await replaceSource(page,"int add(int a, int b) { return 0; }");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return 0;");
   await expect(page.getByText("Source changed since analysis.",{exact:false})).toBeVisible();
   await expect(page.getByRole("button",{name:"Apply Reviewed Repair"})).toHaveCount(0);
-  await navigate(page,"Examples & Learning");
+  await navigate(page,"Learn");
   await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
   await expect(page.getByRole("dialog",{name:"Replace edited source"})).toBeVisible();
   await page.getByRole("button",{name:"Load Example",exact:true}).click();
@@ -171,7 +177,7 @@ test("research graph keeps real loop edges, selected block and view state", asyn
 
 test("examples search, responsive navigation, and reduced motion", async ({page}) => {
   await open(page);
-  await navigate(page,"Examples & Learning");
+  await navigate(page,"Learn");
   await capture(page,"examples");
   const search = page.getByRole("searchbox",{name:"Search examples"});
   await search.fill("sentinel");
@@ -183,6 +189,7 @@ test("examples search, responsive navigation, and reduced motion", async ({page}
   await expect(page.getByRole("heading",{name:"Sentinel collision",exact:true})).toBeVisible();
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:"reduce"});
+  await page.getByRole("button",{name:"Open navigation",exact:true}).click();
   await navigate(page,"Compiler");
   await expect(page.locator(".product-intro")).toHaveCSS("animation-name","none");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -195,10 +202,10 @@ test("examples search, responsive navigation, and reduced motion", async ({page}
 
 test("backend offline preserves editing and navigation", async ({page}) => {
   await page.route("**/api/**",route => route.abort());
-  await page.goto("/");
+  await page.goto("/compiler");
   await expect(page.getByText("Backend offline",{exact:true})).toBeVisible();
   await expect(page.locator(".source-editor .monaco-editor")).toBeVisible();
   await capture(page,"backend-offline");
-  await navigate(page,"Examples & Learning");
+  await navigate(page,"Learn");
   await expect(page.getByRole("searchbox")).toBeVisible();
 });
