@@ -11,7 +11,8 @@
 - E: added compiler-backed Monaco hovers, CodeLens, scoped navigation, inline preview, bookmarks, minimap, bounded import/export and explicit local recovery. The build and browser consent/recovery test passed. Additional Monaco behavior remains to verify. Next wire session history and source-bound snapshot restoration.
 - F: added session-only analysis, candidate, verification and decision records, source comparisons and explicit restore and clear. Production build passed. Next run the history browser test and implement shared appearance preferences for G.
 - G: added startup-safe Light, Dark and System preferences, theme-aware surfaces, graphics and particles. Production build passed. Next verify theme behavior in Chromium and implement the interactive learning checks for H.
-- H, I, J, K: pending.
+- H: added all eight exercise categories with actual compiler/analysis and private-worker checks, fallback, aids and local progress. Production build passed. Next implement benchmark comparison, exports and held-out evaluation for I.
+- I, J, K: pending.
 
 ## Default-branch baseline
 

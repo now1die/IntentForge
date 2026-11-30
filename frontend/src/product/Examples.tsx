@@ -1,13 +1,13 @@
 import { CopyControl } from "./WorkspaceControls";
 import { useReducedMotion } from "./motion";
-import { useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Code, MagnifyingGlass, Target } from "@phosphor-icons/react";
 import { authoredDemos } from "../components/Phase12Demo";
 import { DEFAULT_CODE, examples } from "../constants/examples";
 import type { ExampleCase } from "./Intention";
 
 export type Lesson = { name:string; description:string; topic:string; level:"Beginner"|"Intermediate"|"Advanced";
-  source:string; route:"compiler"|"intention"; entry?:string; tests?:ExampleCase[] };
+  source:string; route:"compiler"|"intention"|"research"; entry?:string; tests?:ExampleCase[] };
 const demos = authoredDemos;
 const checks = (rows: (number | boolean)[][]): ExampleCase[] => rows.map(row => ({args:row.slice(0,-1),expected_return:row[row.length-1]}));
 
@@ -51,7 +51,10 @@ function CodePreview({ source, expanded = false }: { source: string; expanded?: 
   </code></pre>;
 }
 
+const InteractiveExercises=lazy(()=>import("./InteractiveExercises").then(module=>({default:module.InteractiveExercises})));
+
 export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
+  const [showExercises,setShowExercises]=useState(false);
   const [search,setSearch] = useState("");
   const [topic,setTopic] = useState("");
   const [level,setLevel] = useState("");
@@ -108,6 +111,10 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
     };
   },[search,topic,level,sort,reduced]);
   return <>
+    <details className="paper-card exercise-entrance" open={showExercises} onToggle={event=>setShowExercises(event.currentTarget.open)}>
+      <summary>Interactive exercises</summary>
+      {showExercises && <Suspense fallback={<p role="status">Loading interactive exercises…</p>}><InteractiveExercises load={load}/></Suspense>}
+    </details>
     <section className="paper-card example-filters" aria-label="Filter examples">
       <label><span><MagnifyingGlass size={17} /> Search examples</span><input type="search" value={search} onChange={event => setSearch(event.target.value)}
         placeholder="Search by concept or title" /></label>
