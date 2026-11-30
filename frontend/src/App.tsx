@@ -1,3 +1,4 @@
+import { CopyControl, FocusRegion, Splitter, useWorkspaceSize } from "./product/WorkspaceControls";
 import { ProductShell } from "./product/Shell";
 import { goTo, Link, readDestination, type Destination } from "./product/routes";
 import { useReducedMotion } from "./product/motion";
@@ -55,7 +56,7 @@ const Landing = lazy(() => import("./product/Landing"));
 const ExamplesWorkspace = lazy(() => import("./product/Examples").then(module => ({default:module.ExamplesWorkspace})));
 
 function RouteSkeleton({ label }: {label:string}) {
-  return <section className="route-loading" role="status" aria-label={label}><span>{label}</span><i/><i/><i/></section>;
+  return <section className="route-loading" data-destination={label==="Loading example library"?"learn":"home"} role="status" aria-label={label}><span>{label}</span><i/><i/><i/></section>;
 }
 
 function initialClassicSource() {
@@ -79,11 +80,16 @@ export default function App() {
   const [appliedLines, setAppliedLines] = useState<number[]>([]);
   const [sourceLine, setSourceLine] = useState<number>();
   const [page, setPage] = useState<Destination>(readDestination);
+  const compilerLayout = useWorkspaceSize("compiler");
+  const intentionLayout = useWorkspaceSize("intention");
+  const researchLayout = useWorkspaceSize("research-source");
+  const evidenceLayout = useWorkspaceSize("research-evidence");
   const reduced = useReducedMotion();
   const viewState = useRef<{source:string; value:ReturnType<EditorHandle["saveViewState"]>} | null>(null);
   const [execution, setExecution] = useState<ExecutionCapability | null>(null);
   const [expected, setExpected] = useState<Expected>({ key:0,entry:"",examples:[] });
   const [researchTests, setResearchTests] = useState<{ rows:ExampleCase[]; entry:string }>({rows:[],entry:""});
+  const [traceLine, setTraceLine] = useState<number>();
   const [program, setProgram] = useState<IntentionResponse | null>(null);
   const [guided, setGuided] = useState<IntentionResponse | null>(null);
   const [verification, setVerification] = useState<VerificationResponse | null>(null);
@@ -377,7 +383,7 @@ export default function App() {
     }}><ArrowCounterClockwise size={14} aria-hidden="true"/> Reset</button>
   </>;
 
-  const sourceWorkspace = (
+  const sourceWorkspace = (workspaceActions?: React.ReactNode) => (
         <section className="editor-panel" aria-label="Source workspace">
           <div className="editor-heading">
             <span className="file-tab">
@@ -387,6 +393,7 @@ export default function App() {
             <span>
               {fullC ? "C / Clang" : "Mini-C"} <ArrowRight size={12} /> backend analysis
             </span>
+            {workspaceActions && <div className="editor-actions">{workspaceActions}</div>}
           </div>
           <div
             className="source-editor"
@@ -396,6 +403,7 @@ export default function App() {
               code={code}
               editorial={!classic}
               appliedLines={appliedLines}
+              traceLine={page === "research" ? traceLine : undefined}
               onChange={changeSource}
               diagnostics={diagnostics}
               fullC={fullC}
@@ -437,7 +445,15 @@ export default function App() {
     const connection = checking ? "Connecting…" : health ? "Backend connected" : "Backend offline";
     const worker = !health ? "Restricted worker status unavailable" : !execution ? "Checking restricted worker…" : execution.status === "available"
       ? "Restricted worker ready" : "Analysis only · restricted worker unavailable";
-    return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections}>
+    const hasEditor = page === "compiler" || page === "intention" || page === "research";
+    const layout = page === "compiler" ? compilerLayout : page === "intention" ? intentionLayout : researchLayout;
+    const graphFocus = () => document.querySelector<HTMLButtonElement>('button[aria-label="Focus control-flow graph"]')?.click();
+    const commands = [
+      { label:"Focus source editor", available:hasEditor, run:()=>document.querySelector<HTMLButtonElement>('button[aria-label="Focus source editor"]')?.click() },
+      { label:"Analyze current source", available:hasEditor && !busy && (!fullC || clang?.status === "available"), run:()=>void run("analyze") },
+      { label:"Focus control-flow graph", available:()=>page === "research" && !!document.querySelector('button[aria-label="Focus control-flow graph"]'), run:graphFocus },
+    ];
+    return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections} commands={commands}>
       {page === "home" && <Suspense fallback={<RouteSkeleton label="Loading homepage" />}><Landing /></Suspense>}
       {page === "missing" && <section className="missing-page"><h1>This page could not be found</h1><Link to="home">Return to IntentForge</Link></section>}
       {page !== "home" && page !== "missing" && <>
@@ -445,7 +461,10 @@ export default function App() {
       {!checking && !health && <div className="offline-banner" role="status">The backend is offline. You can keep editing or browse examples.
         <button type="button" onClick={refreshConnections}>Retry connection</button></div>}
       </>}
-      <div className="product-workspace" data-workspace={page}>
+      <div className="product-workspace" data-workspace={page} style={{
+        "--source-size": `${layout.size}fr`, "--result-size": `${100 - layout.size}fr`,
+        "--evidence-size": `${evidenceLayout.size}fr`, "--graph-size": `${100 - layout.size - evidenceLayout.size}fr`,
+      } as React.CSSProperties}>
         {page !== "home" && page !== "missing" && page !== "examples" && <>
         {page === "compiler" && <section className="paper-card compiler-commands" aria-label="Compiler commands">
           <span className="command-file"><FileCode size={17} aria-hidden="true"/> <span>File</span><code>{fullC ? "main.c" : "main.mc"}</code></span>
@@ -455,11 +474,12 @@ export default function App() {
         </section>}
         <section className="source-column">
           {page !== "compiler" && <div className="source-topline"><h2>Source Code</h2>{languageControl}</div>}
-          {sourceWorkspace}
+          <FocusRegion label="Source editor">{action=>sourceWorkspace(<><CopyControl text={code} label="Copy source code"/>{action}</>)}</FocusRegion>
+          <Splitter label="Resize source panel" layout={layout}/>
         </section>
         {page === "compiler" && <><div className="compiler-result-slot">
           {fullC ? clangControls : <CompileResult analysis={analysis} diagnostics={diagnostics} busy={busy} focus={focusDiagnostic}
-            onFix={() => void run("correct")} correction={!!correction}
+            onFix={() => void run("correct")} onInspect={selectTab} correction={!!correction}
             technical={<AnalysisPanel analysis={analysis} correction={correction} selected={selected} />} />}
         </div>
         <section className="paper-card compiler-inspector" aria-label="Explore Analysis">
@@ -468,7 +488,7 @@ export default function App() {
             <InspectorTabs active={active} onChange={selectTab} count={diagnostics.length} product />
             <div id="inspector-content" key={active} className="product-inspector-body enter" role="tabpanel" aria-labelledby={`tab-${tabs.indexOf(active)}`} tabIndex={0}>
               {active === "Overview" && <Overview analysis={analysis} program={program?.program_analysis ?? null} code={code} locate={locate} />}
-              {active === "Tokens" && (tokenLoading ? <p>Loading tokens…</p> : <TokenInspector tokens={tokens} analysis={analysis} />)}
+              {active === "Tokens" && (tokenLoading ? <p>Loading tokens…</p> : <TokenInspector tokens={tokens} analysis={analysis} locate={locate} />)}
               {active === "AST" && <ASTView ast={analysis?.ast ?? null} onLocate={locate} />}
               {active === "Symbol Table" && <SymbolTableView symbols={analysis?.symbols ?? null} />}
               {active === "Diagnostics" && <DiagnosticList diagnostics={diagnostics} onSelect={focusDiagnostic} analyzed={!!analysis} />}
@@ -484,11 +504,11 @@ export default function App() {
         <div className="intention-slot" hidden={page !== "intention"}>
           <IntentionWorkspace visible={page === "intention"} code={code} fullC={fullC} functions={functions.filter(fn => ["int","bool"].includes(fn.result))}
             expected={expected} execution={execution} waitForExecution={waitForExecution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
-            onTests={(rows,entry) => setResearchTests({rows,entry})} />
+            onLocate={locate} onTests={(rows,entry) => setResearchTests({rows,entry})} />
         </div>
         <div className="research-slot" hidden={page !== "research"}>
           <ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
-            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} />
+            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} evidenceLayout={evidenceLayout} onTraceLine={setTraceLine} />
           {page === "research" && <div className="research-source-evidence">
             <section className="paper-card"><h2>Program Evidence</h2><dl className="flow-facts">
               <dt>Compiler checks</dt><dd>{analysis?.success ? "Passed" : analysis ? "Issues" : "Pending"}</dd>
@@ -565,7 +585,7 @@ export default function App() {
         </div>
       )}
       <div className="workbench">
-        {sourceWorkspace}
+        {sourceWorkspace()}
         {fullC ? clangControls : <AnalysisPanel analysis={analysis} correction={correction} selected={selected} />}
       </div>
       {fullC ? <ClangEvidence analysis={cResult} focus={focusClang} /> : <section className="inspector">

@@ -139,7 +139,7 @@ function WorkflowPreview() {
         <svg viewBox="0 0 206 101" aria-label="Illustrative program graph">
           <path d="M103 30v14m0 26v8H55v6m48-6h48v6" pathLength="1"/>
           <rect x="75" y="10" width="56" height="20" rx="4"/><rect x="64" y="44" width="78" height="26" rx="4"/>
-          <text x="103" y="23">Entry</text><text x="103" y="61">a − b</text><text x="55" y="96">Actual</text><text x="151" y="96">Expected</text>
+          <text x="103" y="23">Entry</text><text x="103" y="61">a − b</text><text x="55" y="96">2 − 3 = −1</text><text x="151" y="96">Expected 5</text>
         </svg></div><h3>Reason About Intention</h3><p>Compare the result with supplied cases.</p></li>
       <li><div className="workflow-art workflow-diff demo-diff"><code>− return a - b;</code><code>+ return a + b;</code></div>
         <h3>Review and Verify</h3><p>Inspect the proposed edit before applying it.</p></li>
@@ -193,6 +193,10 @@ export default function Landing() {
       <ol>{steps.map((item,i)=><li key={item} style={{"--step":i} as React.CSSProperties}><span>{item}</span></li>)}</ol>
     </section>
     <ExampleDemo/>
+    <section className="landing-finish reveal" aria-labelledby="start-workbench-title"><div>
+      <h2 id="start-workbench-title">Start with a program.</h2><p>Analyze your code or open an example with ready-to-run inputs.</p></div>
+      <Link to="compiler" className="launch-link">Launch Workbench <ArrowUpRight size={17}/></Link>
+    </section>
     <footer className="landing-footer"><Link to="home"><BracketsCurly size={23} weight="bold"/> IntentForge</Link>
       <Link to="compiler">Compiler</Link><Link to="research">Research Lab</Link><Link to="examples">Learn</Link>
       <a href={repository}>GitHub <ArrowUpRight size={15}/></a></footer>

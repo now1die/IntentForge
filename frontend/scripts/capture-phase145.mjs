@@ -12,7 +12,7 @@ const pages = [["/","home"],["/compiler","compiler"],["/intention","intention"],
 const problems = [];
 const report = {userAgent:"", viewports:[], measured:[], consoleErrors:problems};
 
-async function screenshot(page, category, name, settle = true) {
+async function screenshot(page, category, name, settle = true, fullPage = false) {
   const directory = join(root,"screenshots",category);
   await mkdir(directory,{recursive:true});
   await page.evaluate(async(wait)=>{
@@ -21,7 +21,7 @@ async function screenshot(page, category, name, settle = true) {
     await Promise.allSettled(document.getAnimations().filter(animation=>animation.effect?.getTiming().iterations!==Infinity)
       .map(animation=>animation.finished));
   },settle);
-  await page.screenshot({path:join(directory,`${name}.jpg`),type:"jpeg",quality:78});
+  await page.screenshot({path:join(directory,`${name}.jpg`),type:"jpeg",quality:78,fullPage});
 }
 
 async function open(page,url) {
@@ -63,6 +63,8 @@ async function perf(page, name) {
       scripts:assets.filter(resource=>resource.name.endsWith(".js")).length,
       monacoLoaded:assets.some(resource=>resource.name.includes("CodeEditor")&&!resource.name.endsWith(".css")),
       particleFrame:Number(document.querySelector("canvas")?.dataset.frame ?? 0),
+      particleDrawMs:Number(document.querySelector("canvas")?.dataset.renderMs ?? 0),
+      particleCount:Number(document.querySelector("canvas")?.dataset.particles ?? 0),
       heapUsedBytes:performance.memory?.usedJSHeapSize ?? null,
     };
   });
@@ -134,6 +136,14 @@ try {
       if (await page.locator(".startup-exit").count()) await screenshot(page,"startup","departure",false);
       await captureDelay(page,560);
     });
+  } else if (process.argv.includes("--offline")) {
+    // Use a local preview whose upstream API port is deliberately unserved.
+    await open(page,"/compiler");
+    await page.getByRole("status").filter({hasText:"The backend is offline."}).waitFor();
+    await screenshot(page,"states","backend-offline");
+    await nav(page,"Learn");
+    await page.getByRole("searchbox",{name:"Search examples"}).fill("no matching example");
+    await screenshot(page,"states","learn-empty");
   } else if (process.argv.includes("--trace")) {
     await open(page,"/learn");
     await recording(page,"restricted-trace",async()=>{
@@ -154,6 +164,7 @@ try {
   } else {
     await open(page,"/");
     await perf(page,"homepage with active sculpture");
+    await screenshot(page,"desktop","full-homepage",true,true);
     for(const [width,height] of [[1920,1080],[1440,900],[1280,800],[768,1024],[390,844]]) {
       await page.setViewportSize({width,height});
       for(const [path,name] of pages) {
@@ -205,6 +216,16 @@ try {
     });
     await recording(page,"workspaces",async()=>{
       await nav(page,"Compiler");
+      await page.getByRole("button",{name:"Open command palette",exact:true}).click();
+      await screenshot(page,"desktop","command-palette");
+      await page.keyboard.press("Escape");
+      const divider=page.getByRole("separator",{name:"Resize source panel"});
+      await divider.focus();
+      await divider.press("ArrowRight");
+      await screenshot(page,"desktop","compiler-resized");
+      await page.getByRole("button",{name:"Focus source editor",exact:true}).click();
+      await screenshot(page,"desktop","editor-focus");
+      await page.keyboard.press("Escape");
       await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
       await page.getByRole("heading",{name:"Compilation Successful",exact:true}).waitFor();
       await screenshot(page,"desktop","compiler-success");
@@ -235,6 +256,8 @@ try {
       await page.getByRole("button",{name:"Review Repair",exact:true}).waitFor();
       await scroll(page,0);
       await screenshot(page,"desktop","intention-candidate");
+      await page.getByRole("button",{name:"Unified",exact:true}).click();
+      await screenshot(page,"desktop","intention-unified");
       await page.getByRole("button",{name:"Review Repair",exact:true}).click();
       await screenshot(page,"desktop","intention-review");
       const apply=page.getByRole("button",{name:"Apply Reviewed Repair",exact:true});
@@ -266,6 +289,24 @@ try {
         await screenshot(page,"research",label.toLowerCase().replaceAll(" ","-"));
       }
     });
+    await open(page,"/research");
+    await recording(page,"research-graph",async()=>{
+      const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+      await editor.focus();
+      await page.keyboard.press("Control+a");
+      await page.keyboard.insertText("int total(int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += i;\n    }\n    return sum;\n}");
+      await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+      const graph=page.getByRole("group",{name:"Control-flow graph"});
+      await graph.getByRole("button",{name:/Loop condition/}).click();
+      await screenshot(page,"research","loop-condition");
+      await page.getByRole("button",{name:"Focus control-flow graph",exact:true}).click();
+      await screenshot(page,"research","graph-focus");
+      await page.getByRole("button",{name:"Zoom in",exact:true}).click();
+      await captureDelay(page,270);
+      await page.getByRole("button",{name:"Fit graph",exact:true}).click();
+      await page.keyboard.press("Escape");
+      await screenshot(page,"research","graph-legend");
+    });
     await open(page,"/");
     await scroll(page,1600);
     const frame=page.locator("canvas[data-running=false]");
@@ -273,6 +314,16 @@ try {
     await perf(page,"homepage offscreen sculpture");
     await open(page,"/compiler");
     await perf(page,"loaded compiler");
+    const source=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+    await source.focus();
+    const typingStart=performance.now();
+    await page.keyboard.press("Control+End");
+    await page.keyboard.insertText("\n// browser timing sample");
+    await page.locator(".source-editor .view-lines").getByText(/browser timing sample/).waitFor();
+    report.typingSampleMs=Math.round(performance.now()-typingStart);
+    await nav(page,"Learn");
+    await page.locator(".lesson-cards").waitFor();
+    await perf(page,"Learn after compiler");
     await writeFile(join(root,"browser-measurements.json"),JSON.stringify(report,null,2)+"\n");
     assert.equal(problems.length,0,problems.join("\n"));
   }

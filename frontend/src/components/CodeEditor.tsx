@@ -66,6 +66,7 @@ export function CodeEditor({
   clangDiagnostics,
   editorial = false,
   appliedLines,
+  traceLine,
 }: {
   code: string;
   onChange?: (value: string) => void;
@@ -76,6 +77,7 @@ export function CodeEditor({
   clangDiagnostics?: ClangDiagnostic[];
   editorial?: boolean;
   appliedLines?: number[];
+  traceLine?: number;
 }) {
   const editorRef = useRef<EditorHandle | null>(null);
   const safeDiagnostics = diagnostics ?? [];
@@ -130,6 +132,16 @@ export function CodeEditor({
     const timer = window.setTimeout(()=>decorations.clear(),1600);
     return ()=>{clearTimeout(timer);decorations.clear();};
   },[code,appliedLines]);
+  useEffect(()=>{
+    const editor=editorRef.current;
+    if (!editor || !traceLine || traceLine<1 || traceLine>(editor.getModel()?.getLineCount() ?? 0)) return;
+    const decorations=editor.createDecorationsCollection([{
+      range:new monaco.Range(traceLine,1,traceLine,1),
+      options:{isWholeLine:true,className:"trace-source-line"},
+    }]);
+    editor.revealLineInCenterIfOutsideViewport(traceLine,monaco.editor.ScrollType.Immediate);
+    return ()=>decorations.clear();
+  },[traceLine,code]);
   const onMount: OnMount = (editor) => {
     editorRef.current = editor;
     markers(editor);
@@ -151,8 +163,8 @@ export function CodeEditor({
         automaticLayout: true,
         fontFamily: "Geist Mono, Consolas, monospace",
         fontSize: 14,
-        lineHeight: 25,
-        padding: { top: 22, bottom: 20 },
+        lineHeight: editorial ? 23 : 25,
+        padding: editorial ? {top:14,bottom:14} : {top:22,bottom:20},
         tabSize: 4,
         insertSpaces: true,
         lineNumbers: "on",

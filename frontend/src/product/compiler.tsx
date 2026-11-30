@@ -1,7 +1,8 @@
 import { Link } from "./routes";
-import { CheckCircle, Code, GitBranch, ListBullets, Sparkle, Stack, WarningCircle } from "@phosphor-icons/react";
+import { ArrowUpRight, CheckCircle, Code, GitBranch, ListBullets, Sparkle, Stack, WarningCircle } from "@phosphor-icons/react";
 import type { AnalysisResponse, Diagnostic, IntentionResponse, Scope, SourceSpan, Token } from "../types/compiler";
 import { TokenTable, tokenClass } from "../components/TokenTable";
+import type { Tab } from "../components/InspectorTabs";
 import { FlowDiagram } from "./Graph";
 
 export function getFunctions(analysis: AnalysisResponse | null) {
@@ -17,12 +18,13 @@ function variableCount(scope: Scope): number {
     + scope.children.reduce((total, child) => total + variableCount(child), 0);
 }
 
-export function CompileResult({ analysis, diagnostics, busy, focus, onFix, correction, technical }: {
+export function CompileResult({ analysis, diagnostics, busy, focus, onFix, onInspect, correction, technical }: {
   analysis: AnalysisResponse | null;
   diagnostics: Diagnostic[];
   busy: string | null;
   focus: (d: Diagnostic) => void;
   onFix: () => void;
+  onInspect: (tab: Tab) => void;
   correction: boolean;
   technical: React.ReactNode;
 }) {
@@ -48,6 +50,9 @@ export function CompileResult({ analysis, diagnostics, busy, focus, onFix, corre
         </div>
       </div>;
     })}</div>
+    {analysis?.success ? <div className="compile-next"><button type="button" onClick={()=>onInspect("Tokens")}>Inspect tokens <ArrowUpRight size={14}/></button>
+      <button type="button" onClick={()=>onInspect("AST")}>Inspect AST <ArrowUpRight size={14}/></button></div>
+      : !analysis && !busy && <Link to="examples">Browse source examples</Link>}
     {!!diagnostics.length && <><ul className="compile-issues">{diagnostics.map(d => <li key={d.diagnostic_id}>
       <button type="button" onClick={() => focus(d)}><WarningCircle size={16} /><span>{d.message}</span><small>Line {d.line}</small></button>
     </li>)}</ul>
@@ -79,7 +84,7 @@ export function Overview({ analysis, program, code, locate }: {
   </div>;
 }
 
-export function TokenInspector({ tokens, analysis }: { tokens: Token[] | null; analysis: AnalysisResponse | null }) {
+export function TokenInspector({ tokens, analysis, locate }: { tokens: Token[] | null; analysis: AnalysisResponse | null; locate:(span:SourceSpan)=>void }) {
   const totals = new Map<string,number>();
   for (const token of tokens ?? []) {
     const kind = tokenClass(token.type);
@@ -89,7 +94,7 @@ export function TokenInspector({ tokens, analysis }: { tokens: Token[] | null; a
   return <div className="token-inspector">
     <section aria-label="Token Stream">
       <div className="card-heading"><h2><ListBullets size={19}/> Token Stream</h2>{tokens && <span className="p14-badge">{tokens.length} tokens</span>}</div>
-      <div className="table-scroll"><TokenTable tokens={tokens} product/></div>
+      <div className="table-scroll"><TokenTable tokens={tokens} product onLocate={locate}/></div>
     </section>
     <aside aria-label="Token Insight">
       <h2><Sparkle size={19}/> Token Insight</h2>

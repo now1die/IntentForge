@@ -67,16 +67,17 @@ export default function Particles() {
     const ctx = element?.getContext("2d", {alpha:true});
     if (!element || !area || !ctx) return;
     let w = 1, h = 1, ratio = 1, frame = 0, visible = false, ticks = 0;
+    let lastFrame = 0, slowFrames = 0, densityStep = 1;
     let calm = 0, scroll = 0, startY = area.getBoundingClientRect().top + scrollY;
     const pointer = {x:0,y:0,velocity:0,visible:false};
     const ripple = {x:0,y:0,since:-10000};
     const palette = ["#101114", "#424956", "#2563eb"] as const;
     const columns = (navigator.hardwareConcurrency ?? 4) < 4 ? 76 : 126;
     const points = Array.from({length:columns * 52}, (_, i) => {
-      const u = ((i % columns) + rand(i*3)*.6) / columns;
-      const depth = i < columns*44 ? ((Math.floor(i / columns) % 22) + rand(i*3+1)*.65) / 22
-        : .63 + ((Math.floor(i / columns) % 8) + rand(i*3+1)*.6) * .024;
-      const layer = i < columns*22 ? -.78 : i < columns*44 ? .65 : .13;
+      const u = ((i % columns) + rand(i*3)*.29) / columns;
+      const depth = i < columns*44 ? ((Math.floor(i / columns) % 22) + rand(i*3+1)*.23) / 22
+        : .54 + ((Math.floor(i / columns) % 8) + rand(i*3+1)*.24) * .03;
+      const layer = i < columns*22 ? -.70 : i < columns*44 ? .61 : .12;
       const noise = rand(i*3+2);
       return {
         u, depth, x:0, y:0, dx:0, dy:0,
@@ -87,12 +88,14 @@ export default function Particles() {
         waveInk:palette[u > .62 && u < .84 && noise > .79 ? 2 : layer < 0 ? 1 : 0],
         morphInk:palette[noise > .73 ? 2 : layer < 0 ? 1 : 0],
         halfShadow:Math.min(1, .22 + Math.sin(Math.PI * u) * 2.4),
-        opacity:.38 + depth * .59,
-        size:.72 + depth * .94 + noise * .32,
+        opacity:layer < 0 ? .23 + depth*.41 : .43 + depth*.54,
+        size:.7 + depth * 1.17 + noise * .24,
       };
     });
     const started = performance.now();
     const draw = (time: number, reset = false) => {
+      const interval = lastFrame === 0 ? 16.67 : Math.max(4,Math.min(50,time-lastFrame));
+      lastFrame = time;
       ticks++;
       ctx.clearRect(0,0,w,h);
       const targetMode = modeRef.current;
@@ -101,7 +104,11 @@ export default function Particles() {
       const crest = reduced ? 0 : Math.sin(phase);
       const trough = reduced ? 0 : (Math.cos(phase) - 1) * .5;
       const fade = 1 - calm * .55;
-      const stride = w < 420 ? 2 : 1;
+      const stride = w < 420 ? 2 : densityStep;
+      const scale = interval / 16.67;
+      const recovery = 1 - .85 ** scale;
+      const ease = reset || reduced ? 1 : 1 - (targetMode ? .87 : .93) ** scale;
+      const renderStart = performance.now();
       const age = time - ripple.since;
       let energy = 0, morphError = 0;
       for (let i=0; i<points.length; i+=stride) {
@@ -128,9 +135,8 @@ export default function Particles() {
           const force=Math.max(0,1-Math.abs(rd-age*.30)/52)*(1-age/660)*19;
           if (rd > 1) { fx += rx/rd*force; fy+=ry/rd*force; }
         }
-        p.dx += (fx-p.dx)*.15; p.dy += (fy-p.dy)*.15;
+        p.dx += (fx-p.dx)*recovery; p.dy += (fy-p.dy)*recovery;
         energy += Math.abs(p.dx)+Math.abs(p.dy);
-        const ease = reset || reduced ? 1 : target ? .13 : .062;
         p.x += (ex+p.dx-p.x)*ease; p.y += (ey+p.dy-p.y)*ease;
         if (target) morphError += Math.abs(ex+p.dx-p.x) + Math.abs(ey+p.dy-p.y);
         ctx.fillStyle = target ? p.morphInk : p.waveInk;
@@ -138,6 +144,13 @@ export default function Particles() {
         ctx.fillRect(p.x,p.y,p.size,p.size);
       }
       ctx.globalAlpha=1;
+      const renderMs = performance.now() - renderStart;
+      if (!targetMode && !pointer.visible && !reduced && ticks>12) {
+        slowFrames = renderMs>13 || interval>28 ? slowFrames+1 : Math.max(0,slowFrames-1);
+        if (slowFrames>18) densityStep=2;
+      }
+      element.dataset.renderMs=renderMs.toFixed(2);
+      element.dataset.particles=String(Math.ceil(points.length/stride));
       element.dataset.frame=String(ticks);
       element.dataset.shape=targetMode ?? "wave";
       element.dataset.morphError=targetMode ? (morphError/(points.length/stride)).toFixed(2) : "";
@@ -145,7 +158,7 @@ export default function Particles() {
       element.dataset.ripple=String(age<660);
       element.dataset.deflection=(energy/(points.length/stride)).toFixed(3);
     };
-    const stop = () => { cancelAnimationFrame(frame); frame=0; element.dataset.running="false"; };
+    const stop = () => { cancelAnimationFrame(frame); frame=0; lastFrame=0; element.dataset.running="false"; };
     const animate = (time:number) => {
       frame=0;
       if (!visible || document.hidden || reduced) return;

@@ -1,6 +1,7 @@
+import { CopyControl, Splitter, type WorkspaceSize } from "./WorkspaceControls";
 import { Link } from "./routes";
-import { useEffect, useRef, useState } from "react";
-import { ChartBar, ChartLine, CirclesThreePlus, Flask, GitBranch, Graph, ListChecks, Play, Stack, TreeStructure } from "@phosphor-icons/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CaretRight, ChartBar, ChartLine, CirclesThreePlus, Flask, GitBranch, Graph, ListChecks, Play, Stack, TreeStructure } from "@phosphor-icons/react";
 import { Evidence } from "../components/BehaviorDemo";
 import type { VerificationResponse } from "../components/InteractiveBehavior";
 import { ASTView } from "../components/ASTView";
@@ -88,20 +89,20 @@ function TracePlayback({ result, onFrame }: { result:BehaviorEvidence | null; on
   },[step,playing,trace.length]);
   if (!trace.length) return <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>;
   return <section className="trace-player" aria-label="Execution trace playback">
-    <h3>Execution trace</h3>
+    <h3>Execution trace <small>{step+1} / {trace.length}</small></h3>
     <div className="action-row"><label>Input <select value={vector} onChange={event=>{setVector(Number(event.target.value));setStep(0);setPlaying(false);}}>
       {result?.execution?.vectors.map((row,i)=><option value={i} key={i}>{JSON.stringify(row.arguments)}</option>)}</select></label>
     <button type="button" disabled={step===0} onClick={()=>{setPlaying(false);setStep(step-1);}}>Previous step</button>
     <button type="button" disabled={step>=trace.length-1} onClick={()=>{setPlaying(false);setStep(step+1);}}>Next step</button>
-    <button type="button" onClick={()=>{if(step===trace.length-1)setStep(0);setPlaying(!playing);}}>{playing?"Pause trace":"Play trace"}</button></div>
+    <button type="button" onClick={()=>{if(step===trace.length-1)setStep(0);setPlaying(!playing);}}>{playing?"Pause trace":step===trace.length-1?"Replay trace":"Play trace"}</button></div>
     <label>Trace position <input type="range" min={0} max={trace.length-1} value={step} onChange={e=>{setPlaying(false);setStep(Number(e.target.value));}} /></label>
     <p><code>{item?.kind} · step {item?.step}{span ? ` · source line ${span.start.line}` : ""}</code></p>
     {result?.execution?.trace_truncated && <p>The worker truncated this trace at its recording limit.</p>}
   </section>;
 }
 
-export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine }: {
-  sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
+export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceLine }: {
+  onTraceLine:(line:number|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
   expected: ExampleCase[]; entry: string; locate: (span: SourceSpan) => void;
   onCompiler: () => void; execution: string; verification: VerificationResponse | null;
 }) {
@@ -114,6 +115,11 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [activeDefinition,setDefinition]=useState<number | null>(null);
   const [graphState,setGraphState]=useState<{key:string; state:GraphState} | null>(null);
   const [traceSpan,setTraceSpan]=useState<Span|null>(null);
+  const tabsRef=useRef<HTMLDivElement>(null);
+  const followTrace=useCallback((span:Span|null)=>{
+    setTraceSpan(span);
+    onTraceLine(span?.start.line);
+  },[onTraceLine]);
   const request = useRef<AbortController | null>(null);
   useEffect(() => { request.current?.abort(); setBusy(false); setError(""); setFn(""); setDefinition(null); }, [code,fullC,engine,entry,expected]);
   useEffect(() => () => request.current?.abort(), []);
@@ -148,32 +154,50 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   if (!visible) return null;
   return <>
     <div className="paper-card research-controls">
-      <div className="research-sections" role="group" aria-label="Research sections">
+      <div className="research-tab-strip"><div ref={tabsRef} className="research-sections" role="group" aria-label="Research sections" onKeyDown={event=>{
+        const current=event.currentTarget;
+        const buttons=Array.from(current.querySelectorAll("button"));
+        const index=buttons.indexOf(document.activeElement as HTMLButtonElement);
+        const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:
+          event.key==="ArrowLeft"?index-1:event.key==="ArrowRight"?index+1:-1;
+        if (next<0 || next>=buttons.length) return;
+        event.preventDefault();
+        buttons[next].focus();
+      }}>
         {sections.map((item,index) => {
           const Icon = sectionIcons[index];
           return <button key={item} type="button" aria-pressed={section===item}
-            onClick={() => setSection(item)}><Icon size={16} aria-hidden="true"/>{item}</button>;
+            onClick={event => {
+              setSection(item);
+              event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});
+            }}><Icon size={16} aria-hidden="true"/>{item}</button>;
         })}
-      </div>
-      <label>Engine <select value={engine} onChange={event => setEngine(Number(event.target.value) as typeof engine)}>
+      </div><button type="button" className="research-scroll" aria-label="Scroll research sections" title="Show more research sections"
+        onClick={()=>{
+          const strip=tabsRef.current;
+          if (!strip) return;
+          const remaining=strip.scrollWidth-strip.clientWidth-strip.scrollLeft;
+          strip.scrollBy({left:remaining<3?-strip.scrollWidth:strip.clientWidth*.65,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+        }}><CaretRight size={14}/></button></div>
+      <div className="research-run"><label>Engine <select value={engine} onChange={event => setEngine(Number(event.target.value) as typeof engine)}>
         {engines.map(value => <option key={value} value={value}>{engineName(value)}{value === 13 ? " · current" : ""}</option>)}</select></label>
-      <button type="button" className="primary" disabled={busy} onClick={() => void inspect()}><Play size={14} weight="fill" aria-hidden="true"/>{busy ? "Analyzing…" : "Run Research Analysis"}</button>
+      <button type="button" className="primary" disabled={busy} onClick={() => void inspect()}><Play size={14} weight="fill" aria-hidden="true"/>{busy ? "Analyzing…" : "Run Research Analysis"}</button></div>
     </div>
     <div className="research-center paper-card"><h2><SectionIcon /> {section === "Control-flow graph" ? "Control-Flow Graph (CFG)" : section}</h2>
       {error && <p role="alert" className="p14-error">{error}</p>}
       {busy && <p role="status">Collecting evidence…</p>}
       {result?.program_analysis?.status === "ANALYSIS_LIMITED" && <p>Analysis reached a work or source limit. Completed evidence appears below.</p>}
-      <div className="research-content enter" key={section}>
+      <div className="research-content enter" key={section} data-section={section}>
       {section === "Control-flow graph" && <>
         {functions.length > 1 && <label>Graph function<select value={active?.name} onChange={e => setFn(e.target.value)}>
           {functions.map(row => <option key={row.name}>{row.name}</option>)}</select></label>}
         {graph ? <>
           <FlowDiagram key={graphKey} graph={graph} code={code} onLocate={locate} line={sourceLine} traceLine={traceSpan?.start.line}
             state={activeGraphState} onState={state=>setGraphState({key:graphKey,state})}/>
-          <TracePlayback key={trace?.execution?.trace.length ?? 0} result={trace} onFrame={setTraceSpan}/>
+          <TracePlayback key={trace?.execution?.trace.length ?? 0} result={trace} onFrame={followTrace}/>
         </>
-          : <p>{fullC ? "Control-flow graphs are available for Mini-C." : result && !result.compiler_valid ? "Compiler errors prevent graph construction."
-            : result ? "This profile or source did not return a graph." : "Run research analysis to build a graph for the current source."}</p>}
+          : <div className="workspace-empty"><GitBranch size={26} aria-hidden="true"/><p>{fullC ? "Control-flow graphs are available for Mini-C." : result && !result.compiler_valid ? "Compiler errors prevent graph construction."
+            : result ? "This profile or source did not return a graph." : "Run research analysis to build a graph for the current source."}</p></div>}
       </>}
       {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}
       {section === "Program State" && <>{result?.program_analysis?.phase12 ?
@@ -198,10 +222,13 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       {section === "Candidate Evidence" && <>
         {result?.candidates.length ? <><p>Candidate Ranking · {result.ranking}</p>{result.candidates.map(candidate => <details key={candidate.id}>
           <summary>{candidate.category.replaceAll("_"," ").toLowerCase()} · {candidate.id}</summary>
+          <div className="evidence-actions"><CopyControl text={candidate.proposed_code} label="Copy candidate source"/></div>
           <p>{candidate.hypothesis}</p><p>{candidate.compiler_valid ? "Compiler validation passed" : "Compiler diagnostics remain"}</p>
           <p>{verification?.candidates.find(row=>row.source===candidate.proposed_code)?.behavior.status.replaceAll("_"," ").toLowerCase() ?? "No observed candidate result"}</p>
-          <ul>{[...candidate.evidence,...(candidate.counter_evidence ?? [])].map((fact,i) => <li key={i}>{fact.detail}
-            {fact.span && <button type="button" onClick={()=>locate(fact.span!)}>Line {fact.span.start.line}</button>}</li>)}</ul>
+          {[["Supporting evidence",candidate.evidence],["Contradicting evidence",candidate.counter_evidence ?? []]].map(([title,facts]) =>
+            Array.isArray(facts) && facts.length > 0 && <div className="candidate-facts" key={String(title)}><h4>{String(title)}</h4>
+              <ul>{facts.map((fact,i) => <li key={i}>{fact.detail} {fact.span && <button type="button" onClick={()=>locate(fact.span!)}>Line {fact.span.start.line}</button>}</li>)}</ul>
+            </div>)}
         </details>)}</> : <p>No candidate evidence on this source and profile.</p>}
         {!!result && <details><summary>Raw engine report</summary><pre>{JSON.stringify(result,null,2)}</pre></details>}
       </>}
@@ -220,7 +247,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         })}</tbody></table></>}
       </div>
     </div>
-    <div className="research-right"><Benchmarks />
+    <div className="research-right"><Splitter label="Resize research evidence panel" layout={evidenceLayout} align="start"/><Benchmarks />
       <section className="paper-card"><h2><TreeStructure /> Technical Data</h2>
         {graph && active ? <dl className="flow-facts"><dt>Function</dt><dd>{active.name}</dd><dt>Basic blocks</dt><dd>{graph.blocks.length}</dd>
           <dt>Edges</dt><dd>{graph.edges.length}</dd><dt>Loop conditions</dt><dd>{graph.blocks.filter(row => row.kind === "loop_header").length}</dd>

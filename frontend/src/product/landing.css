@@ -205,3 +205,17 @@
   .workflow-preview ol { grid-template-columns:minmax(0,1fr); gap:11px; }
   .workflow-preview li::after { display:none; }
 }
+
+.product .landing-hero h1 { font-size:clamp(51px,5.15vw,80px); line-height:1.035; font-weight:700; letter-spacing:-.051em; }
+.product :is(.landing-heading,.workflow-copy) h2 { font-size:clamp(29px,3vw,43px); line-height:1.06; font-weight:700; letter-spacing:-.043em; }
+.product .capability-strip h2 { font-weight:700; letter-spacing:-.015em; }
+.workflow-preview ol { counter-reset:workflow; }
+.workflow-preview li { counter-increment:workflow; }
+.workflow-preview li h3::before { content:counter(workflow); display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%;
+  font:11px "Geist Mono",monospace; color:#16489f; background:#e8f0ff; margin-right:5px; }
+.landing-finish { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px;
+  padding:34px var(--landing-gutter); background:#f5f7fa; }
+.landing-finish h2 { margin-bottom:5px; }
+.landing-finish p { margin:0; }
+.particle-leaders g[data-active=true] path { stroke-width:1.65; }
+@media(max-width:650px) { .product .landing-hero h1 { font-size:clamp(40px,10.8vw,62px); } }

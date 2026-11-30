@@ -2,7 +2,8 @@ import { Link } from "./routes";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
-import type { IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
+import { CopyControl, FocusRegion } from "./WorkspaceControls";
+import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
 import type { getFunctions } from "./compiler";
@@ -47,56 +48,86 @@ const statusText: Record<string,string> = {
   BUDGET_EXHAUSTED: "Analysis reached its work limit",
 };
 
-function RepairDiff({ candidate, source }: { candidate: IntentionCandidate; source: string }) {
+const modeDescription: Record<IntentionMode,string> = {
+  examples:"Supply inputs and expected return values to constrain the analysis.",
+  code_only:"Look for possible issues using source evidence. A hypothesis may need examples or a requirement.",
+  explicit:"Give a return expression or condition the function should satisfy.",
+  natural_language:"Describe a supported operation or comparison in words.",
+};
+
+function RepairDiff({ candidate, source, review = false }: { candidate: IntentionCandidate; source: string; review?: boolean }) {
+  const [unified,setUnified] = useState(false);
+  const [expanded,setExpanded] = useState(false);
   const lines = source.split("\n");
-  return <div className="repair-diff enter" aria-label="Source changes">
+  const contextSize = expanded ? 4 : 1;
+  const diff = (focus?: React.ReactNode) => <div className="repair-diff enter" aria-label="Source changes">
+    <div className="diff-toolbar">
+      <div role="group" aria-label="Comparison view">
+        <button type="button" aria-pressed={!unified} onClick={()=>setUnified(false)}>Side by side</button>
+        <button type="button" aria-pressed={unified} onClick={()=>setUnified(true)}>Unified</button>
+      </div>
+      <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Less context":"More context"}</button>
+      <CopyControl text={candidate.proposed_code} label="Copy proposed source"/>{focus}
+    </div>
     {candidate.edits.map((edit,index) => {
       const {start,end} = edit.span;
+      const before = lines.slice(Math.max(0,start.line-1-contextSize),start.line-1);
+      const after = lines.slice(end.line,end.line+contextSize);
       const prefix = (lines[start.line-1] ?? "").slice(0,start.column-1);
       const suffix = (lines[end.line-1] ?? "").slice(end.column-1);
+      const context = (text:string[],number:number,key:string) => text.map((line,i)=>
+        <span key={key+i}><span className="diff-line-number">{number+i}</span><span className="diff-sign"> </span>{line}</span>);
+      function changed(text:string,sign:string) {
+        const parts = text.split("\n");
+        return parts.map((part,i)=><span key={i} data-changed="true" data-sign={sign}>
+          <span className="diff-line-number">{start.line+i}</span><span className="diff-sign">{sign}</span>
+          {i===0 && prefix}<mark>{part}</mark>{i===parts.length-1 && suffix}
+        </span>);
+      }
+      const above = context(before,start.line-before.length,"above");
       return <div key={index} className="repair-location">
         <p>Line {start.line}, column {start.column}{end.line !== start.line && ` to line ${end.line}`}</p>
-        <div className="repair-pair">
-          {([["Before",edit.original],["After",edit.proposed]] as const).map(([label,text]) => {
-            const edited = (prefix + text + suffix).split("\n");
-            const context = [
-              ...(start.line > 1 ? [{number:start.line-1,text:lines[start.line-2],changed:false}] : []),
-              ...edited.map((line, offset) => ({number:start.line+offset,text:line,changed:true})),
-              ...(end.line < lines.length ? [{number:start.line+edited.length,text:lines[end.line],changed:false}] : []),
-            ];
-            return <div key={label} className={label === "Before" ? "removed" : "added"}>
-              <strong>{label}</strong><pre tabIndex={0}><code>{context.map(line=>
-                <span key={line.number} data-changed={line.changed}><span className="diff-line-number">{line.number}</span>{line.text}</span>)}</code></pre>
-            </div>;
-          })}
-        </div>
+        {unified ? <div className="repair-pair diff-unified"><div><strong>Before and after</strong>
+          <pre tabIndex={0}><code>{above}{changed(edit.original,"−")}{changed(edit.proposed,"+")}
+            {context(after,start.line+edit.proposed.split("\n").length,"below")}</code></pre></div></div> :
+          <div className="repair-pair">
+            {([["Before",edit.original,"−"],["After",edit.proposed,"+"]] as const).map(([label,text,sign])=>
+              <div key={label} className={label === "Before" ? "removed" : "added"}>
+                <strong>{label}</strong><pre tabIndex={0}><code>{above}{changed(text,sign)}
+                  {context(after,start.line+text.split("\n").length,"below")}</code></pre>
+              </div>)}
+          </div>}
       </div>;
     })}
   </div>;
+  return review ? diff() : <FocusRegion label="Repair comparison">{diff}</FocusRegion>;
 }
 
-function CandidateEvidence({ candidate, observed }: { candidate:IntentionCandidate; observed:string | undefined }) {
+function CandidateEvidence({ candidate, observed, locate }: {
+  candidate:IntentionCandidate; observed:string | undefined; locate:(span:SourceSpan)=>void;
+}) {
   const flow = candidate.evidence.filter(point=>/^(LOOP_|RECURSIVE_.*GUARD|UNREACHABLE_|REACHING_)/.test(point.kind));
   const missing = candidate.evidence.filter(point=>point.kind.startsWith("MISSING_"));
   const facts = candidate.evidence.filter(point=>!flow.includes(point) && !missing.includes(point));
   const groups = [
-    { title:"Control-Flow Evidence", Icon:GitBranch, details:flow.map(point=>point.detail) },
-    { title:"Static Analysis", Icon:Stack, details:[candidate.hypothesis, ...facts.map(point=>point.detail)] },
-    { title:"Behavioral Evidence", Icon:ListChecks, details:observed ? [observed.replaceAll("_"," ").toLowerCase()] : [] },
-    { title:"Missing Requirements", Icon:WarningCircle, details:missing.map(point=>point.detail) },
-    { title:"Contradicting Evidence", Icon:WarningCircle, details:candidate.counter_evidence?.map(point=>point.detail) ?? [] },
+    { title:"Control-Flow Evidence", Icon:GitBranch, details:flow },
+    { title:"Static Analysis", Icon:Stack, details:[{detail:candidate.hypothesis,span:null}, ...facts] },
+    { title:"Behavioral Evidence", Icon:ListChecks, details:observed ? [{detail:observed.replaceAll("_"," ").toLowerCase(),span:null}] : [] },
+    { title:"Missing Requirements", Icon:WarningCircle, details:missing },
+    { title:"Contradicting Evidence", Icon:WarningCircle, details:candidate.counter_evidence ?? [] },
   ];
   return <details className="p14-advanced technical-evidence">
     <summary>View Technical Evidence</summary>
     <div className="evidence-groups">{groups.filter(group=>group.details.length).map(({title,Icon,details})=>
       <section className="paper-card enter" key={title}><h4><Icon size={16}/> {title}</h4>
-        <ul>{details.map((detail,index)=><li key={index}>{detail}</li>)}</ul></section>)}</div>
+        <ul>{details.map(({detail,span},index)=><li key={index}>{detail} {span &&
+          <button type="button" onClick={()=>locate(span)}>Line {span.start.line}</button>}</li>)}</ul></section>)}</div>
     <p>{candidate.safety.reason}</p><Link to="research">Explore Analysis</Link>
   </details>;
 }
 
-export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests }: {
-  visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate }: {
+  onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
   execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
   onApply: (code: string, replacement: string, changedLines: number[]) => void;
   onEvidence: (analysis: IntentionResponse | null) => void; onVerification: (result: VerificationResponse | null) => void; onTests: (rows: ExampleCase[], entry: string) => void;
@@ -239,7 +270,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
   }
   if (!visible) return null;
   return <>
-    <ol className="intention-steps" aria-label="Intention workflow">
+    <ol className="intention-steps" aria-label="Intention workflow" style={{"--stage":stage} as React.CSSProperties}>
       {["Input & Examples","Analyze Intention","Review Repair","Verify & Decide"].map((step,i)=>
         <li key={step} aria-current={i===stage?"step":undefined} data-complete={i<stage}><span>{i+1}</span>{step}</li>)}
     </ol>
@@ -258,6 +289,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           <label>Use for analysis<select aria-label="Use for analysis" value={mode} onChange={e => setMode(e.target.value as IntentionMode)}>
             <option value="examples">Input and output examples</option><option value="code_only">Source code only</option>
             <option value="explicit">Explicit expression</option><option value="natural_language">Supported requirement wording</option></select></label>
+          <p className="mode-description enter" key={mode}>{modeDescription[mode]}</p>
           {mode === "natural_language" && <label>Requirement description<input {...fieldProps("description")} maxLength={400} required placeholder="Return the maximum of left and right" />
             <small>Use a named operation or comparison. Free-form descriptions may be unsupported.</small></label>}
           {mode === "explicit" && <div className="field-pair">
@@ -341,15 +373,16 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           <div className="action-row"><button type="button" className="primary" disabled={busy} onClick={() => setApproval(true)}>
             <Check /> Review Repair</button>
             <button type="button" onClick={() => {setApproval(false);setKept(true);}}>Keep Original</button></div>
-          <CandidateEvidence candidate={choice} observed={behavior}/>
+          <CandidateEvidence candidate={choice} observed={behavior} locate={onLocate}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
             <h2>Review source change</h2><p>{verified ? "The edited source matches the supplied runtime tests." :
               "This candidate has no passing runtime verification. Review every changed location before applying."}</p>
-            <RepairDiff key={choice.id} candidate={choice} source={current.source} />
+            <p className="change-summary">{choice.edits.length} changed {choice.edits.length===1?"location":"locations"}</p>
+            <RepairDiff key={choice.id} candidate={choice} source={current.source} review/>
             {!canApply && <p>Application is unavailable for this outcome. Add an expectation that distinguishes the candidate or edit the source manually.</p>}
             <details><summary>Complete proposed source</summary><pre>{choice.proposed_code}</pre></details>
-            <form className="action-row" method="dialog"><button type="submit">Cancel</button>
+            <form className="action-row" method="dialog"><button type="submit" autoFocus>Cancel</button>
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
                 onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}

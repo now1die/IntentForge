@@ -21,3 +21,6 @@
 .startup-brand { font-weight:800; font-size:37px; animation-delay:650ms; }
 .startup-exit .startup-braces,.startup-exit .startup-brand { animation:none; }
 @keyframes boot-word { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:none; } }
+.startup-experience circle:nth-of-type(3n) { fill:#1d55c5; }
+.startup-brand { font-weight:700; letter-spacing:-.035em; }
+.startup-exit { animation-timing-function:cubic-bezier(.32,.05,.3,1); }

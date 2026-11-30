@@ -1,3 +1,4 @@
+import { CopyControl } from "./WorkspaceControls";
 import { useReducedMotion } from "./motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Code, MagnifyingGlass, Target } from "@phosphor-icons/react";
@@ -31,6 +32,8 @@ export const lessons: Lesson[] = [
     source:demos[2].source,route:"intention",entry:"demo",tests:demos[2].examples},
 ];
 
+const levels = ["Beginner","Intermediate","Advanced"] as const;
+
 const learningSteps = [
   { name:"Understand the program", description:"Read the source and follow its return paths.", lesson:0 },
   { name:"Analyze compiler errors", description:"Find the diagnostic and review the proposed fix.", lesson:1 },
@@ -52,10 +55,13 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
   const [search,setSearch] = useState("");
   const [topic,setTopic] = useState("");
   const [level,setLevel] = useState("");
+  const [sort,setSort] = useState("recommended");
   const [practice,setPractice] = useState(0);
   const topics = [...new Set(lessons.map(item => item.topic))];
   const results = lessons.filter(item => (!topic || item.topic === topic) && (!level || item.level === level)
     && `${item.name} ${item.description} ${item.topic}`.toLowerCase().includes(search.trim().toLowerCase()));
+  if (sort==="title") results.sort((a,b)=>a.name.localeCompare(b.name));
+  if (sort==="difficulty") results.sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
   const cards = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string,{node:HTMLElement; bounds:DOMRect}>());
   const reduced = useReducedMotion();
@@ -100,7 +106,7 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
       animations.forEach(animation=>animation.cancel());
       exits.forEach(ghost=>ghost.remove());
     };
-  },[search,topic,level,reduced]);
+  },[search,topic,level,sort,reduced]);
   return <>
     <section className="paper-card example-filters" aria-label="Filter examples">
       <label><span><MagnifyingGlass size={17} /> Search examples</span><input type="search" value={search} onChange={event => setSearch(event.target.value)}
@@ -108,15 +114,28 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
       <label>Topic<select aria-label="Topic" value={topic} onChange={e => setTopic(e.target.value)}><option value="">All topics</option>
         {topics.map(item => <option key={item}>{item}</option>)}</select></label>
       <label>Difficulty<select aria-label="Difficulty" value={level} onChange={e => setLevel(e.target.value)}><option value="">All levels</option>
-        {["Beginner","Intermediate","Advanced"].map(item => <option key={item}>{item}</option>)}</select></label>
+        {levels.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>Sort by<select value={sort} onChange={event=>setSort(event.target.value)}>
+        <option value="recommended">Recommended</option><option value="difficulty">Difficulty</option><option value="title">Title</option>
+      </select></label>
     </section>
     <div className="learning-layout">
-      <section aria-label="Example library"><h2 className="library-heading">Examples Library <span>({results.length})</span></h2>{!results.length && <p role="status">No examples match these filters.</p>}
+      <section aria-label="Example library"><h2 className="library-heading">Examples Library <span>({results.length})</span></h2>{!results.length && <div className="workspace-empty"><p role="status">No examples match these filters.</p>
+        <button type="button" onClick={()=>{setSearch("");setTopic("");setLevel("");}}>Clear filters</button></div>}
         <div className="lesson-cards" ref={cards}>{results.map(item => <article className="paper-card lesson-card" key={item.name} data-lesson={item.name}>
           <div className="lesson-meta"><span><code>{String(lessons.indexOf(item)+1).padStart(2,"0")}</code> {item.topic}</span><span className="p14-badge">{item.level}</span></div>
           <h2>{item.name}</h2><p>{item.description}</p>
           <div className="lesson-preview"><CodePreview source={item.source}/></div>
-          <details className="lesson-details"><summary>Preview source</summary><CodePreview source={item.source} expanded/></details>
+          <details className="lesson-details"><summary>Preview source</summary><CodePreview source={item.source} expanded/>
+            <div className="lesson-expanded"><span>{item.route==="compiler"?"Compiler":"Intention"}</span>
+              <CopyControl label={`Copy full source for ${item.name}`} text={item.source}/>
+            </div>
+            {!!item.tests?.length && <div className="table-scroll"><table><caption>Supplied examples</caption>
+              <thead><tr><th>Inputs</th><th>Expected</th></tr></thead><tbody>{item.tests.map((test,index)=>
+                <tr key={index}><td><code>{JSON.stringify(test.args)}</code></td><td>{String(test.expected_return)}</td></tr>)}</tbody>
+            </table></div>}
+          </details>
+          <span className="preview-length">{Math.min(4,item.source.trimEnd().split("\n").length)} of {item.source.trimEnd().split("\n").length} lines shown</span>
           <button type="button" onClick={() => load(item)} aria-label={`Try Example: ${item.name}`}>Try Example <ArrowRight size={17} /></button>
         </article>)}</div>
       </section>
