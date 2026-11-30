@@ -64,5 +64,9 @@ def test_vercel_build_runs_the_frontend_from_the_repository_root() -> None:
     assert configuration["buildCommand"] == "npm --prefix frontend run build"
     assert configuration["outputDirectory"] == "frontend/dist"
     assert configuration["rewrites"] == [
-        {"source": "/api/:path*", "destination": "/api/index"}
+        {"source": "/api/:path*", "destination": "/api/index"},
+        {
+            "source": "/:page(compiler|intention|research|learn|workbench|classic)",
+            "destination": "/index.html",
+        },
     ]

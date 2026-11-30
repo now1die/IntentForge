@@ -6,9 +6,21 @@ compiler rules, a bundled scikit-learn classifier and optional local Ollama.
 Phase 1 measures how often these repairs recover a supplied programmer intention.
 General detection of specification-level logic errors remains unsupported.
 
+## Workspaces
+
+- **Home** at `/` describes the product and includes an illustrative repair walkthrough.
+- **Compiler** at `/compiler` analyzes Mini-C and optional Full C with Clang. It provides diagnostics, tokens, an AST, symbols and compiler fixes. `/workbench` also opens Compiler.
+- **Intention** at `/intention` accepts typed examples and supported specifications. Review and explicitly approve source changes.
+- **Research Lab** at `/research` shows real Mini-C control flow, program evidence, recorded traces and versioned benchmarks. The historical workbench is available at `/classic`.
+- **Learn** at `/learn` opens prefilled exercises in the appropriate workspace.
+
+![IntentForge homepage in Chromium](audit/phase14_5/screenshots/viewport-1440/home.jpg)
+
+[Phase 14.5 review](docs/PHASE_14_5_FINAL_REVIEW.md) · [Visual validation](docs/phase14_5_visual_validation.md) · [Motion evidence](docs/phase14_5_motion_validation.md)
+
 ## Demonstrate IntentForge
 
-Choose **Explore demo examples** in the editor. The [five-minute walkthrough](docs/phase13_demo_guide.md) covers compiler evidence, a confirmed mismatch with a private worker, source review, approval, and abstention. Mini-C supports signed integers, booleans, scoped variables, checked one-dimensional arrays, loops and bounded calls. Full C uses optional Clang analysis. [Language reference](docs/phase4_supported_language.md)
+Open **Examples & Learning** to load a prefilled lesson. For the earlier demonstration workflow, open the historical workbench from Research Lab. The [five-minute walkthrough](docs/phase13_demo_guide.md) covers compiler evidence, a confirmed mismatch with a private worker, source review, approval, and abstention. Mini-C supports signed integers, booleans, scoped variables, checked one-dimensional arrays, loops and bounded calls. Full C uses optional Clang analysis. [Language reference](docs/phase4_supported_language.md)
 
 The compiler builds a syntax tree and resolves types and names. The selected intention profile uses that evidence and supplied expectations to propose source changes. Interactive execution runs through a private Linux worker. Public analysis uses the compiler with execution disabled. [Architecture](docs/phase13_architecture_stabilization.md) · [Security](docs/phase13_security_review.md)
 

@@ -33,6 +33,28 @@ monaco.editor.defineTheme("minic-dark", {
     "editorWarning.foreground": "#DCC58F",
   },
 });
+monaco.editor.defineTheme("intentforge-dark", {
+  base: "vs-dark",
+  inherit: true,
+  rules: [
+    { token: "keyword", foreground: "A9BFFF" },
+    { token: "number", foreground: "E6C689" },
+    { token: "comment", foreground: "8C9AB2" },
+  ],
+  colors: {
+    "editor.background": "#191C22",
+    "editorGutter.background": "#191C22",
+    "editor.foreground": "#E6EDF9",
+    "editorLineNumber.foreground": "#a0a7b5",
+    "editorLineNumber.activeForeground": "#E6EDF9",
+    "editor.lineHighlightBackground": "#23272f",
+    "editor.selectionBackground": "#253B66",
+    "editorCursor.foreground": "#ABC2FF",
+    "editorIndentGuide.background1": "#303B50",
+    "editorError.foreground": "#EAA097",
+    "editorWarning.foreground": "#DCC58F",
+  },
+});
 export type EditorHandle = monaco.editor.IStandaloneCodeEditor;
 export function CodeEditor({
   code,
@@ -42,6 +64,9 @@ export function CodeEditor({
   readOnly = false,
   fullC = false,
   clangDiagnostics,
+  editorial = false,
+  appliedLines,
+  traceLine,
 }: {
   code: string;
   onChange?: (value: string) => void;
@@ -50,6 +75,9 @@ export function CodeEditor({
   readOnly?: boolean;
   fullC?: boolean;
   clangDiagnostics?: ClangDiagnostic[];
+  editorial?: boolean;
+  appliedLines?: number[];
+  traceLine?: number;
 }) {
   const editorRef = useRef<EditorHandle | null>(null);
   const safeDiagnostics = diagnostics ?? [];
@@ -90,6 +118,30 @@ export function CodeEditor({
   useEffect(() => {
     if (editorRef.current) markers(editorRef.current);
   }, [diagnostics, fullC, clangDiagnostics]);
+  useEffect(() => {
+    if (!appliedLines?.length || !editorRef.current) return;
+    const editor = editorRef.current;
+    const model = editor.getModel();
+    if (!model) return;
+    const lines = appliedLines.filter(line=>line<=model.getLineCount());
+    if (!lines.length) return;
+    const decorations = editor.createDecorationsCollection(lines.map(line => ({
+      range: new monaco.Range(line,1,line,1), options:{isWholeLine:true,className:"repair-line-update"},
+    })));
+    editor.revealLineInCenter(lines[0],matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0);
+    const timer = window.setTimeout(()=>decorations.clear(),1600);
+    return ()=>{clearTimeout(timer);decorations.clear();};
+  },[code,appliedLines]);
+  useEffect(()=>{
+    const editor=editorRef.current;
+    if (!editor || !traceLine || traceLine<1 || traceLine>(editor.getModel()?.getLineCount() ?? 0)) return;
+    const decorations=editor.createDecorationsCollection([{
+      range:new monaco.Range(traceLine,1,traceLine,1),
+      options:{isWholeLine:true,className:"trace-source-line"},
+    }]);
+    editor.revealLineInCenterIfOutsideViewport(traceLine,monaco.editor.ScrollType.Immediate);
+    return ()=>decorations.clear();
+  },[traceLine,code]);
   const onMount: OnMount = (editor) => {
     editorRef.current = editor;
     markers(editor);
@@ -99,7 +151,7 @@ export function CodeEditor({
     <Editor
       value={code}
       language="cpp"
-      theme="minic-dark"
+      theme={editorial ? "intentforge-dark" : "minic-dark"}
       onChange={(value) => onChange?.(value ?? "")}
       onMount={onMount}
       loading={<div className="empty">Loading code editor…</div>}
@@ -111,8 +163,8 @@ export function CodeEditor({
         automaticLayout: true,
         fontFamily: "Geist Mono, Consolas, monospace",
         fontSize: 14,
-        lineHeight: 25,
-        padding: { top: 22, bottom: 20 },
+        lineHeight: editorial ? 23 : 25,
+        padding: editorial ? {top:14,bottom:14} : {top:22,bottom:20},
         tabSize: 4,
         insertSpaces: true,
         lineNumbers: "on",
