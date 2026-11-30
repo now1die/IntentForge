@@ -130,7 +130,9 @@ function CandidateEvidence({ candidate, observed, locate }: {
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
 
-export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate, restored, onDraft, onPreview }: {
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate, restored, onDraft, onPreview, onHistory }: {
+  onHistory: (event:"Requirements"|"Intention analysis"|"Behavioral verification"|"Repair approved"|"Original retained",
+    source:string, detail:string, authored:AuthoredIntention, candidates?:IntentionResponse["candidates"])=>void;
   restored:{key:number; value:AuthoredIntention}|null; onDraft:(draft:AuthoredIntention)=>void;
   onPreview:(value:IntentionCandidate["edits"]|undefined)=>void;
   onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
@@ -225,6 +227,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
     const field = (name: string) => String(data.get(name) ?? "").trim() || undefined;
     const controller = new AbortController();
     request.current = controller;
+    const authored = {entry:selectedEntry,mode,rows,fields};
     setBusy(true);
     try {
       const cases = mode === "code_only" ? [] : parseCases(rows, signature);
@@ -245,11 +248,14 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         if (field("conditionLocation")) requirement.condition_ordinal = Number(field("conditionLocation"));
       }
       if (requirement && mode === "natural_language") requirement.description = field("description");
+      onHistory("Requirements",code,`${mode.replaceAll("_"," ")} · ${cases.length} supplied cases`,authored);
       const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true");
       if (controller.signal.aborted) return;
       setResult({ source:code, staticResult, live:null });
       setSelected(staticResult.candidates[0]?.id ?? null);
       onEvidence(staticResult);
+      onHistory("Intention analysis",code,`${staticResult.finding.replaceAll("_"," ")} · ${staticResult.candidates.length} candidates · ${staticResult.candidates.filter(row=>row.compiler_valid).length} compiler-valid`,
+        authored,staticResult.candidates);
       onTests(cases, selectedEntry);
       if (staticResult.compiler_valid && cases.length && selectedEntry) {
         const capability = await waitForExecution();
@@ -264,6 +270,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         if (controller.signal.aborted) return;
         setResult({source:code, staticResult, live:verification});
         onVerification(verification);
+        onHistory("Behavioral verification",code,
+          (verification.original?.status ?? verification.availability.status).replaceAll("_"," ").toLowerCase(),authored);
         const recommended = verification.candidates.find(row => row.id === verification.guided_evidence?.recommended_candidate);
         if (recommended) setSelected(staticResult.candidates.find(row => row.proposed_code === recommended.source)?.id ?? staticResult.candidates[0]?.id ?? null);
       }
@@ -398,7 +406,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           <ul className="repair-evidence">{choice.evidence.slice(0,3).map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
           <div className="action-row"><button type="button" className="primary" disabled={busy} onClick={() => setApproval(true)}>
             <Check /> Review Repair</button>
-            <button type="button" onClick={() => {setApproval(false);setKept(true);}}>Keep Original</button></div>
+            <button type="button" onClick={() => {setApproval(false);setKept(true);
+              onHistory("Original retained",code,`Declined candidate ${choice.id}`,{entry:selectedEntry,mode,rows,fields},[choice]);}}>Keep Original</button></div>
           <CandidateEvidence candidate={choice} observed={behavior} locate={onLocate}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
@@ -410,7 +419,9 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
             <details><summary>Complete proposed source</summary><pre>{choice.proposed_code}</pre></details>
             <form className="action-row" method="dialog"><button type="submit" autoFocus>Cancel</button>
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
-                onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
+                onClick={() => {setApproval(false);
+                  onHistory("Repair approved",current.source,choice.id,{entry:selectedEntry,mode,rows,fields},[choice]);
+                  onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}
         </>}
         {kept && <p role="status">Original source retained. <button type="button" onClick={() => setKept(false)}>Show suggestion</button></p>}

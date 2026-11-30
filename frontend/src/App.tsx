@@ -6,7 +6,7 @@ import { CompileResult, Overview, TokenInspector, getFunctions } from "./product
 import { IntentionWorkspace, INTENTFORGE_ENGINE, type ExampleCase, type Expected } from "./product/Intention";
 import type { Lesson } from "./product/Examples";
 import type { ExecutionCapability, VerificationResponse } from "./components/InteractiveBehavior";
-import type { IntentionResponse, SourceSpan } from "./types/compiler";
+import type { IntentionCandidate, IntentionResponse, SourceSpan } from "./types/compiler";
 import "./product/product.css";
 import { Phase12Demo } from "./components/Phase12Demo";
 import { InteractiveBehavior } from "./components/InteractiveBehavior";
@@ -20,7 +20,8 @@ import { FileCode, X, ArrowRight, ArrowCounterClockwise, Play } from "@phosphor-
 import { Toolbar } from "./components/Toolbar";
 import { CodeEditor } from "./components/LazyCodeEditor";
 import type { EditorEvidence, InlinePreview } from "./components/editorEvidence";
-import { clearWorkspaceDraft, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
+import type { HistoryEvent } from "./product/RepairTimeline";
+import { authoredIntention, clearWorkspaceDraft, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
   type AuthoredIntention, type WorkspaceDraft } from "./product/workspaceDraft";
 import type { EditorHandle } from "./components/CodeEditor";
 import { AnalysisPanel } from "./components/AnalysisPanel";
@@ -55,6 +56,7 @@ import type {
   Token,
 } from "./types/compiler";
 
+const RepairTimeline = lazy(()=>import("./product/RepairTimeline").then(module=>({default:module.RepairTimeline})));
 const ResearchWorkspace = lazy(() => import("./product/Research").then(module=>({default:module.ResearchWorkspace})));
 const Landing = lazy(() => import("./product/Landing"));
 const ExamplesWorkspace = lazy(() => import("./product/Examples").then(module => ({default:module.ExamplesWorkspace})));
@@ -100,6 +102,9 @@ export default function App() {
   const [guided, setGuided] = useState<IntentionResponse | null>(null);
   const [verification, setVerification] = useState<VerificationResponse | null>(null);
   const [dirty, setDirty] = useState(false);
+  const [history,setHistory]=useState<HistoryEvent[]>([]);
+  const [historyOpen,setHistoryOpen]=useState(false);
+  const historySequence=useRef(0);
   const [intentionDraft,setIntentionDraft] = useState<AuthoredIntention>();
   const [restored,setRestored] = useState<{key:number;value:AuthoredIntention}|null>(null);
   const [draftEnabled,setDraftEnabled] = useState(draftConsent);
@@ -281,6 +286,17 @@ export default function App() {
     setActive(tab);
     if (tab === "Tokens" && !tokens) void loadTokens();
   }
+  function recordHistory(event:HistoryEvent["event"],source:string,detail:string,
+    authored=intentionDraft,candidates?:IntentionCandidate[]) {
+    if (classic || source.length>24_000 || current.current!==source) return;
+    const item:HistoryEvent={id:++historySequence.current,event,at:Date.now(),detail,
+      snapshot:{schema:1,code:source,language,intention:authored ? authoredIntention(authored) : undefined},
+      candidates:candidates?.slice(0,8).filter(row=>row.proposed_code.length<=24_000).map((row,index)=>({
+        id:row.id,source:row.proposed_code,label:`Candidate ${index+1} · ${row.category.replaceAll("_"," ").toLowerCase()}`,
+      }))};
+    setHistory(rows=>[...rows.slice(-19),item]);
+  }
+
   async function run(mode: "analyze" | "correct", source = current.current, forceMini = false) {
     task.current?.abort();
     const controller = new AbortController();
@@ -297,11 +313,13 @@ export default function App() {
         const result = await analyzeC(source, standard, controller.signal);
         if (controller.signal.aborted) return;
         setCResult(result);
+        recordHistory("Compiler analysis",source,result.status);
         setNotice(result.status === "ok" ? "Clang analysis complete." : result.detail ?? "Clang reported diagnostics.");
       } else if (mode === "analyze") {
         const result = await analyzeCode(source, controller.signal);
         if (controller.signal.aborted) return;
         setAnalysis(result);
+        recordHistory("Compiler analysis",source,result.success?"Passed Mini-C compiler checks":"Mini-C diagnostics recorded");
         setSelected(
           [
             ...result.lexical.errors,
@@ -412,7 +430,7 @@ export default function App() {
     if (!enabled) setRecoverable(null);
   }
 
-  function restoreDraft(snapshot:WorkspaceDraft) {
+  function restoreDraft(snapshot:WorkspaceDraft, fromHistory=false) {
     if (dirty && !window.confirm("Replace the current edited source and require fresh analysis?")) return;
     changeSource(snapshot.code);
     setLanguage(snapshot.language);
@@ -420,7 +438,7 @@ export default function App() {
     setResearchTests({entry:"",rows:[]});
     setRestored(snapshot.intention ? {key:Date.now(),value:snapshot.intention} : null);
     setRecoverable(null);
-    setWorkspaceAlert("Draft restored. Analyze to collect fresh evidence.");
+    setWorkspaceAlert(fromHistory ? "Snapshot restored. Analyze to collect fresh evidence." : "Draft restored. Analyze to collect fresh evidence.");
   }
 
   async function importSource(file?:File) {
@@ -618,8 +636,15 @@ export default function App() {
         <div className="intention-slot" hidden={page !== "intention"}>
           <IntentionWorkspace visible={page === "intention"} code={code} fullC={fullC} functions={functions.filter(fn => ["int","bool"].includes(fn.result))}
             expected={expected} execution={execution} waitForExecution={waitForExecution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
-            restored={restored} onDraft={setIntentionDraft} onPreview={setPreview}
+            restored={restored} onDraft={setIntentionDraft} onPreview={setPreview} onHistory={recordHistory}
             onLocate={locate} onTests={(rows,entry) => setResearchTests({rows,entry})} />
+          {page==="intention" && <details className="paper-card history-card" open={historyOpen}
+            onToggle={event=>setHistoryOpen(event.currentTarget.open)}>
+            <summary>Repair history <small>{history.length} events</small></summary>
+            {historyOpen && <Suspense fallback={<p role="status">Loading repair history…</p>}>
+              <RepairTimeline events={history} current={code} onRestore={snapshot=>restoreDraft(snapshot,true)} onClear={()=>setHistory([])}/>
+            </Suspense>}
+          </details>}
         </div>
         <div className="research-slot" hidden={page !== "research"}>
           {(page === "research" || visitedResearch) && <Suspense fallback={<RouteSkeleton label="Loading research workspace"/>}><ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}

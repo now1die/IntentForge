@@ -96,3 +96,19 @@ test("stores drafts only with consent and restores without an analysis or approv
   await page.getByRole("button",{name:"Clear saved draft",exact:true}).click();
   expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
 });
+
+test("records a declined repair and restores a history snapshot as a fresh draft", async ({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await page.getByRole("button",{name:"Keep Original",exact:true}).click();
+  await page.getByText(/Repair history \d+ events/).click();
+  const timeline=page.getByRole("region",{name:"Repair timeline"});
+  await expect(timeline.getByRole("button",{name:/Requirements/})).toBeVisible();
+  await timeline.getByRole("button",{name:/Original retained/}).click();
+  await expect(timeline.getByText(/Declined candidate/)).toBeVisible();
+  await timeline.getByRole("button",{name:"Restore snapshot"}).click();
+  await expect(page.getByRole("status").filter({hasText:"Snapshot restored"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Review Repair",exact:true})).toHaveCount(0);
+  expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
+});
