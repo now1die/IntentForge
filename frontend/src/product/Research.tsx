@@ -13,9 +13,10 @@ import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
 import type { Lesson } from "./Examples";
 import type { ProgramEvidence } from "../types/intelligence";
 import { ProgramDependencies } from "./ProgramDependencies";
-import type { Cursor } from "./ExecutionPlayback";
+import type { Cursor, RuntimeSpan } from "./ExecutionPlayback";
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
+const ProgramEvidenceGraph = lazy(()=>import("./ProgramEvidenceGraph").then(module=>({default:module.ProgramEvidenceGraph})));
 const ResearchDashboard = lazy(()=>import("./ResearchDashboard").then(module=>({default:module.ResearchDashboard})));
 const ExecutionPlayback = lazy(()=>import("./ExecutionPlayback").then(module=>({default:module.ExecutionPlayback})));
 import { INTENTFORGE_ENGINE, type ExampleCase } from "./Intention";
@@ -77,8 +78,8 @@ export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
   </>;
 }
 
-export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceLine, onLoadCase }: {
-  onLoadCase:(lesson:Lesson)=>void; onTraceLine:(line:number|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
+export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceSpan, onLoadCase }: {
+  onLoadCase:(lesson:Lesson)=>void; onTraceSpan:(span:RuntimeSpan|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
   expected: ExampleCase[]; entry: string; locate: (span: SourceSpan) => void;
   onCompiler: () => void; execution: string; verification: VerificationResponse | null;
 }) {
@@ -90,6 +91,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [semanticError,setSemanticError] = useState("");
   const [busy,setBusy] = useState(false);
   const [experiment,setExperiment] = useState(false);
+  const [semanticGraph,setSemanticGraph]=useState(false);
   const [error,setError] = useState("");
   const [activeDefinition,setDefinition]=useState<number | null>(null);
   const [graphState,setGraphState]=useState<{key:string; state:GraphState} | null>(null);
@@ -97,8 +99,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const tabsRef=useRef<HTMLDivElement>(null);
   const followTrace=useCallback((cursor:Cursor|null)=>{
     setCursor(cursor);
-    onTraceLine(cursor?.span?.start.line);
-  },[onTraceLine]);
+    onTraceSpan(cursor?.span ?? undefined);
+  },[onTraceSpan]);
   const request = useRef<AbortController | null>(null);
   useEffect(() => { request.current?.abort(); setBusy(false); setError(""); setFn(""); setDefinition(null); }, [code,fullC,engine,entry,expected]);
   useEffect(() => () => request.current?.abort(), []);
@@ -109,7 +111,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const graph = active?.cfg;
   const semanticEvidence = semantic?.code===code ? semantic.evidence : undefined;
   const activeEvidence = semanticEvidence?.functions.find(row=>row.name===active?.name);
-  const showsSemantic = section==="Dataflow" || section==="Program Relationships";
+  const showsSemantic = section==="Dataflow" || section==="Program Relationships" || section==="AST";
   useEffect(()=>{
     if (!visible || !showsSemantic || fullC || !result || semanticEvidence) return;
     const controller = new AbortController();
@@ -162,7 +164,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           const Icon = sectionIcons[index];
           return <button key={item} type="button" aria-pressed={section===item}
             onClick={event => {
-              setSection(item);
+              setSection(item);setSemanticGraph(false);
               event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});
             }}><Icon size={16} aria-hidden="true"/>{item}</button>;
         })}
@@ -199,6 +201,12 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
             result={trace} onCursor={followTrace} onLocate={locate}/></Suspense>
           : graph && <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>}
       </>}
+      {showsSemantic && semanticEvidence && <details open={semanticGraph} onToggle={event=>setSemanticGraph(event.currentTarget.open)}>
+        <summary>{section==="AST" ? "Show syntax hierarchy" : section==="Dataflow" ? "Show dependency graph" : "Show call and argument graph"}</summary>
+        {semanticGraph && <Suspense fallback={<p role="status">Loading evidence graph…</p>}><ProgramEvidenceGraph
+          key={`${section}/${activeEvidence?.id ?? ""}`} evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}
+          mode={section==="AST" ? "ast" : section==="Dataflow" ? "dependency" : "calls"}/></Suspense>}
+      </details>}
       {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}
       {section === "Program State" && <>{result?.program_analysis?.phase12 ?
         <SemanticStateEvidence analysis={result.program_analysis.phase12} onLocate={locate} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}

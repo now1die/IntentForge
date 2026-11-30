@@ -32,7 +32,7 @@ export type RecordedEvent = {
 };
 export type Playback = { schema_version: 1; source: { revision: string }; events: RecordedEvent[]; truncated: boolean };
 export type Cursor = {
-  span?: Span | null;
+  span?: RuntimeSpan | null;
   activeFunction?: string;
   block?: number;
   frames: readonly RecordedEvent[];

@@ -21,6 +21,7 @@ import { FileCode, X, ArrowRight, ArrowCounterClockwise, Play } from "@phosphor-
 import { Toolbar } from "./components/Toolbar";
 import { CodeEditor } from "./components/LazyCodeEditor";
 import type { EditorEvidence, InlinePreview } from "./components/editorEvidence";
+import type { RuntimeSpan } from "./product/ExecutionPlayback";
 import type { HistoryEvent } from "./product/RepairTimeline";
 import { authoredIntention, clearWorkspaceDraft, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
   type AuthoredIntention, type WorkspaceDraft } from "./product/workspaceDraft";
@@ -101,7 +102,7 @@ export default function App() {
   const [execution, setExecution] = useState<ExecutionCapability | null>(null);
   const [expected, setExpected] = useState<Expected>({ key:0,entry:"",examples:[] });
   const [researchTests, setResearchTests] = useState<{ rows:ExampleCase[]; entry:string }>({rows:[],entry:""});
-  const [traceLine, setTraceLine] = useState<number>();
+  const [traceSpan, setTraceSpan] = useState<RuntimeSpan>();
   const [program, setProgram] = useState<IntentionResponse | null>(null);
   const [guided, setGuided] = useState<IntentionResponse | null>(null);
   const [verification, setVerification] = useState<VerificationResponse | null>(null);
@@ -250,7 +251,7 @@ export default function App() {
   },[draftEnabled,recoverable,classic,dirty,code,language,intentionDraft]);
 
   function changeSource(value: string) {
-    setEditorEvidence(undefined);setPreview(undefined);setBookmarks([]);setShowPreview(false);setTraceLine(undefined);
+    setEditorEvidence(undefined);setPreview(undefined);setBookmarks([]);setShowPreview(false);setTraceSpan(undefined);
     setAppliedLines([]);
     if (current.current !== value) setDirty(true);
     setProgram(null);
@@ -293,7 +294,7 @@ export default function App() {
   function recordHistory(event:HistoryEvent["event"],source:string,detail:string,
     authored=intentionDraft,candidates?:IntentionCandidate[]) {
     if (classic || source.length>24_000 || current.current!==source) return;
-    const item:HistoryEvent={id:++historySequence.current,event,at:Date.now(),detail,
+    const item:HistoryEvent={schemaVersion:1,id:++historySequence.current,event,at:Date.now(),detail,
       snapshot:{schema:1,code:source,language,intention:authored ? authoredIntention(authored) : undefined},
       candidates:candidates?.slice(0,8).filter(row=>row.proposed_code.length<=24_000).map((row,index)=>({
         id:row.id,source:row.proposed_code,label:`Candidate ${index+1} · ${row.category.replaceAll("_"," ").toLowerCase()}`,
@@ -509,7 +510,7 @@ export default function App() {
               code={code}
               editorial={!classic}
               appliedLines={appliedLines}
-              traceLine={page === "research" ? traceLine : undefined}
+              traceSpan={page === "research" ? traceSpan : undefined}
               evidence={editorEvidence?.code===code ? editorEvidence : undefined} bookmarks={bookmarks} minimap={minimap}
               preview={showPreview && page==="intention" ? preview : undefined}
               onChange={changeSource}
@@ -578,8 +579,31 @@ export default function App() {
       { label:"Toggle line bookmark", available:hasEditor,run:bookmark },
       { label:"Import source", available:hasEditor,run:()=>importInput.current?.click() },
       { label:"Export source", available:hasEditor,run:()=>void exportSource() },
+      { label:"Toggle editor minimap", available:hasEditor,run:()=>setMinimap(value=>!value) },
+      { label:"Go to lexical definition", available:hasEditor && !!editorEvidence,run:()=>void editor.current?.getAction("editor.action.revealDefinition")?.run() },
+      { label:"Find scoped references", available:hasEditor && !!editorEvidence,run:()=>void editor.current?.getAction("editor.action.goToReferences")?.run() },
+      { label:"Open intention evidence graph", available:page==="intention" && !!guided?.presentation,run:()=>{
+        const panel=document.querySelector<HTMLDetailsElement>(".intention-evidence-panel");
+        if(panel){panel.open=true;panel.scrollIntoView({block:"nearest"});}
+      } },
+      { label:"Open repair history", available:page==="intention" || page==="research",run:()=>{
+        setHistoryOpen(true);document.querySelector(".history-card")?.scrollIntoView({block:"nearest"});
+      } },
+      { label:"Open execution visualization", available:page==="research",run:()=>{
+        [...document.querySelectorAll<HTMLButtonElement>(".research-sections button")].find(row=>row.textContent==="Control-flow graph")?.click();
+        requestAnimationFrame(()=>document.querySelector(".execution-player")?.scrollIntoView({block:"nearest"}));
+      } },
+      { label:"Change theme", available:page!=="home" && page!=="missing",run:()=>openPanel('button[aria-label="Settings"]') },
       { label:"Focus control-flow graph", available:()=>page === "research" && !!document.querySelector('button[aria-label="Focus control-flow graph"]'), run:graphFocus },
     ];
+    const openPanel=(selector:string)=>document.querySelector<HTMLElement>(selector)?.click();
+    const historyPanel=<details className="paper-card history-card" open={historyOpen}
+      onToggle={event=>setHistoryOpen(event.currentTarget.open)}>
+      <summary>Repair history <small>{history.length} events</small></summary>
+      {historyOpen && <Suspense fallback={<p role="status">Loading repair history…</p>}>
+        <RepairTimeline events={history} current={code} onRestore={snapshot=>restoreDraft(snapshot,true)} onClear={()=>setHistory([])}/>
+      </Suspense>}
+    </details>;
     return <ProductShell page={page} connection={connection} execution={worker} refresh={refreshConnections} commands={commands} settings={<section className="draft-settings">
       <label><input type="checkbox" checked={draftEnabled} onChange={event=>toggleDraft(event.target.checked)}/>
         Save source and authored expectations on this browser</label>
@@ -642,22 +666,17 @@ export default function App() {
             expected={expected} execution={execution} waitForExecution={waitForExecution} onApply={applyIntention} onEvidence={setGuided} onVerification={setVerification}
             restored={restored} onDraft={setIntentionDraft} onPreview={setPreview} onHistory={recordHistory}
             onLocate={locate} onTests={(rows,entry) => setResearchTests({rows,entry})} />
-          {page==="intention" && <details className="paper-card history-card" open={historyOpen}
-            onToggle={event=>setHistoryOpen(event.currentTarget.open)}>
-            <summary>Repair history <small>{history.length} events</small></summary>
-            {historyOpen && <Suspense fallback={<p role="status">Loading repair history…</p>}>
-              <RepairTimeline events={history} current={code} onRestore={snapshot=>restoreDraft(snapshot,true)} onClear={()=>setHistory([])}/>
-            </Suspense>}
-          </details>}
+          {page==="intention" && historyPanel}
         </div>
         <div className="research-slot" hidden={page !== "research"}>
           {(page === "research" || visitedResearch) && <Suspense fallback={<RouteSkeleton label="Loading research workspace"/>}><ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
-            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} evidenceLayout={evidenceLayout} onTraceLine={setTraceLine} onLoadCase={lesson=>{if(dirty)setPendingExample(lesson);else loadExample(lesson);}} /></Suspense>}
+            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} evidenceLayout={evidenceLayout} onTraceSpan={setTraceSpan} onLoadCase={lesson=>{if(dirty)setPendingExample(lesson);else loadExample(lesson);}} /></Suspense>}
           {page === "research" && <div className="research-source-evidence">
             <section className="paper-card"><h2>Program Evidence</h2><dl className="flow-facts">
               <dt>Compiler checks</dt><dd>{analysis?.success ? "Passed" : analysis ? "Issues" : "Pending"}</dd>
               <dt>Behavioral verification</dt><dd>{worker}</dd></dl>
               <Link to="intention">View detailed evidence</Link></section>
+            {history.length>0 && historyPanel}
             <section className="paper-card"><h2>Expected Behavior</h2>
               {researchTests.rows.length > 0 ? <div className="table-scroll"><table><thead><tr><th>Inputs</th><th>Expected output</th></tr></thead>
                 <tbody>{researchTests.rows.map((row,index) => <tr key={index}><td><code>{JSON.stringify(row.args)}</code></td>

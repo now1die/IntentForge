@@ -1,0 +1,239 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { chromium } from "playwright";
+
+const base = process.argv[2] ?? "http://127.0.0.1:5173";
+const root = path.resolve(process.argv[3] ?? "../audit/phase15");
+const mode = process.argv[4] ?? "--screenshots";
+const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
+const outlets=[["/","home"],["/compiler","compiler"],["/intention","intention"],["/research","research"],["/learn","learn"]];
+const verification=[];
+const evidence=await browser.newContext({viewport:{width:1440,height:900}, acceptDownloads:true});
+const page=await evidence.newPage();
+const button=(label)=>page.getByRole("button",{name:label,exact:true});
+const combo=(label)=>page.getByRole("combobox",{name:label,exact:true});
+const heading=(label)=>page.getByRole("heading",{name:label,exact:true});
+const nav=(label)=>page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name:label,exact:true});
+const wait=(ms=280)=>page.waitForTimeout(ms);
+async function open(route) {
+  await page.goto(base+route);
+  await page.locator("h1").first().waitFor();
+}
+async function capture(name,fullPage=false) {
+  const filename=path.join(root,"screenshots",name+".jpg");
+  await mkdir(path.dirname(filename),{recursive:true});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:filename,type:"jpeg",quality:78,fullPage});
+}
+async function changeSource(source) {
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true}).first();
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText(source);
+}
+async function addition({trace=false}={}) {
+  await open("/learn");
+  await button("Try Example: Addition or subtraction?").click();
+  if (trace) {
+    await page.getByText("Advanced Settings",{exact:true}).click();
+    await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+  }
+  await button("Analyze Intention").click();
+  await heading("Suggested Fixes").waitFor();
+}
+async function research() {
+  await open("/research");
+  await changeSource("int total(int n) {\n  int sum=0;\n  for(int i=0;i<n;i++){if(i==2)continue;sum+=i;}\n  return sum;\n}");
+  await button("Run Research Analysis").click();
+  await page.getByRole("group",{name:"Control-flow graph",exact:true}).waitFor();
+}
+async function record(name, run) {
+  const client=await evidence.newCDPSession(page);
+  const temp=await mkdtemp(path.join(tmpdir(),"intentforge-frames-"));
+  const output=path.join(root,"animations");
+  const frames=[], writes=[];
+  await mkdir(output,{recursive:true});
+  client.on("Page.screencastFrame",frame=>{
+    const now=frame.metadata.timestamp ?? Date.now()/1000;
+    void client.send("Page.screencastFrameAck",{sessionId:frame.sessionId}).catch(()=>{});
+    if (frames.length>=170 || frames.length && now-frames.at(-1).time<.055) return;
+    const file=path.join(temp,frames.length+".jpg");
+    frames.push({time:now,file});
+    writes.push(writeFile(file,frame.data,"base64"));
+  });
+  try {
+    await client.send("Page.startScreencast",{format:"jpeg",quality:44,maxWidth:950,maxHeight:640,everyNthFrame:2});
+    await run();
+    await wait(450);
+    await client.send("Page.stopScreencast");
+    await Promise.all(writes);
+    if (frames.length<5) throw new Error("Insufficient captured frames");
+    const list=path.join(temp,"frames.txt");
+    await writeFile(list,frames.map((frame,index)=>{
+      const duration=Math.max(.05,Math.min(.65,(frames[index+1]?.time ?? frame.time+.16)-frame.time));
+      return `file '${frame.file}'\nduration ${duration.toFixed(3)}`;
+    }).join("\n")+"\n");
+    const encode=spawnSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",list,
+      "-vf","fps=18,scale=trunc(iw/2)*2:trunc(ih/2)*2","-c:v","libx264","-threads","1","-pix_fmt","yuv420p",
+      "-crf","29","-movflags","+faststart",path.join(output,name+".mp4")],{encoding:"utf8"});
+    if (encode.status!==0) throw new Error(encode.stderr||encode.error?.message);
+    verification.push({name,frames:frames.length,status:"captured"});
+  } catch(error) {
+    verification.push({name,frames:frames.length,status:"failed",detail:String(error).split("\n")[0]});
+    console.error(name,error);
+  } finally {
+    await client.detach();
+    await rm(temp,{recursive:true,force:true});
+  }
+}
+
+try {
+  if (mode==="--screenshots") {
+    for (const theme of ["light","dark"]) {
+      await page.goto(base);
+      await page.evaluate(value=>localStorage.setItem("intentforge.theme",value),theme);
+      for (const [width,height] of [[1440,900],[768,1024],[390,844]]) {
+        await page.setViewportSize({width,height});
+        for (const [route,name] of outlets) {
+          await open(route);
+          if (route==="/") await page.locator("canvas[data-frame]").waitFor();
+          if (route==="/compiler") await page.locator(".source-editor .view-lines").waitFor();
+          await wait(330);
+          await capture(`${theme}/${width}/${name}`);
+          const observation=await page.evaluate(()=>({width:innerWidth,contentWidth:document.documentElement.scrollWidth,theme:document.documentElement.dataset.theme}));
+          verification.push({name:route,...observation});
+        }
+      }
+    }
+  } else {
+    await record("01-homepage",async()=>{
+      await open("/");
+      const pulse=page.locator(".particle-field canvas");
+      await pulse.waitFor();
+      const bounds=await pulse.boundingBox();
+      if(bounds) {await page.mouse.move(bounds.x+bounds.width*.46,bounds.y+bounds.height*.5);await page.mouse.down();await page.mouse.up();}
+      for(const name of ["AST","CFG","Dataflow","Intention"]) {
+        const item=page.getByRole("group",{name:"Particle structures"}).getByRole("button",{name,exact:true});
+        if (await item.count()) {await item.hover();await wait(320);}
+      }
+      await page.mouse.wheel(0,1600);await wait(450);
+      await page.mouse.wheel(0,1500);await wait(400);
+    });
+    await record("02-navigation-themes",async()=>{
+      await open("/");
+      for (const name of ["Compiler","Intention","Research Lab","Learn"]) {await nav(name).click();await wait(300);}
+      await button("Settings").click();
+      for (const theme of ["dark","light","system"]) {await combo("Appearance").selectOption(theme);await wait(240);}
+      await button("Close").click();
+    });
+    await record("03-execution",async()=>{
+      await addition({trace:true});
+      await page.getByText("Verified on supplied tests",{exact:true}).waitFor({timeout:15_000});
+      await nav("Research Lab").click();
+      const area=page.getByRole("region",{name:"Execution trace playback"});
+      await area.waitFor();await area.getByRole("button",{name:"Next step",exact:true}).click();
+      await capture("execution/exact-event");
+      await area.getByRole("button",{name:"Next step",exact:true}).click();
+      await area.getByRole("button",{name:"Previous step",exact:true}).click();
+      await area.getByRole("combobox",{name:"Speed"}).selectOption("4");
+      await area.getByRole("button",{name:"Play trace",exact:true}).click();
+      await wait(530);
+      await area.getByRole("button",{name:"Last event",exact:true}).click();
+      await area.getByRole("button",{name:"First event",exact:true}).click();
+    });
+    await record("04-research-graph",async()=>{
+      await research();
+      await page.getByRole("searchbox",{name:"Find node"}).fill("loop condition");
+      await button("Next match").click();await wait();
+      await capture("research/search-and-minimap");
+      await combo("Layout").selectOption("horizontal");await wait();
+      await capture("research/horizontal");
+      const loop=page.locator('[data-cfg] [data-kind="loop_header"]').first();
+      await combo("Loop region").selectOption(await loop.getAttribute("data-block"));
+      await capture("research/collapsed");
+      await combo("Loop region").selectOption("");
+      await button("Focus control-flow graph").click();
+      await page.keyboard.press("Escape");
+      await button("Dataflow").click();await heading("Definition-to-use relationships").waitFor();
+      await capture("research/dependencies");
+    });
+    await record("05-intention-evidence",async()=>{
+      await addition();
+      await page.getByText("Intention evidence",{exact:true}).click();
+      await page.getByRole("group",{name:"Intention evidence graph"}).waitFor();
+      await capture("intention/evidence");
+      await button("List view").click();await wait();
+      await button("Graph view").click();await wait();
+      await button("Review Repair").click();
+      await capture("intention/repair-review");
+      await page.keyboard.press("Escape");
+    });
+    await record("06-editor",async()=>{
+      await open("/compiler");await changeSource("int f(int a) {\n int x = a+2;\n return x;\n}");
+      await button("Analyze Code").click();
+      await page.getByText("1 scoped reference · first use",{exact:true}).first().waitFor();
+      await page.getByText("Editor tools",{exact:true}).click();
+      await button("Minimap").click();await button("Toggle line bookmark").click();
+      await capture("compiler/editor-tools");
+      await button("Settings").click();
+      await page.getByRole("checkbox",{name:"Save source and authored expectations on this browser"}).check();
+      await capture("compiler/local-recovery");
+      await button("Clear saved draft").click();await button("Close").click();
+    });
+    await record("07-repair-history",async()=>{
+      await addition();await button("Keep Original").click();
+      await page.getByText(/Repair history \d+ events/).click();
+      const timeline=page.getByRole("region",{name:"Repair timeline"});await timeline.waitFor();
+      await timeline.getByRole("button",{name:/Original retained/}).click();
+      await capture("intention/history");
+      await button("Restore snapshot").click();await wait();
+      await button("Analyze Intention").click();await heading("Suggested Fixes").waitFor();
+    });
+    await record("08-learning",async()=>{
+      await open("/learn");await page.getByText("Interactive exercises",{exact:true}).click();
+      await button("Predict control flow").click();
+      await button("Reveal hint").click();
+      await page.getByRole("radio",{name:"2",exact:true}).check();await button("Check exercise").click();
+      await page.getByText("Correct",{exact:true}).waitFor();
+      await page.getByText("Authored explanation",{exact:true}).click();
+      await capture("learn/cfg-feedback");
+      await button("Open in workspace").click();await wait();
+    });
+    await record("09-dashboard",async()=>{
+      await open("/research");await button("Benchmarks").click();
+      await combo("Benchmark dataset").selectOption("diagnostic");
+      await combo("Defect family").selectOption("recursive-argument-order");
+      await combo("Chart metric").selectOption("exact");await wait();
+      await combo("Inspect failed case").selectOption("shipped-13/gcd-argument-order");
+      await page.getByText("Ablation comparison",{exact:true}).click();
+      await capture("research/benchmark-dashboard");
+      for (const kind of ["CSV","JSON","SVG","PNG"]) {
+        const download=evidence.pages()[0].waitForEvent("download",{timeout:8000});
+        await button("Export "+kind).click();
+        const file=await download;
+        await mkdir(path.join(root,"research-exports"),{recursive:true});
+        await file.saveAs(path.join(root,"research-exports",file.suggestedFilename()));
+      }
+    });
+    await record("10-accessibility",async()=>{
+      await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
+      await open("/");await page.keyboard.press("Tab");
+      await button("Open navigation").click();
+      await nav("Research Lab").click();await wait();
+      await page.route("**/api/health",route=>route.abort());
+      await open("/compiler");
+      await page.getByText("The backend is offline.",{exact:false}).waitFor();
+      await capture("mobile/offline");
+      await page.unroute("**/api/health");
+      await page.setViewportSize({width:1440,height:900});
+    });
+  }
+  const verify=path.join(root,"verification");
+  await mkdir(verify,{recursive:true});
+  await writeFile(path.join(verify,mode==="--screenshots"?"viewport-captures.json":"motion-captures.json"),JSON.stringify(verification,null,2)+"\n");
+  if (verification.some(row=>row.status==="failed" || row.contentWidth>row.width)) process.exitCode=1;
+} finally {
+  await browser.close();
+}

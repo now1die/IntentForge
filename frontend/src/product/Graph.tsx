@@ -111,16 +111,15 @@ export type GraphView = typeof initialGraphView;
 export type GraphState = { selected:number; view:GraphView };
 
 function loopRegion(graph:FlowGraph, header:number) {
-  const walk = (field:"source"|"target", next:"source"|"target") => {
-    const adjacent=groupEdges(graph.edges,field);
-    const seen = new Set([header]);
-    for (const site of seen) {
-      for (const edge of adjacent.get(site) ?? []) seen.add(edge[next]);
-    }
-    return seen;
-  };
-  const forward=walk("source","target"), backward=walk("target","source");
-  return new Set([...forward].filter(site=>backward.has(site)));
+  const incoming=groupEdges(graph.edges,"target");
+  const region=new Set([header]);
+  const pending=(incoming.get(header) ?? []).filter(edge=>edge.kind==="back").map(edge=>edge.source);
+  for (const site of pending) {
+    if (region.has(site)) continue;
+    region.add(site);
+    for (const predecessor of incoming.get(site) ?? []) pending.push(predecessor.source);
+  }
+  return region;
 }
 
 function collapsedGraph(graph:FlowGraph, header:number, members:Set<number>):FlowGraph {

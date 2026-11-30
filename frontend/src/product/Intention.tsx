@@ -371,7 +371,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           {verified ? "Verified on supplied tests" : contradicts ? "Contradicted" : "Unverified"}</span>}</div>
       {error && <p className="p14-error" role="alert">{error}</p>}
       {busy && <p role="status">{current ? "Testing behavior in the private worker…" : "Analyzing intention…"}</p>}
-      {current?.staticResult.presentation && <details open={evidenceOpen} onToggle={event=>setEvidenceOpen(event.currentTarget.open)}>
+      {current?.staticResult.presentation && <details className="intention-evidence-panel" open={evidenceOpen} onToggle={event=>setEvidenceOpen(event.currentTarget.open)}>
         <summary>Intention evidence</summary>
         {evidenceOpen && <Suspense fallback={<p role="status">Loading evidence…</p>}>
           <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} verification={live}

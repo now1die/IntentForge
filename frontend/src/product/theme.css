@@ -98,3 +98,51 @@
 :root[data-theme=dark] :is(.route-loading,.product .command-palette,.product .mobile-nav-toggle) {color:var(--ink);}
 :root[data-theme=dark] :is(.route-loading i,.product .command-palette,.product .product-top-nav[data-open=true],
   .product .focus-region:modal) {background:var(--background-paper);}
+:root[data-theme=dark] :is(.paper-card,.product .source-column,.intention-steps,.graph-legend,.block-detail,
+  .flow-diagram:not(.flow-compact) .graph-tools,.product .editor-footer,.landing-feature,
+  .product .quiet-link,.hero-scroll,.learning-number,.landing-flow li span) {
+  background:var(--background-paper);
+  color:var(--ink);
+  border-color:var(--border-subtle);
+}
+:root[data-theme=dark] :is(.bench-metrics > div,.overview-metrics > div,.practice-destination,
+  .token-inspector tr:nth-child(even),.lesson-meta .p14-badge,.lesson-art) {
+  background:var(--surface-warm);
+  border-color:var(--border-subtle);
+  color:var(--ink);
+}
+:root[data-theme=dark] :is(.product .research-sections button[aria-pressed=true],.product .diff-toolbar [aria-pressed=true],
+  .command-list [role=option][aria-selected=true],.product .guided-learning li button:hover) {
+  background:var(--hover-paper);
+  color:var(--focus-ink);
+}
+:root[data-theme=dark] :is(.product .token-location,.block-detail dd button,.lesson-card > button,.feature-visual code) {
+  color:var(--focus-ink);
+}
+:root[data-theme=dark] .intention-steps li[data-complete=true] {color:var(--success-ink);}
+:root[data-theme=dark] .graph-legend i {background:var(--surface-warm);border-color:var(--graph-path);}
+:root[data-theme=dark] .graph-legend i[data-kind=entry] {background:#263758;border-color:var(--graph-active);}
+:root[data-theme=dark] .graph-legend i[data-kind=branch] {background:#392c54;border-color:#c8aae8;}
+:root[data-theme=dark] .graph-legend i[data-kind=loop_latch] {background:#204039;border-color:var(--success-ink);}
+:root[data-theme=dark] .particle-leaders circle {fill:var(--background-paper);}
+:root[data-theme=dark] .workflow-art svg path {stroke:var(--graph-path);}
+:root[data-theme=dark] .product .token-lexeme {background:var(--surface-warm);color:var(--ink);}
+:root[data-theme=dark] .product .token-lexeme[data-class=Keyword] {background:var(--rose);color:var(--focus-ink);}
+:root[data-theme=dark] .product .token-lexeme[data-class=Literal] {background:var(--success-paper);color:var(--success-ink);}
+:root[data-theme=dark] .product .token-lexeme[data-class=Identifier] {background:#392c54;color:#e1cbfc;}
+:root[data-theme=dark] .product .token-lexeme[data-class=Operator] {background:var(--warning-paper);color:var(--warning-ink);}
+:root[data-theme=dark] .repair-pair [data-sign="−"] {background:var(--error-paper);}
+:root[data-theme=dark] .repair-pair [data-sign="+"] {background:var(--success-paper);}
+:root[data-theme=dark] .product {
+  --line:#333d50;
+  --border-subtle:var(--line);
+  --surface-warm:#202633;
+}
+:root[data-theme=dark] .product .inspector-tabs [aria-selected=true] {
+  color:var(--focus-ink);
+  background:var(--hover-paper);
+  border-color:var(--focus-ink);
+}
+:root[data-theme=dark] .heading-icon {background:var(--hover-paper);color:var(--focus-ink);}
+:root[data-theme=dark] .workspace-art :is(rect,polygon):not([fill=none]) {fill:var(--surface-warm);stroke:var(--graph-path);}
+:root[data-theme=dark] .workspace-art text {fill:var(--ink);}

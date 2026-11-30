@@ -14,7 +14,7 @@
 - H: added all eight exercise categories with actual compiler/analysis and private-worker checks, fallback, aids and local progress. Production build passed. Next implement benchmark comparison, exports and held-out evaluation for I.
 - I: connected the historical and external diagnostic reports to the benchmark dashboard, filters, case inspection, ablation views, exports and print. Build passed. The diagnostic replay scored 0/2 and does not meet independent evaluation or promotion gates. The shipped profile is unchanged. Next finish J motion and capture verification artifacts.
 - J: connected existing route, graph and particle motion with new evidence, cursor, diff, appearance, chart and learning transitions. Motion and responsive evidence capture now pending.
-- K: run final regressions, verify release gates, document outcomes and open the single PR.
+- K: Python baseline replay and the first full Phase 15 Python run passed 888 tests. Nine focused browser tests passed. The production smoke passed online and offline on seven entry paths, and Chromium captured 30 viewport and theme screenshots plus ten walkthroughs. Corrected Dark surface contrast on visual inspection. Dependency patch and final browser/CI verification are in progress. Next actions are to verify the patched installed asset versions, recapture changed views, and inspect workflow results on the single draft PR.
 
 ## Default-branch baseline
 

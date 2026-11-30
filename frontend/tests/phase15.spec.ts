@@ -132,3 +132,80 @@ test("switches and persists appearance while retaining the edited source", async
   await page.emulateMedia({colorScheme:"dark"});
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
 });
+
+test("grades compiler, AST, CFG and ambiguity exercises against their evidence", async ({page})=>{
+  await page.goto("/learn");
+  await page.getByText("Interactive exercises",{exact:true}).click();
+  const library=page.getByRole("region",{name:"Interactive exercise library"});
+  const exercises=library.getByRole("navigation",{name:"Exercise chapters"});
+  for (const [name,answer] of [["Explore a syntax tree","BinaryExpression"],["Predict control flow","2"],
+    ["Recognize ambiguous intention","An expected output for (5, 3)"]]) {
+    await exercises.getByRole("button",{name,exact:true}).click();
+    await library.getByRole("radio",{name:answer,exact:true}).check();
+    await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
+    await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+    await expect(library.getByRole("status")).toContainText("Correct");
+  }
+  for (const [name,source] of [["Identify a lexical error","int f(){return 4;}"],["Repair a semantic error","bool f(){return true;}"]]) {
+    await exercises.getByRole("button",{name,exact:true}).click();
+    await library.getByRole("textbox",{name:"Mini-C source editor",exact:true}).focus();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.insertText(source);
+    await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+    await expect(library.getByRole("status")).toContainText("Correct");
+  }
+  await expect(exercises).toContainText("5 / 8 exercises completed");
+});
+
+test("filters frozen benchmark cases and exports current research data", async ({page})=>{
+  await page.goto("/research");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset"}).selectOption("diagnostic");
+  await dashboard.getByRole("combobox",{name:"Defect family"}).selectOption("recursive-argument-order");
+  await dashboard.getByRole("combobox",{name:"Benchmark profile"}).selectOption("shipped-13");
+  await expect(dashboard.getByRole("table",{name:"Benchmark metrics"})).toContainText("0/1");
+  const failure=dashboard.getByRole("combobox",{name:"Inspect failed case"});
+  await failure.selectOption("shipped-13/gcd-argument-order");
+  await expect(dashboard.getByRole("heading",{name:"gcd-argument-order"})).toBeVisible();
+  const download=page.waitForEvent("download");
+  await dashboard.getByRole("button",{name:"Export JSON",exact:true}).click();
+  expect((await download).suggestedFilename()).toBe("intentforge-benchmark.json");
+});
+
+test("inspects a scoped binding in Monaco and drops evidence after editing",async({page})=>{
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(int n) {\n  int score=1;\n  if(n>0){int score=2; return score;}\n  return score;\n}");
+  await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+  await expect(page.getByText("1 scoped reference · first use",{exact:true}).first()).toBeVisible();
+  await page.getByText("Editor tools",{exact:true}).click();
+  await page.getByRole("button",{name:"Minimap",exact:true}).click();
+  await expect(page.locator(".source-editor .minimap")).toBeVisible();
+  await editor.focus();await page.keyboard.press("Control+Home");await page.keyboard.insertText("//edited\n");
+  await expect(page.getByText("1 scoped reference · first use",{exact:true})).toHaveCount(0);
+});
+
+test("checks loop repair and real observed values with the private worker",async({page})=>{
+  test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
+  await page.goto("/learn");
+  await page.getByText("Interactive exercises",{exact:true}).click();
+  const library=page.getByRole("region",{name:"Interactive exercise library"});
+  const chapters=library.getByRole("navigation");
+  for (const [name,source] of [
+    ["Correct a loop boundary","int f(){int a[3];a[0]=2;a[1]=4;a[2]=8;int s=0;for(int i=0;i<3;i++){s+=a[i];}return s;}"],
+    ["Repair an arithmetic choice","int sum(int a,int b){return a+b;}"],
+  ]) {
+    await chapters.getByRole("button",{name,exact:true}).click();
+    const editor=library.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+    await editor.focus();await page.keyboard.press("Control+A");await page.keyboard.insertText(source);
+    await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+    await expect(library.getByRole("status")).toContainText("Correct");
+  }
+  await chapters.getByRole("button",{name:"Compare expected and observed results",exact:true}).click();
+  await library.getByRole("radio",{name:"2",exact:true}).check();
+  await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+  await expect(library.getByRole("status")).toContainText("Observed 2, expected 8");
+});

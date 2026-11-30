@@ -3,8 +3,7 @@
 IntentForge is a Mini-C compiler front end and code-repair workbench. It generates
 source-located diagnostics, ASTs and symbol tables, and offers repairs using
 compiler rules, a bundled scikit-learn classifier and optional local Ollama.
-Phase 1 measures how often these repairs recover a supplied programmer intention.
-General detection of specification-level logic errors remains unsupported.
+It also provides scoped program evidence, recorded private Mini-C playback, interactive exercises, and frozen benchmark comparisons. General detection of specification-level logic errors remains unsupported.
 
 ## Workspaces
 
@@ -12,11 +11,11 @@ General detection of specification-level logic errors remains unsupported.
 - **Compiler** at `/compiler` analyzes Mini-C and optional Full C with Clang. It provides diagnostics, tokens, an AST, symbols and compiler fixes. `/workbench` also opens Compiler.
 - **Intention** at `/intention` accepts typed examples and supported specifications. Review and explicitly approve source changes.
 - **Research Lab** at `/research` shows real Mini-C control flow, program evidence, recorded traces and versioned benchmarks. The historical workbench is available at `/classic`.
-- **Learn** at `/learn` opens prefilled exercises in the appropriate workspace.
+- **Learn** at `/learn` offers eight checked exercises, hints, explanations and prefilled workspace examples.
 
 ![IntentForge homepage in Chromium](audit/phase14_5/screenshots/viewport-1440/home.jpg)
 
-[Phase 14.5 review](docs/PHASE_14_5_FINAL_REVIEW.md) · [Visual validation](docs/phase14_5_visual_validation.md) · [Motion evidence](docs/phase14_5_motion_validation.md)
+[Phase 15 review](docs/PHASE_15_FINAL_REVIEW.md) · [Phase 14.5 review](docs/PHASE_14_5_FINAL_REVIEW.md) · [Visual validation](docs/phase14_5_visual_validation.md) · [Motion evidence](docs/phase14_5_motion_validation.md)
 
 ## Demonstrate IntentForge
 
@@ -27,6 +26,10 @@ The compiler builds a syntax tree and resolves types and names. The selected int
 ![Reviewed source change in the production preview](audit/phase13/diff-4173.png)
 
 Phase 13 compares five profiles on the same frozen inputs, reports exact and behavioral agreement separately, and reserves held-out inputs for private verification. [Evaluation](docs/phase13_generalization_evaluation.md) · [Known limitations](docs/phase13_known_limitations.md) · [Release review](docs/PHASE_13_FINAL_REVIEW.md)
+
+For private execution, open Intention with typed examples, enable runtime trace in Advanced Settings, and open the Research CFG after verification. Use Settings for Light, Dark, System or optional browser-local recovery. Learn includes interactive compiler, evidence and worker-backed exercises. Research Lab → Benchmarks exports filtered reports locally.
+
+[Playback](docs/phase15_execution_visualization.md) · [Draft recovery](docs/phase15_intelligent_editor.md) · [Learning](docs/phase15_interactive_learning.md) · [Research exports](docs/phase15_research_dashboard.md) · [Deployment and rollback](docs/phase15_deployment_and_rollback.md)
 
 ## Run locally
 
@@ -56,7 +59,7 @@ For diagnostics, run `python -m scripts.doctor`. To verify the production
 build locally, keep FastAPI running, run `npm --prefix frontend run build`,
 then `npm --prefix frontend run preview` and open <http://127.0.0.1:4173>.
 For private forwarded ports and asset troubleshooting, see the
-[Codespaces guide](docs/phase11_5_codespaces_setup.md).
+[Codespaces guide](docs/phase11_5_codespaces_setup.md). Hosted preview checks and private-worker setup are covered in [deployment](docs/phase15_deployment_and_rollback.md) and [worker isolation](docs/phase4_5_execution_isolation.md).
 
 ```sh
 python main.py --ast examples/valid/demo.mc

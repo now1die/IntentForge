@@ -70,3 +70,14 @@ def test_unsupported_domains_do_not_forge_playback(source):
     result = run(source)
     assert result.status == Status.EXECUTION_UNSUPPORTED
     assert result.execution.playback is None
+
+
+def test_playback_source_revision_cannot_be_rebound():
+    from pydantic import ValidationError
+    from ai.behavior_oracle import BehaviorResult
+
+    result = run("int f(){return 4;}", expected=4)
+    payload = result.model_dump()
+    payload["execution"]["playback"]["source"]["revision"] = "0" * 64
+    with pytest.raises(ValidationError, match="another source revision"):
+        BehaviorResult.model_validate(payload)

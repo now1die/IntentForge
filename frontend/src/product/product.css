@@ -923,3 +923,12 @@ html:has(.product) { scroll-padding-top:94px; }
 @keyframes evidence-reveal {from{opacity:0;stroke-dasharray:1;stroke-dashoffset:1;}to{opacity:1;stroke-dashoffset:0;}}
 @keyframes execution-cursor {from{opacity:.65;}to{opacity:1;}}
 @keyframes repair-change {from{opacity:.45;transform:translateY(3px);}to{opacity:1;transform:none;}}
+
+.program-evidence-graph { display:grid; gap:.5rem; padding-block:.6rem; }
+.scoped-graph { display:block; background:var(--surface-warm); color:var(--graph-path); }
+.scoped-graph rect {fill:var(--background-paper);stroke:var(--graph-path);}
+.scoped-graph g {cursor:pointer;}
+.scoped-graph g:is([aria-pressed=true],:focus-visible) rect {stroke:var(--graph-active);stroke-width:3;}
+.scoped-graph g[data-filtered] {opacity:.25;}
+.scoped-graph text {fill:var(--ink);font:12px Geist,sans-serif;}
+.trace-source-span {background:#287b5760;border-bottom:2px solid #81d9a7;}

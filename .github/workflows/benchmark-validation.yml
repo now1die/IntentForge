@@ -86,3 +86,4 @@ jobs:
           python -m benchmarks.phase13_upstream > "$RUNNER_TEMP/phase13-upstream.json"
           diff benchmarks/reports/phase13-upstream-v1.json "$RUNNER_TEMP/phase13-upstream.json"
           python -m benchmarks.phase13_evaluate --check
+      - run: python -m benchmarks.phase15_evaluate --check

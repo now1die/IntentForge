@@ -11,6 +11,7 @@ import "monaco-editor/editor/contrib/gotoSymbol/browser/goToCommands";
 import { registerEvidence, type EditorEvidence, type InlinePreview } from "./editorEvidence";
 import EditorWorker from "monaco-editor/editor/editor.worker?worker";
 import type { ClangDiagnostic } from "../types/clang";
+import type { RuntimeSpan } from "../product/ExecutionPlayback";
 import type { Diagnostic } from "../types/compiler";
 
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
@@ -69,7 +70,7 @@ export function CodeEditor({
   clangDiagnostics,
   editorial = false,
   appliedLines,
-  traceLine, evidence, bookmarks, minimap, preview,
+  traceSpan, evidence, bookmarks, minimap, preview,
 }: {
   code: string;
   onChange?: (value: string) => void;
@@ -80,7 +81,7 @@ export function CodeEditor({
   clangDiagnostics?: ClangDiagnostic[];
   editorial?: boolean;
   appliedLines?: number[];
-  traceLine?: number;
+  traceSpan?: RuntimeSpan;
   evidence?: EditorEvidence;
   bookmarks?: number[];
   minimap?: boolean;
@@ -163,15 +164,18 @@ export function CodeEditor({
     return ()=>{clearTimeout(timer);decorations.clear();};
   },[code,appliedLines]);
   useEffect(()=>{
-    const editor=editorRef.current;
-    if (!editor || !traceLine || traceLine<1 || traceLine>(editor.getModel()?.getLineCount() ?? 0)) return;
-    const decorations=editor.createDecorationsCollection([{
-      range:new monaco.Range(traceLine,1,traceLine,1),
-      options:{isWholeLine:true,className:"trace-source-line"},
-    }]);
-    editor.revealLineInCenterIfOutsideViewport(traceLine,monaco.editor.ScrollType.Immediate);
+    const editor=editorRef.current, model=editor?.getModel();
+    if (!model || !traceSpan || !editor) return;
+    const {start,end}=traceSpan;
+    if (start.line<1 || end.line>model.getLineCount()) return;
+    const range=model.validateRange(new monaco.Range(start.line,start.column,end.line,end.column));
+    const decorations=editor.createDecorationsCollection([
+      {range:new monaco.Range(start.line,1,start.line,1),options:{isWholeLine:true,className:"trace-source-line"}},
+      {range,options:{inlineClassName:"trace-source-span"}},
+    ]);
+    editor.revealLineInCenterIfOutsideViewport(start.line,monaco.editor.ScrollType.Immediate);
     return ()=>decorations.clear();
-  },[traceLine,code]);
+  },[mounted,traceSpan,code]);
   const onMount: OnMount = (editor) => {
     editorRef.current = editor;
     setMounted(true);
