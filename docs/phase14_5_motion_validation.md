@@ -21,3 +21,9 @@ The system uses finite transitions and preserves content with reduced motion. In
 The captures sample actual motion. Individual transitions such as a test row’s entrance and active underline easing have representative coverage in the source and browser flows. Their durations are not independently asserted.
 
 The restricted development capture follows a supplied-test repair into Research Lab and plays the worker’s source events. Run the capture script against `http://127.0.0.1:5173` with `--trace` and the approved local worker running. [Trace recording](../audit/phase14_5/refinement/animations/restricted-trace.mp4) · [Verified candidate](../audit/phase14_5/refinement/screenshots/desktop/intention-verified.jpg)
+
+## Final-polish recordings
+
+Timestamped Chromium frames show the adjusted wave, four settled morphs, navbar reversal, workspace entrances and existing homepage walkthrough. Additional recordings exercise workspace controls, inspector changes, research sections, graph focus, startup with a delayed module and a genuine restricted-worker trace. [Recordings](../audit/phase14_5/final_polish/animations)
+
+The focused browser regressions exercise actual divider width and persistence, Monaco identity while focused, keyboard focus restoration, command search, graph fit and navigation, unified diff and clipboard content. The prior motion suite continues to check frame updates, visibility pausing, reduced motion and graph stability. [New tests](../frontend/tests/final-polish.spec.ts) · [Motion tests](../frontend/tests/phase145.spec.ts)

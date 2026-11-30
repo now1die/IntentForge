@@ -64,3 +64,18 @@ The refinement continues PR #28 from `4877b109`. It uses the newly supplied Inte
 | Startup and motion | Captures follow real component loading. The delayed chunk fixture records gathering, brace formation, wordmark and departure. [Motion validation](phase14_5_motion_validation.md) |
 
 See the [refinement verification report](../audit/phase14_5/refinement/verification.md) for the latest local and production-preview checks. [GitHub checks](https://github.com/now1die/IntentForge/pull/28/checks)
+
+## Final product polish
+
+The final polish continues PR #28 at baseline `9e8fe59`. The five-page comparison uses populated browser states from that commit and the original approved reference images. [Baseline and final screens](../audit/phase14_5/final_polish) · [Comparisons](../audit/phase14_5/final_polish/comparisons)
+
+| Requirement | Implementation | Review evidence |
+| --- | --- | --- |
+| Cohesive typography and navigation | Moderate Geist headings, workbench spacing tokens, one persistent navbar and a moving active-route indicator | [Navbar sequence](../audit/phase14_5/final_polish/screenshots/navigation) |
+| Particle and header motion | Structured surface sampling, frame-time-scaled recovery, adaptive idle density and distinct finite header illustrations | [Homepage recording](../audit/phase14_5/final_polish/animations/homepage.mp4) |
+| Workspace usability | Desktop pointer and keyboard dividers, local layout preferences, focus views, contextual commands and clipboard feedback | [Workspace recording](../audit/phase14_5/final_polish/animations/workspaces.mp4) |
+| Compiler and Intention | Compact compiler results, source-linked token rows, mode-specific guidance, explicit diff signs and token emphasis, side-by-side and unified diff views | [Workspace captures](../audit/phase14_5/final_polish/screenshots/desktop) |
+| Research | Scrollable section toolbar, adjacent engine and Run controls, rounded CFG routing, semantic focus, navigable relationships and real trace source highlighting | [Research states](../audit/phase14_5/final_polish/screenshots/research) |
+| Learn | Sort actual lessons, see preview coverage, expand and copy full source, inspect supplied cases | [Learn capture](../audit/phase14_5/final_polish/screenshots/desktop/learn-filtered-preview.jpg) |
+| Runtime and approval | Source-bound repair review, stale-result invalidation and unchanged execution boundary | [Trace recording](../audit/phase14_5/final_polish/animations/restricted-trace.mp4) |
+| Responsive and performance validation | Five routes at five widths, compiled preview measurements and focused browser tests | [Verification](../audit/phase14_5/final_polish/verification.md) |

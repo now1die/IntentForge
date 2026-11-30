@@ -1,0 +1,233 @@
+{
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "viewports": [
+    {
+      "name": "home",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920
+    },
+    {
+      "name": "compiler",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920
+    },
+    {
+      "name": "intention",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920
+    },
+    {
+      "name": "research",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920
+    },
+    {
+      "name": "learn",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920
+    },
+    {
+      "name": "home",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440
+    },
+    {
+      "name": "compiler",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440
+    },
+    {
+      "name": "intention",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440
+    },
+    {
+      "name": "research",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440
+    },
+    {
+      "name": "learn",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440
+    },
+    {
+      "name": "home",
+      "width": 1280,
+      "height": 800,
+      "documentWidth": 1280
+    },
+    {
+      "name": "compiler",
+      "width": 1280,
+      "height": 800,
+      "documentWidth": 1280
+    },
+    {
+      "name": "intention",
+      "width": 1280,
+      "height": 800,
+      "documentWidth": 1280
+    },
+    {
+      "name": "research",
+      "width": 1280,
+      "height": 800,
+      "documentWidth": 1280
+    },
+    {
+      "name": "learn",
+      "width": 1280,
+      "height": 800,
+      "documentWidth": 1280
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768
+    },
+    {
+      "name": "compiler",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768
+    },
+    {
+      "name": "intention",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768
+    },
+    {
+      "name": "research",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768
+    },
+    {
+      "name": "learn",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768
+    },
+    {
+      "name": "home",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    },
+    {
+      "name": "compiler",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    },
+    {
+      "name": "intention",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    },
+    {
+      "name": "research",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    },
+    {
+      "name": "learn",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    }
+  ],
+  "measured": [
+    {
+      "name": "homepage with active sculpture",
+      "frames": 51,
+      "longTasks": 8,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 66.7,
+      "responseMs": 12,
+      "scripts": 5,
+      "monacoLoaded": false,
+      "researchLoaded": false,
+      "particleFrame": 53,
+      "particleDrawMs": 1.1,
+      "particleCount": 3952,
+      "heapUsedBytes": 8184477
+    },
+    {
+      "name": "homepage offscreen sculpture",
+      "frames": 74,
+      "longTasks": 2,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "responseMs": 5,
+      "scripts": 5,
+      "monacoLoaded": false,
+      "researchLoaded": false,
+      "particleFrame": 2,
+      "particleDrawMs": 3,
+      "particleCount": 3952,
+      "heapUsedBytes": 114477802
+    },
+    {
+      "name": "loaded compiler",
+      "frames": 76,
+      "longTasks": 1,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "responseMs": 12,
+      "scripts": 5,
+      "monacoLoaded": true,
+      "researchLoaded": false,
+      "particleFrame": 0,
+      "particleDrawMs": 0,
+      "particleCount": 0,
+      "heapUsedBytes": 127375552
+    },
+    {
+      "name": "cold Learn",
+      "frames": 70,
+      "longTasks": 0,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "responseMs": 7,
+      "scripts": 4,
+      "monacoLoaded": false,
+      "researchLoaded": false,
+      "particleFrame": 0,
+      "particleDrawMs": 0,
+      "particleCount": 0,
+      "heapUsedBytes": 134351393
+    }
+  ],
+  "consoleErrors": [],
+  "typingSampleMs": 100,
+  "routeTransitionSample": [
+    {
+      "destination": "Compiler",
+      "ms": 489
+    },
+    {
+      "destination": "Research Lab",
+      "ms": 404
+    },
+    {
+      "destination": "Learn",
+      "ms": 113
+    }
+  ]
+}

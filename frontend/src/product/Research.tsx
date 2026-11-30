@@ -225,8 +225,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           <div className="evidence-actions"><CopyControl text={candidate.proposed_code} label="Copy candidate source"/></div>
           <p>{candidate.hypothesis}</p><p>{candidate.compiler_valid ? "Compiler validation passed" : "Compiler diagnostics remain"}</p>
           <p>{verification?.candidates.find(row=>row.source===candidate.proposed_code)?.behavior.status.replaceAll("_"," ").toLowerCase() ?? "No observed candidate result"}</p>
-          {[["Supporting evidence",candidate.evidence],["Contradicting evidence",candidate.counter_evidence ?? []]].map(([title,facts]) =>
-            Array.isArray(facts) && facts.length > 0 && <div className="candidate-facts" key={String(title)}><h4>{String(title)}</h4>
+          {([["Supporting evidence",candidate.evidence],["Contradicting evidence",candidate.counter_evidence ?? []]] as const).map(([title,facts]) =>
+            facts.length > 0 && <div className="candidate-facts" key={title}><h4>{title}</h4>
               <ul>{facts.map((fact,i) => <li key={i}>{fact.detail} {fact.span && <button type="button" onClick={()=>locate(fact.span!)}>Line {fact.span.start.line}</button>}</li>)}</ul>
             </div>)}
         </details>)}</> : <p>No candidate evidence on this source and profile.</p>}

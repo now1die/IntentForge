@@ -4,7 +4,6 @@ import { goTo, Link, readDestination, type Destination } from "./product/routes"
 import { useReducedMotion } from "./product/motion";
 import { CompileResult, Overview, TokenInspector, getFunctions } from "./product/compiler";
 import { IntentionWorkspace, INTENTFORGE_ENGINE, type ExampleCase, type Expected } from "./product/Intention";
-import { ResearchWorkspace } from "./product/Research";
 import type { Lesson } from "./product/Examples";
 import type { ExecutionCapability, VerificationResponse } from "./components/InteractiveBehavior";
 import type { IntentionResponse, SourceSpan } from "./types/compiler";
@@ -52,6 +51,7 @@ import type {
   Token,
 } from "./types/compiler";
 
+const ResearchWorkspace = lazy(() => import("./product/Research").then(module=>({default:module.ResearchWorkspace})));
 const Landing = lazy(() => import("./product/Landing"));
 const ExamplesWorkspace = lazy(() => import("./product/Examples").then(module => ({default:module.ExamplesWorkspace})));
 
@@ -80,6 +80,8 @@ export default function App() {
   const [appliedLines, setAppliedLines] = useState<number[]>([]);
   const [sourceLine, setSourceLine] = useState<number>();
   const [page, setPage] = useState<Destination>(readDestination);
+  const [visitedResearch,setVisitedResearch] = useState(page==="research");
+  useEffect(()=>{if (page==="research") setVisitedResearch(true);},[page]);
   const compilerLayout = useWorkspaceSize("compiler");
   const intentionLayout = useWorkspaceSize("intention");
   const researchLayout = useWorkspaceSize("research-source");
@@ -507,8 +509,8 @@ export default function App() {
             onLocate={locate} onTests={(rows,entry) => setResearchTests({rows,entry})} />
         </div>
         <div className="research-slot" hidden={page !== "research"}>
-          <ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
-            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} evidenceLayout={evidenceLayout} onTraceLine={setTraceLine} />
+          {(page === "research" || visitedResearch) && <Suspense fallback={<RouteSkeleton label="Loading research workspace"/>}><ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
+            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} evidenceLayout={evidenceLayout} onTraceLine={setTraceLine} /></Suspense>}
           {page === "research" && <div className="research-source-evidence">
             <section className="paper-card"><h2>Program Evidence</h2><dl className="flow-facts">
               <dt>Compiler checks</dt><dd>{analysis?.success ? "Passed" : analysis ? "Issues" : "Pending"}</dd>

@@ -8,3 +8,10 @@
 - Source and workbench drafts survive route changes in the open page. A hard refresh starts a new workbench session.
 - Dense CFGs can still have intersecting connectors. Inspect individual connections using the selected-block panel and pan or zoom on the graph.
 - The original browser and isolated workflows both failed at the stale-source assertion immediately after closing the repair dialog. The browser artifact still showed the original three-line buffer and the candidate. The regression now waits for the modal to close and checks editor focus and the new source before testing invalidation. [Browser failure](https://github.com/now1die/IntentForge/actions/runs/46297201501/job/141453757563) · [Isolated workflow](https://github.com/now1die/IntentForge/actions/runs/46297195954/job/141453739970)
+
+## Final polish
+
+- Local preferences store desktop panel widths. Draft recovery across reloads remains deferred. Source and expectations remain available when switching workspace routes within the session.
+- Large CFGs may still have crossings. Focus mode, fit, zoom, keyboard pan and pointer panning provide room to inspect them. A minimap and wheel capture were omitted to preserve a simple graph interface and normal page scrolling.
+- The trace shows actual source events from the restricted worker. The API currently has no exact mapping from events to traversed CFG edges.
+- Browser measurements describe the recorded Chromium session and sample intervals. Sustained CPU use and long-term memory behavior remain outside this audit.

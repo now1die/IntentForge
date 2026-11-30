@@ -30,3 +30,11 @@ The November 30 refinement uses the seven approved images from the Phase 14.5 at
 The responsive capture includes five routes at [1920 × 1080](../audit/phase14_5/refinement/screenshots/viewport-1920), [1440 × 900](../audit/phase14_5/refinement/screenshots/viewport-1440), [1280 × 800](../audit/phase14_5/refinement/screenshots/viewport-1280), [768 × 1024](../audit/phase14_5/refinement/screenshots/viewport-768) and [390 × 844](../audit/phase14_5/refinement/screenshots/viewport-390). The browser checks document width. The visual review also checked editor sizing, heading wraps, filter and tab access, and clipping.
 
 Use `node frontend/scripts/capture-phase145.mjs http://127.0.0.1:4173 audit/phase14_5/refinement` for the responsive and interaction captures. Run the same command with `--startup` for stages recorded while the App chunk is pending. Set `INTENTFORGE_PHASE145_CAPTURES` for browser-test screenshots and `INTENTFORGE_PRODUCT_CAPTURES` for the Phase 14 verification flows.
+
+## Final-polish comparisons
+
+The baseline and final browser views use a 1440 × 900 viewport. Compiler shows actual tokens, Intention shows the supported addition repair, Research shows a real selected CFG condition, and Learn displays the actual library. The middle column uses the approved references.
+
+[Home](../audit/phase14_5/final_polish/comparisons/home.jpg) · [Compiler](../audit/phase14_5/final_polish/comparisons/compiler.jpg) · [Intention](../audit/phase14_5/final_polish/comparisons/intention.jpg) · [Research](../audit/phase14_5/final_polish/comparisons/research.jpg) · [Learn](../audit/phase14_5/final_polish/comparisons/learn.jpg)
+
+[1920 × 1080](../audit/phase14_5/final_polish/screenshots/viewport-1920) · [1440 × 900](../audit/phase14_5/final_polish/screenshots/viewport-1440) · [1280 × 800](../audit/phase14_5/final_polish/screenshots/viewport-1280) · [768 × 1024](../audit/phase14_5/final_polish/screenshots/viewport-768) · [390 × 844](../audit/phase14_5/final_polish/screenshots/viewport-390)
