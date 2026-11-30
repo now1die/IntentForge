@@ -135,6 +135,12 @@ try {
     }
   } else if (mode==="--dark-states") {
     await page.addInitScript(()=>localStorage.setItem("intentforge.theme","dark"));
+    await open("/");
+    await page.locator(".landing-finish").scrollIntoViewIfNeeded();
+    await capture("dark-states/start-workbench");
+    await open("/learn");
+    await page.locator(".lesson-cards").scrollIntoViewIfNeeded();
+    await capture("dark-states/lesson-cards");
     await research();
     await page.getByRole("group",{name:"Control-flow graph",exact:true}).scrollIntoViewIfNeeded();
     await wait(450);

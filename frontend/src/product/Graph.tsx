@@ -285,13 +285,15 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
             const conditional = isCondition(node.kind);
             const relation=front.has(node.id) && behind.has(node.id) ? "both" : front.has(node.id) ? "successor" : behind.has(node.id) ? "predecessor" : undefined;
             const locatable=node.kind!=="entry"&&node.kind!=="exit";
+            const visibleLabel=`B${node.id} · ${node.kind==="loop_header"?"Loop":names[node.kind] ?? node.kind}`;
+            const sourceLabel=locatable ? excerpt(node) : "";
             return <g key={node.id} className="graph-node" style={{"--graph-delay":`${Math.min(node.id,16)*18}ms`} as React.CSSProperties}
               data-relation={relation} data-source={locatable && line===node.span.start.line || undefined}
               data-trace={collapsed==null && traceBlock===node.id || undefined}
               data-visited={collapsed==null && visitedBlocks?.has(node.id) || undefined}
               data-filtered={!matchedIds.has(node.id) || undefined} data-block={node.id} data-kind={node.kind} data-selected={node.id === block.id}
               data-unreachable={!node.reachable || undefined} transform={`translate(${p.x} ${p.y})`}
-              role="button" tabIndex={0} aria-pressed={node.id === block.id} aria-label={`Block ${node.id}, ${names[node.kind] ?? node.kind}`}
+              role="button" tabIndex={0} aria-pressed={node.id === block.id} aria-label={`${visibleLabel} ${sourceLabel}, Block ${node.id}, ${names[node.kind] ?? node.kind}`}
               onPointerEnter={()=>setHover(node.id)} onPointerLeave={()=>setHover(null)}
               onClick={() => setSelection(node.id)} onDoubleClick={event=>locate(node.span,event.currentTarget)} onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelection(node.id); }
@@ -302,8 +304,10 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
               }}>
               {conditional ? <polygon points="0,-30 84,0 0,30 -84,0" className="graph-conditional" />
                 : <rect x="-73" y="-25" width="146" height="50" rx={locatable ? 7 : 17} />}
-              <text textAnchor="middle" y={locatable ? -4 : 5} className="graph-block-id">B{node.id} · {node.kind === "loop_header" ? "Loop" : names[node.kind]}</text>
-              {node.kind !== "entry" && node.kind !== "exit" && <text textAnchor="middle" y="14">{excerpt(node)}</text>}
+              <text textAnchor="middle">
+                <tspan x="0" y={locatable ? -4 : 5} className="graph-block-id">{locatable ? visibleLabel+" " : visibleLabel}</tspan>
+                {locatable && <tspan x="0" y="14">{sourceLabel}</tspan>}
+              </text>
             </g>;
           })}
         </g>

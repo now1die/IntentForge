@@ -44,7 +44,7 @@ const learningSteps = [
 
 function CodePreview({ source, expanded = false }: { source: string; expanded?: boolean }) {
   const lines = source.trimEnd().split("\n");
-  return <pre className="lesson-code"><code>{(expanded ? lines : lines.slice(0,4)).map((line,index)=>
+  return <pre className="lesson-code" tabIndex={0}><code>{(expanded ? lines : lines.slice(0,4)).map((line,index)=>
     <span className="lesson-line" key={index}><span aria-hidden="true" className="line-number">{index+1}</span>
       <span>{line.split(/(\/\/.*|\b(?:int|float|char|bool|void|if|else|for|while|return|break|continue)\b|\b(?:\d+|true|false)\b)/g).map((part,i)=>
         i%2 ? <span className={part.startsWith("//") ? "syntax-comment" : /^(?:\d|true$|false$)/.test(part) ? "syntax-value" : "syntax-keyword"} key={i}>{part}</span> : part)}</span></span>)}

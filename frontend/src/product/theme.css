@@ -147,3 +147,6 @@
 :root[data-theme=dark] .workspace-art :is(rect,polygon):not([fill=none]) {fill:var(--surface-warm);stroke:var(--graph-path);}
 :root[data-theme=dark] .workspace-art text {fill:var(--ink);}
 :root[data-theme=dark] .engine-comparison tbody tr:first-child {background:var(--hover-paper);}
+:root[data-theme=dark] :is(.landing-finish,.lesson-meta code) {
+  background:var(--surface-warm);color:var(--ink);
+}

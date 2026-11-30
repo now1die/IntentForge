@@ -106,7 +106,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
           <text x="527" y={y+15}>{ratio(value,row.faults)}</text></g>;
       })}
     </svg>
-    <div className="table-scroll"><table aria-label="Benchmark metrics">
+    <div className="table-scroll" role="region" aria-label="Scrollable benchmark metrics" tabIndex={0}><table aria-label="Benchmark metrics">
       <thead><tr><th>Profile</th><th>Exact</th><th>Held-out recall</th><th>Top-ranked precision</th><th>Supplied agreement</th>
         <th>Control suggestions</th><th>Abstentions</th></tr></thead><tbody>
         {summaries.map(row=><tr key={row.name}><th>{displayName(row.name)}</th><td>{ratio(row.exact,row.faults)}</td>

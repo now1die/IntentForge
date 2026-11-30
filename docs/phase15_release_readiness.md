@@ -22,3 +22,13 @@ The proposed version denotes the first integrated compiler, Intention, Research 
 ## Developer usability protocol
 
 Recruit consenting first-time developers. Ask each to open a code example, find a compiler diagnostic, express an expected result, inspect one mismatch or abstention, review a candidate and explain what was verified. Record task completion, observed confusion and optional feedback. Collect no personal source, credentials or identifiers beyond the minimum needed for consent. Use an authored exercise and separate the private-worker and public analysis-only settings. Participants and measured results are pending.
+
+## Accessibility evidence
+
+Run the automated check with axe-core 4.14.1 and local production previews of the merged baseline and the candidate.
+
+```sh
+node frontend/scripts/audit-phase15-accessibility.mjs /path/to/axe.min.js http://127.0.0.1:4173 http://127.0.0.1:4174 /tmp/phase15-accessibility.json
+```
+
+The report covers the five primary routes, populated graph and dashboard views, interactive exercises and mobile Intention in both themes. All 20 Phase 15 samples returned zero automated WCAG 2.0 and 2.1 A/AA violations after the fixes. The report retains items for manual review. Screen-reader and touch verification remain separate release tasks. [Chromium results](../audit/phase15/verification/accessibility.json)
