@@ -1,3 +1,4 @@
+import { themeEvent } from "./theme";
 import { useEffect, useRef, useState } from "react";
 import { GitBranch, GitDiff, Target, TreeStructure } from "@phosphor-icons/react";
 import { wavePoint } from "./wave";
@@ -71,7 +72,9 @@ export default function Particles() {
     let calm = 0, scroll = 0, startY = area.getBoundingClientRect().top + scrollY;
     const pointer = {x:0,y:0,velocity:0,visible:false};
     const ripple = {x:0,y:0,since:-10000};
-    const palette = ["#101114", "#424956", "#2563eb"] as const;
+    const tones = () => document.documentElement.dataset.theme==="dark"
+      ? ["#edf2ff","#a3b2c9","#82aaff"] : ["#101114","#424956","#2563eb"];
+    let palette=tones();
     const columns = (navigator.hardwareConcurrency ?? 4) < 4 ? 76 : 126;
     const points = Array.from({length:columns * 52}, (_, i) => {
       const u = ((i % columns) + rand(i*3)*.29) / columns;
@@ -85,8 +88,8 @@ export default function Particles() {
         morph:Object.fromEntries(modes.map(item => [item,shapePoint(item,i)])) as Record<Mode,Point>,
         driftX:Math.cos(u*10.4 + depth*2.45) * .036,
         driftY:Math.sin(u*10.4 + depth*2.45) * .036,
-        waveInk:palette[u > .62 && u < .84 && noise > .79 ? 2 : layer < 0 ? 1 : 0],
-        morphInk:palette[noise > .73 ? 2 : layer < 0 ? 1 : 0],
+        waveInk:u > .62 && u < .84 && noise > .79 ? 2 : layer < 0 ? 1 : 0,
+        morphInk:noise > .73 ? 2 : layer < 0 ? 1 : 0,
         halfShadow:Math.min(1, .22 + Math.sin(Math.PI * u) * 2.4),
         opacity:layer < 0 ? .23 + depth*.41 : .43 + depth*.54,
         size:.7 + depth * 1.17 + noise * .24,
@@ -139,7 +142,7 @@ export default function Particles() {
         energy += Math.abs(p.dx)+Math.abs(p.dy);
         p.x += (ex+p.dx-p.x)*ease; p.y += (ey+p.dy-p.y)*ease;
         if (target) morphError += Math.abs(ex+p.dx-p.x) + Math.abs(ey+p.dy-p.y);
-        ctx.fillStyle = target ? p.morphInk : p.waveInk;
+        ctx.fillStyle = palette[target ? p.morphInk : p.waveInk];
         ctx.globalAlpha = p.opacity * (target ? 1 : p.halfShadow) * fade;
         ctx.fillRect(p.x,p.y,p.size,p.size);
       }
@@ -197,6 +200,8 @@ export default function Particles() {
       Object.assign(ripple,{x:event.clientX-box.left,y:event.clientY-box.top,since:performance.now()});
     };
     onScroll();
+    const recolor=()=>{palette=tones();sync();};
+    document.addEventListener(themeEvent,recolor);
     document.addEventListener("visibilitychange",sync);
     window.addEventListener("scroll",onScroll,{passive:true});
     area.addEventListener("pointermove",move,{passive:true});
@@ -204,6 +209,7 @@ export default function Particles() {
     area.addEventListener("pointerdown",pulse,{passive:true});
     return () => {
       stop(); resize.disconnect(); intersection.disconnect();
+      document.removeEventListener(themeEvent,recolor);
       document.removeEventListener("visibilitychange",sync);
       window.removeEventListener("scroll",onScroll);
       area.removeEventListener("pointermove",move);

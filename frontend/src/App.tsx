@@ -8,6 +8,7 @@ import type { Lesson } from "./product/Examples";
 import type { ExecutionCapability, VerificationResponse } from "./components/InteractiveBehavior";
 import type { IntentionCandidate, IntentionResponse, SourceSpan } from "./types/compiler";
 import "./product/product.css";
+import "./product/theme.css";
 import { Phase12Demo } from "./components/Phase12Demo";
 import { InteractiveBehavior } from "./components/InteractiveBehavior";
 import { BehaviorDemo } from "./components/BehaviorDemo";

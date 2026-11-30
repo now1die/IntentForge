@@ -4,6 +4,7 @@ import { Link, type Destination } from "./routes";
 import { StartupDeparture } from "../components/StartupBoundary";
 import { Commands } from "./Commands";
 import { WorkspaceHeader } from "./WorkspaceHeader";
+import { useAppearance, type Theme } from "./theme";
 import { watchFrame } from "./motion";
 
 const destinations = {
@@ -24,6 +25,7 @@ export function ProductShell({ page, connection, execution, refresh, commands, s
   settings?: ReactNode;
   children: ReactNode;
 }) {
+  const [theme,chooseTheme]=useAppearance();
   const [dialog, setDialog] = useState(false);
   const [menu, setMenu] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -88,7 +90,10 @@ export function ProductShell({ page, connection, execution, refresh, commands, s
     </main>
     {dialog && <dialog className="product-dialog" ref={node => { if (node && !node.open) node.showModal(); }}
       onClose={() => setDialog(false)} aria-labelledby="shell-dialog-title">
-      <h2 id="shell-dialog-title">Workspace settings</h2><p>{connection}</p><p>{execution}</p>{settings}
+      <h2 id="shell-dialog-title">Workspace settings</h2><p>{connection}</p><p>{execution}</p>
+      <label className="appearance-field">Appearance<select aria-label="Appearance" value={theme} onChange={event=>chooseTheme(event.target.value as Theme)}>
+        <option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option>
+      </select></label>{settings}
       <button type="button" onClick={refresh}><ArrowClockwise size={15} /> Refresh connections</button>
       <form method="dialog"><button type="submit">Close</button></form>
     </dialog>}

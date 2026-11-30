@@ -112,3 +112,23 @@ test("records a declined repair and restores a history snapshot as a fresh draft
   await expect(page.getByRole("button",{name:"Review Repair",exact:true})).toHaveCount(0);
   expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
 });
+
+test("switches and persists appearance while retaining the edited source", async ({page})=>{
+  await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();await page.keyboard.press("Control+A");await page.keyboard.insertText("int themeDraft(){return 4;}");
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  const appearance=page.getByRole("combobox",{name:"Appearance",exact:true});
+  await appearance.selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(page.locator(".source-editor .view-lines")).toContainText("themeDraft");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await appearance.selectOption("system");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+});
