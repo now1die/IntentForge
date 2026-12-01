@@ -3,6 +3,7 @@ import type { Lesson } from "./Examples";
 import phase13 from "../../../benchmarks/reports/phase13-static-v1.json";
 import phase12 from "../../../benchmarks/reports/phase12-static-v1.json";
 import diagnostic from "../../../benchmarks/reports/phase15-external-diagnostic-v1.json";
+import development from "../../../benchmarks/reports/phase15-semantic-development-v2.json";
 import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
@@ -30,6 +31,13 @@ function phase15Data(dataset:"diagnostic"|"documented",mode:string):Row[] {
     source:row.source,entry:row.entry,examples:row.examples,
   })));
 }
+function developmentData(mode:string):Row[] {
+  return development.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
+    id:`${row.partition}/${row.cohort}/${row.family}`,family:row.family,cohort:`${row.partition} · ${row.cohort}`,name,
+    actual:row.original_matches ? PASS : "DIFFERS_FROM_AUTHORED_REFERENCE",
+    any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
+  })));
+}
 function measures(rows:Row[]) {
   const faults=rows.filter(row=>row.actual!==PASS), controls=rows.filter(row=>row.actual===PASS);
   const proposed=faults.filter(row=>row.generated);
@@ -41,7 +49,7 @@ const ratio=(a:number,b:number)=>b ? `${a}/${b}` : "Unavailable";
 const displayName=(key:string)=>/^\d+$/.test(key)?"Profile "+key:key.replaceAll("-"," ");
 
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
-  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented">("historical");
+  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development">("historical");
   const [mode,setMode]=useState("examples");
   const [family,setFamily]=useState("");
   const [cohort,setCohort]=useState("");
@@ -50,7 +58,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [metric,setMetric]=useState<"behavior"|"top"|"exact">("behavior");
   const [exportState,setExportState]=useState("");
   const chart=useRef<SVGSVGElement>(null);
-  const rows=useMemo(()=>dataset==="historical" ? historicalData() : phase15Data(dataset,mode),[dataset,mode]);
+  const rows=useMemo(()=>dataset==="historical" ? historicalData() : dataset==="development" ? developmentData(mode) : phase15Data(dataset,mode),[dataset,mode]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
     && (!profile || row.name===profile)),[rows,family,cohort,profile]);
   const profiles=[...new Set(rows.map(row=>row.name))];
@@ -77,11 +85,12 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
     <h3>Benchmark explorer</h3>
     <p>{dataset==="historical" ? "Phase 13 frozen replay. The historical profile IDs share the same cases and supplied examples."
       : dataset==="diagnostic" ? "Externally sourced injected diagnostics. Two cases from one project."
+      : dataset==="development" ? "Authored semantic development and selection. These results measure generator recall and ranking within the authored fixtures."
       : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
     <div className="dashboard-controls action-row">
       <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);setMode("examples");clearFilters();}}>
         <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option>
-        <option value="documented">Phase 15 documented pilot</option></select></label>
+        <option value="documented">Phase 15 documented pilot</option><option value="development">Phase 15 authored development</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);setFailure("");}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
@@ -119,7 +128,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <ul>{(["state","logical","initialization","coordinate","12"] as const).map(value=>{
           const report=phase12.profiles[value].metrics["adapted-real-defect"];
           return <li key={value}>{value==="12"?"Combined":value} · {ratio(report.behavioral.hits,report.behavioral.total)} held-out</li>;})}</ul></>
-        : <ul>{summaries.filter(row=>row.name.startsWith("finite-")).map(row=><li key={row.name}>
+        : <ul>{summaries.filter(row=>row.name.startsWith("finite-") || row.name==="semantic-single" || row.name==="arithmetic-v1").map(row=><li key={row.name}>
           {displayName(row.name)} · {ratio(row.behavior,row.faults)} held-out</li>)}</ul>}
     </details>
     <label>Inspect failed case <select aria-label="Inspect failed case" value={inspected ? failure : ""} onChange={event=>setFailure(event.target.value)}>
