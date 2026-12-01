@@ -165,7 +165,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
     {inspected && <section className="evidence-inspector"><h4>{inspected.id}</h4><p>{inspected.family} · {inspected.actual}</p>
       <p>{inspected.generated ? "No top-ranked held-out recovery" : "No candidate emitted"}</p>
       {inspected.coverage==="unsupported_domain" && <p>The frozen semantic profile does not support this program structure.</p>}
-      {inspected.source && <><pre>{inspected.source}</pre><button type="button" onClick={()=>onLoad({
+      {inspected.source && <><pre role="region" aria-label="Benchmark case source" tabIndex={0}>{inspected.source}</pre><button type="button" onClick={()=>onLoad({
         name:inspected.id,description:"Recorded benchmark source",source:inspected.source!,level:"Advanced",topic:inspected.family,
         route:"intention",entry:inspected.entry,tests:inspected.examples?.map(row=>({args:row.arguments,expected_return:row.expected})),
       })}>Open case in Intention</button></>}

@@ -406,6 +406,10 @@ test("shows separate authored and new documented results with their actual denom
   await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("0/1");
   await page.getByLabel("Inspect failed case").selectOption("semantic-v2/sympy-prime-cache/documented-defects");
   await expect(page.getByText("The frozen semantic profile does not support this program structure.")).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole("region",{name:"Benchmark case source"}).focus();
+  await expect(page.getByRole("region",{name:"Benchmark case source"})).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

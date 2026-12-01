@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { chromium } from "playwright";
-const [axe, baseline, candidate, reportFile] = process.argv.slice(2);
+const [axe, baseline, candidate, reportFile, scope] = process.argv.slice(2);
 if (!axe || !baseline || !candidate || !reportFile) {
   throw new Error("Provide the local axe-core script, baseline preview URL, candidate preview URL and report path.");
 }
@@ -34,8 +34,45 @@ async function open(page, base, route) {
   await page.evaluate(()=>document.fonts.ready);
 }
 
+async function auditNewResearchStates() {
+  const base=candidate.replace(/\/$/,"");
+  for(const theme of ["light","dark"]) {
+    for(const width of [1440,768,390]) {
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",colorScheme:theme});
+      await context.addInitScript(value=>localStorage.setItem("intentforge.theme",value),theme);
+      const page=await context.newPage();
+      const button=name=>page.getByRole("button",{name,exact:true});
+      await open(page,base,"/research");
+      await button("Benchmarks").click();
+      await page.getByLabel("Benchmark dataset").selectOption("primeCache");
+      await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
+      await page.getByLabel("Inspect failed case").selectOption("semantic-v2/sympy-prime-cache/documented-defects");
+      await report(page,"Phase 15","SymPy benchmark failure");
+      await open(page,base,"/research");
+      const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+      await editor.focus();
+      await page.keyboard.press("Control+A");
+      await page.keyboard.insertText("int inc(int n){return n+1;}\nint f(int n){return inc(\n  n\n);}");
+      await button("Run Research Analysis").click();
+      await button("Program Relationships").click();
+      await page.getByLabel("Relationship function").selectOption("f");
+      await page.getByText("Show call and argument graph",{exact:true}).click();
+      const graph=page.getByRole("region",{name:"Call and argument graph",exact:true});
+      await graph.getByRole("button",{name:"inc",exact:true}).click();
+      await graph.getByRole("button",{name:"Collapse arguments",exact:true}).click();
+      await graph.getByRole("button",{name:"inc · 1 hidden",exact:true}).waitFor();
+      await report(page,"Phase 15","Collapsed call argument");
+      await context.close();
+    }
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
+}
+
 try {
-  for (const [build, url, themes] of [["Optimus", baseline, ["light"]], ["Phase 15", candidate, ["light", "dark"]]]) {
+  if (scope==="--research-follow-through") await auditNewResearchStates();
+  const builds=scope==="--research-follow-through" ? [] :
+    [["Optimus", baseline, ["light"]], ["Phase 15", candidate, ["light", "dark"]]];
+  for (const [build, url, themes] of builds) {
     const base = url.replace(/\/$/, "");
     for (const theme of themes) {
       const context=await browser.newContext({viewport,reducedMotion:"reduce",colorScheme:theme});

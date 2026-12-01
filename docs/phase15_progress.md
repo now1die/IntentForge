@@ -72,3 +72,8 @@ Report the same Chromium measurements before and after. The initial production e
 ## Research graph follow-through
 
 - The Program Relationships graph collapses and expands argument groups while retaining the actual incoming call edge. The versioned program-evidence endpoint supplies an optional source span for each argument from the compiler AST. Seven focused Python tests and the Chromium graph scenario passed, including keyboard activation, restoring the argument node and distinguishing an argument's line from the call's line. The production build and seven-route local analysis-only smoke passed. [Visual evidence](../audit/phase15/animations/04b-call-argument-groups.mp4)
+
+## Local release audit follow-through
+
+- Fixed mobile benchmark overflow, keyboard access to the failed-case source and dark relationship card contrast. The same production Chromium and axe-core sweep passed all 12 populated desktop, tablet and phone states in both themes. The focused production dashboard and analysis-only smoke scenarios passed. [Accessibility evidence](../audit/phase15/verification/research-follow-through-accessibility.json)
+- The local worker-enabled Python suite passed 908 tests at `188d79c`. A fresh npm audit returned zero advisories. The Python runtime inventory records published licenses and zero active PyPI advisory entries across 20 resolved release records. The distribution license and actual provider verification remain maintainer gates. [Security review](phase15_security_review.md)

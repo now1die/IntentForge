@@ -33,3 +33,5 @@ node frontend/scripts/audit-phase15-accessibility.mjs /path/to/axe.min.js http:/
 ```
 
 The report covers the five primary routes, populated graph and dashboard views, interactive exercises and mobile Intention in both themes. All 20 Phase 15 samples returned zero automated WCAG 2.0 and 2.1 A/AA violations after the fixes. The report retains items for manual review. Screen-reader and touch verification remain separate release tasks. [Chromium results](../audit/phase15/verification/accessibility.json)
+
+The follow-up covers the populated SymPy failure and collapsed call argument views at 1440, 768 and 390 px, in Light and Dark. It reproduced page overflow and a scroll area that could not receive keyboard focus on mobile, and insufficient contrast on the dark relationship card. After the fixes, all 12 samples fit their viewports and returned zero automated violations. Run the same script with `-` for the baseline argument and `--research-follow-through` as its last argument. [Follow-up scan](../audit/phase15/verification/research-follow-through-accessibility.json)

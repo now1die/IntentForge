@@ -57,6 +57,25 @@ try {
       await page.getByRole("combobox",{name:"Defect family"}).selectOption("recursive-argument-order");
       await page.getByRole("combobox",{name:"Chart metric"}).selectOption("exact");
     });
+    if (process.argv.includes("--research-follow-through")) {
+      const target=page.getByRole("combobox",{name:"Benchmark profile"});
+      const failures=page.getByRole("combobox",{name:"Inspect failed case"});
+      const findings=page.getByRole("region",{name:"Benchmark case source"});
+      for (const width of [1440,390]) {
+        await page.setViewportSize({width,height:900});
+        for (let repetition=1;repetition<=5;repetition++) {
+          await dataset.selectOption("extension");
+          await measure(`benchmark-drilldown-${width}-${repetition}`,async()=>{
+            await dataset.selectOption("primeCache");
+            await target.selectOption("semantic-v2");
+            await failures.selectOption("semantic-v2/sympy-prime-cache/documented-defects");
+            await findings.waitFor();
+          });
+        }
+        await measure(`benchmark-idle-30s-${width}`,()=>page.waitForTimeout(30_000));
+      }
+      await page.setViewportSize({width:1440,height:900});
+    }
     await button("Settings").click();
     await measure("ten-theme-switches",async()=>{
       const settings=page.getByRole("combobox",{name:"Appearance"});
