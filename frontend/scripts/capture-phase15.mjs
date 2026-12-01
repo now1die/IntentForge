@@ -137,6 +137,7 @@ try {
     await page.addInitScript(()=>localStorage.setItem("intentforge.theme","dark"));
     await open("/");
     await page.locator(".landing-finish").scrollIntoViewIfNeeded();
+    await wait(440);
     await capture("dark-states/start-workbench");
     await open("/learn");
     await page.locator(".lesson-cards").scrollIntoViewIfNeeded();

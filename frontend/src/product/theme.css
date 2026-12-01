@@ -150,3 +150,4 @@
 :root[data-theme=dark] :is(.landing-finish,.lesson-meta code) {
   background:var(--surface-warm);color:var(--ink);
 }
+:root[data-theme=dark] .product thead th {background:var(--surface-warm);}
