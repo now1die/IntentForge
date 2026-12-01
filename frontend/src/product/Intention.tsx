@@ -293,7 +293,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           {rows.length ? <div className="table-scroll"><table className="case-table">
             <thead><tr><th scope="col">#</th>{Array.from({length:argumentCount},(_,i) =>
               <th key={i} scope="col">{signature?.parameters[i]?.name ?? `Input ${i+1}`}</th>)}
-              <th scope="col">Expected output</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
+              <th scope="col">Expected output</th><th scope="col" aria-label="Remove test case"/></tr></thead>
             <tbody>{rows.map((row,index) => <tr key={index}><th scope="row">{index+1}</th>
               {Array.from({length:argumentCount},(_,i) => <td key={i}><input
                 aria-label={`Case ${index+1} ${signature?.parameters[i]?.name ?? `input ${i+1}`}`}

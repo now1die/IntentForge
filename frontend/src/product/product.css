@@ -856,6 +856,7 @@ html:has(.product) { scroll-padding-top:94px; }
 .evidence-inspector { border:1px solid var(--border-subtle); border-radius:8px; padding:.7rem; overflow:auto; }
 .evidence-list { max-height:260px; overflow:auto; padding-inline-start:1.2rem; }
 .evidence-list button { margin-block:.2rem; text-align:left; }
+.evidence-inspector li button,.evidence-list button {max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;}
 
 .editor-intelligence { padding:.35rem .6rem; background:var(--surface-warm); color:var(--ink); }
 .editor-intelligence summary { cursor:pointer; font-size:.82rem; font-weight:650; }

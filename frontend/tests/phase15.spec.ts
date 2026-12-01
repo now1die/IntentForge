@@ -344,4 +344,6 @@ test("compares genuine ambiguous candidates without treating rank as verificatio
   await expect(comparison.last().getByRole("heading",{name:"Contradicting observations"})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Shared supporting evidence"})).toBeVisible();
   await expect(page.getByRole("combobox",{name:"Evidence candidate"})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });
