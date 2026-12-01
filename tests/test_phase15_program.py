@@ -59,3 +59,67 @@ def test_program_endpoint_is_admitted_only_for_bounded_minic_source():
     assert client.post(path, content="x" * 2_000_000).status_code == 413
     response = client.post(path, json={"language": "mini-c", "code": "int f(){return 0;}"})
     assert response.status_code == 200 and response.json()["schema_version"] == 1
+
+
+def test_array_initialization_uses_lexical_storage_and_intersects_at_branch_joins():
+    source = """
+    int f(int n) {
+        int a[4];
+        a[0] = 2;
+        if (n > 0) {
+            int a[2];
+            a[1] = 8;
+            n += a[1];
+        } else {
+            a[1] = 3;
+        }
+        a[3] = 9;
+        return a[0] + a[3];
+    }
+    """
+    evidence = inspect(source)
+    outer, inner = [binding for binding in evidence.bindings if binding.name == "a"]
+    function, = evidence.functions
+    returning, = [block for block in function.blocks if block.kind == "return"]
+    entered, = returning.array_state
+    assert entered.binding == outer.id
+    assert entered.capacity == 4 and entered.initialized_prefix == 1
+    assert entered.definitely_initialized == [0, 3]
+    assert entered.possibly_initialized == [0, 1, 3]
+    assert any(cell.binding == inner.id and cell.definitely_initialized == [1]
+               for block in function.blocks for cell in block.array_state)
+
+
+def test_array_prefix_does_not_assume_a_loop_runs_and_ignores_large_arrays():
+    source = """
+    int f(int n) {
+        int a[4]; int big[34];
+        if (n < 0) return 0;
+        for (int i=0; i<n; i++) a[i] = 1;
+        return a[0] + big[0];
+    }
+    """
+    evidence = inspect(source)
+    function, = evidence.functions
+    exit_state, = [block for block in function.blocks if block.kind == "return" and block.array_state]
+    entered, = exit_state.array_state
+    assert entered.capacity == 4 and entered.initialized_prefix == 0
+    assert entered.definitely_initialized == []
+    assert entered.possibly_initialized == [0, 1, 2, 3]
+
+
+def test_reports_recursive_component_without_including_reaching_callers():
+    source = """
+    int g;
+    int even(int n) { if (n <= 0) return g; return odd(n-1); }
+    int odd(int n) { if (n <= 0) return 0; return even(n-1); }
+    int entry(int n) { return even(n); }
+    """
+    evidence = inspect(source)
+    functions = {function.name: function for function in evidence.functions}
+    assert functions["even"].recursive_component == ["even", "odd"]
+    assert functions["odd"].recursive_component == ["even", "odd"]
+    assert functions["entry"].recursive_component == []
+    key, = [binding.id for binding in evidence.bindings if binding.name == "g"]
+    assert key in functions["entry"].global_reads
+    assert not functions["entry"].effects_unknown

@@ -11,6 +11,8 @@ export const editorSpan = (span: EvidenceSpan): SourceSpan =>
 export type ProgramBlock = {
   id: string; ordinal: number; kind: string; span: EvidenceSpan; reachable: boolean;
   initialization: Record<string,string>; assumptions: [string,string,number,string,string][];
+  array_state?: {binding:string;capacity:number;initialized_prefix:number;definitely_initialized:number[];
+    possibly_initialized:number[]}[];
 };
 export type ProgramFunction = {
   id: string; name: string; span: EvidenceSpan; blocks: ProgramBlock[];
@@ -20,7 +22,7 @@ export type ProgramFunction = {
     position: number; parameter: string | null; dependencies: string[];
   }[]; feeds_return: boolean; callee_result_inputs: number[] | null }[];
   return_parameter_inputs: number[]; global_reads: string[]; global_writes: string[];
-  recursion: string; complete: boolean;
+  recursion: string; recursive_component?: string[]; effects_unknown?: boolean; complete: boolean;
 };
 export type ProgramEvidence = {
   schema_version: 1; analysis: string; source: { revision: string }; status: string;

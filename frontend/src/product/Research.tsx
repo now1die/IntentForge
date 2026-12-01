@@ -12,7 +12,7 @@ import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/c
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
 import type { Lesson } from "./Examples";
 import type { ProgramEvidence } from "../types/intelligence";
-import { ProgramDependencies } from "./ProgramDependencies";
+import { ArrayInitialization, ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor, RuntimeSpan } from "./ExecutionPlayback";
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
@@ -112,15 +112,16 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const semanticEvidence = semantic?.code===code ? semantic.evidence : undefined;
   const activeEvidence = semanticEvidence?.functions.find(row=>row.name===active?.name);
   const showsSemantic = section==="Dataflow" || section==="Program Relationships" || section==="AST";
+  const needsSemantic = showsSemantic || section==="Program State";
   useEffect(()=>{
-    if (!visible || !showsSemantic || fullC || !result || semanticEvidence) return;
+    if (!visible || !needsSemantic || fullC || !result || semanticEvidence) return;
     const controller = new AbortController();
     setSemanticError("");
     void inspectProgram(code,controller.signal).then(evidence=>{
       if (!controller.signal.aborted) setSemantic({code,evidence});
     }).catch(()=>{ if (!controller.signal.aborted) setSemanticError("Program dependencies are unavailable for this request."); });
     return ()=>controller.abort();
-  },[visible,showsSemantic,fullC,result,semanticEvidence,code]);
+  },[visible,needsSemantic,fullC,result,semanticEvidence,code]);
   const graphKey=JSON.stringify([code,engine,active?.name]);
   const trace=verification?.original ?? null;
   const traceEvents = cursor?.frames.filter(item=>item.frame?.function === active?.name) ?? [];
@@ -208,10 +209,14 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           mode={section==="AST" ? "ast" : section==="Dataflow" ? "dependency" : "calls"}/></Suspense>}
       </details>}
       {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}
-      {section === "Program State" && <>{result?.program_analysis?.phase12 ?
+      {section === "Program State" && <>
+        {active && functions.length>1 && <label>State function <select value={active.name} onChange={event=>setFn(event.target.value)}>
+          {functions.map(row=><option key={row.name}>{row.name}</option>)}</select></label>}
+        {activeEvidence && semanticEvidence && <ArrayInitialization evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>}
+        {result?.program_analysis?.phase12 ?
         <SemanticStateEvidence analysis={result.program_analysis.phase12} onLocate={locate} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}
         <SymbolTableView symbols={compiler?.symbols ?? null} /></>}
-      {showsSemantic && semanticError && <p role="status">{semanticError}</p>}
+      {needsSemantic && semanticError && <p role="status">{semanticError}</p>}
       {section === "Dataflow" && (active ? <>
         {activeEvidence && semanticEvidence && <ProgramDependencies key={activeEvidence.id} evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>}
         <h3>{active.name} · Reaching definitions for returns</h3>

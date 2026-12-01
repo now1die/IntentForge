@@ -303,3 +303,28 @@ test("tracks bookmark line shifts and rejects unsupported source imports before 
   await workspace.getByRole("button",{name:"Export source"}).click();
   expect((await downloaded).suggestedFilename()).toBe("main.mc");
 });
+
+test("shows conservative array initialization and recursive components in Research Lab", async ({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText(
+    "int f(int n){int a[4];a[0]=1;if(n>0)a[1]=2;return a[0];}\n"+
+    "int even(int n){if(n<=0)return 1;return odd(n-1);}\n"+
+    "int odd(int n){if(n<=0)return 0;return even(n-1);}",
+  );
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program State",exact:true}).click();
+  await page.getByLabel("State function").selectOption("f");
+  const state=page.getByRole("region",{name:"Scrollable array initialization"});
+  await expect(state).toBeVisible();
+  await expect(state.getByRole("row").filter({hasText:"0, 1"}).getByRole("cell",{name:"1",exact:true})).toBeVisible();
+  await state.getByRole("row").filter({hasText:"0, 1"}).getByRole("button",{name:/line 1$/}).click();
+
+  await page.getByRole("button",{name:"Program Relationships",exact:true}).click();
+  await page.getByLabel("Relationship function").selectOption("even");
+  await expect(page.getByText("Recursive component · even, odd",{exact:true})).toBeVisible();
+  await page.getByLabel("Relationship function").selectOption("f");
+  await expect(page.getByText("Recursive component · even, odd",{exact:true})).toHaveCount(0);
+});

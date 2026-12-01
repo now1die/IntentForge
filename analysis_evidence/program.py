@@ -17,6 +17,7 @@ from .source_map import SourceMap
 
 MAX_DEPENDENCIES = 1000
 MAX_SEMANTIC_NODES = 1200
+MAX_ARRAY_STATES = 96
 
 
 class SyntaxNode(Record):
@@ -39,6 +40,14 @@ class Binding(Record):
     references: list[str]
 
 
+class ArrayState(Record):
+    binding: str
+    capacity: int
+    initialized_prefix: int
+    definitely_initialized: list[int]
+    possibly_initialized: list[int]
+
+
 class ProgramBlock(Record):
     id: str
     ordinal: int
@@ -48,6 +57,7 @@ class ProgramBlock(Record):
     reachable: bool
     initialization: dict[str, str]
     assumptions: list[tuple[str, str, int, str, str]]
+    array_state: list[ArrayState] = Field(default_factory=list)
 
 
 class ProgramEdge(Record):
@@ -90,6 +100,8 @@ class FunctionEvidence(Record):
     global_reads: list[str]
     global_writes: list[str]
     recursion: str
+    recursive_component: list[str]
+    effects_unknown: bool
     complete: bool
 
 
@@ -102,6 +114,35 @@ class ProgramEvidence(Record):
     bindings: list[Binding] = Field(default_factory=list)
     functions: list[FunctionEvidence] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
+
+
+def recursive_components(call_graph, complete):
+    """Mutual reachability over the admitted, bounded direct call graph."""
+    if not complete:
+        return {}
+    reach = {}
+    for start, targets in call_graph.items():
+        pending = set(targets)
+        visited = set()
+        while pending:
+            name = pending.pop()
+            if name not in visited and name in call_graph:
+                visited.add(name)
+                pending.update(call_graph[name] - visited)
+        reach[start] = visited
+    return {
+        name: sorted(member for member in reachable if name in reach[member])
+        for name, reachable in reach.items()
+    }
+
+
+def array_state(binding, capacity, state):
+    definite = [cell for cell in range(capacity) if (binding, cell) in state.must]
+    possible = [cell for cell in range(capacity) if (binding, cell) in state.may]
+    present = set(definite)
+    prefix = next((cell for cell in range(capacity) if cell not in present), capacity)
+    return ArrayState(binding=binding_identity(binding), capacity=capacity, initialized_prefix=prefix,
+                      definitely_initialized=definite, possibly_initialized=possible)
 
 
 def inspect(source):
@@ -137,12 +178,13 @@ def inspect(source):
                                     extent=symbol.array_size, references=references.get(key, []))
     summaries, summaries_complete = contracts(admission, {}, admission.deadline)
     call_graph = {row.function.name: row.direct_calls() for row in admission.functions}
-    functions, remaining = [], MAX_DEPENDENCIES
+    components = recursive_components(call_graph, admission.status == "AVAILABLE")
+    functions, remaining, array_budget = [], MAX_DEPENDENCIES, MAX_ARRAY_STATES
     for item in admission.functions:
         function, flow = item.function, item.flow
         fn = ordinal[id(function)]
         cfg = flow.graph
-        states, _ = propagate(item, index, admission.deadline)
+        states, arrays = propagate(item, index, admission.deadline)
         state_complete = states is not None
         blocks, dependencies = [], []
         truncated = False
@@ -151,16 +193,27 @@ def inspect(source):
             state = states.get(block.id) if states is not None else None
             reads = sorted(flow.effects[block.id].reads)
             initialization = {}
+            cells = []
             if state and state_complete:
                 for key in reads:
                     if index.symbols[key].kind.value not in {"array", "function"} and key not in index.globals:
                         initialization[binding_identity(key)] = state.initialization((key, None))
+                effect = flow.effects[block.id]
+                referenced_arrays = (effect.reads | effect.writes) & arrays.keys()
+                if isinstance(block.syntax, ast.ArrayDeclaration):
+                    referenced_arrays.discard(index.declaration(block.syntax))
+                for key in sorted(referenced_arrays):
+                    if not array_budget:
+                        truncated = True
+                        break
+                    array_budget -= 1
+                    cells.append(array_state(key, arrays[key], state))
             blocks.append(ProgramBlock(id=current, ordinal=block.id, ast=node_identity(ordinal[id(block.syntax)]),
                                        kind=block.kind, span=mapper.span(block.syntax.span),
                                        reachable=block.id in item.reachable, initialization=initialization,
                                        assumptions=[(binding_identity(k), op, v, block_identity(fn, site), outcome)
                                                     for k, op, v, site, outcome in sorted(state.paths)]
-                                       if state and state_complete else []))
+                                       if state and state_complete else [], array_state=cells))
             if block.id not in item.reachable:
                 continue
             for key in reads:
@@ -189,9 +242,13 @@ def inspect(source):
                                           global_reads=[binding_identity(key) for key in summary["possible_global_reads"]],
                                           global_writes=[binding_identity(key) for key in summary["possible_global_writes"]],
                                           recursion=recursive_relation(function.name, call_graph),
+                                          recursive_component=components.get(function.name, []),
+                                          effects_unknown=summary["effects_unknown"],
                                           complete=flow.complete and summary["complete"] and state_complete and not truncated))
     status = admission.status if summaries_complete and all(row.complete for row in functions) else "ANALYSIS_LIMITED"
     return ProgramEvidence(source=identity, analysis=analysis_identity(revision, "program-v1"), status=status,
                            nodes=nodes, bindings=list(bindings.values()), functions=functions,
                            limitations=["Dependencies are conservative may facts.",
-                                        "Array-cell aliases and unsupported call effects are conservative."])
+                                        "Array-cell aliases and unsupported call effects are conservative.",
+                                        "Array initialization describes local fixed arrays of up to 32 cells at block entry.",
+                                        "An initialized prefix is a lower bound, not an inferred logical length."])

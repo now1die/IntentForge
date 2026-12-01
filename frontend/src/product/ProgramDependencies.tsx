@@ -19,6 +19,8 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
       <p>{call.feeds_return ? "May contribute to the return value." : "No return dependency recorded."}</p>
     </details>)}
     {!fn.call_sites.length && <p>No reachable call sites in this summary.</p>}
+    {fn.effects_unknown && <p>Transitive effects are incomplete. The reported global sets conservatively include possible accesses.</p>}
+    {Boolean(fn.recursive_component?.length) && <p>Recursive component · {fn.recursive_component?.join(", ")}</p>}
     <dl><dt>Possible global reads</dt><dd>{fn.global_reads.map(name).join(", ") || "None recorded"}</dd>
       <dt>Possible global writes</dt><dd>{fn.global_writes.map(name).join(", ") || "None recorded"}</dd>
       <dt>Return may depend on arguments</dt><dd>{fn.return_parameter_inputs.map(index=>index+1).join(", ") || "None recorded"}</dd></dl>
@@ -41,5 +43,31 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
           <td>{to.initialization[binding]?.replaceAll("_"," ").toLowerCase() ?? "Unknown"}</td></tr>;
       })}
     </tbody></table></div>{!dependencies.length && <p>No reaching definitions recorded for this selection.</p>}
+  </section>;
+}
+
+
+export function ArrayInitialization({ evidence, fn, onLocate }: {
+  evidence: ProgramEvidence; fn: ProgramFunction; onLocate: (span:SourceSpan)=>void;
+}) {
+  const names = new Map(evidence.bindings.map(symbol=>[symbol.id,symbol.name]));
+  const rows=fn.blocks.flatMap(block=>(block.array_state ?? []).map(state=>({block,state})));
+  if (!rows.length) return null;
+  return <section className="relation-details">
+    <h3>Array initialization at block entry</h3>
+    <p>The initialized prefix starts at zero and ends before the first cell without definite initialization. Possible indices include definite indices.</p>
+    <div className="table-scroll" role="region" aria-label="Scrollable array initialization" tabIndex={0}>
+      <table><thead><tr><th>Array</th><th>Block</th><th>Capacity</th><th>Initialized prefix</th>
+        <th>Definitely initialized indices</th><th>Possibly initialized indices</th></tr></thead>
+        <tbody>{rows.map(({block,state})=><tr key={`${block.id}/${state.binding}`}>
+          <th scope="row">{names.get(state.binding) ?? state.binding}</th>
+          <td><button type="button" onClick={()=>onLocate(editorSpan(block.span))}>
+            B{block.ordinal} · line {block.span.start.line}</button></td>
+          <td>{state.capacity}</td><td>{state.initialized_prefix}</td>
+          <td>{state.definitely_initialized.join(", ") || "None established"}</td>
+          <td>{state.possibly_initialized.join(", ") || "None recorded"}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
   </section>;
 }
