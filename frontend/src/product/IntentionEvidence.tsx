@@ -173,11 +173,20 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
 }
 
 export function ExperimentEvidence({ report, onLocate }: {report:Experiment;onLocate:(span:SourceSpan)=>void}) {
-  return <section className="evidence-inspector" aria-label="Experimental arithmetic evidence">
-    <h4>Experimental arithmetic search</h4>
-    <p>{report.status.replaceAll("_"," ")} · {report.trials} trials. Static agreement on supplied inputs.</p>
+  const semantic = report.profile==="phase15-semantic-v2";
+  const title = semantic ? "Experimental semantic search" : "Experimental arithmetic search";
+  return <section className="evidence-inspector" aria-label={title}>
+    <h4>{title}</h4>
+    <p>{report.status.replaceAll("_"," ")} · {report.trials} trials.</p>
+    {report.clarification && <p>{report.clarification}</p>}
+    {Boolean(report.hypotheses?.length) && <details><summary>Source-grounded hypotheses</summary>
+      <ul>{report.hypotheses?.map(row=><li key={row.id}>
+        <button type="button" onClick={()=>onLocate(editorSpan(row.span))}>Line {row.span.start.line}</button>{" "}
+        {row.operator.replaceAll("_"," ")} · {row.function} · {row.validation}
+      </li>)}</ul>
+    </details>}
     {report.candidates.map((row,index)=><details key={row.id}><summary>Candidate {index+1} · {row.edits.length} edits</summary>
-      <p>Compiler-valid · runtime unverified</p>
+      <p>Compiler-valid · static agreement on supplied inputs · runtime unverified</p>
       {row.edits.map((edit,i)=><button key={i} type="button" onClick={()=>onLocate(editorSpan(edit.span))}>
         Line {edit.span.start.line} → {edit.replacement}</button>)}
       <pre>{row.source}</pre></details>)}

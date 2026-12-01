@@ -41,8 +41,10 @@ export type EvidenceNetwork = {
   relations: {source: string; target: string; kind: string}[];
 };
 export type Experiment = {
-  profile: string; revision: string; status: string; trials: number;
-  candidates: {id: string; source: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string}[];
+  profile: string; revision: string; status: string; trials: number; clarification?:string;
+  hypotheses?: {id:string;operator:string;requirement_origin:string;function:string;span:EvidenceSpan;
+    evidence:string[];validation:string;missing:string[]}[];
+  candidates: {id: string; source: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string; evidence?:string[]}[];
     validation: string}[];
-  probes: {arguments: number[]; static_predictions: Record<string,number|null>}[];
+  probes: {arguments: number[]; static_predictions: Record<string,number|boolean|null>}[];
 };

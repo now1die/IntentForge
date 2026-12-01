@@ -237,7 +237,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       </> : <p>Run analysis with a program-reasoning profile to inspect relationships.</p>)}
       {section === "Candidate Evidence" && <>
         <label><input type="checkbox" checked={experiment} onChange={event=>setExperiment(event.target.checked)}/>
-          Include experimental arithmetic evidence on the next analysis</label>
+          Include experimental semantic evidence on the next analysis</label>
         {result?.presentation && <Suspense fallback={<p role="status">Loading evidence…</p>}>
           <IntentionEvidence key={result.presentation.analysis} report={result} verification={verification} onLocate={locate}/>
           {result.experiment && <ExperimentEvidence report={result.experiment} onLocate={locate}/>}

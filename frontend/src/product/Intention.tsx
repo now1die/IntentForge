@@ -317,7 +317,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
               onChange={event=>setField("trace",String(event.target.checked))} /> Record runtime trace when available</label>
           <label><input type="checkbox" checked={fields.experiment==="true"} onChange={event=>{
             invalidate(true);setField("experiment",String(event.target.checked));
-          }}/> Include experimental arithmetic evidence</label>
+          }}/> Include experimental semantic evidence</label>
             <small>Verification accepts integer and Boolean arguments. Use scalar parameters to fill local arrays.</small>
             <label>Input domain (JSON)<textarea {...fieldProps("domain")} maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
             <label>Partial inputs (JSON)<textarea {...fieldProps("partial")} maxLength={2000} placeholder="[[2,3]]" /></label>
