@@ -104,11 +104,22 @@ export function CodeEditor({
       ...(bookmarks ?? []).filter(line=>line<=limit).map(line=>({
         range:new monaco.Range(line,1,line,1),options:{isWholeLine:true,linesDecorationsClassName:"editor-bookmark"},
       })),
-      ...(preview ?? []).slice(0,12).map(edit=>({
-        range:new monaco.Range(edit.span.start.line,edit.span.start.column,edit.span.end.line,edit.span.end.column),
-        options:{inlineClassName:"inline-repair-preview",hoverMessage:{value:`Proposed literal text: ${edit.proposed.replace(/[<>&*`]/g," ")}`,
-          isTrusted:false,supportHtml:false}},
-      })),
+      ...(preview?.source===code ? preview.edits.slice(0,12) : []).map(edit=>{
+        const firstLine=edit.proposed.split(/\r?\n/,1)[0];
+        const shortened=firstLine.length<edit.proposed.length || firstLine.length>64;
+        return {
+          range:new monaco.Range(edit.span.start.line,edit.span.start.column,edit.span.end.line,edit.span.end.column),
+          options:{
+            inlineClassName:"inline-repair-preview",
+            showIfCollapsed:true,
+            after:edit.proposed ? {
+              content:` + ${firstLine.slice(0,64)}${shortened ? "…" : ""} `,
+              inlineClassName:"inline-repair-addition",
+              cursorStops:monaco.editor.InjectedTextCursorStops.None,
+            } : undefined,
+          },
+        };
+      }),
     ]);
     return ()=>decorations.clear();
   },[code,mounted,bookmarks,preview]);

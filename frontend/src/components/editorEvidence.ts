@@ -1,9 +1,9 @@
 import * as monaco from "monaco-editor/editor/editor.api";
 import type { ProgramEvidence } from "../types/intelligence";
-import type { SourceSpan } from "../types/compiler";
+import type { IntentionCandidate } from "../types/compiler";
 
 export type EditorEvidence = {code:string;program:ProgramEvidence};
-export type InlinePreview = {span:SourceSpan;proposed:string}[];
+export type InlinePreview = Pick<IntentionCandidate,"id"|"edits"|"evidence"> & {source:string};
 
 export function registerEvidence(editor:monaco.editor.IStandaloneCodeEditor, evidence:EditorEvidence, command:string) {
   const model=editor.getModel();

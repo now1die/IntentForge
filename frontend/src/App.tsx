@@ -566,7 +566,7 @@ export default function App() {
             <div className="action-row">
               <button type="button" aria-pressed={minimap} onClick={()=>setMinimap(!minimap)}>Minimap</button>
               <button type="button" onClick={bookmark}>Toggle line bookmark</button>
-              {preview?.length && page==="intention" ? <button type="button" aria-pressed={showPreview}
+              {preview?.source===code && preview.edits.length>0 && page==="intention" ? <button type="button" aria-pressed={showPreview}
                 onClick={()=>setShowPreview(!showPreview)}>Inline repair preview</button> : null}
               <button type="button" onClick={()=>importInput.current?.click()}>Import source</button>
               <button type="button" onClick={()=>void exportSource()}>Export source</button>
@@ -575,6 +575,15 @@ export default function App() {
               }}/>
               {bookmarks.map(line=><button key={line} type="button" onClick={()=>jumpBookmark(line)}>Bookmark {line}</button>)}
             </div>
+            {showPreview && preview?.source===code && page==="intention" && <section aria-label="Inline repair evidence">
+              <p>Candidate <code>{preview.id}</code> · {preview.edits.length} proposed {preview.edits.length===1 ? "edit" : "edits"}</p>
+              {preview.evidence[0] && <p>{preview.evidence[0].detail}</p>}
+              <button type="button" onClick={()=>{
+                const diff=document.getElementById("active-repair-diff");
+                diff?.focus({preventScroll:true});
+                diff?.scrollIntoView({block:"start"});
+              }}>Open full repair diff</button>
+            </section>}
             {editorEvidence && <p>F12 opens the lexical definition. Shift+F12 lists references for a scoped symbol.</p>}
           </details>}
           <div className="editor-footer">

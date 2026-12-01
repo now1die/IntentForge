@@ -133,6 +133,14 @@ try {
         }
       }
     }
+  } else if (mode==="--inline-preview") {
+    await addition();
+    await page.getByText("Editor tools",{exact:true}).click();
+    await button("Inline repair preview").click();
+    await page.locator(".inline-repair-addition").waitFor();
+    await page.getByRole("region",{name:"Inline repair evidence"}).scrollIntoViewIfNeeded();
+    await capture("intention/inline-repair-preview");
+    verification.push({name:"Monaco inline repair preview",status:"captured"});
   } else if (mode==="--dark-states") {
     await page.addInitScript(()=>localStorage.setItem("intentforge.theme","dark"));
     await open("/");
@@ -311,7 +319,7 @@ try {
   const verify=path.join(root,"verification");
   await mkdir(verify,{recursive:true});
   const filter=process.env.INTENTFORGE_CAPTURE_FILTER;
-  const report=mode==="--screenshots" ? "viewport-captures.json" : mode==="--dark-states" ? "dark-states.json" : filter ? `motion-${filter}.json` : "motion-captures.json";
+  const report=mode==="--screenshots" ? "viewport-captures.json" : mode==="--inline-preview" ? "inline-preview.json" : mode==="--dark-states" ? "dark-states.json" : filter ? `motion-${filter}.json` : "motion-captures.json";
   await writeFile(path.join(verify,report),JSON.stringify(verification,null,2)+"\n");
   if (verification.some(row=>row.status==="failed" || row.contentWidth>row.width)) process.exitCode=1;
 } finally {

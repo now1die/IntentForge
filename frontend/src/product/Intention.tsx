@@ -4,6 +4,7 @@ import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack
 import { analyzeIntention, verifyBehavior } from "../services/api";
 import { RepairDiff } from "./RepairDiff";
 import type { HistoryRecorder } from "./RepairTimeline";
+import type { InlinePreview } from "../components/editorEvidence";
 import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
@@ -86,7 +87,7 @@ const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>(
 export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate, restored, onDraft, onPreview, onHistory }: {
   onHistory: HistoryRecorder;
   restored:{key:number; value:AuthoredIntention}|null; onDraft:(draft:AuthoredIntention)=>void;
-  onPreview:(value:IntentionCandidate["edits"]|undefined)=>void;
+  onPreview:(value:InlinePreview|undefined)=>void;
   onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
   execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
   onApply: (code: string, replacement: string, changedLines: number[]) => void;
@@ -146,7 +147,9 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
     setFields(restored.value.fields);setRaw("[]");invalidate();
   },[restored]);
   useEffect(()=>onDraft({entry,rows,mode,fields}),[entry,rows,mode,fields,onDraft]);
-  useEffect(()=>onPreview(visible ? choice?.edits : undefined),[choice,visible,onPreview]);
+  useEffect(()=>{
+    onPreview(visible && choice && !kept ? {source:code,id:choice.id,edits:choice.edits,evidence:choice.evidence} : undefined);
+  },[choice,code,kept,visible,onPreview]);
 
   function changeRow(index: number, column: number | "expected", text: string) {
     setRows((old) => old.map((row,i) => {
@@ -365,7 +368,9 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           </div>
         </div>}
         {choice && !kept && <>
-          <RepairDiff key={choice.id} candidate={choice} source={current.source} />
+          <div id="active-repair-diff" tabIndex={-1}>
+            <RepairDiff key={choice.id} candidate={choice} source={current.source} />
+          </div>
           <h3>Why this repair?</h3>
           <p>{choice.compiler_valid ? "Compiler-valid candidate." : "Compiler diagnostics remain."} {choice.evidence_basis === "supplied_examples" && "Static analysis used your supplied examples."}</p>
           <ul className="repair-evidence">{choice.evidence.slice(0,3).map((point,i) => <li key={i}>{point.detail}</li>)}</ul>

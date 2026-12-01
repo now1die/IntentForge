@@ -347,3 +347,29 @@ test("compares genuine ambiguous candidates without treating rank as verificatio
   await page.setViewportSize({width:390,height:844});
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });
+
+test("previews added and removed tokens in Monaco without editing the source", async ({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Suggested Fixes"})).toBeVisible();
+  const workspace=page.getByRole("region",{name:"Source workspace"});
+  await workspace.getByText("Editor tools",{exact:true}).click();
+  await workspace.getByRole("button",{name:"Inline repair preview",exact:true}).click();
+  await expect(workspace.locator(".inline-repair-preview")).toHaveText("-");
+  await expect(workspace.locator(".inline-repair-addition")).toContainText("+");
+  const evidence=workspace.getByRole("region",{name:"Inline repair evidence"});
+  await expect(evidence).toContainText("Candidate");
+  await evidence.getByRole("button",{name:"Open full repair diff"}).click();
+  await expect(page.locator("#active-repair-diff")).toBeFocused();
+  await expect(page.getByRole("dialog",{name:"Review source change"})).toHaveCount(0);
+  await workspace.getByRole("button",{name:"Inline repair preview",exact:true}).click();
+  await expect(workspace.locator(".source-editor .view-lines")).toContainText("a - b");
+  await workspace.getByRole("button",{name:"Inline repair preview",exact:true}).click();
+  const editor=workspace.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+Home");
+  await page.keyboard.insertText("// changed\n");
+  await expect(workspace.locator(".inline-repair-addition")).toHaveCount(0);
+  await expect(evidence).toHaveCount(0);
+});
