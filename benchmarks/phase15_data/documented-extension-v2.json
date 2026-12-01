@@ -1,0 +1,40 @@
+{
+  "adaptation": "Retain complete ASCII behavior using integer code points. Upper and lower letter ranges alias one 27-cell table. Numeric digits have the same direct value as the archived 10-byte table. Character values above ASCII are outside the declared domain.",
+  "after": "682a25ff8761619736b7ef594de596fc6328b226",
+  "archive_sha256": {
+    "COPYING": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "after.java.txt": "3eed2fdb8b0a918116f33308aba1d371d13539f033b3c19e6a12c8ba045cae58",
+    "before.java.txt": "bca03fa6cb13097b2fdcb70c789a93a2a925a1a4b74d927c91213aeb6b1f874c"
+  },
+  "before": "e8e8ba8ec171067456bea40692033e278409b652",
+  "entry": "digit",
+  "family": "lookup-table-initialization-boundary",
+  "file": "guava/src/com/google/common/primitives/Longs.java",
+  "held": [
+    0,
+    47,
+    57,
+    58,
+    64,
+    65,
+    92,
+    96,
+    97,
+    122,
+    123,
+    127
+  ],
+  "license": "Apache-2.0",
+  "partition": "external-documented-extension",
+  "reference": "int digit(int c) {\n    if (c >= 48 && c <= 57) return c-48;\n    if (c >= 97 && c <= 123) c=c-32;\n    if (c < 65 || c > 91) return -1;\n    int entries[27];\n    for (int i=0;i<27;i++) entries[i]=-1;\n    for (int j=0;j<26;j++) entries[j]=10+j;\n    return entries[c-65];\n}\n",
+  "repository": "google/guava",
+  "schema_version": 1,
+  "source": "int digit(int c) {\n    if (c >= 48 && c <= 57) return c-48;\n    if (c >= 97 && c <= 123) c=c-32;\n    if (c < 65 || c > 91) return -1;\n    int entries[27];\n    for (int i=0;i<27;i++) entries[i]=-1;\n    for (int j=0;j<=26;j++) entries[j]=10+j;\n    return entries[c-65];\n}\n",
+  "supplied": [
+    48,
+    66,
+    90,
+    91,
+    120
+  ]
+}
