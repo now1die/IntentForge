@@ -292,11 +292,16 @@ test("tracks bookmark line shifts and rejects unsupported source imports before 
   await expect(page.getByRole("status").filter({hasText:"Select a .c, .mc or .txt source file"})).toBeVisible();
   await expect(page.locator(".source-editor .view-lines")).toContainText("return 4");
 
-  page.once("dialog",dialog=>dialog.dismiss());
-  await file.setInputFiles({name:"sample.mc",mimeType:"text/plain",buffer:Buffer.from("int keep(){return 7;}")});
+  const sample={name:"sample.mc",mimeType:"text/plain",buffer:Buffer.from("int keep(){return 7;}")};
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.dismiss()),
+    file.setInputFiles(sample),
+  ]);
   await expect(page.locator(".source-editor .view-lines")).toContainText("return 4");
-  page.once("dialog",dialog=>dialog.accept());
-  await file.setInputFiles({name:"sample.mc",mimeType:"text/plain",buffer:Buffer.from("int keep(){return 7;}")});
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.accept()),
+    file.setInputFiles(sample),
+  ]);
   await expect(page.locator(".source-editor .view-lines")).toContainText("return 7");
   await expect(workspace.getByRole("button",{name:"Bookmark 3",exact:true})).toHaveCount(0);
   const downloaded=page.waitForEvent("download");
