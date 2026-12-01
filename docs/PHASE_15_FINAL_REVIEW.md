@@ -6,7 +6,7 @@ The PR extends merged Optimus Phase 14.5 with recorded Mini-C execution, scoped 
 | --- | --- | --- |
 | 01 | Recorded private worker paths and bounded state playback | Same-line AST/CFG mapping and no-rerun test. Browser recordings include array history, a bounds fault and recursion. [Execution](phase15_execution_visualization.md) |
 | 02 | Navigation, layout, minimap, subgraph controls, scoped dependence and exports | Actual CFG search, collapse and SVG/PNG tests. CFG, syntax, dependency and call views support complete layout and viewport export. [Research graphs](phase15_research_graphs.md) |
-| 03 | Typed evidence graph and list, source links, abstention and validation | Real compiler and worker provenance. Coverage of every candidate and ambiguity presentation remains open. [Intention evidence](phase15_intention_evidence.md) |
+| 03 | Typed evidence graph and list, source links, abstention and validation | Real compiler and worker provenance. The ambiguous interpolation example verifies side-by-side comparison of genuine repairs. Broader ambiguity scenarios remain open. [Intention evidence](phase15_intention_evidence.md) |
 | 04 | Monaco diagnostics, lexical navigation, preview, import/export, bookmarks and optional recovery | Compiler and recovery paths tested. [Editor](phase15_intelligent_editor.md) |
 | 05 | Session history, comparison and explicit restore | Declined repair and fresh restoration tested. [Timeline](phase15_repair_timeline.md) |
 | 06 | Light, Dark, System and startup handling | Browser state, preference and viewport evidence. [Appearance](phase15_theme_system.md) |

@@ -328,3 +328,20 @@ test("shows conservative array initialization and recursive components in Resear
   await page.getByLabel("Relationship function").selectOption("f");
   await expect(page.getByText("Recursive component · even, odd",{exact:true})).toHaveCount(0);
 });
+
+test("compares genuine ambiguous candidates without treating rank as verification", async ({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Ambiguous interpolation repair",exact:true}).click();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Multiple compatible repairs"})).toBeVisible();
+  await page.getByText("Intention evidence",{exact:true}).click();
+  await page.getByText("Compare candidate evidence",{exact:true}).click();
+  const comparison=page.getByRole("region",{name:/Candidate .* comparison/});
+  await expect(comparison).toHaveCount(2);
+  await expect(comparison.first().getByText(/Engine rank 1/)).toBeVisible();
+  await expect(comparison.last().getByText(/Engine rank 2/)).toBeVisible();
+  await expect(comparison.first().getByRole("heading",{name:"Proposed changes"})).toBeVisible();
+  await expect(comparison.last().getByRole("heading",{name:"Contradicting observations"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Shared supporting evidence"})).toBeVisible();
+  await expect(page.getByRole("combobox",{name:"Evidence candidate"})).toBeVisible();
+});

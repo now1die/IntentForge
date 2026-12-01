@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import type { VerificationResponse } from "../components/InteractiveBehavior";
-import type { IntentionCandidate, IntentionResponse, SourceSpan } from "../types/compiler";
+import type { IntentionCandidate, IntentionEvidence as CandidateFact, IntentionResponse, SourceSpan } from "../types/compiler";
 import { editorSpan, type EvidenceItem, type EvidenceNetwork, type Experiment } from "../types/intelligence";
 
 function withWorker(network: EvidenceNetwork, candidates: IntentionCandidate[], verification?: VerificationResponse | null) {
@@ -63,6 +63,62 @@ function EvidenceDiagram({ items, relations, selected, onSelect }: {
   </svg></div>;
 }
 
+function factIdentity(fact: CandidateFact) {
+  return JSON.stringify([fact.kind,fact.detail,fact.span?.start.offset,fact.span?.end.offset]);
+}
+
+function CandidateEvidenceComparison({ report, verification, onLocate, onCandidate }: {
+  report:IntentionResponse; verification?:VerificationResponse|null; onLocate:(span:SourceSpan)=>void;
+  onCandidate?:(id:string)=>void;
+}) {
+  const [leftId,setLeft]=useState(report.candidates[0].id);
+  const [rightId,setRight]=useState(report.candidates[1].id);
+  const left=report.candidates.find(row=>row.id===leftId) ?? report.candidates[0];
+  const right=report.candidates.find(row=>row.id===rightId) ?? report.candidates.find(row=>row.id!==left.id)!;
+  const rightFacts=new Set(right.evidence.map(factIdentity));
+  const shared=left.evidence.filter(fact=>rightFacts.has(factIdentity(fact)));
+  const sharedKeys=new Set(shared.map(factIdentity));
+  const facts=(rows:CandidateFact[])=> rows.length
+    ? <ul>{rows.map((fact,index)=><li key={index}>{fact.detail} {fact.span &&
+        <button type="button" onClick={()=>onLocate(fact.span!)}>Line {fact.span.start.line}</button>}</li>)}</ul>
+    : <p>None recorded.</p>;
+
+  return <details>
+    <summary>Compare candidate evidence</summary>
+    <div className="action-row">
+      <label>First candidate <select value={left.id} onChange={event=>setLeft(event.target.value)}>
+        {report.candidates.filter(row=>row.id!==right.id).map(row=><option key={row.id}>{row.id}</option>)}
+      </select></label>
+      <label>Second candidate <select value={right.id} onChange={event=>setRight(event.target.value)}>
+        {report.candidates.filter(row=>row.id!==left.id).map(row=><option key={row.id}>{row.id}</option>)}
+      </select></label>
+    </div>
+    <p>Engine ordering · {report.ranking.replaceAll("_"," ").toLowerCase()}. Review the compiler and runtime evidence alongside rank.</p>
+    <h4>Shared supporting evidence</h4>
+    {facts(shared)}
+    <div className="candidate-evidence-comparison">
+      {[left,right].map(candidate=>{
+        const rank=report.candidates.indexOf(candidate)+1;
+        const observed=verification?.candidates.find(item=>item.source===candidate.proposed_code);
+        return <section className="evidence-inspector" key={candidate.id} aria-label={`Candidate ${candidate.id} comparison`}>
+          <h4>{candidate.id}</h4>
+          <p>Engine rank {rank} · {candidate.category.replaceAll("_"," ").toLowerCase()}</p>
+          <dl><dt>Compiler</dt><dd>{candidate.compiler_valid?"Passed":"Diagnostics remain"}</dd>
+            <dt>Runtime</dt><dd>{observed?.behavior.status.replaceAll("_"," ").toLowerCase() ?? "Unverified"}</dd></dl>
+          <h5>Proposed changes</h5>
+          <ul>{candidate.edits.map((edit,index)=><li key={index}>
+            <button type="button" onClick={()=>onLocate(edit.span)}>Line {edit.span.start.line}</button>{" "}
+            <del><code>{edit.original || "Empty"}</code></del>{" → "}<ins><code>{edit.proposed || "Empty"}</code></ins>
+          </li>)}</ul>
+          {onCandidate && <button type="button" onClick={()=>onCandidate(candidate.id)}>Show diff for {candidate.id}</button>}
+          <h5>Candidate-specific support</h5>{facts(candidate.evidence.filter(fact=>!sharedKeys.has(factIdentity(fact))))}
+          <h5>Contradicting observations</h5>{facts(candidate.counter_evidence ?? [])}
+        </section>;
+      })}
+    </div>
+  </details>;
+}
+
 export function IntentionEvidence({ report, verification, onLocate, onCandidate }: {
   report:IntentionResponse; verification?:VerificationResponse|null; onLocate:(span:SourceSpan)=>void;
   onCandidate?:(id:string)=>void;
@@ -76,6 +132,8 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
   const items=network.items.filter(row=>(!candidate || !row.candidate || candidate===row.candidate)
     && (!provenance || provenance===row.modality));
   const visible=items.slice(0,60);
+  const selectedItem=items.find(item=>item.id===selected);
+  if (selectedItem && !visible.includes(selectedItem)) visible[visible.length-1]=selectedItem;
   const current=visible.find(row=>row.id===selected) ?? visible[0];
   const byId=new Map(network.items.map(row=>[row.id,row]));
   const relevant=network.relations.filter(row=>row.source===current?.id || row.target===current?.id);
@@ -100,18 +158,17 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
       {current.candidate && onCandidate && <button type="button" onClick={()=>onCandidate(current.candidate!)}>Show candidate diff</button>}
       {!!relevant.length && <ul>{relevant.map((row,index)=>{
         const other=byId.get(row.source===current.id?row.target:row.source);
-        return <li key={index}>{row.kind} · {other?.label}</li>;
+        return other && <li key={index}><button type="button" onClick={()=>{
+          if (!visible.some(item=>item.id===other.id)) {
+            setCandidate(other.candidate ?? "");
+            setProvenance(other.modality);
+          }
+          setSelected(other.id);
+        }}>{row.kind} · {other.label}</button></li>;
       })}</ul>}
     </section>}
-    {report.candidates.length>1 && <details>
-      <summary>Compare candidate evidence</summary><div className="table-scroll">
-        <table><thead><tr><th>Candidate</th><th>Compiler</th><th>Runtime</th></tr></thead>
-        <tbody>{report.candidates.map(row=><tr key={row.id}><th>{row.id}</th>
-          <td>{row.compiler_valid?"Passed":"Diagnostics remain"}</td>
-          <td>{verification?.program===network.source.revision && verification.candidates.find(item=>item.source===row.proposed_code)
-            ?.behavior.status.replaceAll("_"," ").toLowerCase() || "Unverified"}</td></tr>)}</tbody></table>
-      </div>
-    </details>}
+    {report.candidates.length>1 && <CandidateEvidenceComparison report={report} onLocate={onLocate} onCandidate={onCandidate}
+      verification={verification?.program===network.source.revision ? verification : null}/>}
   </div>;
 }
 
