@@ -328,6 +328,10 @@ try {
       await capture("research/authored-semantic-selection");
       await combo("Benchmark dataset").selectOption("extension");
       await capture("research/documented-guava-extension");
+      await combo("Benchmark dataset").selectOption("primeCache");
+      await combo("Benchmark profile").selectOption("semantic-v2");
+      await combo("Inspect failed case").selectOption("semantic-v2/sympy-prime-cache/documented-defects");
+      await capture("research/documented-sympy-extension");
     });
     await record("10-accessibility",async()=>{
       await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});

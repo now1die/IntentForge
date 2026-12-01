@@ -6,13 +6,20 @@ import diagnostic from "../../../benchmarks/reports/phase15-external-diagnostic-
 import development from "../../../benchmarks/reports/phase15-semantic-development-v2.json";
 import extension from "../../../benchmarks/reports/phase15-documented-extension-v2.json";
 import extensionSource from "../../../benchmarks/phase15_data/documented-extension-v2.json";
+import primeCache from "../../../benchmarks/reports/phase15-documented-prime-cache-v2.json";
+import primeCacheSource from "../../../benchmarks/phase15_data/documented-prime-cache-v2.json";
 import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
 const PASS="MATCHES_SUPPLIED_TESTS";
 const historicalLabels=["13","12","115","11","105"] as const;
 type Row = {id:string; family:string; cohort:string; name:string; actual:string; any:boolean; top:boolean; exact:boolean;
-  generated:boolean; supplied:boolean; source?:string; entry?:string; examples?: {arguments:(number|boolean)[];expected:number|boolean}[]};
+  generated:boolean; supplied:boolean; coverage?:string; source?:string; entry?:string; examples?: {arguments:(number|boolean)[];expected:number|boolean}[]};
+
+const extensions = {
+  extension: {report:extension, source:extensionSource, id:"guava-ascii-lookup"},
+  primeCache: {report:primeCache, source:primeCacheSource, id:"sympy-prime-cache"},
+};
 
 const caseMetadata=new Map(publishedCases.map(row=>[row.id,row]));
 function historicalData():Row[] {
@@ -40,12 +47,14 @@ function developmentData(mode:string):Row[] {
     any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
   })));
 }
-function extensionData(mode:string):Row[] {
-  return extension.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
-    id:`guava-ascii-lookup/${row.cohort}`,family:extensionSource.family,cohort:row.cohort,name,
+function extensionData(dataset:keyof typeof extensions, mode:string):Row[] {
+  const {report,source,id}=extensions[dataset];
+  return report.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
+    id:`${id}/${row.cohort}`,family:source.family,cohort:row.cohort,name,
     actual:row.cohort==="correct-controls" ? PASS : "DIFFERS_FROM_DOCUMENTED_REFERENCE",
     any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
-    entry:extensionSource.entry,source:row.cohort==="correct-controls" ? extensionSource.reference : extensionSource.source,
+    coverage:name==="semantic-v2" ? row.semantic_status : undefined,
+    entry:source.entry,source:row.cohort==="correct-controls" ? source.reference : source.source,
   })));
 }
 function measures(rows:Row[]) {
@@ -59,7 +68,7 @@ const ratio=(a:number,b:number)=>b ? `${a}/${b}` : "Unavailable";
 const displayName=(key:string)=>/^\d+$/.test(key)?"Profile "+key:key.replaceAll("-"," ");
 
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
-  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development"|"extension">("historical");
+  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development"|keyof typeof extensions>("historical");
   const [mode,setMode]=useState("examples");
   const [family,setFamily]=useState("");
   const [cohort,setCohort]=useState("");
@@ -68,7 +77,12 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [metric,setMetric]=useState<"behavior"|"top"|"exact">("behavior");
   const [exportState,setExportState]=useState("");
   const chart=useRef<SVGSVGElement>(null);
-  const rows=useMemo(()=>dataset==="historical" ? historicalData() : dataset==="development" ? developmentData(mode) : dataset==="extension" ? extensionData(mode) : phase15Data(dataset,mode),[dataset,mode]);
+  const rows=useMemo(()=>{
+    if (dataset==="historical") return historicalData();
+    if (dataset==="development") return developmentData(mode);
+    if (dataset==="extension" || dataset==="primeCache") return extensionData(dataset,mode);
+    return phase15Data(dataset,mode);
+  },[dataset,mode]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
     && (!profile || row.name===profile)),[rows,family,cohort,profile]);
   const profiles=[...new Set(rows.map(row=>row.name))];
@@ -97,12 +111,14 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="diagnostic" ? "Externally sourced injected diagnostics. Two cases from one project."
       : dataset==="development" ? "Authored semantic development and selection. These results measure generator recall and ranking within the authored fixtures."
       : dataset==="extension" ? "Documented Guava extension. One defect and one matched correct control. Native and Mini-C versions agree over all 128 ASCII inputs."
+      : dataset==="primeCache" ? `Documented SymPy extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${primeCache.fidelity.cache_and_rank_pairs} cache and rank pairs.`
       : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
     <div className="dashboard-controls action-row">
       <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);setMode("examples");clearFilters();}}>
         <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option>
         <option value="documented">Phase 15 documented pilot</option><option value="development">Phase 15 authored development</option>
-        <option value="extension">Phase 15 documented extension</option></select></label>
+        <option value="extension">Phase 15 documented Guava extension</option>
+        <option value="primeCache">Phase 15 documented SymPy extension</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);setFailure("");}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
@@ -148,6 +164,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         {row.id} · {displayName(row.name)}</option>)}</select></label>
     {inspected && <section className="evidence-inspector"><h4>{inspected.id}</h4><p>{inspected.family} · {inspected.actual}</p>
       <p>{inspected.generated ? "No top-ranked held-out recovery" : "No candidate emitted"}</p>
+      {inspected.coverage==="unsupported_domain" && <p>The frozen semantic profile does not support this program structure.</p>}
       {inspected.source && <><pre>{inspected.source}</pre><button type="button" onClick={()=>onLoad({
         name:inspected.id,description:"Recorded benchmark source",source:inspected.source!,level:"Advanced",topic:inspected.family,
         route:"intention",entry:inspected.entry,tests:inspected.examples?.map(row=>({args:row.arguments,expected_return:row.expected})),

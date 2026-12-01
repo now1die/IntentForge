@@ -392,6 +392,12 @@ test("shows separate authored and new documented results with their actual denom
   await expect(table.getByRole("row").filter({hasText:"shipped 13"})).toContainText("1/1");
   await page.getByLabel("Benchmark evidence mode").selectOption("code_only");
   await expect(table.getByRole("row").filter({hasText:"shipped 13"})).toContainText("0/1");
+  await page.getByLabel("Benchmark dataset").selectOption("primeCache");
+  await expect(page.getByRole("region",{name:"Benchmark dashboard"})).toContainText("84 cache and rank pairs");
+  await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
+  await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("0/1");
+  await page.getByLabel("Inspect failed case").selectOption("semantic-v2/sympy-prime-cache/documented-defects");
+  await expect(page.getByText("The frozen semantic profile does not support this program structure.")).toBeVisible();
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

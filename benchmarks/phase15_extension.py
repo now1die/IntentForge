@@ -88,6 +88,15 @@ def run_replay():
                 manifest["entry"])
     supplied = tuple(Vector(arguments=args, expected=expected(args[0])) for args in case.supplied)
     held = tuple(Vector(arguments=args, expected=expected(args[0])) for args in case.held)
+    rows = compare(oracle, case, supplied, held)
+    return {"schema_version":1, "partition":case.partition, "repository":manifest["repository"],
+            "manifest_sha256":sha256(manifest_text).hexdigest(), "fidelity":{"ascii_inputs":128,"changed_codes":changed},
+            "denominators":{"projects":1,"families":1,"documented_defects":1,"clean_controls":1,
+                            "supplied_per_case":len(supplied),"held_out_per_case":len(held)},
+            "promotion":"sample_below_preregistered_threshold", "rows":rows}
+
+
+def compare(oracle, case, supplied, held):
     weights = json.loads(ARTIFACT.read_text())["weights"]
 
     def margin(row):
@@ -116,11 +125,7 @@ def run_replay():
                          "hypotheses":len(detailed["hypotheses"]),
                          "profiles":{name:metrics(observations, cohort == "correct-controls", guided=guided)
                                      for name, observations in observed.items()}, "outcomes":observed})
-    return {"schema_version":1, "partition":case.partition, "repository":manifest["repository"],
-            "manifest_sha256":sha256(manifest_text).hexdigest(), "fidelity":{"ascii_inputs":128,"changed_codes":changed},
-            "denominators":{"projects":1,"families":1,"documented_defects":1,"clean_controls":1,
-                            "supplied_per_case":len(supplied),"held_out_per_case":len(held)},
-            "promotion":"sample_below_preregistered_threshold", "rows":rows}
+    return rows
 
 
 if __name__ == "__main__":
