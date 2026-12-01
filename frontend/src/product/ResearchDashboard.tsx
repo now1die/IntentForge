@@ -8,6 +8,8 @@ import extension from "../../../benchmarks/reports/phase15-documented-extension-
 import extensionSource from "../../../benchmarks/phase15_data/documented-extension-v2.json";
 import primeCache from "../../../benchmarks/reports/phase15-documented-prime-cache-v2.json";
 import primeCacheSource from "../../../benchmarks/phase15_data/documented-prime-cache-v2.json";
+import bitWidth from "../../../benchmarks/reports/phase15-documented-bit-width-v2.json";
+import bitWidthSource from "../../../benchmarks/phase15_data/documented-bit-width-v2.json";
 import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
@@ -19,6 +21,7 @@ type Row = {id:string; family:string; cohort:string; name:string; actual:string;
 const extensions = {
   extension: {report:extension, source:extensionSource, id:"guava-ascii-lookup"},
   primeCache: {report:primeCache, source:primeCacheSource, id:"sympy-prime-cache"},
+  bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
 };
 
 const caseMetadata=new Map(publishedCases.map(row=>[row.id,row]));
@@ -80,7 +83,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
     if (dataset==="development") return developmentData(mode);
-    if (dataset==="extension" || dataset==="primeCache") return extensionData(dataset,mode);
+    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
   },[dataset,mode]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
@@ -112,13 +115,15 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="development" ? "Authored semantic development and selection. These results measure generator recall and ranking within the authored fixtures."
       : dataset==="extension" ? "Documented Guava extension. One defect and one matched correct control. Native and Mini-C versions agree over all 128 ASCII inputs."
       : dataset==="primeCache" ? `Documented SymPy extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${primeCache.fidelity.cache_and_rank_pairs} cache and rank pairs.`
+      : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
       : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
     <div className="dashboard-controls action-row">
       <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);setMode("examples");clearFilters();}}>
         <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option>
         <option value="documented">Phase 15 documented pilot</option><option value="development">Phase 15 authored development</option>
         <option value="extension">Phase 15 documented Guava extension</option>
-        <option value="primeCache">Phase 15 documented SymPy extension</option></select></label>
+        <option value="primeCache">Phase 15 documented SymPy extension</option>
+        <option value="bitWidth">Phase 15 documented Boltons extension</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);setFailure("");}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
@@ -165,6 +170,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
     {inspected && <section className="evidence-inspector"><h4>{inspected.id}</h4><p>{inspected.family} · {inspected.actual}</p>
       <p>{inspected.generated ? "No top-ranked held-out recovery" : "No candidate emitted"}</p>
       {inspected.coverage==="unsupported_domain" && <p>The frozen semantic profile does not support this program structure.</p>}
+      {inspected.coverage==="no_compatible_edit" && <p>The frozen semantic profile found no compatible edit for the supplied examples.</p>}
       {inspected.source && <><pre role="region" aria-label="Benchmark case source" tabIndex={0}>{inspected.source}</pre><button type="button" onClick={()=>onLoad({
         name:inspected.id,description:"Recorded benchmark source",source:inspected.source!,level:"Advanced",topic:inspected.family,
         route:"intention",entry:inspected.entry,tests:inspected.examples?.map(row=>({args:row.arguments,expected_return:row.expected})),

@@ -8,7 +8,7 @@ Baseline npm audits and the Python environment audit are under `audit/phase15`. 
 
 The deployed configuration and production runtime remain review gates. See the original worker boundary and trust model. [Existing isolation review](phase4_5_security.md)
 
-The archived upstream cases retain license notices for QuixBugs, dateutil, more-itertools, Guava and SymPy. The SymPy runner validates the pinned archive hashes before evaluating the reviewed Sieve excerpt as a test fixture. Distribution licensing for the complete application still requires a maintainer decision, and the repository currently has no standalone root license.
+The archived upstream cases retain license notices for QuixBugs, dateutil, more-itertools, Guava, SymPy and Boltons. The SymPy and Boltons runners validate the pinned archive hashes before evaluating their reviewed Python excerpts as test fixtures. Distribution licensing for the complete application still requires a maintainer decision, and the repository currently has no standalone root license.
 
 A production-only CycloneDX inventory generated from the frontend lockfile enumerated 13 components. It reported MIT, OFL-1.1, and DOMPurify's MPL-2.0 or Apache-2.0 terms. Regenerate with `npm --prefix frontend sbom --omit=dev --package-lock-only --sbom-format=cyclonedx`. Secure worker packaging includes the VM dependency. Keeping public execution disabled is configured and checked separately.
 

@@ -350,6 +350,10 @@ try {
       await combo("Benchmark profile").selectOption("semantic-v2");
       await combo("Inspect failed case").selectOption("semantic-v2/sympy-prime-cache/documented-defects");
       await capture("research/documented-sympy-extension");
+      await combo("Benchmark dataset").selectOption("bitWidth");
+      await combo("Benchmark profile").selectOption("semantic-v2");
+      await combo("Inspect failed case").selectOption("semantic-v2/boltons-bit-width/documented-defects");
+      await capture("research/documented-boltons-extension");
     });
     await record("10-accessibility",async()=>{
       await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});

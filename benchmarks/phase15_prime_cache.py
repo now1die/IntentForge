@@ -2,7 +2,6 @@
 import argparse
 import ast
 from bisect import bisect_right
-from hashlib import sha256
 from itertools import product
 import json
 from math import isqrt
@@ -10,9 +9,8 @@ from math import isqrt
 from ai.behavior_oracle import ExecutionLimits, Vector
 from vm.behavioral_executor import MiniCOracle
 
-from .phase15_extension import DATA, compare
+from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_semantic_data import Case
-from .phase15_semantic_evaluate import guard_partitions, shape_id
 
 MANIFEST = DATA / "documented-prime-cache-v2.json"
 REPORT = DATA.parent / "reports" / "phase15-documented-prime-cache-v2.json"
@@ -66,23 +64,13 @@ def read_native(sieve_type, array, primes, arguments):
 
 def run_replay():
     archive = DATA / "sympy"
-    raw_manifest = MANIFEST.read_bytes()
-    record = json.loads(raw_manifest)
-    for name, digest in record["archive_sha256"].items():
-        if sha256((archive / name).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Archive integrity failed for {name}")
+    record, manifest_hash = checked_manifest(
+        MANIFEST, "sympy", ("manifest-v1.json", "documented-v1.json", "documented-extension-v2.json"),
+    )
     supplied, held = (tuple(map(tuple, record[field])) for field in ("supplied", "held"))
     domain = tuple(product(record["declared_cache_sizes"], record["declared_query_ranks"]))
     if set(supplied) & set(held) or not set(supplied + held) <= set(domain):
         raise ValueError("Invalid evidence partitions for the declared domain")
-    exposed = set(guard_partitions())
-    for name in ("manifest-v1.json", "documented-v1.json", "documented-extension-v2.json"):
-        previous = json.loads((DATA / name).read_text())
-        exposed.update(shape_id(case[field]) for case in previous.get("cases", [previous])
-                       for field in ("source", "reference"))
-    if any(shape_id(record[field]) in exposed for field in ("source", "reference")):
-        raise ValueError("Structural overlap with an exposed cohort")
-
     first, second = trial_division(120), eratosthenes(120)
     if first != second:
         raise ValueError("The independently computed prime tables differ")
@@ -109,7 +97,7 @@ def run_replay():
     vectors = lambda inputs: tuple(Vector(arguments=row, expected=fixed[row]) for row in inputs)
     return {
         "schema_version": 1, "partition": case.partition, "repository": record["repository"],
-        "manifest_sha256": sha256(raw_manifest).hexdigest(),
+        "manifest_sha256": manifest_hash,
         "fidelity": {"cache_and_rank_pairs": len(domain), "changed_pairs": [list(row) for row in diverging]},
         "denominators": {"projects": 1, "families": 1, "documented_defects": 1, "clean_controls": 1,
                          "supplied_per_case": len(supplied), "held_out_per_case": len(held)},

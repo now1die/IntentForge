@@ -410,6 +410,12 @@ test("shows separate authored and new documented results with their actual denom
   await page.getByRole("region",{name:"Benchmark case source"}).focus();
   await expect(page.getByRole("region",{name:"Benchmark case source"})).toBeFocused();
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+  await page.getByLabel("Benchmark dataset").selectOption("bitWidth");
+  await expect(page.getByRole("region",{name:"Benchmark dashboard"})).toContainText("483 value and width pairs");
+  await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
+  await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("0/1");
+  await page.getByLabel("Inspect failed case").selectOption("semantic-v2/boltons-bit-width/documented-defects");
+  await expect(page.getByText("The frozen semantic profile found no compatible edit for the supplied examples.")).toBeVisible();
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

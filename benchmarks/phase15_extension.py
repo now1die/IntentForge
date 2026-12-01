@@ -20,6 +20,22 @@ DATA = Path(__file__).resolve().parent / "phase15_data"
 REPORT = DATA.parent / "reports" / "phase15-documented-extension-v2.json"
 
 
+def checked_manifest(path, archive, earlier):
+    raw = path.read_bytes()
+    row = json.loads(raw)
+    for name, digest in row["archive_sha256"].items():
+        if sha256((DATA / archive / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Archive integrity failed for {archive}/{name}")
+    exposed = set(guard_partitions())
+    for name in earlier:
+        previous = json.loads((DATA / name).read_text())
+        exposed.update(shape_id(case[field]) for case in previous.get("cases", [previous])
+                       for field in ("source", "reference"))
+    if any(shape_id(row[field]) in exposed for field in ("source", "reference")):
+        raise ValueError("Structural overlap with an exposed cohort")
+    return row, sha256(raw).hexdigest()
+
+
 def native(name, manifest):
     root = DATA / "guava"
     file = f"{name}.java.txt"
