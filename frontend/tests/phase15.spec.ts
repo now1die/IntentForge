@@ -226,7 +226,7 @@ test("inspects and exports scoped program graphs with a movable viewport", async
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
   await editor.focus();
   await page.keyboard.press("Control+A");
-  await page.keyboard.insertText("int inc(int n){return n+1;} int f(int n){int value=inc(n);return value;}");
+  await page.keyboard.insertText("int inc(int n){return n+1;}\nint f(int n){int value=inc(\n  n\n);return value;}");
   await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
   await page.getByRole("button",{name:"AST",exact:true}).click();
   await page.getByText("Show syntax hierarchy",{exact:true}).click();
@@ -259,7 +259,15 @@ test("inspects and exports scoped program graphs with a movable viewport", async
   const calls=page.getByRole("region",{name:"Call and argument graph",exact:true});
   await expect(calls.getByRole("img",{name:"Call and argument graph minimap"})).toBeVisible();
   await calls.getByRole("button",{name:"Argument 1 → n",exact:true}).click();
-  await expect(calls.getByRole("button",{name:/From inc · parameter mapping/})).toBeVisible();
+  await expect(calls.getByRole("button",{name:"Source line 3",exact:true})).toBeVisible();
+  await calls.getByRole("button",{name:/From inc · parameter mapping/}).click();
+  await expect(calls.getByRole("button",{name:"Source line 2",exact:true})).toBeVisible();
+  await calls.getByRole("button",{name:"Collapse arguments",exact:true}).press("Enter");
+  await expect(calls.getByRole("button",{name:"inc · 1 hidden",exact:true})).toBeVisible();
+  await expect(calls.getByRole("button",{name:"Argument 1 → n",exact:true})).toHaveCount(0);
+  await expect(calls.getByRole("button",{name:/From f · (direct call|may contribute to return)/})).toBeVisible();
+  await calls.getByRole("button",{name:"Expand arguments",exact:true}).press("Enter");
+  await expect(calls.getByRole("button",{name:"Argument 1 → n",exact:true})).toBeVisible();
 
   await page.getByRole("button",{name:"Dataflow",exact:true}).click();
   await page.getByText("Show dependency graph",{exact:true}).click();

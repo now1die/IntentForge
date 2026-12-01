@@ -32,6 +32,8 @@ def test_call_parameters_global_effects_and_recursion():
     assert function.recursion == "DIRECT"
     assert call.target == "f" and call.feeds_return
     assert call.arguments[0].parameter == "n"
+    span = call.arguments[0].span
+    assert source.encode()[span.start.byte_offset:span.end.byte_offset] == b"n-1"
     key, = [binding.id for binding in evidence.bindings if binding.name == "g"]
     assert key in function.global_reads and key in function.global_writes
     assert any(block.assumptions for block in function.blocks)

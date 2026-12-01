@@ -6,7 +6,7 @@ import { exportGraph } from "./graphExport";
 
 const graphNames = {ast:"Syntax hierarchy",dependency:"Dependency graph",calls:"Call and argument graph"};
 
-type Item = {id:string;label:string;lane:number;span:EvidenceSpan;kind:string};
+type Item = {id:string;label:string;lane:number;span:EvidenceSpan;kind:string;argumentCount?:number};
 type Link = {source:string;target:string;label:string};
 
 export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:ProgramEvidence;fn?:ProgramFunction;
@@ -51,12 +51,14 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
       nodes.push({id:fn.id,label:fn.name,lane:0,span:fn.span,kind:"function"});
       for (const [index,site] of fn.call_sites.entries()) {
         const call="call:"+index;
-        nodes.push({id:call,label:site.target ?? "Unknown call",lane:1,span:site.span,kind:"call"});
+        nodes.push({id:call,label:site.target ?? "Unknown call",lane:1,span:site.span,kind:"call",
+          argumentCount:site.arguments.length});
         relations.push({source:fn.id,target:call,label:site.feeds_return?"may contribute to return":"direct call"});
+        if (collapsed.includes(call)) continue;
         for (const [position,argument] of site.arguments.entries()) {
           const arg=`${call}:arg:${position}`;
           nodes.push({id:arg,label:`Argument ${position+1} → ${argument.parameter ?? "unknown"}`,
-            lane:2,span:site.span,kind:"argument"});
+            lane:2,span:argument.span ?? site.span,kind:"argument"});
           relations.push({source:call,target:arg,label:"parameter mapping"});
         }
       }
@@ -148,12 +150,14 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
       })}
       {items.map(row=>{
         const point=positions.get(row.id)!;
+        const hidden=collapsed.includes(row.id) ? row.argumentCount : undefined;
+        const label=hidden ? `${row.label} · ${hidden} hidden` : row.label;
         return <g key={row.id} data-filtered={query && !row.label.toLowerCase().includes(query) || undefined}
-          role="button" aria-label={row.label} aria-pressed={selected===row.id} tabIndex={0}
+          role="button" aria-label={label} aria-pressed={selected===row.id} tabIndex={0}
           transform={`translate(${point.x} ${point.y})`} onClick={()=>setSelected(row.id)}
           onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelected(row.id);}}}>
           <rect x="-84" y="-16" width="168" height="32" rx="7"/>
-          <text x="0" y="4" textAnchor="middle">{row.label.length>24 ? row.label.slice(0,23)+"…" : row.label}</text>
+          <text x="0" y="4" textAnchor="middle">{label.length>24 ? label.slice(0,23)+"…" : label}</text>
         </g>;
       })}
     </svg></div>
@@ -187,9 +191,11 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
     {exportError && <p role="alert">{exportError}</p>}
     {found && <div className="relation-details"><div className="action-row">
       <button type="button" onClick={()=>onLocate(editorSpan(found.span))}>Source line {found.span.start.line}</button>
-      {mode==="ast" && (collapsed.includes(found.id) || links.some(row=>row.source===found.id)) &&
-        <button type="button" onClick={()=>setCollapsed(previous=>previous.includes(found.id)?
-          previous.filter(row=>row!==found.id):[...previous,found.id])}>{collapsed.includes(found.id)?"Expand subtree":"Collapse subtree"}</button>}
+      {((mode==="ast" && (collapsed.includes(found.id) || links.some(row=>row.source===found.id))) || Boolean(found.argumentCount)) &&
+        <button type="button" aria-expanded={!collapsed.includes(found.id)} onClick={()=>setCollapsed(previous=>previous.includes(found.id)?
+          previous.filter(row=>row!==found.id):[...previous,found.id])}>
+          {collapsed.includes(found.id) ? "Expand" : "Collapse"} {mode==="ast" ? "subtree" : "arguments"}
+        </button>}
       <span>{found.label}</span>
     </div>
       {links.filter(row=>row.source===found.id || row.target===found.id).map((row,index)=>{

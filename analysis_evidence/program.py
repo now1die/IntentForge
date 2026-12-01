@@ -78,6 +78,7 @@ class ArgumentMapping(Record):
     position: int
     parameter: str | None
     dependencies: list[str]
+    span: Span | None = None
 
 
 class CallSite(Record):
@@ -177,6 +178,8 @@ def inspect(source):
                                     type_name=symbol.type.display(), declaration=mapper.span(symbol.declaration_span),
                                     extent=symbol.array_size, references=references.get(key, []))
     summaries, summaries_complete = contracts(admission, {}, admission.deadline)
+    call_syntax = {row.node.span.start.offset: row.node for row in context.nodes
+                   if isinstance(row.node, ast.FunctionCall)}
     call_graph = {row.function.name: row.direct_calls() for row in admission.functions}
     components = recursive_components(call_graph, admission.status == "AVAILABLE")
     functions, remaining, array_budget = [], MAX_DEPENDENCIES, MAX_ARRAY_STATES
@@ -227,15 +230,18 @@ def inspect(source):
         edges = [ProgramEdge(id=edge_identity(fn, row.source, row.target, row.kind), source=block_identity(fn, row.source),
                              target=block_identity(fn, row.target), kind=row.kind) for row in cfg.edges]
         summary = summaries[function.name]
-        calls = [
-            CallSite(target=call["target"], span=Span(file=identity.file, start=mapper.position(call["span"]["start"]["offset"]),
-                                                    end=mapper.position(call["span"]["end"]["offset"])),
-                     arguments=[ArgumentMapping(position=row["position"], parameter=row["parameter"],
-                                                dependencies=[binding_identity(key) for key in row["dependencies"]])
-                                for row in call["arguments"]],
-                     feeds_return=call["feeds_return"], callee_result_inputs=call["callee_result_inputs"])
-            for call in summary["call_sites"]
-        ]
+        calls = []
+        for call in summary["call_sites"]:
+            syntax = call_syntax[call["span"]["start"]["offset"]]
+            calls.append(CallSite(
+                target=call["target"], span=mapper.span(syntax.span),
+                arguments=[ArgumentMapping(
+                    position=row["position"], parameter=row["parameter"],
+                    dependencies=[binding_identity(key) for key in row["dependencies"]],
+                    span=mapper.span(syntax.arguments[row["position"]].span),
+                ) for row in call["arguments"]],
+                feeds_return=call["feeds_return"], callee_result_inputs=call["callee_result_inputs"],
+            ))
         functions.append(FunctionEvidence(id=node_identity(fn), name=function.name, span=mapper.span(function.span),
                                           blocks=blocks, edges=edges, dependencies=dependencies, call_sites=calls,
                                           return_parameter_inputs=summary["return_parameter_inputs"],

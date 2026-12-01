@@ -19,7 +19,7 @@ export type ProgramFunction = {
   edges: { id: string; source: string; target: string; kind: string }[];
   dependencies: { definition: string; use: string; binding: string; modality: "may" }[];
   call_sites: {target: string | null; span: EvidenceSpan; arguments: {
-    position: number; parameter: string | null; dependencies: string[];
+    position: number; parameter: string | null; dependencies: string[]; span?: EvidenceSpan | null;
   }[]; feeds_return: boolean; callee_result_inputs: number[] | null }[];
   return_parameter_inputs: number[]; global_reads: string[]; global_writes: string[];
   recursion: string; recursive_component?: string[]; effects_unknown?: boolean; complete: boolean;

@@ -308,6 +308,24 @@ try {
         await file.saveAs(path.join(root,"research-exports",file.suggestedFilename()));
       }
     });
+    await record("04b-call-argument-groups",async()=>{
+      await open("/research");
+      await changeSource("int inc(int n){return n+1;}\nint f(int n){int value=inc(\n  n\n);return value;}");
+      await button("Run Research Analysis").click();
+      await button("Program Relationships").click();
+      await combo("Relationship function").selectOption("f");
+      await page.getByText("Show call and argument graph",{exact:true}).click();
+      const calls=page.getByRole("region",{name:"Call and argument graph",exact:true});
+      await calls.getByRole("button",{name:"Argument 1 → n",exact:true}).click();
+      await calls.getByRole("button",{name:"Source line 3",exact:true}).scrollIntoViewIfNeeded();
+      await capture("research/argument-source");
+      await calls.getByRole("button",{name:/From inc · parameter mapping/}).click();
+      await calls.getByRole("button",{name:"Collapse arguments",exact:true}).press("Enter");
+      await calls.getByRole("button",{name:"inc · 1 hidden",exact:true}).waitFor();
+      await capture("research/collapsed-call-arguments");
+      await calls.getByRole("button",{name:"Expand arguments",exact:true}).press("Enter");
+      await calls.getByRole("button",{name:"Argument 1 → n",exact:true}).waitFor();
+    });
     await record("11-semantic-research",async()=>{
       await open("/learn");
       await button("Try Example: Addition or subtraction?").click();
