@@ -50,3 +50,9 @@ Chromium DevTools reported 120 ms of renderer task time over 60.1 s with the hom
 ## Semantic v2 authored benchmark smoke
 
 A local run measured 88 mixed-mode invocations per profile. The archived arithmetic probe measured 1.286 ms median and 3.813 ms p95. Semantic single-site measured 1.735 ms median and 17.298 ms p95. Semantic v2 measured 1.754 ms median and 44.783 ms p95. Shipped 13 measured 2.098 ms median and 6.071 ms p95. The broader search has a higher tail in this authored sample, which leaves the preregistered latency gate open. These values describe one environment and use `python -m benchmarks.phase15_semantic_evaluate --latency`.
+
+## Research follow-through
+
+The built analysis-only preview of `5de835a` used a live loopback API and local Chromium 156 with reduced motion. Five benchmark drilldowns measured a median of 46 ms at 1440 px and 36 ms at 390 px. The 30-second quiet window after each set added 85 ms and 13 ms of renderer task time, respectively. Renderer heap fell by 3.46 MiB on desktop and rose by 120 bytes in the emulated phone viewport. The repeated-route sequence took 879 ms, the 50-statement analysis and graph took 256 ms, and ten theme changes took 297 ms in this sample. Run the existing profiler with `--research-follow-through` as its last argument to collect the same observations. Physical-device and longer-duration measurements remain open. [Raw samples](../audit/phase15/performance/research-follow-through.json)
+
+The entry, landing and deferred particle scripts total 72.81 kB gzip against the 83.6 kB cold-entry budget. The deferred Research dashboard measures 14.46 kB gzip. Lazy Monaco measures 764.91 kB gzip, and Vite still flags its uncompressed chunk size.
