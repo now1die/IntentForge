@@ -11,6 +11,7 @@ export type Change = {
   frame?: string | null;
   name: string;
   type_name: string;
+  storage?: "parameter" | "local" | "global" | null;
   index?: number | null;
   length?: number | null;
   value?: Value;
@@ -46,7 +47,7 @@ const valueLabel = (value?: Value) => value == null ? "Uninitialized" : String(v
 const blockNumber = (block?: string | null) => block ? Number(block.split(":").at(-1)) : undefined;
 
 function recover(records: readonly RecordedEvent[]) {
-  const values = new Map<string, { change: Change; previous?: Value; cells: Map<number, Change> }>();
+  const values = new Map<string, { change: Change; previous?: Value; cells: Map<number, Change>; latestCell?: number }>();
   const frames: Frame[] = [];
   for (const event of records) {
     const frame = event.frame;
@@ -64,31 +65,38 @@ function recover(records: readonly RecordedEvent[]) {
         if (change.index == null) {
           previous.previous = previous.change.value;
           previous.change = change;
-        } else previous.cells.set(change.index, change);
+        } else {
+          previous.cells.set(change.index, change);
+          previous.latestCell=change.index;
+        }
       }
     }
   }
   return {frames, values};
 }
 
-function ArrayCells({ change, cells, current }: {
-  change: Change; cells: Map<number, Change>; current?: Change;
+function ArrayCells({ change, cells, current, latestCell, sequence }: {
+  change: Change; cells: Map<number, Change>; current?: Change; latestCell?: number; sequence?: number;
 }) {
-  const [page,setPage] = useState(0);
+  const [manual, setManual] = useState<{sequence?: number; page: number}>();
   const length = change.length ?? 0;
+  const page = manual && manual.sequence === sequence ? manual.page : Math.floor((current?.index ?? latestCell ?? 0) / 12);
   const start = page * 12;
-  return <div><p>{length} elements · {cells.size} recorded writes</p>
+  return <div><p>{length} elements · {cells.size} modified {cells.size===1 ? "cell" : "cells"}</p>
+    {latestCell!==undefined && <p>Last modified index <code>{latestCell}</code></p>}
+    {current?.index!=null && <p>Observed {current.operation} at index <code>{current.index}</code></p>}
     <ol className="execution-cells" start={start}>
       {Array.from({length:Math.min(length-start,12)},(_,i)=> {
         const index = start+i;
         return <li key={index} data-changed={current?.index === index || undefined}>
           <code>[{index}]</code> {valueLabel(cells.has(index) ? cells.get(index)?.value : change.value)}
+          {current?.index===index && <small> · {current.operation}</small>}
         </li>;
       })}
     </ol>
     {length > 12 && <div className="action-row">
-      <button type="button" disabled={page===0} onClick={()=>setPage(page-1)}>Previous elements</button>
-      <button type="button" disabled={start+12>=length} onClick={()=>setPage(page+1)}>Next elements</button>
+      <button type="button" disabled={page===0} onClick={()=>setManual({sequence,page:page-1})}>Previous elements</button>
+      <button type="button" disabled={start+12>=length} onClick={()=>setManual({sequence,page:page+1})}>Next elements</button>
     </div>}
   </div>;
 }
@@ -118,6 +126,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
   const effectiveFrame = recovered.frames.find(row=>row.id===frameId) ?? current;
   const observation = result.observations[vector];
   const issue = execution?.issue?.vector === vector ? execution?.issue : null;
+  const faultPosition = issue ? timeline.findIndex(row=>row.kind==="fault" && row.detail===issue.code) : -1;
   const currentBlock = frames.reduce<RecordedEvent | undefined>((found,row)=>row.block && row.frame?.id===current?.id ? row : found,undefined);
   useEffect(() => {
     onCursor(event ? {span:follow ? event.span : null, activeFunction:current?.function,
@@ -168,26 +177,28 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     </>}
     {(recorded?.truncated ?? execution?.trace_truncated) && <p>Recording reached its limit. Later events may be unavailable.</p>}
     {issue ? <p className="p14-error"><strong>{issue.code}</strong> · {issue.message}
+      {faultPosition>=0 && <button type="button" onClick={()=>jump(faultPosition)}>Jump to recorded fault</button>}
       {issue.span && <button type="button" onClick={()=>onLocate(toSourceSpan(issue.span!))}>Show runtime location</button>}</p>
       : observation && <p>Observed <strong>{String(observation.actual)}</strong> · expected <strong>{String(observation.vector.expected)}</strong></p>}
     {recorded && <div className="execution-state">
       <section><h4>Call stack</h4>
-        {recovered.frames.length ? <ol>{recovered.frames.map(frame=><li key={frame.id}>
+        {recovered.frames.length ? <ol>{recovered.frames.map((frame,index)=><li key={frame.id}>
           <button type="button" aria-pressed={effectiveFrame?.id===frame.id} onClick={()=>setFrameId(frame.id)}>
-            {frame.function}({frame.arguments.map(String).join(", ")})</button> <small>{frame.id}</small>
+            {frame.function}({frame.arguments.map(String).join(", ")})</button> <small>Depth {index+1} · {frame.id}</small>
         </li>)}</ol> : <p>No active frame at this event.</p>}
       </section>
       <section><h4>Recorded variables</h4>
-        {[...recovered.values.values()].filter(({change})=>change.frame==null || change.frame===effectiveFrame?.id).map(({change,previous,cells})=>{
+        {[...recovered.values.values()].filter(({change})=>change.frame==null || change.frame===effectiveFrame?.id).map(({change,previous,cells,latestCell})=>{
           const changed=event?.changes.find(row=>row.instance===change.instance);
           const writes=timeline.flatMap((row,index)=>row.changes.filter(edit=>edit.instance===change.instance)
             .map(edit=>({row,index,edit})));
           return <details key={change.instance} data-changed={changed?.operation==="write" || undefined}>
-            <summary><strong>{change.name}</strong> · {change.type_name} · {change.frame ? "frame" : "global"}
+            <summary><strong>{change.name}</strong> · {change.type_name} · {change.storage ?? (change.frame ? "frame" : "global")}
               {change.length == null && <> · {valueLabel(change.value)}</>}
               {previous !== undefined && <> (previous {valueLabel(previous)})</>}
             </summary>
-            {change.length != null && <ArrayCells change={change} cells={cells} current={changed}/>}
+            {change.length != null && <ArrayCells change={change} cells={cells} current={changed}
+              latestCell={latestCell} sequence={event?.sequence}/>}
             <ol className="execution-history">{writes.map(({row,index,edit})=><li key={row.sequence}>
               <button type="button" onClick={()=>jump(index)}>Event {index+1} · {edit.operation}
                 {edit.index != null && <> [{edit.index}]</>}{edit.operation!=="remove" && <> · {valueLabel(edit.value)}</>}

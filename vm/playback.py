@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from analysis_evidence.control_flow import FlowLimit, build_graph
 from analysis_evidence.identity import SourceIdentity, binding_identity, block_identity, edge_identity, node_identity
 from analysis_evidence.intelligence_contract import PlaybackEvent, PlaybackTrace, RuntimeChange, RuntimeFrame
+from compiler.ast_nodes import Parameter
 
 MAX_EVENTS = 150
 MAX_BYTES = 32_000
@@ -99,6 +100,7 @@ class Playback:
         frame = run.recorded_frames[-1].snapshot.id if scope is not run.globals and run.recorded_frames else None
         change = RuntimeChange(operation="declare", instance=f"{run.vector}:value:{run.value_counter}",
                                binding=binding, frame=frame, name=node.name, type_name=type_name,
+                               storage="parameter" if isinstance(node, Parameter) else "global" if frame is None else "local",
                                length=length, value=value if length is None else default)
         run.value_counter += 1
         run.bindings[(id(scope.values), node.name)] = change

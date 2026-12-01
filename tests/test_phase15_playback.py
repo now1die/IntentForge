@@ -30,7 +30,7 @@ def test_same_line_control_transitions_are_grounded_in_the_cfg():
 
 
 def test_recursive_frames_use_separate_instances_of_the_same_binding():
-    result = run("int f(int n){if(n<=0)return 1; return n*f(n-1);}", (2,), 2)
+    result = run("int base=1; int f(int n){int m=n; if(m<=0)return base; return m*f(m-1);}", (2,), 2)
     assert result.status == Status.MATCHES_SUPPLIED_TESTS
     events = result.execution.playback.events
     enters = [row.frame for row in events if row.kind == "enter"]
@@ -39,6 +39,10 @@ def test_recursive_frames_use_separate_instances_of_the_same_binding():
     values = [c for row in events for c in row.changes if c.name == "n" and c.operation == "declare"]
     assert len({row.binding for row in values}) == 1
     assert len({row.instance for row in values}) == 3
+    assert [row.storage for row in values] == ["parameter"] * 3
+    declarations = [c for row in events for c in row.changes if c.operation == "declare"]
+    assert {c.storage for c in declarations if c.name == "m"} == {"local"}
+    assert [(c.storage, c.frame) for c in declarations if c.name == "base"] == [("global", None)]
     assert [row.outcome for row in events if row.kind == "return"] == [1, 1, 2]
 
 
@@ -49,6 +53,7 @@ def test_array_state_fault_and_short_circuit_are_observed():
     data = [c for row in events for c in row.changes if c.name == "a"]
     assert [(row.operation, row.index) for row in data[:3]] == [("declare", None), ("write", 0), ("read", 0)]
     assert data[0].length == 3 and data[0].value is None
+    assert all(row.storage == "local" for row in data)
     assert data[1].value == 2 == data[2].value
     fault, = [row for row in events if row.kind == "fault"]
     assert fault.detail == "ARRAY_BOUNDS" and fault.frame.function == "f"
@@ -63,6 +68,22 @@ def test_worker_trace_cap_does_not_change_behavior():
     assert result.execution.playback.truncated
     assert len(result.execution.playback.events) <= 150
     assert len(result.execution.playback.model_dump_json().encode()) < 33_000
+
+
+@pytest.mark.parametrize(("source", "limits", "code"), [
+    ("int f(){return 3/0;}", {}, "DIVISION_BY_ZERO"),
+    ("int f(){return 2147483647+1;}", {}, "INTEGER_OVERFLOW"),
+    ("int f(){int a[2]; return a[0];}", {}, "UNINITIALIZED_VALUE"),
+    ("int f(){while(true){}}", {"steps": 8}, "STEP_LIMIT"),
+    ("int f(){return f();}", {"call_depth": 3}, "CALL_DEPTH"),
+])
+def test_faults_link_to_actual_source_and_frame(source, limits, code):
+    result = run(source, **limits)
+    issue = result.execution.issue
+    assert issue.code == code
+    event, = [row for row in result.execution.playback.events if row.kind == "fault"]
+    assert event.detail == issue.code and event.span == issue.span
+    assert event.frame.function == "f"
 
 
 @pytest.mark.parametrize("source", ["int f(){int i=0; do{i++;}while(i<2);return i;}", "int f(){float f=0.0;return 0;}"])

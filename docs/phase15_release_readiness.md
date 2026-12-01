@@ -8,7 +8,7 @@ The proposed version denotes the first integrated compiler, Intention, Research 
 - Explore program evidence, compiler-bound symbol references, proposed repairs, session history and opt-in recovery.
 - Add Light, Dark and System appearance and eight interactive Learn exercises.
 - Compare frozen benchmark cohorts and export scoped reports and graphs.
-- Document the experimental two-site arithmetic mechanism, the small ranker and the diagnostic replay. The default profile remains 13.
+- Add an opt-in checked semantic repair experiment, an authored ranking comparison and pinned diagnostic replays. The default profile remains 13.
 
 ## Release gates
 
@@ -17,6 +17,7 @@ The proposed version denotes the first integrated compiler, Intention, Research 
 - [ ] Review all acceptance rows and approve the proposed release candidate.
 - [ ] Verify an authorized analysis-only hosted preview, provider limits and rollback.
 - [ ] Arrange independent usability and external adaptation review and record actual observations.
+- [ ] Complete the preregistered documented-defect and clean-control cohorts and report calibrated ranking evidence.
 - [ ] Approve release publication separately from merging.
 
 ## Developer usability protocol

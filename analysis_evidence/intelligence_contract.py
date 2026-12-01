@@ -53,6 +53,7 @@ class RuntimeChange(Record):
     frame: str | None = None
     name: str
     type_name: str
+    storage: Literal["parameter", "local", "global"] | None = None
     index: int | None = None
     length: int | None = None
     value: Value = None

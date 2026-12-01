@@ -52,7 +52,9 @@ async function lessonRun(name) {
     new URL(item.url()).pathname.endsWith("/v1/behavioral-verification"),{timeout:18_000});
   await button("Analyze Intention").click();
   const payload=await (await response).json();
-  if (!payload.original?.execution?.playback) throw new Error("The original lacks a recorded worker trace");
+  if (!payload.original?.execution?.playback) {
+    throw new Error(`Original worker trace unavailable (${payload.availability?.status ?? "missing availability"}, ${payload.original?.status ?? "missing original"})`);
+  }
   await nav("Research Lab").click();
   const region=page.getByRole("region",{name:"Execution trace playback"});
   await region.waitFor();
@@ -209,8 +211,10 @@ try {
       const {region,execution}=await lessonRun("An exclusive loop bound");
       await seek(region,execution,row=>row.changes.some(change=>change.operation==="write" && change.name==="a" && change.index===2));
       await region.locator("details summary").filter({hasText:/a · int\[\]/}).click();
+      await region.getByText("Last modified index", {exact:false}).waitFor();
+      await region.getByText("Observed write at index", {exact:false}).scrollIntoViewIfNeeded();
       await capture("execution/array-and-variable-history");
-      await seek(region,execution,row=>row.kind==="fault");
+      await region.getByRole("button",{name:"Jump to recorded fault",exact:true}).click();
       await region.getByText("ARRAY_BOUNDS",{exact:true}).first().waitFor();
       await capture("execution/runtime-fault");
     });
@@ -218,11 +222,12 @@ try {
       const {region,execution}=await lessonRun("Recursive factorial");
       await region.getByRole("combobox",{name:"Input"}).selectOption("1");
       for(const event of execution.playback.events) {
-        if(event.vector===1 && event.kind==="enter" && event.frame?.parent) {
+        if(event.vector===1 && event.frame?.parent && event.changes.some(change=>change.storage==="parameter")) {
           const position=region.locator('input[type="range"]');
           const index=execution.playback.events.filter(row=>row.vector===1).indexOf(event);
           await position.focus();await position.press("Home");
           for(let count=0;count<index;count++) await position.press("ArrowRight");
+          await region.getByText(/Depth 2/).scrollIntoViewIfNeeded();
           await capture("execution/recursive-call-stack");
           break;
         }

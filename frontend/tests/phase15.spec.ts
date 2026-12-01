@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 test("searches, rearranges, collapses and exports an actual control-flow graph", async ({page})=>{
   await page.goto("/research");
@@ -439,4 +439,62 @@ test("compares the experimental candidate and original only on explicit private 
   expect(calls[1]).toMatch(/return a \+ b/);
   await expect(page.locator(".source-editor .view-lines")).toContainText("a - b");
   await expect(experiment.getByRole("button",{name:/apply/i})).toHaveCount(0);
+});
+
+test("inspects real array accesses and recursive frames by scrubbing without new runs",async({page})=>{
+  test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
+  let runs=0;
+  page.on("request",request=>{
+    if (request.method()==="POST" && request.url().endsWith("/v1/behavioral-verification")) runs++;
+  });
+  async function openTrace(example:string) {
+    await page.goto("/learn");
+    await page.getByRole("button",{name:`Try Example: ${example}`,exact:true}).click();
+    await page.getByText("Advanced Settings",{exact:true}).click();
+    await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+    const pending=page.waitForResponse(response=>response.request().method()==="POST" && response.url().endsWith("/v1/behavioral-verification"));
+    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+    const result=await (await pending).json();
+    expect(result.availability.status).toBe("available");
+    await page.getByRole("link",{name:"Research Lab",exact:true}).click();
+    return {panel:page.getByRole("region",{name:"Execution trace playback"}), events:result.original.execution.playback.events};
+  }
+  async function scrub(panel:Locator, index:number) {
+    const slider=panel.getByLabel("Trace position");
+    await slider.press("Home");
+    for (let step=0;step<index;step++) await slider.press("ArrowRight");
+    await expect(slider).toHaveValue(String(index));
+  }
+
+  const array=await openTrace("An exclusive loop bound");
+  const writes=array.events.filter((row:{vector:number})=>row.vector===0);
+  const writeIndex=writes.findIndex((row:{changes:{name:string;operation:string;index:number|null}[]})=>
+    row.changes.some(change=>change.name==="a" && change.operation==="write" && change.index===2));
+  expect(writeIndex).toBeGreaterThan(0);
+  await scrub(array.panel,writeIndex);
+  await array.panel.locator("details summary").filter({hasText:/a · int\[\]/}).click();
+  await expect(array.panel.getByText("Last modified index",{exact:false})).toContainText("2");
+  await expect(array.panel.getByText("Observed write at index",{exact:false})).toContainText("2");
+  await expect(array.panel.locator(".execution-cells li[data-changed]")).toContainText("[2]");
+  await array.panel.getByRole("button",{name:"Previous step"}).click();
+  await expect(array.panel.getByText("Observed write at index",{exact:false}).filter({hasText:"2"})).toHaveCount(0);
+  await expect(array.panel.getByText("ARRAY_BOUNDS",{exact:true})).toBeVisible();
+  await array.panel.getByRole("button",{name:"Jump to recorded fault"}).click();
+  await expect(array.panel.locator(".execution-position")).toContainText("ARRAY_BOUNDS");
+
+  const recursion=await openTrace("Recursive factorial");
+  await recursion.panel.getByLabel("Input").selectOption("1");
+  const second=recursion.events.filter((row:{vector:number})=>row.vector===1);
+  const depthIndex=second.findIndex((row:{frame?:{parent?:string};changes:{storage?:string}[]})=>
+    row.frame?.parent && row.changes.some(change=>change.storage==="parameter"));
+  expect(depthIndex).toBeGreaterThan(0);
+  await scrub(recursion.panel,depthIndex);
+  await expect(recursion.panel.getByText(/Depth 2/)).toBeVisible();
+  const parameter=recursion.panel.locator("details summary").filter({hasText:/n · int · parameter/});
+  await expect(parameter).toContainText("parameter · 2");
+  await recursion.panel.getByRole("button",{name:"factorial(3)",exact:true}).click();
+  await expect(parameter).toContainText("parameter · 3");
+  await recursion.panel.getByRole("button",{name:"First event"}).click();
+  await expect(recursion.panel.getByText(/Depth 2/)).toHaveCount(0);
+  expect(runs).toBe(2);
 });
