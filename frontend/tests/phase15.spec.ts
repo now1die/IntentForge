@@ -378,3 +378,65 @@ test("previews added and removed tokens in Monaco without editing the source", a
   await expect(workspace.locator(".inline-repair-addition")).toHaveCount(0);
   await expect(evidence).toHaveCount(0);
 });
+
+test("shows separate authored and new documented results with their actual denominators",async({page})=>{
+  await page.goto("/research");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  await page.getByLabel("Benchmark dataset").selectOption("development");
+  await page.getByLabel("Benchmark cohort").selectOption("selection · mutations");
+  await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
+  const table=page.getByRole("table",{name:"Benchmark metrics"});
+  await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("4/7");
+  await page.getByLabel("Benchmark dataset").selectOption("extension");
+  await page.getByLabel("Benchmark profile").selectOption("shipped-13");
+  await expect(table.getByRole("row").filter({hasText:"shipped 13"})).toContainText("1/1");
+  await page.getByLabel("Benchmark evidence mode").selectOption("code_only");
+  await expect(table.getByRole("row").filter({hasText:"shipped 13"})).toContainText("0/1");
+});
+
+test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByRole("checkbox",{name:"Include experimental semantic evidence"}).check();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await page.getByText("Intention evidence",{exact:true}).click();
+  const experiment=page.getByRole("region",{name:"Experimental semantic search"});
+  await expect(experiment).toBeVisible();
+  await experiment.getByText("Source-grounded hypotheses",{exact:true}).click();
+  await expect(experiment).toContainText("return arithmetic");
+  await experiment.getByText("Candidate 1 · 1 edits",{exact:true}).click();
+  await expect(experiment).toContainText("runtime unverified");
+  await expect(experiment.getByRole("button",{name:/apply/i})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Review Repair",exact:true})).toBeVisible();
+});
+
+test("compares the experimental candidate and original only on explicit private worker request",async({page})=>{
+  test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByRole("checkbox",{name:"Include experimental semantic evidence"}).check();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await page.getByText("Intention evidence",{exact:true}).click();
+  const experiment=page.getByRole("region",{name:"Experimental semantic search"});
+  await experiment.getByText("Candidate 1 · 1 edits",{exact:true}).click();
+  const compare=experiment.getByRole("button",{name:"Compare supplied tests on private worker",exact:true});
+  await expect(compare).toBeVisible();
+  const calls:string[]=[];
+  page.on("request",request=>{
+    if (request.method()==="POST" && request.url().endsWith("/v1/behavioral-verification")) {
+      const body=request.postDataJSON();
+      if (body.compare_candidates===false) calls.push(body.source);
+    }
+  });
+  await expect(experiment.getByRole("status")).toHaveCount(0);
+  await compare.click();
+  await expect(experiment.getByRole("status")).toContainText("Original · mismatches supplied tests");
+  await expect(experiment.getByRole("status")).toContainText("Candidate · matches supplied tests");
+  expect(calls).toHaveLength(2);
+  expect(calls[0]).toMatch(/return a - b/);
+  expect(calls[1]).toMatch(/return a \+ b/);
+  await expect(page.locator(".source-editor .view-lines")).toContainText("a - b");
+  await expect(experiment.getByRole("button",{name:/apply/i})).toHaveCount(0);
+});

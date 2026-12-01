@@ -270,6 +270,9 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
     expected = list(unique.values())
     requirements = "typed_examples" if examples else "code_only"
     report["analysis"] = analysis_identity(revision, PROFILE, [entry, requirements, list(unique.items())])
+    report["entry"] = entry
+    if examples:
+        report["vectors"] = [{"arguments": args, "expected": want} for args, want in unique.items()]
     mapper = SourceMap(source, "main.mc")
     try:
         program, projection = select_models(context, entry, deadline)
@@ -327,8 +330,9 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
             continue
         if values != expected or any(type(value) is not type(want) for value, want in zip(values, expected, strict=True)):
             continue
-        key = candidate_identity(revision, source_revision(revised_source))
-        record = {"id": key, "source": revised_source, "cost": sum(edit_cost(context, edit) for edit in edits),
+        revised_digest = source_revision(revised_source)
+        key = candidate_identity(revision, revised_digest)
+        record = {"id": key, "source": revised_source, "revision": revised_digest, "cost": sum(edit_cost(context, edit) for edit in edits),
                   "helpers": len(candidate.models) - 1, "supplied": len(unique), "validation": "compiler_valid_and_static_agreement",
                   "edits": [{"span": mapper.span(site.edit.span).model_dump(), "replacement": site.edit.replacement,
                              "action": site.operator, "function": site.function, "evidence": [site.evidence, *site.bindings]}

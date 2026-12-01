@@ -303,6 +303,27 @@ try {
         await file.saveAs(path.join(root,"research-exports",file.suggestedFilename()));
       }
     });
+    await record("11-semantic-research",async()=>{
+      await open("/learn");
+      await button("Try Example: Addition or subtraction?").click();
+      await page.getByText("Advanced Settings",{exact:true}).click();
+      await page.getByRole("checkbox",{name:"Include experimental semantic evidence"}).check();
+      await button("Analyze Intention").click();
+      await page.getByText("Intention evidence",{exact:true}).click();
+      const experiment=page.getByRole("region",{name:"Experimental semantic search",exact:true});
+      await experiment.getByText("Source-grounded hypotheses",{exact:true}).click();
+      await experiment.getByText("Candidate 1 · 1 edits",{exact:true}).click();
+      await experiment.scrollIntoViewIfNeeded();
+      await wait(350);
+      await capture("intention/semantic-experiment");
+      await nav("Research Lab").click();
+      await button("Benchmarks").click();
+      await combo("Benchmark dataset").selectOption("development");
+      await combo("Benchmark cohort").selectOption("selection · mutations");
+      await capture("research/authored-semantic-selection");
+      await combo("Benchmark dataset").selectOption("extension");
+      await capture("research/documented-guava-extension");
+    });
     await record("10-accessibility",async()=>{
       await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
       await open("/");await page.keyboard.press("Tab");

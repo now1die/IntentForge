@@ -1,4 +1,5 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { verifyBehavior } from "../services/api";
 import type { VerificationResponse } from "../components/InteractiveBehavior";
 import type { IntentionCandidate, IntentionEvidence as CandidateFact, IntentionResponse, SourceSpan } from "../types/compiler";
 import { editorSpan, type EvidenceItem, type EvidenceNetwork, type Experiment } from "../types/intelligence";
@@ -172,7 +173,52 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
   </div>;
 }
 
-export function ExperimentEvidence({ report, onLocate }: {report:Experiment;onLocate:(span:SourceSpan)=>void}) {
+function ExperimentalWorkerComparison({ report, candidate, source }: {
+  report:Experiment; candidate:Experiment["candidates"][number]; source:string;
+}) {
+  const request=useRef<AbortController|null>(null);
+  const [busy,setBusy]=useState(false);
+  const [result,setResult]=useState<string[]>([]);
+  useEffect(()=>()=>request.current?.abort(),[]);
+
+  async function compare() {
+    if (request.current || !report.entry || !report.vectors?.length || !candidate.revision) return;
+    const controller=new AbortController();
+    request.current=controller;
+    setBusy(true);
+    setResult([]);
+    try {
+      const parameters={entry_point:report.entry,vectors:report.vectors,engine_version:13,compare_candidates:false,trace:false};
+      const statuses=[];
+      for (const [program,digest] of [[source,report.revision],[candidate.source,candidate.revision]]) {
+        const reply=await verifyBehavior({...parameters,source:program},controller.signal);
+        if (controller.signal.aborted) return;
+        if (reply.program!==digest || reply.original?.entry_point!==report.entry || reply.availability.status!=="available") {
+          setResult(["Private comparison unavailable."]);
+          return;
+        }
+        statuses.push(reply.original.status.replaceAll("_"," ").toLowerCase());
+      }
+      setResult([`Original · ${statuses[0]}`,`Candidate · ${statuses[1]}`]);
+    } catch {
+      if (!controller.signal.aborted) setResult(["Private comparison unavailable."]);
+    } finally {
+      if (!controller.signal.aborted) {
+        request.current=null;
+        setBusy(false);
+      }
+    }
+  }
+
+  return <>
+    <button type="button" onClick={()=>void compare()} disabled={busy}>{busy ? "Comparing on private worker…" : "Compare supplied tests on private worker"}</button>
+    {result.length>0 && <div role="status">{result.map(text=><p key={text}>{text}</p>)}</div>}
+  </>;
+}
+
+export function ExperimentEvidence({ report, onLocate, workerSource }: {
+  report:Experiment;onLocate:(span:SourceSpan)=>void;workerSource?:string;
+}) {
   const semantic = report.profile==="phase15-semantic-v2";
   const title = semantic ? "Experimental semantic search" : "Experimental arithmetic search";
   return <section className="evidence-inspector" aria-label={title}>
@@ -189,7 +235,10 @@ export function ExperimentEvidence({ report, onLocate }: {report:Experiment;onLo
       <p>Compiler-valid · static agreement on supplied inputs · runtime unverified</p>
       {row.edits.map((edit,i)=><button key={i} type="button" onClick={()=>onLocate(editorSpan(edit.span))}>
         Line {edit.span.start.line} → {edit.replacement}</button>)}
-      <pre>{row.source}</pre></details>)}
+      <pre>{row.source}</pre>
+      {workerSource!==undefined && row.revision && Boolean(report.vectors?.length) &&
+        <ExperimentalWorkerComparison key={`${report.analysis}/${row.id}`} report={report} candidate={row} source={workerSource}/>}
+    </details>)}
     {!!report.probes.length && <><h4>Distinguishing inputs</h4><p>Supply the expected output for one of these inputs to distinguish the candidates.</p>
       {report.probes.map(row=><p key={row.arguments.join(",")}>Input {row.arguments.join(", ")} · candidate predictions {
         report.candidates.map(candidate=>String(row.static_predictions[candidate.id] ?? "unknown")).join(", ")

@@ -42,9 +42,10 @@ export type EvidenceNetwork = {
 };
 export type Experiment = {
   profile: string; revision: string; status: string; trials: number; clarification?:string;
+  analysis?:string; entry?:string; vectors?:{arguments:(number|boolean)[];expected:number|boolean}[];
   hypotheses?: {id:string;operator:string;requirement_origin:string;function:string;span:EvidenceSpan;
     evidence:string[];validation:string;missing:string[]}[];
-  candidates: {id: string; source: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string; evidence?:string[]}[];
+  candidates: {id: string; source: string; revision?: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string; evidence?:string[]}[];
     validation: string}[];
   probes: {arguments: number[]; static_predictions: Record<string,number|boolean|null>}[];
 };

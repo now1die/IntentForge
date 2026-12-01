@@ -29,3 +29,19 @@ An additional pilot evaluates two actual upstream fixes from unrelated projects.
 The explicit suggestion returned the authored ordinal directly. It also appeared for the reference control, which already met the contract. That counts as a static control suggestion and does not mean the original was confirmed faulty. The dateutil held-out set checks nearby behavior and excludes the supplied trigger. Candidate recovery in guided and explicit modes requires both supplied and held-out agreement. Reproduce with `python -m benchmarks.phase15_documented --check`.
 
 The sample does not meet the registered documented-defect and control thresholds. Profile 13 remains the default. The result establishes neither a general recovery advantage nor calibrated rank confidence.
+
+## Documented Guava extension
+
+After the semantic configuration and authored ranking comparison were frozen at `6b7e46f`, this extension pinned the [Guava ASCII lookup fix](https://github.com/google/guava/commit/682a25ff8761619736b7ef594de596fc6328b226), its parent and Apache 2.0 archive at `9acfa63`. The adaptation retains the pre/post behavior across all 128 ASCII values. It maps the two letter ranges to one local table and implements decimal digit offsets directly. The runner compiles the original Java excerpts using Java source-file mode and executes the adapted code against the same values with the trusted offline Mini-C oracle. Two separate ASCII reference implementations agree. Five supplied and twelve held-out values are disjoint, with one changed input in each.
+
+| Profile | Guided top-ranked behavior | Guided exact | Code-only repair | Guided control suggestions |
+| --- | ---: | ---: | ---: | ---: |
+| Shipped 13 | 1/1 | 1/1 | 0/1 | 0/1 |
+| Semantic v2 | 1/1 | 1/1 | 0/1 | 0/1 |
+| V2 logistic and hybrid | 1/1 each | 1/1 each | 0/1 each | 0/1 each |
+| V2 single-site | 1/1 | 1/1 | 0/1 | 0/1 |
+| Archived arithmetic v1 | 0/1 | 0/1 | 0/1 | 0/1 |
+
+The result matches shipped 13 and gives no ranking or promotion result. This extension contains one defect and one matched control from one project and one family. The earlier two-project documented pilot remains a separate exposed cohort. Across both reports there are three documented defects from three unrelated repositories, with three matched controls. The required fresh totals of 20 defects, four families and 20 controls remain unmet. Formal uncertainty intervals on a single matched case offer little discrimination. Adaptation adjudication and developer usability testing remain pending.
+
+Recruitment also screened the OpenGenus quicksort change, which involves C++ vectors and undefined behavior in the earlier build, and TheAlgorithms Java binary-search change, whose public generic-array contract requires an additional checked-exception adaptation. Apache Commons Math parsing and angle fixes depend on strings or floating-point semantics. Boost's accumulator change concerns generic numeric types. These were excluded from this replay. No wrapped or removed behavior was counted as a recovery. [Manifest](../benchmarks/phase15_data/documented-extension-v2.json) · [Report](../benchmarks/reports/phase15-documented-extension-v2.json)

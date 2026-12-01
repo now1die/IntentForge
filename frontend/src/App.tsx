@@ -715,7 +715,7 @@ export default function App() {
         </div>
         <div className="research-slot" hidden={page !== "research"}>
           {(page === "research" || visitedResearch) && <Suspense fallback={<RouteSkeleton label="Loading research workspace"/>}><ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
-            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} evidenceLayout={evidenceLayout} onTraceSpan={setTraceSpan} onLoadCase={lesson=>{if(dirty)setPendingExample(lesson);else loadExample(lesson);}} /></Suspense>}
+            entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} workerReady={Boolean(health) && execution?.status==="available"} evidenceLayout={evidenceLayout} onTraceSpan={setTraceSpan} onLoadCase={lesson=>{if(dirty)setPendingExample(lesson);else loadExample(lesson);}} /></Suspense>}
           {page === "research" && <div className="research-source-evidence">
             <section className="paper-card"><h2>Program Evidence</h2><dl className="flow-facts">
               <dt>Compiler checks</dt><dd>{analysis?.success ? "Passed" : analysis ? "Issues" : "Pending"}</dd>

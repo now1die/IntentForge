@@ -46,3 +46,7 @@ A second pass ran the same two builds sequentially without other local browser o
 ## One-minute idle smoke
 
 Chromium DevTools reported 120 ms of renderer task time over 60.1 s with the home sculpture offscreen and 189 ms over 61.3 s with Monaco idle. The offscreen frame counter stayed at 7 in all four observations. The renderer heap fell from 8.72 to 5.50 MB on Home and from 13.56 to 11.75 MB in Compiler. This is one local smoke sample. A sustained, cross-device regression budget remains open. [Raw observations](../audit/phase15/performance/sustained-idle.json)
+
+## Semantic v2 authored benchmark smoke
+
+A local run measured 88 mixed-mode invocations per profile. The archived arithmetic probe measured 1.286 ms median and 3.813 ms p95. Semantic single-site measured 1.735 ms median and 17.298 ms p95. Semantic v2 measured 1.754 ms median and 44.783 ms p95. Shipped 13 measured 2.098 ms median and 6.071 ms p95. The broader search has a higher tail in this authored sample, which leaves the preregistered latency gate open. These values describe one environment and use `python -m benchmarks.phase15_semantic_evaluate --latency`.

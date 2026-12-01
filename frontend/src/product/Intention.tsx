@@ -344,7 +344,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         {evidenceOpen && <Suspense fallback={<p role="status">Loading evidence…</p>}>
           <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} verification={live}
             onLocate={onLocate} onCandidate={selectCandidate}/>
-          {current.staticResult.experiment && <ExperimentEvidence report={current.staticResult.experiment} onLocate={onLocate}/>}
+          {current.staticResult.experiment && <ExperimentEvidence report={current.staticResult.experiment} onLocate={onLocate}
+            workerSource={visible && execution?.status==="available" ? current.source : undefined}/>}
         </Suspense>}
       </details>}
       {!current && !busy && <p>{stale ? "Source changed since analysis. Analyze again to review a repair." :

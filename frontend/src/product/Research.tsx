@@ -78,10 +78,10 @@ export function Benchmarks({ detailed = false }: { detailed?: boolean }) {
   </>;
 }
 
-export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, verification, sourceLine, evidenceLayout, onTraceSpan, onLoadCase }: {
+export function ResearchWorkspace({ visible, code, fullC, compiler, program, expected, entry, locate, onCompiler, execution, workerReady, verification, sourceLine, evidenceLayout, onTraceSpan, onLoadCase }: {
   onLoadCase:(lesson:Lesson)=>void; onTraceSpan:(span:RuntimeSpan|undefined)=>void; evidenceLayout:WorkspaceSize; sourceLine?: number; visible: boolean; code: string; fullC: boolean; compiler: AnalysisResponse | null; program: IntentionResponse | null;
   expected: ExampleCase[]; entry: string; locate: (span: SourceSpan) => void;
-  onCompiler: () => void; execution: string; verification: VerificationResponse | null;
+  onCompiler: () => void; execution: string; workerReady:boolean; verification: VerificationResponse | null;
 }) {
   const [section,setSection] = useState<typeof sections[number]>("Control-flow graph");
   const [engine,setEngine] = useState<typeof engines[number]>(INTENTFORGE_ENGINE);
@@ -240,7 +240,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           Include experimental semantic evidence on the next analysis</label>
         {result?.presentation && <Suspense fallback={<p role="status">Loading evidence…</p>}>
           <IntentionEvidence key={result.presentation.analysis} report={result} verification={verification} onLocate={locate}/>
-          {result.experiment && <ExperimentEvidence report={result.experiment} onLocate={locate}/>}
+          {result.experiment && <ExperimentEvidence report={result.experiment} onLocate={locate}
+            workerSource={visible && workerReady ? code : undefined}/>}
         </Suspense>}
         {result?.candidates.length ? <><p>Candidate Ranking · {result.ranking}</p>{result.candidates.map(candidate => <details key={candidate.id}>
           <summary>{candidate.category.replaceAll("_"," ").toLowerCase()} · {candidate.id}</summary>
