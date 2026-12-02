@@ -6,14 +6,45 @@ import { exportGraph } from "./graphExport";
 
 const graphNames = {ast:"Syntax hierarchy",dependency:"Dependency graph",calls:"Call and argument graph"};
 
-type Item = {id:string;label:string;lane:number;span:EvidenceSpan;kind:string;argumentCount?:number};
+type Item = {id:string;label:string;lane:number;span:EvidenceSpan;kind:string;argumentCount?:number;callee?:string};
 type Link = {source:string;target:string;label:string};
 
-export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:ProgramEvidence;fn?:ProgramFunction;
-  mode:"ast"|"dependency"|"calls";onLocate:(span:SourceSpan)=>void}) {
+function dependencyComponents(nodes:Item[], links:Link[]) {
+  const adjacency=new Map(nodes.map(node=>[node.id,new Set<string>()]));
+  const join=(left:string,right:string)=>{
+    adjacency.get(left)?.add(right);
+    adjacency.get(right)?.add(left);
+  };
+  links.forEach(link=>join(link.source,link.target));
+  // A block can appear in both lanes. Join its roles for grouping only.
+  nodes.filter(node=>node.kind==="definition").forEach(node=>{
+    const use="to:"+node.id.slice("from:".length);
+    if (adjacency.has(use)) join(node.id,use);
+  });
+  const visited=new Set<string>();
+  const groups:{id:string;members:Set<string>}[]=[];
+  for (const node of nodes) {
+    if (visited.has(node.id)) continue;
+    const members=new Set<string>();
+    const pending=[node.id];
+    while (pending.length) {
+      const id=pending.pop()!;
+      if (visited.has(id)) continue;
+      visited.add(id);
+      members.add(id);
+      for (const peer of adjacency.get(id) ?? []) if (!visited.has(peer)) pending.push(peer);
+    }
+    if (members.size>1) groups.push({id:node.id,members});
+  }
+  return groups;
+}
+
+export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction}:{evidence:ProgramEvidence;fn?:ProgramFunction;
+  mode:"ast"|"dependency"|"calls";onLocate:(span:SourceSpan)=>void;onSelectFunction?:(name:string)=>void}) {
   const [search,setSearch]=useState("");
   const [selected,setSelected]=useState("");
   const [collapsed,setCollapsed]=useState<string[]>([]);
+  const [component,setComponent]=useState("");
   const [horizontal,setHorizontal]=useState(true);
   const [scope,setScope]=useState<"graph"|"viewport">("graph");
   const [exportError,setExportError]=useState("");
@@ -22,7 +53,7 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
   const svg=useRef<SVGSVGElement>(null);
   const id=useId();
   const name=graphNames[mode];
-  const {items,links,total}=useMemo(()=>{
+  const {items,links,total,groups}=useMemo(()=>{
     const nodes:Item[]=[],relations:Link[]=[];
     if (mode==="ast") {
       const depth=new Map<string,number>();
@@ -49,9 +80,20 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
         label:bindings.get(row.binding) ?? "binding"});
     } else if (mode==="calls" && fn) {
       nodes.push({id:fn.id,label:fn.name,lane:0,span:fn.span,kind:"function"});
+      const functions=new Set(evidence.functions.map(row=>row.name));
+      const globals=new Map(evidence.bindings.map(row=>[row.id,row]));
+      for (const key of new Set([...fn.global_reads,...fn.global_writes])) {
+        const binding=globals.get(key);
+        if (!binding) continue;
+        const id="global:"+key;
+        nodes.push({id,label:`Global ${binding.name}`,lane:1,span:binding.declaration,kind:"global"});
+        const access=[fn.global_reads.includes(key) ? "read" : "", fn.global_writes.includes(key) ? "write" : ""].filter(Boolean);
+        relations.push({source:fn.id,target:id,label:`possible global ${access.join(" and ")}`});
+      }
       for (const [index,site] of fn.call_sites.entries()) {
         const call="call:"+index;
         nodes.push({id:call,label:site.target ?? "Unknown call",lane:1,span:site.span,kind:"call",
+          callee:site.target && site.target!==fn.name && functions.has(site.target) ? site.target : undefined,
           argumentCount:site.arguments.length});
         relations.push({source:fn.id,target:call,label:site.feeds_return?"may contribute to return":"direct call"});
         if (collapsed.includes(call)) continue;
@@ -63,10 +105,24 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
         }
       }
     }
-    const shown=nodes.slice(0,90);
+    const groups=mode==="dependency" ? dependencyComponents(nodes,relations) : [];
+    const hidden=groups.find(group=>group.id===component)?.members;
+    const representative=hidden && nodes.find(node=>node.id===component);
+    const collapsedId=representative ? `component:${component}` : null;
+    const grouped=hidden && representative && collapsedId ? [
+      {...representative,id:collapsedId,label:`Dependency group · ${hidden.size} nodes`,kind:"component"},
+      ...nodes.filter(node=>!hidden.has(node.id)),
+    ] : nodes;
+    const groupedRelations=hidden && collapsedId ? relations.flatMap(link=>{
+      const source=hidden.has(link.source) ? collapsedId : link.source;
+      const target=hidden.has(link.target) ? collapsedId : link.target;
+      return source===target ? [] : [{...link,source,target}];
+    }) : relations;
+    const shown=grouped.slice(0,90);
     const visible=new Set(shown.map(row=>row.id));
-    return {items:shown,links:relations.filter(row=>visible.has(row.source)&&visible.has(row.target)).slice(0,160),total:nodes.length};
-  },[evidence,fn,mode,collapsed]);
+    return {items:shown,links:groupedRelations.filter(row=>visible.has(row.source)&&visible.has(row.target)).slice(0,160),
+      total:grouped.length,groups};
+  },[evidence,fn,mode,collapsed,component]);
   useEffect(()=>{
     const frame=scroll.current;
     if (!frame) return;
@@ -133,6 +189,11 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
         onChange={event=>setHorizontal(event.target.value==="horizontal")}>
         <option value="horizontal">Left to right</option><option value="vertical">Top to bottom</option>
       </select></label>
+      {!!groups.length && <label>Collapse dependency component <select value={component}
+        onChange={event=>{setComponent(event.target.value);setSelected(event.target.value ? `component:${event.target.value}` : "");}}>
+        <option value="">Show all components</option>
+        {groups.map((group,index)=><option key={group.id} value={group.id}>Component {index+1} · {group.members.size} nodes</option>)}
+      </select></label>}
     </div>
     <div ref={scroll} className="evidence-graph-scroll" onScroll={readViewport}><svg ref={svg} width={width} height={height}
       className="scoped-graph" viewBox={`0 0 ${width} ${height}`}
@@ -190,7 +251,11 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate}:{evidence:Progr
     </div>
     {exportError && <p role="alert">{exportError}</p>}
     {found && <div className="relation-details"><div className="action-row">
-      <button type="button" onClick={()=>onLocate(editorSpan(found.span))}>Source line {found.span.start.line}</button>
+      {found.kind==="component" ? <button type="button" onClick={()=>{setComponent("");setSelected("");}}>Expand dependency component</button>
+        : <button type="button" onClick={()=>onLocate(editorSpan(found.span))}>Source line {found.span.start.line}</button>}
+      {found.callee && onSelectFunction && <button type="button" onClick={()=>onSelectFunction(found.callee!)}>
+        Follow call to {found.callee}
+      </button>}
       {((mode==="ast" && (collapsed.includes(found.id) || links.some(row=>row.source===found.id))) || Boolean(found.argumentCount)) &&
         <button type="button" aria-expanded={!collapsed.includes(found.id)} onClick={()=>setCollapsed(previous=>previous.includes(found.id)?
           previous.filter(row=>row!==found.id):[...previous,found.id])}>

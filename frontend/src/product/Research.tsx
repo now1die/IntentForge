@@ -205,7 +205,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       {showsSemantic && semanticEvidence && <details open={semanticGraph} onToggle={event=>setSemanticGraph(event.currentTarget.open)}>
         <summary>{section==="AST" ? "Show syntax hierarchy" : section==="Dataflow" ? "Show dependency graph" : "Show call and argument graph"}</summary>
         {semanticGraph && <Suspense fallback={<p role="status">Loading evidence graph…</p>}><ProgramEvidenceGraph
-          key={`${section}/${activeEvidence?.id ?? ""}`} evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}
+          key={`${section}/${activeEvidence?.id ?? ""}`} evidence={semanticEvidence} fn={activeEvidence} onLocate={locate} onSelectFunction={setFn}
           mode={section==="AST" ? "ast" : section==="Dataflow" ? "dependency" : "calls"}/></Suspense>}
       </details>}
       {section === "AST" && <ASTView ast={compiler?.ast ?? null} onLocate={locate} />}

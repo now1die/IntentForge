@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test("searches, rearranges, collapses and exports an actual control-flow graph", async ({page})=>{
   await page.goto("/research");
@@ -317,6 +317,39 @@ test("tracks bookmark line shifts and rejects unsupported source imports before 
   expect((await downloaded).suggestedFilename()).toBe("main.mc");
 });
 
+test("follows compiler-known calls and collapses real dependency components",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int shared;\nint inc(int n){shared=n;return shared;}\nint f(int n){int out=inc(n);return out;}");
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program Relationships",exact:true}).click();
+  await page.getByLabel("Relationship function").selectOption("f");
+  await page.getByText("Show call and argument graph",{exact:true}).click();
+  const calls=page.getByRole("region",{name:"Call and argument graph"});
+  await calls.getByRole("button",{name:"Global shared",exact:true}).click();
+  await expect(calls.getByRole("button",{name:"From f · possible global read and write"})).toBeVisible();
+  await expect(calls.getByRole("button",{name:"Source line 1",exact:true})).toBeVisible();
+  await calls.getByRole("button",{name:"inc",exact:true}).click();
+  await calls.getByRole("button",{name:"Follow call to inc",exact:true}).click();
+  await expect(page.getByLabel("Relationship function")).toHaveValue("inc");
+  await page.getByRole("button",{name:"Dataflow",exact:true}).click();
+  await page.getByText("Show dependency graph",{exact:true}).click();
+  const dependency=page.getByRole("region",{name:"Dependency graph"});
+  const graph=dependency.getByRole("group",{name:"Program evidence graph"});
+  await expect(graph.getByRole("button").first()).toBeVisible();
+  const count=await graph.getByRole("button").count();
+  const edges=await graph.locator("path.evidence-link").count();
+  expect(edges).toBeGreaterThan(0);
+  await dependency.getByLabel("Collapse dependency component").selectOption({index:1});
+  await expect(graph.getByRole("button",{name:/Dependency group/})).toBeVisible();
+  expect(await graph.getByRole("button").count()).toBeLessThan(count);
+  await dependency.getByRole("button",{name:"Expand dependency component",exact:true}).click();
+  await expect(graph.getByRole("button")).toHaveCount(count);
+  await expect(graph.locator("path.evidence-link")).toHaveCount(edges);
+});
+
 test("shows conservative array initialization and recursive components in Research Lab", async ({page})=>{
   await page.goto("/research");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
@@ -554,4 +587,104 @@ test("inspects real array accesses and recursive frames by scrubbing without new
   await recursion.panel.getByRole("button",{name:"First event"}).click();
   await expect(recursion.panel.getByText(/Depth 2/)).toHaveCount(0);
   expect(runs).toBe(2);
+});
+
+const runtimeCases = [
+  {code:"DIVISION_BY_ZERO", source:"int f(){return 3/0;}"},
+  {code:"INTEGER_OVERFLOW", source:"int f(){return 2147483647+1;}"},
+  {code:"UNINITIALIZED_VALUE", source:"int f(){int a;return a;}"},
+  {code:"STEP_LIMIT", source:"int f(){int i=0;while(i<10000){i++;}return i;}", truncated:true},
+  {code:"MEMORY_CELLS", source:"int f(){int a[4096];int b[4096];return 1;}"},
+  {code:"UNSUPPORTED_CONSTRUCT", source:"int f(){float n=0.0;return 0;}", unsupported:true},
+] as const;
+
+async function recordSource(page:Page, source:string, expected=0) {
+  await page.goto("/intention");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText(source);
+  await page.getByLabel("Function",{exact:true}).fill("f");
+  await page.getByLabel("Use for analysis").selectOption("examples");
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByLabel("Test cases (JSON)").fill(JSON.stringify([{args:[],expected_return:expected}]));
+  await page.getByRole("button",{name:"Import JSON",exact:true}).click();
+  await expect(page.getByLabel("Case 1 expected output",{exact:true})).toHaveValue(String(expected));
+  await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+  const pending=page.waitForResponse(response=>response.request().method()==="POST" &&
+    response.url().endsWith("/v1/behavioral-verification"));
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  const payload=await (await pending).json();
+  expect(payload.availability.status).toBe("available");
+  await page.getByRole("link",{name:"Research Lab",exact:true}).click();
+  return {payload, panel:page.getByRole("region",{name:"Execution trace playback"})};
+}
+
+for (const fixture of runtimeCases) {
+  test(`shows the private worker's ${fixture.code} evidence in Research`,async({page})=>{
+    test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
+    const {payload,panel}=await recordSource(page,fixture.source);
+    expect(payload.original.execution.issue.code).toBe(fixture.code);
+    await expect(panel.getByText(fixture.code,{exact:true})).toBeVisible();
+    await expect(panel.getByRole("button",{name:"Show runtime location"})).toBeVisible();
+    if ("truncated" in fixture) {
+      expect(payload.original.execution.playback.truncated).toBe(true);
+      await expect(panel.getByText("Recording reached its limit.",{exact:false})).toBeVisible();
+      await expect(panel.getByRole("button",{name:"Jump to recorded fault"})).toHaveCount(0);
+    } else if ("unsupported" in fixture) {
+      expect(payload.original.status).toBe("EXECUTION_UNSUPPORTED");
+      await expect(panel.getByText("No recorded events for this input.")).toBeVisible();
+    } else {
+      await panel.getByRole("button",{name:"Jump to recorded fault"}).click();
+      await expect(panel.locator(".execution-position")).toContainText(fixture.code);
+    }
+  });
+}
+
+test("synchronizes real source and CFG while inspecting shadowed history and interrupting playback",async({page})=>{
+  test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
+  const source="int f(){\n int value=1;\n if(value>0){\n  int value;\n  value=6;\n }\n value+=2;\n return value;\n}";
+  let runs=0;
+  page.on("request",request=>{
+    if (request.method()==="POST" && request.url().endsWith("/v1/behavioral-verification")) runs++;
+  });
+  const {payload,panel}=await recordSource(page,source,3);
+  const events:import("../src/product/ExecutionPlayback").RecordedEvent[]=payload.original.execution.playback.events;
+  const range=panel.getByLabel("Trace position");
+  const seek=async(index:number)=>{
+    expect(index).toBeGreaterThan(-1);
+    await range.fill(String(index));
+    await expect(range).toHaveValue(String(index));
+  };
+  const branch=events.findIndex(row=>row.edge?.endsWith(":true"));
+  await seek(branch);
+  await expect(panel.locator(".execution-position")).toContainText("Exact CFG");
+  const block=Number(events[branch].block?.split(":").at(-1));
+  await expect(page.locator(`[data-trace=true][data-block="${block}"]`)).toHaveCount(1);
+  await expect(page.locator(".trace-source-span").first()).toBeVisible();
+  await panel.getByRole("checkbox",{name:"Follow source"}).uncheck();
+  await expect(page.locator(".trace-source-span")).toHaveCount(0);
+  await expect(page.locator(`[data-trace=true][data-block="${block}"]`)).toHaveCount(1);
+  await panel.getByRole("checkbox",{name:"Follow source"}).check();
+
+  const inside=events.findIndex(row=>row.changes.some(change=>change.name==="value" && change.value===6));
+  await seek(inside);
+  const local=panel.locator("details summary").filter({hasText:"declared on line 4"});
+  const outer=panel.locator("details summary").filter({hasText:"declared on line 2"});
+  await expect(outer).toContainText("local · 1");
+  await expect(local).toContainText("local · 6");
+  await local.click();
+  await panel.getByRole("button",{name:/Event .* declare · Uninitialized/}).click();
+  await expect(local).toContainText("Uninitialized");
+  await expect(page.locator('[data-trace=true][data-block]')).toHaveCount(0);
+
+  await panel.getByRole("button",{name:"Play trace"}).click();
+  await panel.getByLabel("Speed").selectOption("4");
+  await range.press("End");
+  await expect(local).toHaveCount(0);
+  await expect(panel.getByText("Matches supplied expectation",{exact:false})).toBeVisible();
+  await expect(panel.getByRole("button",{name:"Replay trace"})).toBeEnabled();
+  await range.press("Home");
+  await expect(range).toHaveValue("0");
+  expect(runs).toBe(1);
 });

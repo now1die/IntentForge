@@ -47,7 +47,8 @@ const valueLabel = (value?: Value) => value == null ? "Uninitialized" : String(v
 const blockNumber = (block?: string | null) => block ? Number(block.split(":").at(-1)) : undefined;
 
 function recover(records: readonly RecordedEvent[]) {
-  const values = new Map<string, { change: Change; previous?: Value; cells: Map<number, Change>; latestCell?: number }>();
+  const values = new Map<string, { change: Change; previous?: Value; cells: Map<number, Change>;
+    latestCell?: number; declaredAt?: RuntimeSpan | null }>();
   const frames: Frame[] = [];
   for (const event of records) {
     const frame = event.frame;
@@ -60,7 +61,7 @@ function recover(records: readonly RecordedEvent[]) {
     for (const change of event.changes) {
       const previous = values.get(change.instance);
       if (change.operation === "remove") values.delete(change.instance);
-      if (change.operation === "declare") values.set(change.instance, {change, cells:new Map()});
+      if (change.operation === "declare") values.set(change.instance, {change, cells:new Map(), declaredAt:event.span});
       if (change.operation === "write" && previous) {
         if (change.index == null) {
           previous.previous = previous.change.value;
@@ -125,13 +126,14 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
   const current = event?.kind === "leave" ? recovered.frames.at(-1) : event?.frame;
   const effectiveFrame = recovered.frames.find(row=>row.id===frameId) ?? current;
   const observation = result.observations[vector];
-  const issue = execution?.issue?.vector === vector ? execution?.issue : null;
+  const issue = execution?.issue && (execution.issue.vector === null || execution.issue.vector === vector)
+    ? execution.issue : null;
   const faultPosition = issue ? timeline.findIndex(row=>row.kind==="fault" && row.detail===issue.code) : -1;
-  const currentBlock = frames.reduce<RecordedEvent | undefined>((found,row)=>row.block && row.frame?.id===current?.id ? row : found,undefined);
+  const exactBlock = event?.mapping==="exact" && event.frame?.id===current?.id ? event.block : null;
   useEffect(() => {
     onCursor(event ? {span:follow ? event.span : null, activeFunction:current?.function,
-      block:blockNumber(currentBlock?.block), frames} : null);
-  },[event,follow,current?.function,currentBlock?.block,frames,onCursor]);
+      block:blockNumber(exactBlock), frames} : null);
+  },[event,follow,current?.function,exactBlock,frames,onCursor]);
   useEffect(()=>()=>onCursor(null),[onCursor]);
   useEffect(()=>{
     if (!playing || position>=last || document.hidden) return;
@@ -169,7 +171,8 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     </div>
     {event && <>
       <label>Trace position <input type="range" min={0} max={last} value={position} onChange={e=>jump(Number(e.target.value))}/></label>
-      <p key={event.sequence} className="execution-position"><code>{event.kind.replaceAll("_"," ").toLowerCase()} · step {event.step} · {event.mapping === "exact" ? "Exact CFG" : event.mapping}</code>
+      <p key={event.sequence} className="execution-position"><code>{event.kind.replaceAll("_"," ").toLowerCase()} · step {event.step} · {event.mapping === "exact" ? "Exact CFG" : event.mapping === "source" ? "Source only" : "Location unavailable"}</code>
+        {current?.function && <> · {current.function}</>}
         {event.detail && <> · {event.detail}</>}
         {event.outcome != null && <> · {String(event.outcome)}</>}
         {event.span && <button type="button" onClick={()=>onLocate(toSourceSpan(event.span!))}>Line {event.span.start.line}, column {event.span.start.column}</button>}
@@ -179,7 +182,10 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     {issue ? <p className="p14-error"><strong>{issue.code}</strong> · {issue.message}
       {faultPosition>=0 && <button type="button" onClick={()=>jump(faultPosition)}>Jump to recorded fault</button>}
       {issue.span && <button type="button" onClick={()=>onLocate(toSourceSpan(issue.span!))}>Show runtime location</button>}</p>
-      : observation && <p>Observed <strong>{String(observation.actual)}</strong> · expected <strong>{String(observation.vector.expected)}</strong></p>}
+      : observation ? <p>Observed <strong>{String(observation.actual)}</strong> · expected <strong>{String(observation.vector.expected)}</strong>
+        {" · "}{observation.actual===observation.vector.expected ? "Matches supplied expectation" : "Differs from supplied expectation"}</p>
+      : <p>No observed return value for this input.</p>}
+    {!timeline.length && <p>No recorded events for this input.</p>}
     {recorded && <div className="execution-state">
       <section><h4>Call stack</h4>
         {recovered.frames.length ? <ol>{recovered.frames.map((frame,index)=><li key={frame.id}>
@@ -188,7 +194,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
         </li>)}</ol> : <p>No active frame at this event.</p>}
       </section>
       <section><h4>Recorded variables</h4>
-        {[...recovered.values.values()].filter(({change})=>change.frame==null || change.frame===effectiveFrame?.id).map(({change,previous,cells,latestCell})=>{
+        {[...recovered.values.values()].filter(({change})=>change.frame==null || change.frame===effectiveFrame?.id).map(({change,previous,cells,latestCell,declaredAt})=>{
           const changed=event?.changes.find(row=>row.instance===change.instance);
           const writes=timeline.flatMap((row,index)=>row.changes.filter(edit=>edit.instance===change.instance)
             .map(edit=>({row,index,edit})));
@@ -196,6 +202,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
             <summary><strong>{change.name}</strong> · {change.type_name} · {change.storage ?? (change.frame ? "frame" : "global")}
               {change.length == null && <> · {valueLabel(change.value)}</>}
               {previous !== undefined && <> (previous {valueLabel(previous)})</>}
+              {declaredAt && <> · declared on line {declaredAt.start.line}</>}
             </summary>
             {change.length != null && <ArrayCells change={change} cells={cells} current={changed}
               latestCell={latestCell} sequence={event?.sequence}/>}

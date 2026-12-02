@@ -234,6 +234,33 @@ try {
       }
       await region.getByRole("button",{name:"Last event",exact:true}).click();
     });
+    await record("03d-lexical-execution",async()=>{
+      await open("/intention");
+      await changeSource("int f(){\n int value=1;\n if(value>0){\n  int value;\n  value=6;\n }\n value+=2;\n return value;\n}");
+      await page.getByLabel("Function",{exact:true}).fill("f");
+      await combo("Use for analysis").selectOption("examples");
+      await page.getByText("Advanced Settings",{exact:true}).click();
+      await page.getByLabel("Test cases (JSON)").fill('[{"args":[],"expected_return":3}]');
+      await button("Import JSON").click();
+      await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+      const response=page.waitForResponse(row=>row.request().method()==="POST" &&
+        new URL(row.url()).pathname.endsWith("/v1/behavioral-verification"),{timeout:18_000});
+      await button("Analyze Intention").click();
+      const payload=await (await response).json();
+      if (!payload.original?.execution?.playback) throw new Error("No recorded lexical execution");
+      await nav("Research Lab").click();
+      const region=page.getByRole("region",{name:"Execution trace playback"});
+      await seek(region,payload.original.execution,row=>row.edge?.endsWith(":true"));
+      await capture("execution/lexical-cfg-sync");
+      await seek(region,payload.original.execution,row=>row.changes.some(change=>change.name==="value" && change.value===6));
+      await region.locator("summary").filter({hasText:"declared on line 4"}).click();
+      await capture("execution/shadowed-history");
+      await region.getByRole("button",{name:/Event .* declare · Uninitialized/}).click();
+      await combo("Speed").selectOption("4");
+      await region.getByRole("button",{name:"Play trace",exact:true}).click();
+      await region.getByLabel("Trace position").press("End");
+      await region.getByLabel("Trace position").press("Home");
+    });
     await record("04-research-graph",async()=>{
       await research();
       await page.getByRole("searchbox",{name:"Find node"}).fill("loop condition");
@@ -325,6 +352,27 @@ try {
       await capture("research/collapsed-call-arguments");
       await calls.getByRole("button",{name:"Expand arguments",exact:true}).press("Enter");
       await calls.getByRole("button",{name:"Argument 1 → n",exact:true}).waitFor();
+    });
+    await record("04c-dependency-components",async()=>{
+      await open("/research");
+      await changeSource("int shared;\nint inc(int n){shared=n;return shared;}\nint f(int n){int out=inc(n);return out;}");
+      await button("Run Research Analysis").click();
+      await button("Program Relationships").click();
+      await combo("Relationship function").selectOption("f");
+      await page.getByText("Show call and argument graph",{exact:true}).click();
+      const calls=page.getByRole("region",{name:"Call and argument graph"});
+      await calls.getByRole("button",{name:"Global shared",exact:true}).click();
+      await calls.getByRole("button",{name:"From f · possible global read and write",exact:true}).scrollIntoViewIfNeeded();
+      await capture("research/global-dependencies");
+      await calls.getByRole("button",{name:"inc",exact:true}).click();
+      await calls.getByRole("button",{name:"Follow call to inc",exact:true}).click();
+      await button("Dataflow").click();
+      await page.getByText("Show dependency graph",{exact:true}).click();
+      const dependency=page.getByRole("region",{name:"Dependency graph"});
+      await dependency.getByLabel("Collapse dependency component").selectOption({index:1});
+      await dependency.getByRole("button",{name:"Expand dependency component",exact:true}).scrollIntoViewIfNeeded();
+      await capture("research/dependency-component");
+      await dependency.getByRole("button",{name:"Expand dependency component",exact:true}).click();
     });
     await record("11-semantic-research",async()=>{
       await open("/learn");
