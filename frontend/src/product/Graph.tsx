@@ -75,13 +75,27 @@ export function layout(graph: FlowGraph, horizontal=false) {
   const transposed = new Map([...points].map(([key,p])=>[key,{x:p.y*1.85+40,y:p.x}]));
   const newRoutes=graph.edges.map((edge,index)=>{
     const a=transposed.get(edge.source)!, b=transposed.get(edge.target)!;
-    const back=b.x<=a.x;
-    const from={x:a.x+78,y:a.y}, to={x:b.x-78,y:b.y};
+    const back=edge.kind==="back" || b.x<=a.x;
+    const long=b.x-a.x>rankHeight*1.85+1;
+    const branch=edge.kind==="true" || edge.kind==="false";
+    const sourceOffset=edge.kind==="true" ? -12 : edge.kind==="false" ? 12 : 0;
+    const targets=inbound.get(edge.target) ?? [edge];
+    const targetOffset=(targets.indexOf(edge)-(targets.length-1)/2)*Math.min(8,42/targets.length);
+    const side=(id:number,offset:number)=>isCondition(blockById.get(id)?.kind) ? 84-Math.abs(offset)*84/30 : 73;
+    const from={x:a.x+side(edge.source,sourceOffset)+1,y:a.y+sourceOffset};
+    const to={x:b.x-side(edge.target,targetOffset)-3,y:b.y+targetOffset};
     const middle=(from.x+to.x)/2;
-    const lane=Math.min(a.y,b.y)-34-(index%3)*10;
-    const path=back ? rounded([from,{x:from.x+9,y:from.y},{x:from.x+9,y:lane},{x:to.x-9,y:lane},{x:to.x-9,y:to.y},to])
-      : rounded([from,{x:middle,y:from.y},{x:middle,y:to.y},to]);
-    return {path,label:{x:middle,y:back?lane-5:(from.y+to.y)/2-7}};
+    if (back || long) {
+      const offset=(index%3)*7;
+      const lower=!back && (edge.kind==="false" || (a.y+b.y)/2>width/2);
+      const lane=lower ? width-18-offset : 18+offset;
+      const start=from.x+7+(index%3)*2;
+      const end=to.x-7-(index%3)*2;
+      return {path:rounded([from,{x:start,y:from.y},{x:start,y:lane},{x:end,y:lane},{x:end,y:to.y},to]),
+        label:{x:(start+end)/2,y:lane+(lower?13:-5)}};
+    }
+    return {path:rounded([from,{x:middle,y:from.y},{x:middle,y:to.y},to]),
+      label:{x:branch ? from.x+17 : middle,y:from.y+(edge.kind==="false"?13:-6)}};
   });
   return {points:transposed,width:height*1.85+60,height:width,routes:newRoutes};
 }

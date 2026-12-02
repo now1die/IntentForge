@@ -211,8 +211,15 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction
         const start=positions.get(row.source)!,end=positions.get(row.target)!;
         const startX=start.x+84,endX=end.x-84,midX=(startX+endX)/2;
         const startY=start.y+16,endY=end.y-16,midY=(startY+endY)/2;
-        const path=horizontal ? `M${startX} ${start.y} C${midX} ${start.y} ${midX} ${end.y} ${endX} ${end.y}`
+        let path=horizontal ? `M${startX} ${start.y} C${midX} ${start.y} ${midX} ${end.y} ${endX} ${end.y}`
           : `M${start.x} ${startY} C${start.x} ${midY} ${end.x} ${midY} ${end.x} ${endY}`;
+        if (horizontal && start.x===end.x) {
+          const outer=startX+22;
+          path=`M${startX} ${start.y} C${outer} ${start.y} ${outer} ${end.y} ${startX} ${end.y}`;
+        } else if (!horizontal && start.y===end.y) {
+          const outer=startY+25;
+          path=`M${start.x} ${startY} C${start.x} ${outer} ${end.x} ${outer} ${end.x} ${startY}`;
+        }
         return <path key={index} className="evidence-link" pathLength="1" markerEnd={`url(#${id})`}
           d={path}><title>{row.label}</title></path>;
       })}

@@ -395,6 +395,31 @@ try {
       await combo("Dataflow function").selectOption("g");
       await table.getByRole("rowheader",{name:"value",exact:true}).waitFor();
     });
+    await record("04e-dense-graph",async()=>{
+      await open("/research");
+      const branches=Array.from({length:7},(_,index)=>`  if(n>${index}) total+=n; else total-=n;`);
+      await changeSource([
+        "int dense(int n){", "  int total=0;", ...branches,
+        "  for(int i=0;i<n;i++){ if(i==3)continue; total+=i; }",
+        "  while(n>0){ if(n==2)break; total+=n; n--; }",
+        "  return total;", "}", "int helper(int n){return n;}",
+      ].join("\n"));
+      await button("Run Research Analysis").click();
+      await combo("Graph function").selectOption("dense");
+      await page.getByLabel("Find node").fill("n==2");
+      await button("Next match").click();
+      await combo("Layout").selectOption("horizontal");
+      const graph=page.getByRole("group",{name:"Control-flow graph",exact:true});
+      await button("Center selected").click();
+      await graph.scrollIntoViewIfNeeded();
+      await wait(500);
+      await capture("research/dense-graph-routing");
+      await combo("Loop region").selectOption({index:1});
+      await graph.locator('[data-kind="group"]').waitFor();
+      await wait(260);
+      await combo("Loop region").selectOption("");
+      await combo("Graph function").selectOption("helper");
+    });
     await record("11-semantic-research",async()=>{
       await open("/learn");
       await button("Try Example: Addition or subtraction?").click();

@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test("searches, rearranges, collapses and exports an actual control-flow graph", async ({page})=>{
@@ -34,6 +35,83 @@ test("searches, rearranges, collapses and exports an actual control-flow graph",
   const binding=page.getByRole("combobox",{name:"Lexical binding",exact:true});
   await binding.selectOption(await binding.getByRole("option",{name:/sum/}).getAttribute("value") ?? "");
   await expect(page.getByRole("rowheader",{name:"sum",exact:true}).first()).toBeVisible();
+});
+
+test("keeps a dense control-flow graph connected across layouts and exports the selected topology",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  const branches=Array.from({length:7},(_,index)=>`  if(n>${index}) total+=n; else total-=n;`);
+  await page.keyboard.insertText([
+    "int dense(int n){", "  int total=0;", ...branches,
+    "  for(int i=0;i<n;i++){ if(i==3)continue; total+=i; }",
+    "  while(n>0){ if(n==2)break; total+=n; n--; }",
+    "  return total;", "}", "int helper(int n){return n;}",
+  ].join("\n"));
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByLabel("Graph function").selectOption("dense");
+  const graph=page.getByRole("group",{name:"Control-flow graph",exact:true});
+  const blocks=graph.locator("[data-block]");
+  const edges=graph.locator("[data-edge]");
+  const topology=()=>edges.evaluateAll(rows=>rows.map(row=>[
+    row.getAttribute("data-from"),row.getAttribute("data-to"),row.getAttribute("data-edge"),
+  ]));
+  await expect(blocks.first()).toBeVisible();
+  const identities=await blocks.evaluateAll(rows=>rows.map(row=>row.getAttribute("data-block")));
+  expect(identities.length).toBeGreaterThanOrEqual(35);
+  const links=await topology();
+  expect(links.filter(row=>row[2]==="back").length).toBeGreaterThanOrEqual(2);
+
+  await page.getByLabel("Find node").fill("n==2");
+  await page.getByRole("button",{name:"Next match"}).click();
+  const selected=graph.locator('[data-selected="true"]');
+  const identity=await selected.getAttribute("data-block");
+  expect(identity).toBeTruthy();
+  const detail=page.getByRole("complementary",{name:"Selected block"});
+  const successors=detail.getByText("Successors",{exact:true}).locator("+ dd");
+  const next=await successors.getByRole("button").first().innerText();
+  await successors.getByRole("button",{name:next,exact:true}).click();
+  await expect(selected).toHaveAttribute("data-block",next.slice(1));
+  const predecessors=detail.getByText("Predecessors",{exact:true}).locator("+ dd");
+  await predecessors.getByRole("button",{name:`B${identity}`,exact:true}).click();
+  await expect(selected).toHaveAttribute("data-block",identity!);
+
+  await page.getByRole("combobox",{name:"Layout",exact:true}).selectOption("horizontal");
+  await expect(selected).toHaveAttribute("data-block",identity!);
+  expect(await blocks.evaluateAll(rows=>rows.map(row=>row.getAttribute("data-block")))).toEqual(identities);
+  expect(await topology()).toEqual(links);
+  const ports=await graph.locator(`[data-from="${identity}"]:is([data-edge=true],[data-edge=false]) path`).evaluateAll(paths=>
+    paths.map(path=>path.getAttribute("d")?.split(/[LQ]/)[0]));
+  expect(new Set(ports).size).toBe(2);
+  const clippedLabels=await graph.locator("[data-edge] > text").evaluateAll(labels=>labels.filter(label=>{
+    const box=(label as SVGGraphicsElement).getBBox();
+    const view=(label.closest("svg") as SVGSVGElement).viewBox.baseVal;
+    return box.y<view.y || box.y+box.height>view.height || box.x<view.x || box.x+box.width>view.width;
+  }).length);
+  expect(clippedLabels).toBe(0);
+  const map=page.getByRole("img",{name:"Graph minimap"});
+  await map.click({position:{x:12,y:10}});
+  await expect(graph).not.toHaveAttribute("data-pan-x","0");
+  const loops=page.getByLabel("Loop region");
+  await loops.selectOption({index:1});
+  await expect(graph.locator('[data-kind="group"]')).toBeVisible();
+  expect((await topology()).length).toBeLessThan(links.length);
+  await loops.selectOption("");
+  expect(await topology()).toEqual(links);
+
+  const svgResult=page.waitForEvent("download");
+  await page.getByRole("button",{name:"Export SVG",exact:true}).click();
+  const svg=await readFile((await (await svgResult).path())!,"utf-8");
+  expect((svg.match(/data-block=/g) ?? []).length).toBe(identities.length);
+  expect((svg.match(/data-edge=/g) ?? []).length).toBe(links.length);
+  await page.getByRole("combobox",{name:"Export scope",exact:true}).selectOption("viewport");
+  const pngResult=page.waitForEvent("download");
+  await page.getByRole("button",{name:"Export PNG",exact:true}).click();
+  const png=await readFile((await (await pngResult).path())!);
+  expect(png.subarray(0,8)).toEqual(Buffer.from([137,80,78,71,13,10,26,10]));
+  await page.getByLabel("Graph function").selectOption("helper");
+  expect(await blocks.count()).toBeLessThan(identities.length);
 });
 
 test("rewinds genuine playback and synchronizes exact blocks without further executions", async ({page})=>{
