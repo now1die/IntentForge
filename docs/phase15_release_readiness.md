@@ -24,6 +24,8 @@ The proposed version denotes the first integrated compiler, Intention, Research 
 
 Recruit consenting first-time developers. Ask each to open a code example, find a compiler diagnostic, express an expected result, inspect one mismatch or abstention, review a candidate and explain what was verified. Record task completion, observed confusion and optional feedback. Collect no personal source, credentials or identifiers beyond the minimum needed for consent. Use an authored exercise and separate the private-worker and public analysis-only settings. Participants and measured results are pending.
 
+The maintainer needs to arrange independent adaptation and developer sessions, give each reviewer the pinned revision and record their actual outcomes. The packet provides reproducible commands, task wording and a minimal observation format. [Independent review packet](phase15_independent_review_packet.md)
+
 ## Accessibility evidence
 
 Run the automated check with axe-core 4.14.1 and local production previews of the merged baseline and the candidate.
