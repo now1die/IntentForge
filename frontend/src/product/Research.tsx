@@ -202,6 +202,10 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
             result={trace} onCursor={followTrace} onLocate={locate}/></Suspense>
           : graph && <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>}
       </>}
+      {section === "Dataflow" && active && functions.length > 1 && <label>Dataflow function
+        <select value={active.name} onChange={event=>{setFn(event.target.value);setDefinition(null);}}>
+          {functions.map(row=><option key={row.name}>{row.name}</option>)}
+        </select></label>}
       {showsSemantic && semanticEvidence && <details open={semanticGraph} onToggle={event=>setSemanticGraph(event.currentTarget.open)}>
         <summary>{section==="AST" ? "Show syntax hierarchy" : section==="Dataflow" ? "Show dependency graph" : "Show call and argument graph"}</summary>
         {semanticGraph && <Suspense fallback={<p role="status">Loading evidence graph…</p>}><ProgramEvidenceGraph
@@ -226,7 +230,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           }}>{definition.name} · Block {definition.site} · Line {definition.span.start.line}</button></li>)}</ul>
           {!row.definitions.length && <p>No reaching definition recorded.</p>}</li>)}</ul> : <p>No reachable return evidence recorded.</p>}
         {!!active.effects.length && <p>Analysis limits · {active.effects.join(" · ").replaceAll("_"," ")}</p>}
-      </> : <p>Run research analysis to collect return dependencies.</p>)}
+      </> : <p>{fullC ? "Dataflow analysis is available for Mini-C." : result && !result.compiler_valid
+        ? "Compiler errors prevent dataflow analysis." : "Run research analysis to collect return dependencies."}</p>)}
       {section === "Program Relationships" && (active ? <>
         {functions.length > 1 && <label>Relationship function <select value={active.name} onChange={e=>setFn(e.target.value)}>
           {functions.map(row=><option key={row.name}>{row.name}</option>)}</select></label>}

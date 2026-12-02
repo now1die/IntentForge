@@ -60,3 +60,7 @@ The entry, landing and deferred particle scripts total 72.81 kB gzip against the
 ## Contractual v3 authored timing
 
 The local profiling run sampled 72 invocations for each profile across the authored development and selection corpus, including controls and code-only runs. V3 measured 3.435 ms median and 73.536 ms at p95. The v3 single-site ablation measured 3.488 ms and 22.365 ms. Frozen semantic v2 measured 1.897 ms and 16.315 ms. Shipped 13 measured 2.634 ms and 7.737 ms. These local observations exceed the registered comparative latency ratios for v3. The independent performance gate remains open. Reproduce with `python -m benchmarks.phase15_contractual_evaluate --latency`.
+
+## Scoped Dataflow checkpoint
+
+One serial local production preview measured 876 ms for three-route navigation and 145 ms for the 50-statement graph, with 88 ms of renderer task time during graph loading. Five benchmark drilldowns had a median of 42 ms at 1440 px and 31 ms at 390 px. The following 30-second idle intervals used 99 ms and 13 ms of renderer task time. The entry, landing and deferred particle scripts total 72.81 kB gzip against the 83.6 kB budget. The lazy Research dashboard is 19.87 kB gzip and includes the new frozen cohort, and the separate scoped graph is 3.86 kB gzip. These single-machine observations leave physical-device, longer-duration and comparative release testing open. [Raw samples](../audit/phase15/performance/closure-probes.json)

@@ -70,14 +70,20 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction
       }
     } else if (mode==="dependency" && fn) {
       const bindings=new Map(evidence.bindings.map(row=>[row.id,row.name]));
+      const definitions=new Set<string>();
+      const uses=new Set<string>();
+      for (const row of fn.dependencies) {
+        definitions.add(row.definition);
+        uses.add(row.use);
+        relations.push({source:"from:"+row.definition,target:"to:"+row.use,
+          label:bindings.get(row.binding) ?? "binding"});
+      }
       for (const block of fn.blocks) {
-        if (fn.dependencies.some(row=>row.definition===block.id)) nodes.push({
+        if (definitions.has(block.id)) nodes.push({
           id:"from:"+block.id,label:`B${block.ordinal} · ${block.kind}`,lane:0,span:block.span,kind:"definition"});
-        if (fn.dependencies.some(row=>row.use===block.id)) nodes.push({
+        if (uses.has(block.id)) nodes.push({
           id:"to:"+block.id,label:`B${block.ordinal} · ${block.kind}`,lane:1,span:block.span,kind:"use"});
       }
-      for (const row of fn.dependencies) relations.push({source:"from:"+row.definition,target:"to:"+row.use,
-        label:bindings.get(row.binding) ?? "binding"});
     } else if (mode==="calls" && fn) {
       nodes.push({id:fn.id,label:fn.name,lane:0,span:fn.span,kind:"function"});
       const functions=new Set(evidence.functions.map(row=>row.name));
@@ -110,7 +116,7 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction
     const representative=hidden && nodes.find(node=>node.id===component);
     const collapsedId=representative ? `component:${component}` : null;
     const grouped=hidden && representative && collapsedId ? [
-      {...representative,id:collapsedId,label:`Dependency group · ${hidden.size} nodes`,kind:"component"},
+      {...representative,id:collapsedId,label:`Dependency group (${hidden.size})`,kind:"component"},
       ...nodes.filter(node=>!hidden.has(node.id)),
     ] : nodes;
     const groupedRelations=hidden && collapsedId ? relations.flatMap(link=>{
@@ -195,7 +201,8 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction
         {groups.map((group,index)=><option key={group.id} value={group.id}>Component {index+1} · {group.members.size} nodes</option>)}
       </select></label>}
     </div>
-    <div ref={scroll} className="evidence-graph-scroll" onScroll={readViewport}><svg ref={svg} width={width} height={height}
+    <div ref={scroll} className="evidence-graph-scroll" role="region" aria-label={`Scrollable ${name.toLowerCase()}`}
+      tabIndex={0} onScroll={readViewport}><svg ref={svg} width={width} height={height}
       className="scoped-graph" viewBox={`0 0 ${width} ${height}`}
       role="group" aria-label="Program evidence graph">
       <defs><marker id={id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">

@@ -374,6 +374,27 @@ try {
       await capture("research/dependency-component");
       await dependency.getByRole("button",{name:"Expand dependency component",exact:true}).click();
     });
+    await record("04d-scoped-dataflow",async()=>{
+      await open("/research");
+      await changeSource("int f(int n){\n int x=0;\n if(n>0){\n  int x=2;\n  n+=x;\n } else { x=3; }\n return x;\n}\nint g(int value){return f(value);}");
+      await button("Run Research Analysis").click();
+      await button("Dataflow").click();
+      await combo("Dataflow function").selectOption("f");
+      const binding=combo("Lexical binding");
+      const outer=await binding.getByRole("option",{name:/^x · declaration line 2 ·/}).getAttribute("value");
+      await binding.selectOption(outer);
+      await page.getByRole("checkbox",{name:"Return uses only"}).check();
+      const table=page.getByRole("table",{name:"Reaching definitions",exact:true});
+      await table.getByRole("button",{name:/· line 6$/}).click();
+      await table.scrollIntoViewIfNeeded();
+      await capture("research/lexical-reaching-definitions");
+      const inner=await binding.getByRole("option",{name:/^x · declaration line 4 ·/}).getAttribute("value");
+      await binding.selectOption(inner);
+      await page.getByText("No reaching definitions recorded for this selection.").waitFor();
+      await wait(320);
+      await combo("Dataflow function").selectOption("g");
+      await table.getByRole("rowheader",{name:"value",exact:true}).waitFor();
+    });
     await record("11-semantic-research",async()=>{
       await open("/learn");
       await button("Try Example: Addition or subtraction?").click();

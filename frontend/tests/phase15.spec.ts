@@ -350,6 +350,50 @@ test("follows compiler-known calls and collapses real dependency components",asy
   await expect(graph.locator("path.evidence-link")).toHaveCount(edges);
 });
 
+test("explores reaching definitions across functions and preserves lexical scope",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  const write=async(source:string)=>{
+    await editor.focus();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.insertText(source);
+    await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  };
+  await write("int f(int n){\n int x=0;\n if(n>0){\n  int x=2;\n  n+=x;\n } else { x=3; }\n return x;\n}\nint g(int value){return f(value);}");
+  await page.getByRole("button",{name:"Dataflow",exact:true}).click();
+  const functions=page.getByLabel("Dataflow function");
+  const binding=page.getByLabel("Lexical binding");
+  const table=page.getByRole("table",{name:"Reaching definitions"});
+  const returns=page.getByRole("checkbox",{name:"Return uses only"});
+  await functions.selectOption("f");
+  await expect(page.getByText(/Complete within the bounded analysis domain/)).toBeVisible();
+  const selectX=async(line:number)=>{
+    const option=binding.getByRole("option",{name:new RegExp(`^x · declaration line ${line} ·`)});
+    await binding.selectOption((await option.getAttribute("value"))!);
+  };
+  await selectX(2);
+  await returns.check();
+  await expect(table.getByRole("rowheader")).toHaveCount(2);
+  await expect(table.getByRole("button",{name:/· line 7$/})).toHaveCount(2);
+  await table.getByRole("button",{name:/· line 6$/}).click();
+  await expect(editor).toBeFocused();
+  await selectX(4);
+  await expect(page.getByText("No reaching definitions recorded for this selection.")).toBeVisible();
+  await returns.uncheck();
+  await expect(table.getByRole("rowheader")).toHaveCount(1);
+  await expect(table.getByRole("button",{name:/· line 5$/})).toBeVisible();
+  await functions.selectOption("g");
+  await expect(binding).toHaveValue("");
+  await expect(table.getByRole("rowheader",{name:"value",exact:true})).toBeVisible();
+
+  await write("int f(int n){"+ "n+=1;".repeat(65)+"return n;}");
+  await expect(page.getByText(/Partial analysis. Some relationships may be missing./)).toBeVisible();
+  await expect(table.getByRole("rowheader").first()).toBeVisible();
+  await write("int f(){return ; broken}");
+  await expect(page.getByText("Compiler errors prevent dataflow analysis.")).toBeVisible();
+  await expect(table).toHaveCount(0);
+});
+
 test("shows conservative array initialization and recursive components in Research Lab", async ({page})=>{
   await page.goto("/research");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});

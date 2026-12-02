@@ -21,7 +21,7 @@ async function report(page, build, state) {
   results.push({build,state,theme:root??"light",width,passed:findings.passes.length,
     violations:findings.violations.map(row=>({id:row.id,impact:row.impact,targets:row.nodes.map(node=>node.target)})),
     needsReview:findings.incomplete.map(row=>({id:row.id,count:row.nodes.length}))});
-  console.log(build,state,root??"light",width,results.at(-1).violations.map(row=>[row.id,row.targets.length]));
+  console.log(build,state,root??"light",width,results.at(-1).violations.map(row=>[row.id,row.targets]));
   await writeFile(output, JSON.stringify(results,null,2)+"\n");
 }
 
@@ -68,9 +68,36 @@ async function auditNewResearchStates() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
+async function auditScopedDataflow() {
+  const base=candidate.replace(/\/$/,"");
+  for (const theme of ["light","dark"]) {
+    for (const width of [1440,768,390]) {
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",colorScheme:theme});
+      await context.addInitScript(value=>localStorage.setItem("intentforge.theme",value),theme);
+      const page=await context.newPage();
+      await open(page,base,"/research");
+      const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+      await editor.focus();
+      await page.keyboard.press("Control+A");
+      await page.keyboard.insertText("int f(int n){\n int x=0;\n if(n>0){\n  int x=2;\n  n+=x;\n } else { x=3; }\n return x;\n}\nint g(int value){return f(value);}");
+      await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+      await page.getByRole("button",{name:"Dataflow",exact:true}).click();
+      await page.getByLabel("Dataflow function").selectOption("f");
+      await page.getByText("Show dependency graph",{exact:true}).click();
+      await page.getByLabel("Collapse dependency component").selectOption({index:1});
+      await page.getByRole("checkbox",{name:"Return uses only"}).check();
+      await page.getByRole("table",{name:"Reaching definitions"}).getByRole("rowheader",{name:"x",exact:true}).first().waitFor();
+      await report(page,"Phase 15","Scoped dataflow and collapsed dependency component");
+      await context.close();
+    }
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
+}
+
 try {
   if (scope==="--research-follow-through") await auditNewResearchStates();
-  const builds=scope==="--research-follow-through" ? [] :
+  if (scope==="--scoped-dataflow") await auditScopedDataflow();
+  const builds=scope==="--research-follow-through" || scope==="--scoped-dataflow" ? [] :
     [["Optimus", baseline, ["light"]], ["Phase 15", candidate, ["light", "dark"]]];
   for (const [build, url, themes] of builds) {
     const base = url.replace(/\/$/, "");
