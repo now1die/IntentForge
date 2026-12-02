@@ -465,6 +465,33 @@ test("compares the experimental candidate and original only on explicit private 
   await expect(experiment.getByRole("button",{name:/apply/i})).toHaveCount(0);
 });
 
+test("distinguishes a selected contract and unlabelled inputs from private observations",async({page})=>{
+  await page.goto("/intention");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int offset(int n){return n-1;}");
+  await page.getByLabel("Use for analysis").selectOption("explicit");
+  await page.getByLabel("Function",{exact:true}).fill("offset");
+  await page.getByLabel("Return expression").fill("n+1");
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByRole("checkbox",{name:"Include experimental semantic evidence"}).check();
+  await page.getByLabel("Input domain (JSON)").fill('[{"minimum":4,"maximum":8}]');
+  await page.getByLabel("Partial inputs (JSON)").fill("[[6]]");
+  const pending=page.waitForResponse(response=>response.request().method()==="POST" &&
+    response.url().endsWith("/v1/intention-analysis") && response.request().postDataJSON().include_experiment);
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  const body=await (await pending).json();
+  expect(body.experiment.profile).toBe("phase15-contractual-v3");
+  expect(body.experiment.decision).toBe("ABSTAIN");
+  await page.getByText("Intention evidence",{exact:true}).click();
+  const evidence=page.getByRole("region",{name:"Experimental semantic search"});
+  await evidence.getByText("Candidate 1 · 1 edits",{exact:true}).click();
+  await expect(evidence).toContainText("selected expression matches the contract · runtime unverified");
+  await expect(evidence).toContainText("Input 6 · original static prediction 5");
+  await expect(evidence.getByRole("button",{name:/apply|private worker/i})).toHaveCount(0);
+});
+
 test("inspects real array accesses and recursive frames by scrubbing without new runs",async({page})=>{
   test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
   let runs=0;

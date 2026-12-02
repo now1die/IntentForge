@@ -238,8 +238,13 @@ def compatible_pair(a, b):
 
 
 def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
+    return search(source, entry, examples, pairs=pairs, allowed=allowed)
+
+
+def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE,
+           augment=None, valid_input=None, pinned_inputs=(), specification_id=None):
     revision = source_revision(source)
-    report = {"profile": PROFILE, "revision": revision, "trials": 0, "candidates": [], "probes": [],
+    report = {"profile": profile, "revision": revision, "trials": 0, "candidates": [], "probes": [],
               "hypotheses": [], "decision": "ABSTAIN"}
     deadline = monotonic() + SECONDS
     try:
@@ -269,7 +274,10 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
         return report | {"status": "insufficient_examples", "clarification": "Supply at least two distinct expected results."}
     expected = list(unique.values())
     requirements = "typed_examples" if examples else "code_only"
-    report["analysis"] = analysis_identity(revision, PROFILE, [entry, requirements, list(unique.items())])
+    evidence_id = [entry, requirements, list(unique.items())]
+    if specification_id is not None:
+        evidence_id.append(specification_id)
+    report["analysis"] = analysis_identity(revision, profile, evidence_id)
     report["entry"] = entry
     if examples:
         report["vectors"] = [{"arguments": args, "expected": want} for args, want in unique.items()]
@@ -277,6 +285,8 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
     try:
         program, projection = select_models(context, entry, deadline)
         sites = collect(context, program, projection, entry, Constraints(examples))
+        if augment:
+            sites.extend(augment(context, program, projection))
         original = checked_values(projection, entry, unique, strict=False)
     except UnsupportedProjection:
         return report | {"status": "unsupported_domain"}
@@ -339,9 +349,11 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
                             for site in bundle]}
         accepted.append((record, candidate))
     report["candidates"] = [record for record, _ in accepted]
-    if len(accepted) > 1 and all(param.type_name == "int" for param in function.parameters):
-        for args in islice(product((0,1,2,-1,3,-2), repeat=len(function.parameters)), 36):
-            if args in unique:
+    if len(accepted) > 1 and (pinned_inputs or all(param.type_name == "int" for param in function.parameters)):
+        defaults = islice(product((0,1,2,-1,3,-2), repeat=len(function.parameters)), 36)
+        probe_inputs = dict.fromkeys((*pinned_inputs, *defaults))
+        for args in probe_inputs:
+            if args in unique or (valid_input is not None and not valid_input(args)):
                 continue
             if monotonic() >= deadline or len(report["probes"]) == 4:
                 break

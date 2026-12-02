@@ -89,3 +89,10 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Verified merged default `efdd449` and draft head `f38f730`. Both GitHub triggers passed Python, Clang, Chromium, corpus, and private worker. Ollama was skipped by the existing workflow. The [closure backlog](phase15_closure_backlog.md) records the 64 original and ten cross-cutting open requirements with explicit acceptance tests and dependencies.
 - Begin with Module 10. Diagnose exposed failures using the frozen reports, then develop the next separate experiment on authored fixtures. The existing holdouts remain frozen and cannot validate a revised engine.
+
+### Module 10 versioned experiment
+
+- The [failure analysis](phase15_engine_failure_analysis.md) distinguishes two excluded projection structures, a projection work limit and missing semantic candidate mechanisms in the exposed cases. The study treats those cases as exposed.
+- Added opt-in contractual semantic v3 with typed comparisons, return dependency alternatives, checked nonunit countdowns, uniquely selected explicit and supported wording contracts, scalar bounds and unlabelled input inspection. Structural contract candidates remain unverified and abstain from recommendation. Private comparison and source-bound shipment review are unchanged.
+- The focused Python suite passed 22 tests. Three focused Chromium scenarios passed, including actual private comparison using identical supplied vectors and the new contract and partial input scenario. Six frozen Phase 15 replays reproduced, and the production build passed. [Contract walkthrough](../audit/phase15/animations/12-contractual-experiment.mp4)
+- Next checkpoint is authored v3 development and selection with a frozen same-pool ranking comparison. Keep prior final cohorts outside any fresh v3 denominator.

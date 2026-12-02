@@ -219,7 +219,7 @@ function ExperimentalWorkerComparison({ report, candidate, source }: {
 export function ExperimentEvidence({ report, onLocate, workerSource }: {
   report:Experiment;onLocate:(span:SourceSpan)=>void;workerSource?:string;
 }) {
-  const semantic = report.profile==="phase15-semantic-v2";
+  const semantic = report.profile==="phase15-semantic-v2" || report.profile==="phase15-contractual-v3";
   const title = semantic ? "Experimental semantic search" : "Experimental arithmetic search";
   return <section className="evidence-inspector" aria-label={title}>
     <h4>{title}</h4>
@@ -232,13 +232,19 @@ export function ExperimentEvidence({ report, onLocate, workerSource }: {
       </li>)}</ul>
     </details>}
     {report.candidates.map((row,index)=><details key={row.id}><summary>Candidate {index+1} · {row.edits.length} edits</summary>
-      <p>Compiler-valid · static agreement on supplied inputs · runtime unverified</p>
+      <p>Compiler-valid · {row.validation==="compiler_valid_and_static_contract_structure" ? "selected expression matches the contract"
+        : row.validation==="compiler_valid_and_static_contract_and_examples" ? "selected expression and supplied examples agree"
+        : "static agreement on supplied inputs"} · runtime unverified</p>
       {row.edits.map((edit,i)=><button key={i} type="button" onClick={()=>onLocate(editorSpan(edit.span))}>
         Line {edit.span.start.line} → {edit.replacement}</button>)}
       <pre>{row.source}</pre>
       {workerSource!==undefined && row.revision && Boolean(report.vectors?.length) &&
         <ExperimentalWorkerComparison key={`${report.analysis}/${row.id}`} report={report} candidate={row} source={workerSource}/>}
     </details>)}
+    {!!report.partial_observations?.length && <><h4>Inputs awaiting expectations</h4>
+      {report.partial_observations.map(row=><p key={JSON.stringify(row.arguments)}>
+        Input {row.arguments.map(String).join(", ")} · original static prediction {String(row.original_static_prediction ?? "unknown")}
+      </p>)}</>}
     {!!report.probes.length && <><h4>Distinguishing inputs</h4><p>Supply the expected output for one of these inputs to distinguish the candidates.</p>
       {report.probes.map(row=><p key={row.arguments.join(",")}>Input {row.arguments.join(", ")} · candidate predictions {
         report.candidates.map(candidate=>String(row.static_predictions[candidate.id] ?? "unknown")).join(", ")

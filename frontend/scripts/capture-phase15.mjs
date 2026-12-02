@@ -355,6 +355,23 @@ try {
       await combo("Inspect failed case").selectOption("semantic-v2/boltons-bit-width/documented-defects");
       await capture("research/documented-boltons-extension");
     });
+    await record("12-contractual-experiment",async()=>{
+      await open("/intention");
+      await changeSource("int offset(int n){return n-1;}");
+      await combo("Use for analysis").selectOption("explicit");
+      await page.getByLabel("Function",{exact:true}).fill("offset");
+      await page.getByLabel("Return expression").fill("n+1");
+      await page.getByText("Advanced Settings",{exact:true}).click();
+      await page.getByRole("checkbox",{name:"Include experimental semantic evidence"}).check();
+      await page.getByLabel("Input domain (JSON)").fill('[{"minimum":4,"maximum":8}]');
+      await page.getByLabel("Partial inputs (JSON)").fill("[[6]]");
+      await button("Analyze Intention").click();
+      await page.getByText("Intention evidence",{exact:true}).click();
+      const evidence=page.getByRole("region",{name:"Experimental semantic search"});
+      await evidence.getByText("Candidate 1 · 1 edits",{exact:true}).click();
+      await evidence.getByText("Input 6 · original static prediction 5",{exact:true}).scrollIntoViewIfNeeded();
+      await capture("intention/contractual-experiment");
+    });
     await record("10-accessibility",async()=>{
       await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
       await open("/");await page.keyboard.press("Tab");

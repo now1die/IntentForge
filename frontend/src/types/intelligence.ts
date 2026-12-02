@@ -47,5 +47,6 @@ export type Experiment = {
     evidence:string[];validation:string;missing:string[]}[];
   candidates: {id: string; source: string; revision?: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string; evidence?:string[]}[];
     validation: string}[];
-  probes: {arguments: number[]; static_predictions: Record<string,number|boolean|null>}[];
+  probes: {arguments: (number|boolean)[]; static_predictions: Record<string,number|boolean|null>}[];
+  partial_observations?: {arguments: (number|boolean)[]; original_static_prediction: number|boolean|null}[];
 };
