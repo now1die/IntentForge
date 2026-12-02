@@ -32,3 +32,23 @@ def test_abstention_and_counter_evidence_are_preserved():
     assert any(item.kind=="abstention" for item in graph.items)
     assert any(edge.kind=="contradicts" for edge in graph.relations)
     assert all(item.span is None for item in graph.items)
+
+
+def test_missing_requirement_is_linked_only_when_expected_behavior_was_not_supplied():
+    client = TestClient(app)
+    payload = {"code": "int f(int a, int b){return a+b;}", "engine_version": 13,
+               "include_presentation": True}
+    original = client.post("/v1/intention-analysis", json=payload | {"mode": "code_only"})
+    assert original.status_code == 200
+    graph = original.json()["presentation"]
+    assert any(row["id"] == "missing-requirement" and row["modality"] == "unsupported" for row in graph["items"])
+    assert {"source": "decision", "target": "missing-requirement", "kind": "requires"} in graph["relations"]
+
+    supplied = client.post("/v1/intention-analysis", json=payload | {
+        "mode": "examples",
+        "requirement": {"function": "f", "examples": [{"args": [2, 3], "expected_return": 5}]},
+    })
+    assert supplied.status_code == 200
+    items = supplied.json()["presentation"]["items"]
+    assert any(row["id"] == "requirement" for row in items)
+    assert not any(row["id"] == "missing-requirement" for row in items)

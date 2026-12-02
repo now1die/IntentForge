@@ -4,6 +4,41 @@ import type { VerificationResponse } from "../components/InteractiveBehavior";
 import type { IntentionCandidate, IntentionEvidence as CandidateFact, IntentionResponse, SourceSpan } from "../types/compiler";
 import { editorSpan, type EvidenceItem, type EvidenceNetwork, type Experiment } from "../types/intelligence";
 
+function isEvidenceLimit(item:EvidenceItem|undefined) {
+  return item?.provider==="FINITE_DOMAIN" || item?.provider==="MISSING_REQUIREMENT";
+}
+
+const evidenceIcons:Record<string,string> = {
+  "×":"M2 2L8 8 M8 2L2 8",
+  "✓":"M1 5L4 8L9 2",
+  "?":"M2 3C2 0 8 0 8 3C8 5 5 5 5 7 M5 9h.1",
+  "◇":"M5 0L10 5L5 10L0 5Z",
+  "↔":"M0 5H10 M0 5L3 2 M0 5L3 8 M10 5L7 2 M10 5L7 8",
+  "+":"M1 5H9 M5 1V9",
+  "·":"M5 4v2",
+};
+
+function evidencePresentation(item:EvidenceItem, effects:ReadonlySet<string>|undefined) {
+  if (item.kind==="validation") {
+    if (effects?.has("contradicts")) return {tone:"failure",caption:"Failed check",symbol:"×",radius:3};
+    if (effects?.has("validates")) return {tone:"support",caption:"Passed check",symbol:"✓",radius:14};
+    return {tone:"uncertain",caption:"Inconclusive check",symbol:"?",radius:14};
+  }
+  switch (item.kind) {
+    case "requirement": return {tone:"requirement",caption:"Requirement",symbol:"◇",radius:14};
+    case "candidate": return {tone:"repair",caption:"Candidate",symbol:"↔",radius:14};
+    case "contradiction": return isEvidenceLimit(item)
+      ? {tone:"uncertain",caption:"Evidence limit",symbol:"?",radius:14}
+      : {tone:"failure",caption:"Counterevidence",symbol:"×",radius:3};
+    case "abstention": return {tone:"uncertain",caption:"Abstention",symbol:"?",radius:14};
+    case "hypothesis": return {tone:"uncertain",caption:"Hypothesis",symbol:"?",radius:14};
+    case "assumption": return {tone:"uncertain",caption:"Assumption",symbol:"?",radius:14};
+    default: return effects?.has("supports") && item.kind==="observation"
+      ? {tone:"support",caption:"Supporting fact",symbol:"+",radius:8}
+      : {tone:"neutral",caption:item.kind==="source" ? "Source" : "Observation",symbol:"·",radius:5};
+  }
+}
+
 function withWorker(network: EvidenceNetwork, candidates: IntentionCandidate[], verification?: VerificationResponse | null) {
   if (verification?.program !== network.source.revision) return network;
   const items=[...network.items], relations=[...network.relations];
@@ -29,36 +64,54 @@ function EvidenceDiagram({ items, relations, selected, onSelect }: {
   items:EvidenceItem[]; relations:EvidenceNetwork["relations"]; selected:string; onSelect:(id:string)=>void;
 }) {
   const marker=useId();
-  const lanes=[["source","requirement","observation","contradiction"],["hypothesis","candidate","abstention"],["validation"]];
+  const lanes=[["source","requirement","observation","assumption","contradiction"],["hypothesis","candidate","abstention"],["validation"]];
   const layout=new Map<string,{x:number;y:number}>();
+  const byId=new Map(items.map(item=>[item.id,item]));
+  const effects=new Map<string,Set<string>>();
+  for (const relation of relations) {
+    const kinds=effects.get(relation.source) ?? new Set<string>();
+    kinds.add(relation.kind);
+    effects.set(relation.source,kinds);
+  }
   for (const [lane,kinds] of lanes.entries()) {
     items.filter(item=>kinds.includes(item.kind)).forEach((item,index)=>layout.set(item.id,{x:110+lane*220,y:36+index*53}));
   }
   const height=Math.max(150,...[...layout.values()].map(row=>row.y+30));
-  return <div className="evidence-graph-scroll"><svg className="evidence-graph" viewBox={`0 0 660 ${height}`}
+  return <div className="evidence-graph-scroll" role="region" aria-label="Scrollable intention evidence" tabIndex={0}>
+    <svg className="evidence-graph" viewBox={`0 0 660 ${height}`}
     role="group" aria-label="Intention evidence graph">
     <defs><marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0L8 4 0 8Z" fill="currentColor"/></marker></defs>
+      <path d="M0 0L8 4 0 8Z" fill="currentColor"/></marker>
+      <clipPath id={`${marker}-label`}><rect x="-82" y="0" width="164" height="15"/></clipPath>
+    </defs>
     {relations.map((edge,index)=>{
       const from=layout.get(edge.source),to=layout.get(edge.target);
       if (!from || !to) return null;
-      const start=from.x===to.x?from:{x:from.x+Math.sign(to.x-from.x)*92,y:from.y};
-      const end=from.x===to.x?to:{x:to.x-Math.sign(to.x-from.x)*92,y:to.y};
+      const side=from.x===to.x ? 1 : Math.sign(to.x-from.x);
+      const start={x:from.x+side*92,y:from.y};
+      const end={x:to.x+(from.x===to.x ? 1 : -side)*92,y:to.y};
       const middle=(start.x+end.x)/2;
+      const bend=from.x===to.x ? middle+23 : middle;
+      const evidenceLimit=edge.kind==="contradicts" && isEvidenceLimit(byId.get(edge.source));
       return <path key={index} pathLength="1" className="evidence-link" markerEnd={`url(#${marker})`}
-        data-relationship={edge.kind} d={`M${start.x} ${start.y} C${middle} ${start.y} ${middle} ${end.y} ${end.x} ${end.y}`}>
-        <title>{edge.kind}</title>
+        data-evidence-limit={evidenceLimit || undefined}
+        data-relationship={edge.kind} d={`M${start.x} ${start.y} C${bend} ${start.y} ${bend} ${end.y} ${end.x} ${end.y}`}>
+        <title>{evidenceLimit ? "evidence limit" : edge.kind}</title>
       </path>;
     })}
     {items.map(item=>{
       const point=layout.get(item.id);
       if (!point) return null;
-      return <g key={item.id} role="button" tabIndex={0} aria-label={item.label} aria-pressed={item.id===selected}
-        data-kind={item.kind} onClick={()=>onSelect(item.id)} onKeyDown={event=>{
+      const {tone,caption,symbol,radius}=evidencePresentation(item,effects.get(item.id));
+      const label=item.label.replaceAll("_"," ");
+      return <g key={item.id} role="button" tabIndex={0} aria-label={`${caption} · ${label}`} aria-pressed={item.id===selected}
+        data-kind={item.kind} data-tone={tone} onClick={()=>onSelect(item.id)} onKeyDown={event=>{
           if (event.key==="Enter" || event.key===" ") {event.preventDefault();onSelect(item.id);}
         }} transform={`translate(${point.x} ${point.y})`}>
-        <rect x="-92" y="-18" width="184" height="36" rx="8"/>
-        <text textAnchor="middle" y="4">{item.kind} · {item.label.length>20 ? item.label.slice(0,19)+"…" : item.label}</text>
+        <rect x="-92" y="-18" width="184" height="36" rx={radius}/>
+        <path d={evidenceIcons[symbol]} transform="translate(-82 -12)" aria-hidden="true" className="evidence-symbol"/>
+        <text className="evidence-caption" x="-66" y="-3">{caption}</text>
+        <text x="-82" y="11" clipPath={`url(#${marker}-label)`}>{` · ${label}`}</text>
       </g>;
     })}
   </svg></div>;
@@ -120,8 +173,8 @@ function CandidateEvidenceComparison({ report, verification, onLocate, onCandida
   </details>;
 }
 
-export function IntentionEvidence({ report, verification, onLocate, onCandidate }: {
-  report:IntentionResponse; verification?:VerificationResponse|null; onLocate:(span:SourceSpan)=>void;
+export function IntentionEvidence({ report, source, verification, onLocate, onCandidate }: {
+  report:IntentionResponse; source:string; verification?:VerificationResponse|null; onLocate:(span:SourceSpan)=>void;
   onCandidate?:(id:string)=>void;
 }) {
   const [mode,setMode]=useState<"graph"|"list">("graph");
@@ -138,6 +191,8 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
   const current=visible.find(row=>row.id===selected) ?? visible[0];
   const byId=new Map(network.items.map(row=>[row.id,row]));
   const relevant=network.relations.filter(row=>row.source===current?.id || row.target===current?.id);
+  const line=current?.span?.start.line;
+  const excerpt=line ? source.split(/\r\n?|\n/)[line-1]?.trim().slice(0,160) : undefined;
   return <div className="intention-evidence">
     <div className="action-row">
       <button type="button" aria-pressed={mode==="graph"} onClick={()=>setMode("graph")}>Graph view</button>
@@ -155,7 +210,9 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
     {items.length>visible.length && <p>Showing the first {visible.length} items. Filter to inspect a narrower set.</p>}
     {current && <section className="evidence-inspector" aria-label="Selected intention evidence">
       <h4>{current.label.replaceAll("_"," ")}</h4><p>{current.modality} · {current.provider}</p>
-      {current.span && <button type="button" onClick={()=>onLocate(editorSpan(current.span!))}>Source line {current.span.start.line}</button>}
+      {current.span && <button type="button" onClick={()=>onLocate(editorSpan(current.span!))}>Source line {line}</button>}
+      {excerpt && <pre aria-label="Source excerpt"><code>{excerpt}</code></pre>}
+      {current.kind==="candidate" && !byId.has(`runtime:${current.candidate}`) && <p>Behavior remains unverified for this candidate.</p>}
       {current.candidate && onCandidate && <button type="button" onClick={()=>onCandidate(current.candidate!)}>Show candidate diff</button>}
       {!!relevant.length && <ul>{relevant.map((row,index)=>{
         const other=byId.get(row.source===current.id?row.target:row.source);
@@ -165,7 +222,7 @@ export function IntentionEvidence({ report, verification, onLocate, onCandidate 
             setProvenance(other.modality);
           }
           setSelected(other.id);
-        }}>{row.kind} · {other.label}</button></li>;
+        }}>{row.kind==="contradicts" && isEvidenceLimit(byId.get(row.source)) ? "evidence limit" : row.kind} · {other.label}</button></li>;
       })}</ul>}
     </section>}
     {report.candidates.length>1 && <CandidateEvidenceComparison report={report} onLocate={onLocate} onCandidate={onCandidate}

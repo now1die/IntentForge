@@ -149,9 +149,121 @@ test("shows the same scoped intention evidence in graph and list views", async (
   const graph=page.getByRole("group",{name:"Intention evidence graph"});
   await expect(graph).toBeVisible();
   await expect(graph.locator("[data-relationship=supports]").first()).toBeAttached();
+  const requirement=graph.getByRole("button",{name:/^Requirement · .*supplied examples/});
+  await expect(requirement).toHaveAttribute("data-tone","requirement");
+  await expect(requirement.locator("text.evidence-caption")).toHaveText("Requirement");
+  await expect(requirement.locator("path.evidence-symbol")).toBeVisible();
+  await requirement.press("Enter");
+  await expect(requirement).toHaveAttribute("aria-pressed","true");
+  const panel=page.getByRole("region",{name:"Selected intention evidence"});
+  await panel.getByRole("button",{name:/^requires ·/}).first().click();
+  await expect(graph.locator('[data-kind="hypothesis"][aria-pressed="true"]')).toBeVisible();
+  const candidate=graph.locator('[data-kind="candidate"]').first();
+  await candidate.click();
+  if (process.env.INTENTFORGE_VM_SOCKET) {
+    await expect(graph.getByRole("button",{name:"Failed check · MISMATCHES SUPPLIED TESTS",exact:true})).toHaveAttribute("data-tone","failure");
+    await expect(graph.getByRole("button",{name:"Passed check · MATCHES SUPPLIED TESTS",exact:true})).toHaveAttribute("data-tone","support");
+  } else {
+    await expect(panel.getByText("Behavior remains unverified for this candidate.",{exact:true})).toBeVisible();
+    await expect(graph.getByRole("button",{name:/SUPPLIED TESTS/})).toHaveCount(0);
+  }
+  const candidateFilter=page.getByRole("combobox",{name:"Evidence candidate"});
+  await candidateFilter.selectOption({index:1});
   await page.getByRole("button",{name:"List view",exact:true}).click();
+  await expect(page.locator(".evidence-list button[aria-pressed=true]")).toContainText("candidate");
+  await panel.getByRole("button",{name:/^changes · Proposed edit location/}).click();
+  await expect(panel.getByLabel("Source excerpt")).toContainText("a - b");
+  await panel.getByRole("button",{name:/^Source line/}).click();
+  await expect(page.getByRole("textbox",{name:"Mini-C source editor",exact:true})).toBeFocused();
   await page.getByRole("button",{name:/validation · Candidate passed compiler validation/}).first().click();
-  await expect(page.getByRole("region",{name:"Selected intention evidence"})).toContainText("mini-c-compiler");
+  await expect(panel).toContainText("mini-c-compiler");
+});
+
+const semanticEvidenceCases=[
+  {name:"loop-boundary repair",source:"int f(int a,int n,int stride){int tally=0;for(int i=a;n>=i;i+=stride){tally++;}return tally;}",
+    vectors:[[[0,4,2],2],[[2,9,3],3],[[3,3,2],0],[[8,5,0],0]],candidate:"WINDOW BOUNDARY CONSTRAINT"},
+  {name:"branch-related repair",source:"int f(int x){if(x<0){return 4*x+1;}return 8*x-2;}",
+    vectors:[[[-4],-11],[[-3],-8],[[2],12],[[3],19]],candidate:"CROSS BRANCH COEFFICIENTS"},
+] as const;
+
+for (const {name,source,vectors,candidate} of semanticEvidenceCases) {
+  test(`renders genuine ${name} evidence with scoped uncertainty`,async({page})=>{
+    await page.goto("/intention");
+    const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+    await editor.focus();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.insertText(source);
+    await page.getByLabel("Use for analysis").selectOption("examples");
+    await page.getByLabel("Function",{exact:true}).fill("f");
+    await page.getByText("Advanced Settings",{exact:true}).click();
+    await page.getByLabel("Test cases (JSON)").fill(JSON.stringify(vectors.map(([args,expected_return])=>({args,expected_return}))));
+    await page.getByRole("button",{name:"Import JSON",exact:true}).click();
+    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+    await page.getByText("Intention evidence",{exact:true}).click();
+    const graph=page.getByRole("group",{name:"Intention evidence graph"});
+    await expect(graph.getByRole("button",{name:`Candidate · ${candidate}`,exact:true})).toBeVisible();
+    await expect(graph.getByRole("button",{name:/^Evidence limit ·/})).toHaveAttribute("data-tone","uncertain");
+    await expect(graph.getByRole("button",{name:"Passed check · Candidate passed compiler validation",exact:true})).toBeVisible();
+  });
+}
+
+test("distinguishes code-only abstention from a correct program observed on the private worker",async({page})=>{
+  await page.goto("/intention");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(int a,int b){return a+b;}");
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await page.getByText("Intention evidence",{exact:true}).click();
+  const graph=page.getByRole("group",{name:"Intention evidence graph"});
+  await expect(graph.getByRole("button",{name:/^Abstention ·/})).toBeVisible();
+  await expect(graph.getByRole("button",{name:/^Assumption · No expected behavior supplied/})).toBeVisible();
+  await expect(graph.locator('[data-kind="candidate"]')).toHaveCount(0);
+  await page.getByLabel("Use for analysis").selectOption("examples");
+  await page.getByLabel("Function",{exact:true}).fill("f");
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByLabel("Test cases (JSON)").fill('[{"args":[5,3],"expected_return":8},{"args":[10,2],"expected_return":12}]');
+  await page.getByRole("button",{name:"Import JSON",exact:true}).click();
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  const summary=page.getByText("Intention evidence",{exact:true});
+  await expect(summary).toBeVisible();
+  if (!(await graph.isVisible())) await summary.click();
+  await expect(graph.getByRole("button",{name:/^Requirement · .*supplied examples/})).toBeVisible();
+  await expect(graph.locator('[data-kind="candidate"]')).toHaveCount(0);
+  await expect(graph.getByRole("button",{name:/No expected behavior supplied/})).toHaveCount(0);
+  const observation=graph.getByRole("button",{name:"Passed check · MATCHES SUPPLIED TESTS",exact:true});
+  if (process.env.INTENTFORGE_VM_SOCKET) {
+    await observation.click();
+    await expect(page.getByRole("region",{name:"Selected intention evidence"})).toContainText("restricted Mini-C worker");
+  } else {
+    await expect(observation).toHaveCount(0);
+  }
+});
+
+test("identifies conflicting expected outputs before requesting analysis",async({page})=>{
+  let analyses=0;
+  page.on("request",request=>{
+    if (request.method()==="POST" && request.url().endsWith("/v1/intention-analysis") &&
+        request.postDataJSON()?.mode==="examples") analyses++;
+  });
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  const cases=page.getByRole("region",{name:"Intent and repair result"});
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByLabel("Test cases (JSON)").fill('[{"args":[5,3],"expected_return":8},{"args":[5,3],"expected_return":2}]');
+  await page.getByRole("button",{name:"Import JSON",exact:true}).click();
+  const conflict="Test case 2: The same input has a different expected output in case 1.";
+  await expect(cases.getByRole("alert")).toHaveText(conflict);
+  await expect(page.getByLabel("Case 2 expected output",{exact:true})).toHaveValue("12");
+
+  const input=page.getByLabel("Case 2 a",{exact:true});
+  const other=page.getByLabel("Case 2 b",{exact:true});
+  await input.fill("5");
+  await other.fill("3");
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await expect(cases.getByRole("alert")).toHaveText(conflict);
+  await expect(cases.getByText("Intention evidence",{exact:true})).toHaveCount(0);
+  expect(analyses).toBe(0);
 });
 
 test("stores drafts only with consent and restores without an analysis or approval", async ({page})=>{

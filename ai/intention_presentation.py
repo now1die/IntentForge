@@ -61,6 +61,11 @@ def presentation(source, profile, mode, requirement, result):
                  else "Analysis made no recommendation from the available evidence.")
         items.append(EvidenceItem(id="decision",kind="abstention",modality="observation",label=label,provider="intention-engine"))
         relations.append(EvidenceRelation(source="source",target="decision",kind="unknown"))
+        if mode == "code_only" and not requirement and result["compiler_valid"]:
+            items.append(EvidenceItem(id="missing-requirement",kind="assumption",modality="unsupported",
+                                      label="No expected behavior supplied. Provide an input and expected output or a requirement.",
+                                      provider="intention-engine"))
+            relations.append(EvidenceRelation(source="decision",target="missing-requirement",kind="requires"))
     return EvidenceNetwork(source=SourceIdentity(language="mini-c",file=mapper.file,revision=revision),
                            analysis=analysis_identity(revision,str(profile),[mode,requirement]),items=items,relations=relations)
 

@@ -30,15 +30,23 @@ function readScalar(text: string, type?: string): Scalar {
     "Enter a signed 32-bit integer." : "Enter a Mini-C scalar value (integer or Boolean).");
 }
 
-const parseCases = (rows: Draft[], signature?: ReturnType<typeof getFunctions>[number]): ExampleCase[] =>
-  rows.map((row, index) => {
+function parseCases(rows: Draft[], signature?: ReturnType<typeof getFunctions>[number]): ExampleCase[] {
+  const expectations = new Map<string,{expected:Scalar; index:number}>();
+  return rows.map((row, index) => {
     try {
       if (signature && row.args.length !== signature.parameters.length) throw new Error("Argument count does not match the function.");
-      return { args: row.args.map((v,i) => readScalar(v, signature?.parameters[i]?.type)), expected_return: readScalar(row.expected, signature?.result) };
+      const args = row.args.map((value,position) => readScalar(value, signature?.parameters[position]?.type));
+      const expected = readScalar(row.expected, signature?.result);
+      const key = JSON.stringify(args);
+      const previous = expectations.get(key);
+      if (previous && previous.expected !== expected) throw new Error(`The same input has a different expected output in case ${previous.index + 1}.`);
+      if (!previous) expectations.set(key,{expected,index});
+      return { args, expected_return: expected };
     } catch (error) {
       throw new Error(`Test case ${index + 1}: ${(error as Error).message}`);
     }
   });
+}
 
 const candidateName = (text: string) => text.toLowerCase().replaceAll("_", " ");
 const statusText: Record<string,string> = {
@@ -342,7 +350,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
       {current?.staticResult.presentation && <details className="intention-evidence-panel" open={evidenceOpen} onToggle={event=>setEvidenceOpen(event.currentTarget.open)}>
         <summary>Intention evidence</summary>
         {evidenceOpen && <Suspense fallback={<p role="status">Loading evidence…</p>}>
-          <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} verification={live}
+          <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} source={current.source} verification={live}
             onLocate={onLocate} onCandidate={selectCandidate}/>
           {current.staticResult.experiment && <ExperimentEvidence report={current.staticResult.experiment} onLocate={onLocate}
             workerSource={visible && execution?.status==="available" ? current.source : undefined}/>}

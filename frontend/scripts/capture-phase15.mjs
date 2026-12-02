@@ -420,6 +420,24 @@ try {
       await combo("Loop region").selectOption("");
       await combo("Graph function").selectOption("helper");
     });
+    await record("05b-evidence-inspection",async()=>{
+      await addition();
+      await page.getByText("Intention evidence",{exact:true}).click();
+      const graph=page.getByRole("group",{name:"Intention evidence graph"});
+      await graph.getByRole("button",{name:/^Requirement ·/}).press("Enter");
+      const inspector=page.getByRole("region",{name:"Selected intention evidence"});
+      await inspector.getByRole("button",{name:/^requires ·/}).first().click();
+      await graph.getByRole("button",{name:/^Candidate ·/}).first().click();
+      await inspector.getByText("Behavior remains unverified for this candidate.",{exact:true}).waitFor();
+      await graph.scrollIntoViewIfNeeded();
+      await wait(450);
+      await capture("intention/semantic-evidence-states");
+      await button("List view").click();
+      await inspector.getByRole("button",{name:/^changes · Proposed edit location/}).click();
+      await inspector.getByLabel("Source excerpt").waitFor();
+      await inspector.getByRole("button",{name:/^Source line/}).click();
+      await capture("intention/semantic-evidence-source");
+    });
     await record("11-semantic-research",async()=>{
       await open("/learn");
       await button("Try Example: Addition or subtraction?").click();

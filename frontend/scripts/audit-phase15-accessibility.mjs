@@ -19,7 +19,8 @@ async function report(page, build, state) {
     runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]},
   }));
   results.push({build,state,theme:root??"light",width,passed:findings.passes.length,
-    violations:findings.violations.map(row=>({id:row.id,impact:row.impact,targets:row.nodes.map(node=>node.target)})),
+    violations:findings.violations.map(row=>({id:row.id,impact:row.impact,targets:row.nodes.map(node=>node.target),
+      details:row.nodes.map(node=>node.failureSummary)})),
     needsReview:findings.incomplete.map(row=>({id:row.id,count:row.nodes.length}))});
   console.log(build,state,root??"light",width,results.at(-1).violations.map(row=>[row.id,row.targets]));
   await writeFile(output, JSON.stringify(results,null,2)+"\n");
@@ -94,10 +95,32 @@ async function auditScopedDataflow() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
+async function auditIntentionEvidence() {
+  const base=candidate.replace(/\/$/,"");
+  for (const theme of ["light","dark"]) {
+    for (const width of [1440,768,390]) {
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",colorScheme:theme});
+      await context.addInitScript(value=>localStorage.setItem("intentforge.theme",value),theme);
+      const page=await context.newPage();
+      await open(page,base,"/learn");
+      await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+      await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+      await page.getByText("Intention evidence",{exact:true}).click();
+      const graph=page.getByRole("group",{name:"Intention evidence graph"});
+      await graph.getByRole("button",{name:/^Candidate ·/}).first().click();
+      await page.getByRole("region",{name:"Selected intention evidence"}).getByText("Behavior remains unverified for this candidate.").waitFor();
+      await report(page,"Phase 15","Intention evidence with an unverified candidate");
+      await context.close();
+    }
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
+}
+
 try {
   if (scope==="--research-follow-through") await auditNewResearchStates();
   if (scope==="--scoped-dataflow") await auditScopedDataflow();
-  const builds=scope==="--research-follow-through" || scope==="--scoped-dataflow" ? [] :
+  if (scope==="--intention-evidence") await auditIntentionEvidence();
+  const builds=scope ? [] :
     [["Optimus", baseline, ["light"]], ["Phase 15", candidate, ["light", "dark"]]];
   for (const [build, url, themes] of builds) {
     const base = url.replace(/\/$/, "");

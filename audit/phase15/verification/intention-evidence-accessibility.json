@@ -1,0 +1,128 @@
+[
+  {
+    "build": "Phase 15",
+    "state": "Intention evidence with an unverified candidate",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 42
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Intention evidence with an unverified candidate",
+    "theme": "light",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 33,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 32
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Intention evidence with an unverified candidate",
+    "theme": "light",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 33,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 34
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Intention evidence with an unverified candidate",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 42
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Intention evidence with an unverified candidate",
+    "theme": "dark",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 33,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 32
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Intention evidence with an unverified candidate",
+    "theme": "dark",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 33,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 34
+      }
+    ]
+  }
+]

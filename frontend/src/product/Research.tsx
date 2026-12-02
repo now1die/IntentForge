@@ -244,7 +244,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         <label><input type="checkbox" checked={experiment} onChange={event=>setExperiment(event.target.checked)}/>
           Include experimental semantic evidence on the next analysis</label>
         {result?.presentation && <Suspense fallback={<p role="status">Loading evidence…</p>}>
-          <IntentionEvidence key={result.presentation.analysis} report={result} verification={verification} onLocate={locate}/>
+          <IntentionEvidence key={result.presentation.analysis} report={result} source={code} verification={verification} onLocate={locate}/>
           {result.experiment && <ExperimentEvidence report={result.experiment} onLocate={locate}
             workerSource={visible && workerReady ? code : undefined}/>}
         </Suspense>}
