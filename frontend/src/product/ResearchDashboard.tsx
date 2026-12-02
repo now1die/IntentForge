@@ -4,6 +4,7 @@ import phase13 from "../../../benchmarks/reports/phase13-static-v1.json";
 import phase12 from "../../../benchmarks/reports/phase12-static-v1.json";
 import diagnostic from "../../../benchmarks/reports/phase15-external-diagnostic-v1.json";
 import development from "../../../benchmarks/reports/phase15-semantic-development-v2.json";
+import contractualDevelopment from "../../../benchmarks/reports/phase15-contractual-development-v3.json";
 import extension from "../../../benchmarks/reports/phase15-documented-extension-v2.json";
 import extensionSource from "../../../benchmarks/phase15_data/documented-extension-v2.json";
 import primeCache from "../../../benchmarks/reports/phase15-documented-prime-cache-v2.json";
@@ -43,11 +44,13 @@ function phase15Data(dataset:"diagnostic"|"documented",mode:string):Row[] {
     source:row.source,entry:row.entry,examples:row.examples,
   })));
 }
-function developmentData(mode:string):Row[] {
-  return development.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
+function developmentData(dataset:"development"|"contractualDevelopment", mode:string):Row[] {
+  const report=dataset==="development" ? development : contractualDevelopment;
+  return report.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
     id:`${row.partition}/${row.cohort}/${row.family}`,family:row.family,cohort:`${row.partition} · ${row.cohort}`,name,
     actual:row.original_matches ? PASS : "DIFFERS_FROM_AUTHORED_REFERENCE",
     any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
+    coverage:name==="contractual-v3" && "status" in row ? row.status : undefined,
   })));
 }
 function extensionData(dataset:keyof typeof extensions, mode:string):Row[] {
@@ -71,7 +74,7 @@ const ratio=(a:number,b:number)=>b ? `${a}/${b}` : "Unavailable";
 const displayName=(key:string)=>/^\d+$/.test(key)?"Profile "+key:key.replaceAll("-"," ");
 
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
-  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development"|keyof typeof extensions>("historical");
+  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development"|"contractualDevelopment"|keyof typeof extensions>("historical");
   const [mode,setMode]=useState("examples");
   const [family,setFamily]=useState("");
   const [cohort,setCohort]=useState("");
@@ -82,7 +85,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const chart=useRef<SVGSVGElement>(null);
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
-    if (dataset==="development") return developmentData(mode);
+    if (dataset==="development" || dataset==="contractualDevelopment") return developmentData(dataset,mode);
     if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
   },[dataset,mode]);
@@ -113,6 +116,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
     <p>{dataset==="historical" ? "Phase 13 frozen replay. The historical profile IDs share the same cases and supplied examples."
       : dataset==="diagnostic" ? "Externally sourced injected diagnostics. Two cases from one project."
       : dataset==="development" ? "Authored semantic development and selection. These results measure generator recall and ranking within the authored fixtures."
+      : dataset==="contractualDevelopment" ? "Authored contractual v3 development and selection. Shared-pool rankings use the same v3 candidate set."
       : dataset==="extension" ? "Documented Guava extension. One defect and one matched correct control. Native and Mini-C versions agree over all 128 ASCII inputs."
       : dataset==="primeCache" ? `Documented SymPy extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${primeCache.fidelity.cache_and_rank_pairs} cache and rank pairs.`
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
@@ -121,6 +125,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);setMode("examples");clearFilters();}}>
         <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option>
         <option value="documented">Phase 15 documented pilot</option><option value="development">Phase 15 authored development</option>
+        <option value="contractualDevelopment">Contractual v3 authored development</option>
         <option value="extension">Phase 15 documented Guava extension</option>
         <option value="primeCache">Phase 15 documented SymPy extension</option>
         <option value="bitWidth">Phase 15 documented Boltons extension</option></select></label>
@@ -161,14 +166,16 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <ul>{(["state","logical","initialization","coordinate","12"] as const).map(value=>{
           const report=phase12.profiles[value].metrics["adapted-real-defect"];
           return <li key={value}>{value==="12"?"Combined":value} · {ratio(report.behavioral.hits,report.behavioral.total)} held-out</li>;})}</ul></>
-        : <ul>{summaries.filter(row=>row.name.startsWith("finite-") || row.name==="semantic-single" || row.name==="arithmetic-v1").map(row=><li key={row.name}>
+        : <ul>{summaries.filter(row=>row.name.startsWith("finite-") ||
+          ["semantic-single","arithmetic-v1","v3-single","v3-logistic-without-semantic-context"].includes(row.name)).map(row=><li key={row.name}>
           {displayName(row.name)} · {ratio(row.behavior,row.faults)} held-out</li>)}</ul>}
     </details>
     <label>Inspect failed case <select aria-label="Inspect failed case" value={inspected ? failure : ""} onChange={event=>setFailure(event.target.value)}>
       <option value="">Choose a case</option>{failures.map(row=><option value={`${row.name}/${row.id}`} key={`${row.name}/${row.id}`}>
         {row.id} · {displayName(row.name)}</option>)}</select></label>
     {inspected && <section className="evidence-inspector"><h4>{inspected.id}</h4><p>{inspected.family} · {inspected.actual}</p>
-      <p>{inspected.generated ? "No top-ranked held-out recovery" : "No candidate emitted"}</p>
+      <p>{inspected.any ? "A lower-ranked candidate passed held-out tests" : inspected.generated ?
+        "No candidate passed the required evidence checks" : "No candidate emitted"}</p>
       {inspected.coverage==="unsupported_domain" && <p>The frozen semantic profile does not support this program structure.</p>}
       {inspected.coverage==="no_compatible_edit" && <p>The frozen semantic profile found no compatible edit for the supplied examples.</p>}
       {inspected.source && <><pre role="region" aria-label="Benchmark case source" tabIndex={0}>{inspected.source}</pre><button type="button" onClick={()=>onLoad({

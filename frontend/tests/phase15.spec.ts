@@ -416,6 +416,12 @@ test("shows separate authored and new documented results with their actual denom
   await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("0/1");
   await page.getByLabel("Inspect failed case").selectOption("semantic-v2/boltons-bit-width/documented-defects");
   await expect(page.getByText("The frozen semantic profile found no compatible edit for the supplied examples.")).toBeVisible();
+  await page.getByLabel("Benchmark dataset").selectOption("contractualDevelopment");
+  await page.getByLabel("Benchmark cohort").selectOption("selection · mutations");
+  await page.getByLabel("Benchmark profile").selectOption("contractual-v3");
+  await expect(table.getByRole("row").filter({hasText:"contractual v3"})).toContainText("6/7");
+  await page.getByLabel("Chart metric").selectOption("top");
+  await expect(page.getByRole("img",{name:"Behavioral benchmark chart"})).toContainText("5/7");
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

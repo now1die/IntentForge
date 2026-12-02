@@ -15,3 +15,24 @@ The v2 logistic ranker fits 22 candidate rows with 18 positives on development o
 In selection, 7 of the 8 mutation rows differ from the reference on the supplied or held-out vectors. On those seven rows, v2 produced a held-out-compatible candidate for 4/7. Each v2 ranking placed a compatible candidate first for 3/7. Shipped 13 and arithmetic v1 recovered 3/7 at rank one. The logistic fit demonstrated no top-ranked gain on this selection set. The behaviorally equivalent mutation belongs with matching controls when scoring false alerts. Calibration and promotion remain pending for the registered independent cohorts.
 
 Reproduce with `python -m benchmarks.phase15_semantic_evaluate --check`. The optional `--latency` flag emits separate environment-sensitive timing observations. The dashboard lists this dataset separately from archived diagnostics, documented pilot and historical replays.
+
+## Archived classifier audit
+
+The classifier uses a sparse dictionary vectorizer and class-weighted logistic regression over compiler-derived context features. Its labels are correction categories, not programmer intent. The two archived generators yield 2,400 syntax records across 21 labels with 100 or 200 records per label, plus 640 adversarial scenarios across four further labels of 160 each. The reconstructed training split uses seed 42 and stratified 80/20 row selection. Of the 608 held-out rows, 588 share a normalized broken template with training, all 608 share a corrected template, and zero repeat an exact broken source. A deterministic pattern feature equalled the label in all 1,956 rows where that feature fired. The audit reconstructs current stored rows and code, leaving the exact archived fitting environment and any unrecorded source lineage unknown. The four intention rankers retain their separate training reports, source generators and gates. All five packaged model digests matched the trust manifest. [Reconstruction](../benchmarks/audit_training.py) · [Classifier recipe](../ai/error_predictor.py) · [Artifact hashes](../models/trusted_artifacts.json)
+
+## Contractual v3 authored development and selection
+
+The project-authored manifest contains 18 groups, 10 development and eight selection. Each group records its actual original and corrected source, mutation and disjoint supplied and held-out vectors. Corrected variants serve as matched controls. The runner rejects exact and normalized AST overlap across splits, also checking the exposed v2 authored groups. The initial shape check removed an accidental cross-split match before model fitting. Related authored sources remain in the same partition. This corpus has no independently sourced cases. [Fixtures](../benchmarks/phase15_contractual_data.py)
+
+Training fit 29 candidates, 12 with both supplied and held-out agreement. Inference uses source edit cost and category, lexical evidence, reachability structure, outgoing edges, reaching definitions, supported initialization and call summaries. Hidden expectations and reference patches stay in the evaluation path. The two logistic fits, shallow tree, hybrid, frozen v2 logistic margin and deterministic order share the same v3 candidate pools. The single-site, semantic v2 and shipped comparisons generate their own pools.
+
+| Authored selection, seven divergent mutants | Any compatible candidate | Top-ranked behavioral | Top-ranked exact |
+| --- | ---: | ---: | ---: |
+| Contractual v3 deterministic | 6/7 | 5/7 | 5/7 |
+| Shallow tree on v3 pool | 6/7 | 5/7 | 5/7 |
+| Each logistic and hybrid order on v3 pool | 6/7 | 4/7 | 4/7 |
+| Contractual v3 single-site | 6/7 | 5/7 | 5/7 |
+| Semantic v2 | 1/7 | 1/7 | 1/7 |
+| Shipped profile 13 | 3/7 | 3/7 | 3/7 |
+
+None of the profiles surfaced a candidate on the nine guided matching controls. One v3 selection program was outside the allowed structure, and one emitted candidates whose first result passed the supplied tests but failed a held-out check. All guided models expose raw counts and abstentions. Code-only produced no accepted v3 candidates. No learned ordering improved on deterministic v3. There are no qualifying independent selection labels for calibration. Reproduce with `python -m benchmarks.phase15_contractual_evaluate --check`. [Frozen report](../benchmarks/reports/phase15-contractual-development-v3.json) · [Research screenshot](../audit/phase15/screenshots/research/contractual-v3-selection.jpg)

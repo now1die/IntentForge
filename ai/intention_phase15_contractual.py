@@ -171,7 +171,7 @@ def agrees(values, examples):
                for got, row in zip(values, examples, strict=True))
 
 
-def experiment_contractual(source, entry, requirement=None, bounds=None, partial=()):
+def experiment_contractual(source, entry, requirement=None, bounds=None, partial=(), *, pairs=True):
     report = report_for(source)
     deadline = monotonic() + SECONDS
     try:
@@ -188,7 +188,7 @@ def experiment_contractual(source, entry, requirement=None, bounds=None, partial
         valid, inputs = inputs_for(spec)
         has_contract = requirement and (requirement.condition or requirement.return_expression or requirement.description)
         if not has_contract:
-            report = search(source, entry, examples, profile=PROFILE, augment=extra_sites,
+            report = search(source, entry, examples, profile=PROFILE, augment=extra_sites, pairs=pairs,
                             valid_input=valid, pinned_inputs=inputs, specification_id=identity)
         else:
             report["entry"] = entry

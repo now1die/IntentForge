@@ -96,3 +96,9 @@ Report the same Chromium measurements before and after. The initial production e
 - Added opt-in contractual semantic v3 with typed comparisons, return dependency alternatives, checked nonunit countdowns, uniquely selected explicit and supported wording contracts, scalar bounds and unlabelled input inspection. Structural contract candidates remain unverified and abstain from recommendation. Private comparison and source-bound shipment review are unchanged.
 - The focused Python suite passed 22 tests. Three focused Chromium scenarios passed, including actual private comparison using identical supplied vectors and the new contract and partial input scenario. Six frozen Phase 15 replays reproduced, and the production build passed. [Contract walkthrough](../audit/phase15/animations/12-contractual-experiment.mp4)
 - Next checkpoint is authored v3 development and selection with a frozen same-pool ranking comparison. Keep prior final cohorts outside any fresh v3 denominator.
+
+### Module 11 freeze
+
+- Reconstructed the archived classifier's template overlap and deterministic feature coupling, verified all five packaged model digests, and documented missing historical lineage.
+- Froze 18 authored v3 groups, including matching and unsupported controls, and measured 29 development candidates with 12 positive labels. V3 reached 6/7 pool recall and 5/7 top rank on divergent selection cases, versus 3/7 top rank for shipped 13. The shallow tree tied deterministic v3. Logistic and hybrid orders reached 4/7. Code-only emitted no accepted v3 repairs. Calibration and independent promotion remain open. [Model card](phase15_ml_audit_and_model_card.md)
+- The frozen replay, production build, focused dashboard browser test and live recording passed. The next checkpoint is Module 12. The earlier three projects are historical/exposed for v3. Pin new upstream archives and evidence partitions before running new outcomes.

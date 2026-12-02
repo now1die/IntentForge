@@ -354,6 +354,10 @@ try {
       await combo("Benchmark profile").selectOption("semantic-v2");
       await combo("Inspect failed case").selectOption("semantic-v2/boltons-bit-width/documented-defects");
       await capture("research/documented-boltons-extension");
+      await combo("Benchmark dataset").selectOption("contractualDevelopment");
+      await combo("Benchmark cohort").selectOption("selection · mutations");
+      await combo("Chart metric").selectOption("top");
+      await capture("research/contractual-v3-selection");
     });
     await record("12-contractual-experiment",async()=>{
       await open("/intention");
