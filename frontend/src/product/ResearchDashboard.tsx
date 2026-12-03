@@ -11,6 +11,8 @@ import primeCache from "../../../benchmarks/reports/phase15-documented-prime-cac
 import primeCacheSource from "../../../benchmarks/phase15_data/documented-prime-cache-v2.json";
 import bitWidth from "../../../benchmarks/reports/phase15-documented-bit-width-v2.json";
 import bitWidthSource from "../../../benchmarks/phase15_data/documented-bit-width-v2.json";
+import tickDifference from "../../../benchmarks/reports/phase15-documented-tick-difference-v3.json";
+import tickDifferenceSource from "../../../benchmarks/phase15_data/documented-tick-difference-v3.json";
 import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
@@ -23,6 +25,7 @@ const extensions = {
   extension: {report:extension, source:extensionSource, id:"guava-ascii-lookup"},
   primeCache: {report:primeCache, source:primeCacheSource, id:"sympy-prime-cache"},
   bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
+  tickDifference: {report:tickDifference, source:tickDifferenceSource, id:"micropython-tick-difference"},
 };
 
 const caseMetadata=new Map(publishedCases.map(row=>[row.id,row]));
@@ -59,19 +62,57 @@ function extensionData(dataset:keyof typeof extensions, mode:string):Row[] {
     id:`${id}/${row.cohort}`,family:source.family,cohort:row.cohort,name,
     actual:row.cohort==="correct-controls" ? PASS : "DIFFERS_FROM_DOCUMENTED_REFERENCE",
     any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
-    coverage:name==="semantic-v2" ? row.semantic_status : undefined,
+    coverage:"semantic_status" in row && name==="semantic-v2" ? row.semantic_status :
+      "status" in row && (name==="contractual-v3" || name==="semantic-v2") ? row.status[name] : undefined,
     entry:source.entry,source:row.cohort==="correct-controls" ? source.reference : source.source,
   })));
 }
 function measures(rows:Row[]) {
-  const faults=rows.filter(row=>row.actual!==PASS), controls=rows.filter(row=>row.actual===PASS);
-  const proposed=faults.filter(row=>row.generated);
-  return {cases:rows.length,faults:faults.length,behavior:faults.filter(row=>row.any).length,top:faults.filter(row=>row.top).length,
-    exact:faults.filter(row=>row.exact).length,supplied:faults.filter(row=>row.supplied).length,proposed:proposed.length,
-    controls:controls.length,falseAlerts:controls.filter(row=>row.generated).length,abstain:rows.filter(row=>!row.generated).length};
+  const counts={cases:rows.length,faults:0,behavior:0,top:0,exact:0,supplied:0,proposed:0,controls:0,falseAlerts:0,abstain:0};
+  for (const row of rows) {
+    if (!row.generated) counts.abstain++;
+    if (row.actual===PASS) {
+      counts.controls++;
+      if (row.generated) counts.falseAlerts++;
+      continue;
+    }
+    counts.faults++;
+    if (row.any) counts.behavior++;
+    if (row.top) counts.top++;
+    if (row.exact) counts.exact++;
+    if (row.supplied) counts.supplied++;
+    if (row.generated) counts.proposed++;
+  }
+  return counts;
 }
 const ratio=(a:number,b:number)=>b ? `${a}/${b}` : "Unavailable";
 const displayName=(key:string)=>/^\d+$/.test(key)?"Profile "+key:key.replaceAll("-"," ");
+const reportNames={
+  historical:"phase13-static-v1.json",diagnostic:"phase15-external-diagnostic-v1.json",documented:"phase15-documented-pilot-v1.json",
+  development:"phase15-semantic-development-v2.json",contractualDevelopment:"phase15-contractual-development-v3.json",
+  extension:"phase15-documented-extension-v2.json",primeCache:"phase15-documented-prime-cache-v2.json",
+  bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
+};
+type Summary=ReturnType<typeof measures>;
+type Counter=keyof Summary;
+type ChartSeries={label:string;metric:Counter;basis:Counter};
+const chartMetrics = {
+  behavior:[{label:"Candidate recall",metric:"behavior",basis:"faults"}],
+  top:[{label:"Top-ranked recovery",metric:"top",basis:"faults"}],
+  exact:[{label:"Exact reference match",metric:"exact",basis:"faults"}],
+  agreement:[{label:"Behavioral recovery",metric:"behavior",basis:"faults"},
+    {label:"Exact reference match",metric:"exact",basis:"faults"}],
+  precisionRecall:[{label:"Top-ranked precision",metric:"top",basis:"proposed"},
+    {label:"Candidate recall",metric:"behavior",basis:"faults"}],
+  alerts:[{label:"Control alerts",metric:"falseAlerts",basis:"controls"}],
+  abstention:[{label:"Cases without a suggestion",metric:"abstain",basis:"cases"}],
+} satisfies Record<string,ChartSeries[]>;
+const phase12Components=["logical","initialization","coordinate"] as const;
+const phase12Variants=["state",...phase12Components,"12"] as const;
+
+function AblationScore({hits,total}: {hits:number;total:number}) {
+  return <><span>{ratio(hits,total)}</span>{total>0 && <meter aria-label={`${hits} of ${total} cases`} value={hits} max={total}/>}</>;
+}
 
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development"|"contractualDevelopment"|keyof typeof extensions>("historical");
@@ -80,29 +121,38 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [cohort,setCohort]=useState("");
   const [profile,setProfile]=useState("");
   const [failure,setFailure]=useState("");
-  const [metric,setMetric]=useState<"behavior"|"top"|"exact">("behavior");
+  const [metric,setMetric]=useState<keyof typeof chartMetrics>("behavior");
+  const [chartGrouping,setChartGrouping]=useState<"profile"|"family">("profile");
   const [exportState,setExportState]=useState("");
   const chart=useRef<SVGSVGElement>(null);
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
     if (dataset==="development" || dataset==="contractualDevelopment") return developmentData(dataset,mode);
-    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth") return extensionData(dataset,mode);
+    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
   },[dataset,mode]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
     && (!profile || row.name===profile)),[rows,family,cohort,profile]);
-  const profiles=[...new Set(rows.map(row=>row.name))];
-  const summaries=profiles.filter(name=>!profile || name===profile).map(name=>({name,...measures(visible.filter(row=>row.name===name))}));
-  const failures=visible.filter(row=>row.actual!==PASS && !row.top);
+  const profiles=useMemo(()=>[...new Set(rows.map(row=>row.name))],[rows]);
+  const summaries=useMemo(()=>profiles.filter(name=>!profile || name===profile)
+    .map(name=>({name,...measures(visible.filter(row=>row.name===name))})),[profiles,profile,visible]);
+  const series=chartMetrics[metric];
+  const groupHeight=22+series.length*25;
+  const failures=useMemo(()=>visible.filter(row=>row.actual!==PASS && !row.top),[visible]);
   const inspected=failures.find(row=>`${row.name}/${row.id}`===failure);
-  const clearFilters=()=>{setFamily("");setCohort("");setProfile("");setFailure("");};
+  const clearFilters=()=>{setFamily("");setCohort("");setProfile("");setFailure("");setChartGrouping("profile");};
+  const chartByFamily=chartGrouping==="family" && Boolean(profile);
+  const chartRows=chartByFamily ? [...new Set(visible.map(row=>row.family))].map(name=>({
+    name,...measures(visible.filter(row=>row.family===name)),
+  })) : summaries;
   async function exportData(kind:"json"|"csv"|"svg"|"png") {
     try {
       const {saveFile,exportGraph}=await import("./graphExport");
       if (kind==="svg" || kind==="png") {
-        if (chart.current) await exportGraph(chart.current,kind,"graph","Behavioral benchmark","intentforge-benchmark");
+        if (chart.current) await exportGraph(chart.current,kind,"graph",series.map(row=>row.label).join(" / "),"intentforge-benchmark");
       } else {
-        const values=kind==="json"?JSON.stringify({dataset,mode,filters:{family,cohort,profile},summaries,rows:visible},null,2)
+        const values=kind==="json"?JSON.stringify({dataset,mode,filters:{family,cohort,profile},summaries,rows:visible,
+          chart:{metric,grouping:chartByFamily ? "family" : "profile",series,rows:chartRows}},null,2)
           : ["Profile,Rows,Observed faults,Any held-out pass,Top held-out pass,Exact,Positive suggestions,Clean controls,False alerts,Abstentions",
             ...summaries.map(row=>[row.name,row.cases,row.faults,row.behavior,row.top,row.exact,row.proposed,
               row.controls,row.falseAlerts,row.abstain].join(","))].join("\n");
@@ -120,7 +170,14 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="extension" ? "Documented Guava extension. One defect and one matched correct control. Native and Mini-C versions agree over all 128 ASCII inputs."
       : dataset==="primeCache" ? `Documented SymPy extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${primeCache.fidelity.cache_and_rank_pairs} cache and rank pairs.`
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
+      : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
       : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
+    <dl className="benchmark-print-context">
+      <dt>Frozen report</dt><dd><code>{reportNames[dataset]}</code></dd>
+      <dt>Evidence</dt><dd>{dataset==="historical" ? "Frozen supplied and held-out replay" : mode.replaceAll("_"," ")}</dd>
+      <dt>Cohort</dt><dd>{cohort || "All cohorts"}</dd><dt>Defect family</dt><dd>{family || "All families"}</dd>
+      <dt>Profiles</dt><dd>{profile ? displayName(profile) : profiles.map(displayName).join(", ")}</dd>
+    </dl>
     <div className="dashboard-controls action-row">
       <label>Dataset <select aria-label="Benchmark dataset" value={dataset} onChange={event=>{setDataset(event.target.value as typeof dataset);setMode("examples");clearFilters();}}>
         <option value="historical">Phase 13 frozen replay</option><option value="diagnostic">Phase 15 external diagnostics</option>
@@ -128,31 +185,55 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="contractualDevelopment">Contractual v3 authored development</option>
         <option value="extension">Phase 15 documented Guava extension</option>
         <option value="primeCache">Phase 15 documented SymPy extension</option>
-        <option value="bitWidth">Phase 15 documented Boltons extension</option></select></label>
+        <option value="bitWidth">Phase 15 documented Boltons extension</option>
+        <option value="tickDifference">Phase 15 documented MicroPython timer</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
-        onChange={event=>{setMode(event.target.value);setFailure("");}}>
+        onChange={event=>{setMode(event.target.value);clearFilters();}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
         {dataset==="documented" && <option value="explicit">Explicit contract</option>}</select></label>}
       <label>Cohort <select aria-label="Benchmark cohort" value={cohort} onChange={event=>setCohort(event.target.value)}>
         <option value="">All cohorts</option>{[...new Set(rows.map(row=>row.cohort))].map(value=><option key={value}>{value}</option>)}</select></label>
       <label>Defect family <select aria-label="Defect family" value={family} onChange={event=>setFamily(event.target.value)}>
         <option value="">All families</option>{[...new Set(rows.map(row=>row.family))].map(value=><option key={value}>{value}</option>)}</select></label>
-      <label>Profile <select aria-label="Benchmark profile" value={profile} onChange={event=>setProfile(event.target.value)}>
+      <label>Profile <select aria-label="Benchmark profile" value={profile} onChange={event=>{
+        setProfile(event.target.value);if (!event.target.value) setChartGrouping("profile");
+      }}>
         <option value="">Compare profiles</option>{profiles.map(value=><option key={value} value={value}>{displayName(value)}</option>)}</select></label>
     </div>
     <label>Chart metric <select aria-label="Chart metric" value={metric} onChange={event=>setMetric(event.target.value as typeof metric)}>
       <option value="behavior">Any held-out pass</option><option value="top">Top-ranked held-out pass</option><option value="exact">Exact reference match</option>
+      <option value="agreement">Exact and behavioral recovery</option><option value="precisionRecall">Precision and recall</option>
+      <option value="alerts">Control alerts</option><option value="abstention">Abstentions</option>
     </select></label>
-    <svg ref={chart} className="benchmark-chart" role="img" aria-label="Behavioral benchmark chart"
-      viewBox={`0 0 600 ${46+summaries.length*37}`}>
-      {summaries.map((row,index)=>{
-        const y=26+index*37, value=row[metric];
-        return <g key={row.name}><text x="12" y={y+15}>{displayName(row.name)}</text>
-          <rect className="benchmark-track" x="166" y={y} width="350" height="20" rx="5"/>
-          <rect className="benchmark-bar" x="166" y={y} width={row.faults ? (value/row.faults)*350 : 0} height="20" rx="5"/>
-          <text x="527" y={y+15}>{ratio(value,row.faults)}</text></g>;
+    {profile && <label>Chart grouping <select value={chartGrouping} onChange={event=>setChartGrouping(event.target.value as typeof chartGrouping)}>
+      <option value="profile">Selected profile</option><option value="family">Defect family</option>
+    </select></label>}
+    <svg ref={chart} className="benchmark-chart" role="img" aria-label="Behavioral benchmark chart" aria-describedby="benchmark-series"
+      viewBox={`0 0 600 ${20+chartRows.length*groupHeight}`}>
+      {chartRows.map((row,index)=>{
+        const y=22+index*groupHeight;
+        return <g key={row.name}><text x="12" y={y}>{chartByFamily ? row.name : displayName(row.name)}</text>
+          {series.map(({label,metric,basis},i)=>{
+            const top=y+7+i*25,value=row[metric],total=row[basis];
+            return <g key={i}>
+              <title>{displayName(row.name)} · {label} · {ratio(value,total)}</title>
+              <text x="20" y={top+14}>{label}</text>
+              <rect className="benchmark-track" x="248" y={top} width="252" height="18" rx="4"/>
+              <rect className="benchmark-bar" data-series={i} x="248" y={top} width={total ? value/total*252 : 0} height="18" rx="4"/>
+              <text x="511" y={top+14}>{ratio(value,total)}</text>
+            </g>;
+          })}
+        </g>;
       })}
     </svg>
+    <p id="benchmark-series">{series.map(row=>row.label).join(" and ")}. Exact values and denominators appear in the {chartByFamily ? "defect family" : "benchmark metrics"} table.</p>
+    {chartByFamily && <div className="table-scroll" role="region" aria-label="Scrollable defect family metrics" tabIndex={0}>
+      <table aria-label="Defect family metrics"><thead><tr><th>Defect family</th>
+        {series.map(row=><th key={row.label}>{row.label}</th>)}</tr></thead>
+        <tbody>{chartRows.map(row=><tr key={row.name}><th scope="row">{row.name}</th>
+          {series.map(({label,metric,basis})=><td key={label}>{ratio(row[metric],row[basis])}</td>)}</tr>)}</tbody>
+      </table>
+    </div>}
     <div className="table-scroll" role="region" aria-label="Scrollable benchmark metrics" tabIndex={0}><table aria-label="Benchmark metrics">
       <thead><tr><th>Profile</th><th>Exact</th><th>Held-out recall</th><th>Top-ranked precision</th><th>Supplied agreement</th>
         <th>Control suggestions</th><th>Abstentions</th></tr></thead><tbody>
@@ -162,13 +243,38 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       </tbody></table></div>
     <p>Precision is the share of proposed fault cases whose top candidate passed held-out tests. Control suggestions include static alternatives surfaced on already matching sources. A missing denominator is shown as unavailable.</p>
     <details><summary>Ablation comparison</summary>
-      {dataset==="historical" ? <><p>Phase 12 frozen documented cohort. Only the variants in this table share its dataset.</p>
-        <ul>{(["state","logical","initialization","coordinate","12"] as const).map(value=>{
-          const report=phase12.profiles[value].metrics["adapted-real-defect"];
-          return <li key={value}>{value==="12"?"Combined":value} · {ratio(report.behavioral.hits,report.behavioral.total)} held-out</li>;})}</ul></>
-        : <ul>{summaries.filter(row=>row.name.startsWith("finite-") ||
-          ["semantic-single","arithmetic-v1","v3-single","v3-logistic-without-semantic-context"].includes(row.name)).map(row=><li key={row.name}>
-          {displayName(row.name)} · {ratio(row.behavior,row.faults)} held-out</li>)}</ul>}
+      {dataset==="historical" ? <>
+        <p>Frozen Phase 12 documented defects. Each variant uses the same cases with state analysis enabled.</p>
+        <div className="table-scroll" role="region" aria-label="Scrollable Phase 12 ablations" tabIndex={0}>
+          <table aria-label="Phase 12 ablations"><thead><tr><th>Variant</th><th>Enabled beyond state</th>
+            <th>Disabled</th><th>Held-out recovery</th><th>Exact</th></tr></thead>
+            <tbody>{phase12Variants.map(value=>{
+              const report=phase12.profiles[value].metrics["adapted-real-defect"];
+              const enabled=phase12Components.filter(component=>value==="12" || component===value);
+              const disabled=phase12Components.filter(component=>!enabled.includes(component));
+              return <tr key={value}><th scope="row">{value==="12"?"Combined":value==="state"?"State only":value}</th>
+                <td>{enabled.join(", ") || "None"}</td><td>{disabled.join(", ") || "None"}</td>
+                <td><AblationScore hits={report.behavioral.hits} total={report.behavioral.total}/></td>
+                <td>{ratio(report.exact.hits,report.exact.total)}</td></tr>;
+            })}</tbody>
+          </table>
+        </div>
+      </> : dataset==="contractualDevelopment" ? <>
+        <p>The contractual v3 comparisons below use the selected authored cases. The single-site variant changes the candidate pool. The feature ablation uses the full v3 pool.</p>
+        <div className="table-scroll" role="region" aria-label="Scrollable v3 ablations" tabIndex={0}>
+          <table aria-label="Contractual v3 ablations"><thead><tr><th>Comparison</th><th>Configuration</th>
+            <th>Candidate recall</th><th>Top-ranked recovery</th></tr></thead>
+            <tbody>{summaries.filter(row=>["contractual-v3","v3-single","v3-logistic","v3-logistic-without-semantic-context"].includes(row.name)).map(row=>
+              <tr key={row.name}><th scope="row">{displayName(row.name)}</th>
+                <td>{row.name==="v3-single"?"Single-site search":row.name==="v3-logistic-without-semantic-context"?
+                  "Logistic order without semantic context features":row.name==="v3-logistic"?"Logistic order with semantic context features":"Deterministic full search"}</td>
+                <td><AblationScore hits={row.behavior} total={row.faults}/></td><td>{ratio(row.top,row.faults)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </> : summaries.some(row=>row.name.startsWith("finite-") || ["semantic-single","arithmetic-v1"].includes(row.name)) ?
+        <ul>{summaries.filter(row=>row.name.startsWith("finite-") || ["semantic-single","arithmetic-v1"].includes(row.name))
+          .map(row=><li key={row.name}>{displayName(row.name)} · {ratio(row.behavior,row.faults)} held-out</li>)}</ul>
+        : <p>No ablation runs are available for these filters.</p>}
     </details>
     <label>Inspect failed case <select aria-label="Inspect failed case" value={inspected ? failure : ""} onChange={event=>setFailure(event.target.value)}>
       <option value="">Choose a case</option>{failures.map(row=><option value={`${row.name}/${row.id}`} key={`${row.name}/${row.id}`}>

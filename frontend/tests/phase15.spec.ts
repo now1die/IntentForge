@@ -698,6 +698,61 @@ test("filters frozen benchmark cases and exports current research data", async (
   expect((await download).suggestedFilename()).toBe("intentforge-benchmark.json");
 });
 
+test("charts compatible benchmark denominators and exposes the frozen MicroPython and ablation results",async({page})=>{
+  await page.goto("/research");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
+  const dataset=dashboard.getByLabel("Benchmark dataset");
+  const chart=dashboard.getByRole("img",{name:"Behavioral benchmark chart"});
+  await dashboard.getByText("Ablation comparison",{exact:true}).click();
+  const historical=dashboard.getByRole("table",{name:"Phase 12 ablations"});
+  await expect(historical.getByRole("row",{name:/State only/})).toContainText("logical, initialization, coordinate");
+  await expect(historical.getByRole("row",{name:/Combined/})).toContainText("None");
+  await dataset.selectOption("contractualDevelopment");
+  await dashboard.getByLabel("Benchmark cohort").selectOption("selection · mutations");
+  const ablations=dashboard.getByRole("table",{name:"Contractual v3 ablations"});
+  await expect(ablations.getByRole("row",{name:/Deterministic full search/})).toContainText("6/7");
+  await expect(ablations.getByRole("row",{name:/Logistic order without semantic context/})).toContainText("4/7");
+  await dashboard.getByLabel("Benchmark profile").selectOption("contractual-v3");
+  await dashboard.getByLabel("Chart grouping").selectOption("family");
+  const families=dashboard.getByRole("table",{name:"Defect family metrics"});
+  await expect(families.getByRole("row").first()).toContainText("Candidate recall");
+  await expect(families.getByRole("row").nth(1)).toContainText(/1\/1|0\/1|Unavailable/);
+  await dataset.selectOption("tickDifference");
+  await dashboard.getByLabel("Chart metric").selectOption("precisionRecall");
+  await expect(chart.locator("text").filter({hasText:"Top-ranked precision"})).toHaveCount(3);
+  await expect(chart.locator("text").filter({hasText:"Unavailable"})).toHaveCount(3);
+  await expect(chart.locator("text").filter({hasText:"0/1"})).toHaveCount(3);
+  if (process.env.INTENTFORGE_BENCHMARK_CAPTURE) {
+    await chart.screenshot({path:process.env.INTENTFORGE_BENCHMARK_CAPTURE,type:"jpeg",quality:80});
+  }
+  await dashboard.getByLabel("Chart metric").selectOption("alerts");
+  await expect(chart.locator("text").filter({hasText:"0/1"})).toHaveCount(3);
+  await dashboard.getByLabel("Chart metric").selectOption("abstention");
+  await expect(chart.locator("text").filter({hasText:"2/2"})).toHaveCount(3);
+  await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/micropython-tick-difference/documented-defects");
+  await expect(dashboard.getByText(/found no compatible edit/)).toBeVisible();
+  const exported=page.waitForEvent("download");
+  await dashboard.getByRole("button",{name:"Export JSON",exact:true}).click();
+  const payload=JSON.parse(await readFile((await (await exported).path())!,"utf-8"));
+  expect(payload.dataset).toBe("tickDifference");
+  expect(payload.chart.metric).toBe("abstention");
+  expect(payload.chart.rows.map(({cases,abstain}:{cases:number;abstain:number})=>[cases,abstain])).toEqual([[2,2],[2,2],[2,2]]);
+  const csvDownload=page.waitForEvent("download");
+  await dashboard.getByRole("button",{name:"Export CSV",exact:true}).click();
+  const csv=await readFile((await (await csvDownload).path())!,"utf-8");
+  expect(csv).toContain("contractual-v3,2,1,0,0,0,0,1,0,2");
+  const svgDownload=page.waitForEvent("download");
+  await dashboard.getByRole("button",{name:"Export SVG",exact:true}).click();
+  const svg=await readFile((await (await svgDownload).path())!,"utf-8");
+  expect(svg).toContain("Cases without a suggestion");
+  expect(svg).toContain("2/2");
+  await page.emulateMedia({media:"print"});
+  await expect(dashboard.locator(".benchmark-print-context")).toContainText("phase15-documented-tick-difference-v3.json");
+  await expect(dashboard.getByRole("table",{name:"Benchmark metrics"})).toBeVisible();
+  await expect(dashboard.getByLabel("Benchmark dataset")).not.toBeVisible();
+});
+
 test("inspects a scoped binding in Monaco and drops evidence after editing",async({page})=>{
   await page.goto("/compiler");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
