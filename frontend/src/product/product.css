@@ -893,9 +893,11 @@ html:has(.product) { scroll-padding-top:94px; }
 .exercise-layout { display:grid; grid-template-columns:minmax(160px,.52fr) minmax(0,1.48fr); gap:.8rem; margin-top:.65rem; }
 .exercise-editor { height:180px; min-width:0; background:var(--editor-background); margin-block:.55rem; }
 .exercise-index section { margin-bottom:.6rem; }
-.exercise-index section button { display:flex; justify-content:space-between; width:100%; text-align:left; margin:.2rem 0; }
+.exercise-index section button { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,92px); align-items:center; gap:.4rem;
+  width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; margin:.2rem 0; }
 .exercise-index button[aria-current=true] { border-color:var(--focus-ink);background:var(--hover-paper); }
-.exercise-index small { color:var(--success-ink); }
+.exercise-index small { color:var(--ink-muted); text-align:right; }
+.exercise-index small[data-progress=completed] { color:var(--success-ink); }
 .active-exercise fieldset { border:1px solid var(--border-subtle); border-radius:8px; padding:.5rem; margin:.55rem 0; }
 .active-exercise fieldset label { display:flex; align-items:center; gap:.5rem; min-height:32px; }
 .active-exercise fieldset input { min-height:0; }

@@ -1,6 +1,84 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+async function chooseCommand(page:Page, title:string) {
+  await expect(page.getByRole("button",{name:"Open command palette",exact:true})).toBeVisible();
+  await page.keyboard.press("Control+k");
+  const search=page.getByRole("combobox",{name:"Find a command"});
+  await expect(search).toBeFocused();
+  await search.fill(title);
+  await expect(page.getByRole("option",{name:title,exact:true})).toBeVisible();
+  await search.press("Enter");
+  await expect(search).toHaveCount(0);
+}
+
+test("runs contextual editor commands by keyboard without changing or approving source",async({page})=>{
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+k");
+  const search=page.getByRole("combobox",{name:"Find a command"});
+  await search.fill("Open execution visualization");
+  await expect(page.getByText("No matching commands.",{exact:true})).toBeVisible();
+  await search.press("Escape");
+  await expect(editor).toBeFocused();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(){return 7@;}");
+  await chooseCommand(page,"Analyze current source");
+  await expect(page.locator(".source-editor .squiggly-error").first()).toBeVisible();
+  await chooseCommand(page,"Toggle editor minimap");
+  await expect(page.locator(".source-editor .minimap")).toBeVisible();
+  const chooser=page.waitForEvent("filechooser");
+  await chooseCommand(page,"Import source");
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.accept()),
+    (await chooser).setFiles({name:"sample.mc",mimeType:"text/plain",buffer:Buffer.from("int f(){return 7;}")}),
+  ]);
+  await expect(page.locator(".source-editor .squiggly-error")).toHaveCount(0);
+  const download=page.waitForEvent("download");
+  await chooseCommand(page,"Export source");
+  expect(await readFile((await (await download).path())!,"utf-8")).toBe("int f(){return 7;}");
+  await chooseCommand(page,"Change theme");
+  await page.getByRole("combobox",{name:"Appearance"}).selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.keyboard.press("Escape");
+
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  if (process.env.INTENTFORGE_VM_SOCKET) {
+    await page.getByText("Advanced Settings",{exact:true}).click();
+    await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+  }
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await page.getByRole("heading",{name:"Suggested Fixes"}).waitFor();
+  await chooseCommand(page,"Open intention evidence graph");
+  await expect(page.getByRole("group",{name:"Intention evidence graph"})).toBeVisible();
+  await chooseCommand(page,"Open repair history");
+  await expect(page.getByRole("region",{name:"Repair timeline"})).toBeVisible();
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return a - b;");
+
+  await chooseCommand(page,"Open Research Lab");
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  const focus=page.getByRole("button",{name:"Focus control-flow graph",exact:true});
+  await expect(focus).toBeVisible();
+  await chooseCommand(page,"Focus control-flow graph");
+  const exit=page.getByRole("button",{name:"Exit focus mode",exact:true});
+  await expect(exit).toBeFocused();
+  await page.keyboard.press("Control+k");
+  await expect(search).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(focus).toBeFocused();
+  await page.getByRole("button",{name:"Dataflow",exact:true}).click();
+  await chooseCommand(page,"Open execution visualization");
+  await expect(page.getByRole("button",{name:"Control-flow graph",exact:true})).toHaveAttribute("aria-pressed","true");
+  if (process.env.INTENTFORGE_VM_SOCKET) {
+    await expect(page.getByRole("region",{name:"Execution trace playback"})).toBeVisible();
+  } else {
+    await expect(page.getByText(/No recorded trace/)).toBeVisible();
+  }
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return a - b;");
+});
+
 test("searches, rearranges, collapses and exports an actual control-flow graph", async ({page})=>{
   await page.goto("/research");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
@@ -393,6 +471,106 @@ test("grades compiler, AST, CFG and ambiguity exercises against their evidence",
   await expect(exercises).toContainText("5 / 8 exercises completed");
 });
 
+test("keeps local Learning progress across failed attempts and resets only progress",async({page})=>{
+  const progressKey="intentforge.learning-progress.v1";
+  await page.addInitScript(key=>{
+    if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(["semantic","unknown"]));
+  },progressKey);
+  await page.goto("/learn");
+  const open=()=>page.getByText("Interactive exercises",{exact:true}).click();
+  await open();
+  const library=page.getByRole("region",{name:"Interactive exercise library"});
+  const chapters=library.getByRole("navigation",{name:"Exercise chapters"});
+  const syntax=chapters.getByRole("button",{name:"Explore a syntax tree",exact:true});
+  await expect(chapters).toContainText("1 / 8 exercises completed");
+  await expect(syntax).toContainText("Not started");
+  await syntax.click();
+  await expect(syntax).toHaveAttribute("aria-current","true");
+  await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
+  await expect(library.getByText("1 hint left",{exact:true})).toBeVisible();
+  await expect(syntax).toContainText("In progress");
+  await library.getByRole("radio",{name:"VariableDeclaration",exact:true}).check();
+  await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+  await expect(library.getByRole("status")).toContainText("Try again");
+  await expect(syntax).toContainText("Previously attempted");
+  if (process.env.INTENTFORGE_LEARNING_CAPTURE) {
+    await library.screenshot({path:process.env.INTENTFORGE_LEARNING_CAPTURE,type:"jpeg",quality:78});
+  }
+  await page.reload();
+  await open();
+  await expect(syntax).toContainText("Previously attempted");
+  await syntax.click();
+  await library.getByRole("radio",{name:"BinaryExpression",exact:true}).check();
+  await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+  await expect(chapters).toContainText("2 / 8 exercises completed");
+  const stored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!),progressKey);
+  expect(stored).toEqual({semantic:"completed","syntax-tree":"completed"});
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.dismiss()),
+    chapters.getByRole("button",{name:"Reset learning progress",exact:true}).click(),
+  ]);
+  await expect(chapters).toContainText("2 / 8 exercises completed");
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.accept()),
+    chapters.getByRole("button",{name:"Reset learning progress",exact:true}).click(),
+  ]);
+  await expect(chapters).toContainText("0 / 8 exercises completed");
+  await expect(syntax).toContainText("Not started");
+  await expect(library.getByRole("radio",{name:"BinaryExpression",exact:true})).toBeChecked();
+  await expect.poll(()=>page.evaluate(key=>localStorage.getItem(key),progressKey)).toBe("{}");
+});
+
+test("filters and inspects the Learning library and transfers an exercise in Dark mode",async({page})=>{
+  await page.goto("/learn");
+  await chooseCommand(page,"Change theme");
+  await page.getByRole("combobox",{name:"Appearance"}).selectOption("dark");
+  await page.keyboard.press("Escape");
+  const library=page.getByRole("region",{name:"Example library"});
+  await page.getByRole("combobox",{name:"Topic",exact:true}).selectOption("Arrays & loops");
+  await page.getByRole("combobox",{name:"Difficulty",exact:true}).selectOption("Advanced");
+  await expect(library.locator("[data-lesson]")).toHaveCount(1);
+  const authored=library.locator("[data-lesson]").first();
+  await authored.getByText("Preview source",{exact:true}).click();
+  await expect(authored.getByRole("table",{name:"Supplied examples"})).toContainText("-8");
+  await expect(authored.locator("details pre")).toContainText("return sum;");
+  await page.getByRole("searchbox",{name:"Search examples"}).fill("missing item");
+  await expect(library.getByRole("status")).toHaveText("No examples match these filters.");
+  await library.getByRole("button",{name:"Clear filters",exact:true}).click();
+  await page.getByRole("combobox",{name:"Sort by",exact:true}).selectOption("title");
+  await expect(library.locator("[data-lesson]").first()).toHaveAttribute("data-lesson","A correct program");
+  await expect(page.getByRole("heading",{name:"Guided Learning",exact:true})).toBeVisible();
+  await page.getByText("Interactive exercises",{exact:true}).click();
+  const exercise=page.getByRole("region",{name:"Interactive exercise library"});
+  await exercise.getByRole("button",{name:"Correct a loop boundary",exact:true}).click();
+  await expect(exercise.getByText("Challenge · Program analysis",{exact:true})).toBeVisible();
+  await exercise.getByRole("button",{name:"Predict control flow",exact:true}).click();
+  await expect(exercise.getByText("Exercise · Program analysis",{exact:true})).toBeVisible();
+  await exercise.getByRole("button",{name:"Open in workspace",exact:true}).click();
+  await expect(page).toHaveURL(/\/research$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("if(x>0)return x;");
+});
+
+test("keeps real behavioral Learning checks unavailable in analysis-only mode",async({page})=>{
+  test.skip(Boolean(process.env.INTENTFORGE_VM_SOCKET),"Exercise the analysis-only gateway separately");
+  let executions=0;
+  page.on("request",request=>{
+    if (request.method()==="POST" && request.url().endsWith("/v1/behavioral-verification")) executions++;
+  });
+  await page.goto("/learn");
+  await page.getByText("Interactive exercises",{exact:true}).click();
+  const library=page.getByRole("region",{name:"Interactive exercise library"});
+  await library.getByRole("button",{name:"Compare expected and observed results",exact:true}).click();
+  await library.getByRole("radio",{name:"2",exact:true}).check();
+  await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+  await expect(library.getByRole("status")).toContainText("Check unavailable");
+  await expect(library.getByRole("status")).toContainText("Analysis-only mode");
+  await library.getByText("Authored explanation",{exact:true}).click();
+  await expect(library.getByText(/Subtraction produces 2/)).toBeVisible();
+  await expect(library).toContainText("0 / 8 exercises completed");
+  expect(executions).toBe(0);
+});
+
 test("filters frozen benchmark cases and exports current research data", async ({page})=>{
   await page.goto("/research");
   await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
@@ -521,6 +699,7 @@ test("checks loop repair and real observed values with the private worker",async
   await library.getByRole("radio",{name:"2",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
   await expect(library.getByRole("status")).toContainText("Observed 2, expected 8");
+  await expect(chapters).toContainText("3 / 8 exercises completed");
 });
 
 test("inspects and exports scoped program graphs with a movable viewport", async ({page})=>{

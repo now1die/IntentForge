@@ -5,26 +5,42 @@ import type { Lesson } from "./Examples";
 import { exercises, type Exercise } from "./exercises";
 
 const progressKey="intentforge.learning-progress.v1";
-function readProgress():string[] {
+type Progress = "started" | "attempted" | "completed";
+const progressLabels:Record<Progress,string> = {
+  started:"In progress", attempted:"Previously attempted", completed:"Completed",
+};
+function readProgress():Record<string,Progress> {
   try {
     const raw=localStorage.getItem(progressKey);
-    if (!raw || raw.length>1024) return [];
-    const values:unknown=JSON.parse(raw);
-    return Array.isArray(values) ? exercises.filter(exercise=>values.includes(exercise.id)).map(exercise=>exercise.id) : [];
-  } catch {return [];}
+    if (!raw || raw.length>1024) return {};
+    const values=JSON.parse(raw);
+    if (!values || typeof values!=="object") return {};
+    const saved:Record<string,Progress>={};
+    for (const {id} of exercises) {
+      const status=Array.isArray(values) ? values.includes(id) && "completed" : values[id];
+      if (status==="started" || status==="attempted" || status==="completed") saved[id]=status;
+    }
+    return saved;
+  } catch {return {};}
 }
 
-function Practice({ exercise, mark, load }: {exercise:Exercise;mark:(id:string)=>void;load:(lesson:Lesson)=>void}) {
+function Practice({ exercise, mark, load, request }: {
+  exercise:Exercise;mark:(status:Progress)=>void;load:(lesson:Lesson)=>void;
+  request:React.RefObject<AbortController|null>;
+}) {
   const [source,setSource]=useState(exercise.source);
   const [answer,setAnswer]=useState("");
   const [hints,setHints]=useState(0);
   const [feedback,setFeedback]=useState<{type:"success"|"retry"|"unavailable";text:string}|null>(null);
   const [busy,setBusy]=useState(false);
-  const request=useRef<AbortController|null>(null);
   const editing=exercise.check==="compile" || exercise.check==="repair";
-  useEffect(()=>()=>request.current?.abort(),[]);
-  function change(value:string) {request.current?.abort();setSource(value);setFeedback(null);setBusy(false);}
+  useEffect(()=>()=>{
+    request.current?.abort();
+    request.current=null;
+  },[request]);
+  function change(value:string) {request.current?.abort();setSource(value);setFeedback(null);setBusy(false);mark("started");}
   async function check() {
+    mark("attempted");
     if (source.length>24_000) {setFeedback({type:"retry",text:"Use at most 24,000 source characters."});return;}
     request.current?.abort();
     const controller=new AbortController();
@@ -35,6 +51,7 @@ function Practice({ exercise, mark, load }: {exercise:Exercise;mark:(id:string)=
       let matched=false, detail="";
       if (editing) {
         const compiled=await analyzeCode(source,signal);
+        if (signal.aborted) return;
         if (!compiled.success) {
           const issue=[...compiled.lexical.errors,...compiled.syntax.errors,...compiled.semantic.errors][0];
           setFeedback({type:"retry",text:issue ? `Compiler · ${issue.message}` : "The compiler reported an issue."});
@@ -64,12 +81,14 @@ function Practice({ exercise, mark, load }: {exercise:Exercise;mark:(id:string)=
       }
       if (exercise.check==="repair" || exercise.check==="observation") {
         const capability=await getExecutionCapability(signal);
+        if (signal.aborted) return;
         if (capability.status!=="available") {
           setFeedback({type:"unavailable",text:"Analysis-only mode. The private Mini-C worker is needed to grade observed behavior; use the authored explanation to continue learning."});
           return;
         }
         const result=await verifyBehavior({source,entry_point:exercise.entry,engine_version:13,
           vectors:exercise.cases?.map(row=>({arguments:row.args,expected:row.expected_return}))},signal);
+        if (signal.aborted) return;
         const original=result.original;
         if (!original) {setFeedback({type:"unavailable",text:result.availability.detail});return;}
         matched=exercise.check==="observation" ? original.observations.length>0 && String(original.observations[0].actual)===answer
@@ -79,26 +98,33 @@ function Practice({ exercise, mark, load }: {exercise:Exercise;mark:(id:string)=
       }
       if (!signal.aborted) {
         setFeedback({type:matched?"success":"retry",text:detail});
-        if (matched) mark(exercise.id);
+        if (matched) mark("completed");
       }
     } catch(failure) {
       if (!signal.aborted) setFeedback({type:"unavailable",text:(failure as Error).message});
     } finally {
-      if (!signal.aborted) setBusy(false);
+      if (request.current===controller) {
+        request.current=null;
+        setBusy(false);
+      }
     }
   }
   return <article className="paper-card active-exercise">
+    <small>{exercise.challenge ? "Challenge" : "Exercise"} · {exercise.chapter}</small>
     <h3>{exercise.title}</h3><p>{exercise.task}</p>
     {editing ? <div className="exercise-editor"><CodeEditor code={source} onChange={change} editorial/></div>
       : <pre className="lesson-code"><code>{source}</code></pre>}
     {exercise.options && <fieldset><legend>Choose an answer</legend>{exercise.options.map(option=><label key={option}>
-      <input type="radio" name="exercise-answer" value={option} checked={answer===option} onChange={()=>{setAnswer(option);setFeedback(null);}}/>{option}
+      <input type="radio" name="exercise-answer" value={option} checked={answer===option} disabled={busy}
+        onChange={()=>{setAnswer(option);setFeedback(null);mark("started");}}/>{option}
     </label>)}</fieldset>}
     {exercise.cases && <p>Supplied examples · {exercise.cases.map(row=>`(${row.args.join(", ")}) → ${row.expected_return}`).join(" · ")}</p>}
     <div className="action-row">
       <button type="button" className="primary" disabled={busy || !!exercise.options && !answer} onClick={()=>void check()}>
         {busy?"Checking…":"Check exercise"}</button>
-      <button type="button" disabled={hints===exercise.hints.length} onClick={()=>setHints(hints+1)}>Reveal hint</button>
+      <button type="button" disabled={hints===exercise.hints.length} onClick={()=>{setHints(hints+1);mark("started");}}>
+        Reveal hint</button>
+      <small>{exercise.hints.length-hints===1 ? "1 hint left" : `${exercise.hints.length-hints} hints left`}</small>
       <button type="button" onClick={()=>load({name:exercise.title,description:exercise.task,topic:exercise.chapter,source,level:"Beginner",
         route:exercise.check==="cfg"?"research":exercise.entry?"intention":"compiler",entry:exercise.entry,tests:exercise.cases})}>Open in workspace</button>
     </div>
@@ -111,21 +137,33 @@ function Practice({ exercise, mark, load }: {exercise:Exercise;mark:(id:string)=
 
 export function InteractiveExercises({load}: {load:(lesson:Lesson)=>void}) {
   const [selected,setSelected]=useState(exercises[0].id);
-  const [completed,setCompleted]=useState(readProgress);
+  const [progress,setProgress]=useState(readProgress);
+  const request=useRef<AbortController|null>(null);
+  const completed=Object.values(progress).filter(status=>status==="completed").length;
   const active=exercises.find(row=>row.id===selected)!;
   const chapters=[...new Set(exercises.map(row=>row.chapter))];
   useEffect(()=>{
-    try {localStorage.setItem(progressKey,JSON.stringify(completed));} catch { /* Practice remains available. */ }
-  },[completed]);
+    try {localStorage.setItem(progressKey,JSON.stringify(progress));} catch { /* Practice remains available. */ }
+  },[progress]);
   return <section className="exercise-layout" aria-label="Interactive exercise library">
     <nav className="paper-card exercise-index" aria-label="Exercise chapters">
-      <p>{completed.length} / {exercises.length} exercises completed</p>
+      <p>{completed} / {exercises.length} exercises completed</p>
       {chapters.map(chapter=><section key={chapter}><h4>{chapter}</h4>{exercises.filter(row=>row.chapter===chapter).map(row=>
-        <button key={row.id} aria-current={selected===row.id?"true":undefined} type="button" onClick={()=>setSelected(row.id)}>
-          {row.title}{completed.includes(row.id) && <small>Completed</small>}</button>)}</section>)}
-      <button type="button" disabled={!completed.length} onClick={()=>{if(window.confirm("Clear local learning progress?"))setCompleted([]);}}>
+        <button key={row.id} aria-label={row.title} aria-describedby={`exercise-progress-${row.id}`}
+          aria-current={selected===row.id?"true":undefined} type="button" onClick={()=>setSelected(row.id)}>
+          <span>{row.title}</span><small id={`exercise-progress-${row.id}`} data-progress={progress[row.id]}>
+            {progressLabels[progress[row.id]] ?? "Not started"}</small></button>)}</section>)}
+      <button type="button" disabled={!Object.keys(progress).length} onClick={()=>{
+        if (!window.confirm("Clear local learning progress?")) return;
+        request.current?.abort();
+        setProgress({});
+      }}>
         Reset learning progress</button>
     </nav>
-    <Practice key={active.id} exercise={active} load={load} mark={id=>setCompleted(rows=>rows.includes(id)?rows:[...rows,id])}/>
+    <Practice key={active.id} exercise={active} load={load} request={request} mark={status=>setProgress(rows=>{
+      const previous=rows[active.id];
+      if (previous==="completed" || previous===status || (previous && status==="started")) return rows;
+      return {...rows,[active.id]:status};
+    })}/>
   </section>;
 }
