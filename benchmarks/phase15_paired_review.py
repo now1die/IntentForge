@@ -1,0 +1,86 @@
+"""Summarize paired recovery from the frozen, provenance-pinned cohorts."""
+import argparse
+from hashlib import sha256
+import json
+from math import comb
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CLOCK = "documented-tick-difference-v3"
+COHORTS = {
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK),
+    "contractual-v3": (CLOCK,),
+}
+DEFAULT = "shipped-13"
+
+
+def case_pair(name):
+    manifest_bytes = (ROOT / "phase15_data" / f"{name}.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    filename = f"phase15-{name}.json"
+    report = json.loads((ROOT / "reports" / filename).read_text())
+    if report["manifest_sha256"] != sha256(manifest_bytes).hexdigest() or report["repository"] != manifest["repository"]:
+        raise ValueError(f"Manifest provenance mismatch in {filename}")
+    rows = {(row["mode"], row["cohort"]): row for row in report["rows"]}
+    required = {(mode, cohort) for mode in ("examples", "code_only")
+                for cohort in ("documented-defects", "correct-controls")}
+    if len(report["rows"]) != len(rows) or rows.keys() != required:
+        raise ValueError(f"Missing or duplicated pairs in {filename}")
+    return manifest, rows
+
+
+def comparison(experimental, shipped):
+    if len(experimental) != len(shipped) or not experimental:
+        raise ValueError("Each comparison needs aligned nonempty observations")
+    experimental_only = sum(exp and not base for exp, base in zip(experimental, shipped, strict=True))
+    shipped_only = sum(base and not exp for exp, base in zip(experimental, shipped, strict=True))
+    discordant = experimental_only + shipped_only
+    p_value = min(1.0, sum(comb(discordant, x) for x in range(min(experimental_only, shipped_only) + 1)) * 2 / (2 ** discordant))
+    return {"experimental": sum(experimental), "shipped": sum(shipped), "pairs": len(shipped),
+            "experimental_only": experimental_only, "shipped_only": shipped_only, "exact_paired_p": p_value}
+
+
+def summarize():
+    report = {}
+    for profile, files in COHORTS.items():
+        pairs = [case_pair(file) for file in files]
+        repositories = {manifest["repository"] for manifest, _ in pairs}
+        families = {manifest["family"] for manifest, _ in pairs}
+        if len({manifest["source"] for manifest, _ in pairs}) != len(pairs):
+            raise ValueError(f"Duplicated defect source for {profile}")
+        dataset = {
+            "reports": [f"phase15-{file}.json" for file in files],
+            "projects": len(repositories), "families": len(families),
+            "target_defect_pairs": 20, "additional_defect_pairs_needed": max(0, 20 - len(pairs)),
+        }
+        for mode in ("examples", "code_only"):
+            faults = [rows[mode, "documented-defects"]["profiles"] for _, rows in pairs]
+            clean = [rows[mode, "correct-controls"]["profiles"] for _, rows in pairs]
+            metrics = {}
+            for field in ("pool_recall", "top1", "pool_exact", "top1_exact", "abstained"):
+                metrics[field] = comparison([row[profile][field] for row in faults], [row[DEFAULT][field] for row in faults])
+            metrics["false_alert"] = comparison(
+                [row[profile]["false_alert"] for row in clean], [row[DEFAULT]["false_alert"] for row in clean],
+            )
+            metrics["experimental_outcomes"] = [
+                rows[mode, "documented-defects"].get("status", {}).get(profile)
+                or rows[mode, "documented-defects"]["semantic_status"]
+                for _, rows in pairs
+            ]
+            dataset[mode] = metrics
+        report[profile] = dataset
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check the tracked paired summary.")
+    args = parser.parse_args()
+    result = summarize()
+    if args.check:
+        expected = ROOT / "reports" / "phase15-paired-review.json"
+        if result != json.loads(expected.read_text()):
+            raise SystemExit("The paired summary differs from the tracked report.")
+        print("Phase 15 paired summary reproduced.")
+    else:
+        print(json.dumps(result, indent=2, sort_keys=True))

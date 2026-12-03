@@ -67,3 +67,9 @@ The MicroPython fix extends the period used for signed differences between ordin
 The offline bounded Mini-C oracle confirmed the supplied mismatch. Contractual v3, frozen semantic v2 and shipped profile 13 each emitted zero candidates and recorded 0/1 guided recovery, 0/1 code-only recovery and 0/1 guided suggestions on the clean control. The checked profiles returned no compatible edit. The fresh v3 denominator contains one defect, one control, one family and one project. Reproduce with `python -m benchmarks.phase15_tick_difference --check`. [Report](../benchmarks/reports/phase15-documented-tick-difference-v3.json)
 
 For frozen v2, the same case adds a fourth distinct project, family, defect and matched control. The v2 combined result is 1/4 guided behavioral and exact, 0/4 code-only and 0/4 guided control suggestions, identical to shipped profile 13. Both project and family diversity thresholds are now met for v2. The v2 cohort still needs 16 eligible defects and 16 matched controls. The v3 study keeps Guava, SymPy and Boltons outside its fresh denominator because their outcomes were available during v3 development.
+
+## Reproducible paired summary
+
+Run `python -m benchmarks.phase15_paired_review --check`. The command authenticates the tracked manifest hashes, rejects incomplete pairings and computes exact paired comparisons for candidate recall, top-ranked and exact recovery, abstention and control alerts. It preserves the four fresh v2 pairs and the single v3 pair as separate cohorts.
+
+For guided top-ranked recovery, v2 and shipped both recovered 1/4, while v3 and shipped both recovered 0/1 in the separate v3 cohort. There were no discordant guided recovery pairs and no additional control alerts. The exact paired p-value is 1 in both comparisons. These counts leave 16 eligible defects and controls for frozen v2 and 19 for frozen v3. Bounded v4 has no independent cohort. [Paired counts](../benchmarks/reports/phase15-paired-review.json)
