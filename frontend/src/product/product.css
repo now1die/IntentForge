@@ -8,6 +8,13 @@
   --brand-primary: #2563eb;
   --motion-ui: 150ms;
   --motion-page: 220ms;
+  --motion-dialog: 230ms;
+  --motion-route: 265ms;
+  --motion-evidence: 320ms;
+  --motion-trace: 180ms;
+  --motion-graph-node: 340ms;
+  --motion-graph-edge: 460ms;
+  --motion-graph-draw: 550ms;
   --ease-out: cubic-bezier(.22,.75,.25,1);
   --line: #e2e8f0;
   --brand-accent: #2563eb;
@@ -386,8 +393,8 @@
   .landing-flow li::after,.feature-visual::after { transform:none !important; }
 }
 
-.product .graph-edge { animation:edge-enter 460ms var(--ease-out) var(--graph-delay) both; }
-.product .graph-node { animation:node-enter 340ms var(--ease-out) var(--graph-delay) both; }
+.product .graph-edge { animation:edge-enter var(--motion-graph-edge) var(--ease-out) var(--graph-delay) both; }
+.product .graph-node { animation:node-enter var(--motion-graph-node) var(--ease-out) var(--graph-delay) both; }
 @keyframes node-enter { from {opacity:0;} to {opacity:1;} }
 @keyframes edge-enter { from {opacity:0;} to {opacity:1;} }
 .flow-canvas [data-edge] path { transition:stroke-width var(--motion-ui),stroke var(--motion-ui); stroke:#7890bd; }
@@ -515,7 +522,7 @@
 .flow-canvas [data-edge=back] text { fill:#5f488a; }
 .flow-canvas [data-edge] text { font-weight:700; font-size:11px; }
 .flow-canvas [data-edge][data-linked=true] path { stroke:#2563eb; stroke-width:2.35; }
-.product .graph-edge:not([data-edge=back]) path { animation:graph-draw 550ms var(--ease-out) var(--graph-delay) both; }
+.product .graph-edge:not([data-edge=back]) path { animation:graph-draw var(--motion-graph-draw) var(--ease-out) var(--graph-delay) both; }
 @keyframes graph-draw { from {stroke-dasharray:1;stroke-dashoffset:1;} to {stroke-dasharray:1;stroke-dashoffset:0;} }
 .flow-canvas [data-block] :is(rect,polygon),.graph-legend i { fill:white; stroke:#535b68; }
 .flow-canvas [data-block][data-kind=entry] rect,.flow-canvas [data-block][data-kind=exit] rect { fill:#eaf2ff; stroke:#4f79c8; }
@@ -644,7 +651,6 @@
 .product {
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
   --line:#e1e5eb; --border-subtle:var(--line); --surface-warm:#f7f8fa; --control-height:34px;
-  --motion-dialog:230ms; --motion-route:265ms;
   scroll-margin-block-start:99px;
 }
 html:has(.product) { scroll-padding-top:94px; }
@@ -666,7 +672,7 @@ html:has(.product) { scroll-padding-top:94px; }
 .product .editor-heading:has(.editor-actions) { min-height:36px; }
 .copy-control { position:relative; display:inline-flex; }
 .copy-feedback { position:absolute; z-index:3; top:calc(100% + 4px); right:0; padding:4px 7px; border-radius:5px;
-  color:white; background:var(--ink); font-size:11px; white-space:nowrap; pointer-events:none; animation:enter var(--motion-ui) both; }
+  color:var(--canvas); background:var(--ink); font-size:11px; white-space:nowrap; pointer-events:none; animation:enter var(--motion-ui) both; }
 .product .editor-heading,.lesson-details { overflow:visible; }
 .product .source-column,.research-right { position:relative; }
 .product .editor-panel:has(.editor-actions) { overflow:visible; }
@@ -908,8 +914,10 @@ html:has(.product) { scroll-padding-top:94px; }
 .exercise-layout { display:grid; grid-template-columns:minmax(160px,.52fr) minmax(0,1.48fr); gap:.8rem; margin-top:.65rem; }
 .exercise-editor { height:180px; min-width:0; background:var(--editor-background); margin-block:.55rem; }
 .exercise-index section { margin-bottom:.6rem; }
-.exercise-index section button { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,92px); align-items:center; gap:.4rem;
-  width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; margin:.2rem 0; }
+.exercise-index-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,92px); margin:.2rem 0; }
+.exercise-index-row button { grid-column:1/-1; grid-row:1; display:block; text-align:left; white-space:normal;
+  overflow-wrap:anywhere; padding-inline-end:100px; }
+.exercise-index-row small { grid-column:2; grid-row:1; align-self:center; padding-inline-end:7px; pointer-events:none; }
 .exercise-index button[aria-current=true] { border-color:var(--focus-ink);background:var(--hover-paper); }
 .exercise-index small { color:var(--ink-muted); text-align:right; }
 .exercise-index small[data-progress=completed] { color:var(--success-ink); }
@@ -953,12 +961,16 @@ html:has(.product) { scroll-padding-top:94px; }
 .route-loading[data-destination=research] i:nth-of-type(2) {height:220px;}
 @media (max-width:660px) { .route-loading[data-destination=research] {grid-template-columns:1fr;} }
 @media (prefers-reduced-motion:no-preference) {
-  .product .evidence-link {animation:evidence-reveal 320ms var(--ease-out) both;}
-  .product .execution-position {animation:execution-cursor 180ms var(--ease-out) both;}
-  .product .repair-pair [data-changed=true] {animation:repair-change 320ms var(--ease-out) both;}
+  .product :is(.scoped-graph,.evidence-graph) .relationship-node > :is(rect,text,path) {
+    animation:relationship-appear var(--motion-evidence) var(--ease-out) both;
+  }
+  .product .evidence-link {animation:evidence-reveal var(--motion-evidence) var(--ease-out) both;}
+  .product .execution-position {animation:execution-cursor var(--motion-trace) var(--ease-out) both;}
+  .product .repair-pair [data-changed=true] {animation:repair-change var(--motion-evidence) var(--ease-out) both;}
   .product .benchmark-bar {transition:width var(--motion-page) var(--ease-out);}
   .product .route-loading i {animation-iteration-count:4;}
 }
+@keyframes relationship-appear { from { opacity:.2; } to { opacity:1; } }
 @keyframes evidence-reveal {from{opacity:0;stroke-dasharray:1;stroke-dashoffset:1;}to{opacity:1;stroke-dashoffset:0;}}
 @keyframes execution-cursor {from{opacity:.65;}to{opacity:1;}}
 @keyframes repair-change {from{opacity:.45;transform:translateY(3px);}to{opacity:1;transform:none;}}
@@ -970,7 +982,7 @@ html:has(.product) { scroll-padding-top:94px; }
 .evidence-minimap svg { width:134px; height:75px; flex:none; cursor:crosshair;
   border:1px solid var(--border-subtle); border-radius:5px; background:var(--surface-warm); }
 @media (prefers-reduced-motion:no-preference) {
-  .scoped-graph g { transition:transform var(--motion-medium, 240ms) var(--motion-ease, ease); }
+  .scoped-graph g { transition:transform var(--motion-page) var(--ease-out); }
 }
 .scoped-graph g:is([aria-pressed=true],:focus-visible) rect {stroke:var(--graph-active);stroke-width:3;}
 .scoped-graph g[data-filtered] {opacity:.25;}

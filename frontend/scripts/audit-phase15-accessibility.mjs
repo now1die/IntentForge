@@ -116,6 +116,43 @@ async function auditIntentionEvidence() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
+async function auditThemeOverlays() {
+  const base=candidate.replace(/\/$/,"");
+  for (const theme of ["light","dark"]) {
+    const context=await browser.newContext({viewport,reducedMotion:"reduce",colorScheme:theme});
+    const page=await context.newPage();
+    const button=name=>page.getByRole("button",{name,exact:true});
+    await open(page,base,"/compiler");
+    await button("Open command palette").click();
+    await page.getByRole("combobox",{name:"Find a command"}).fill("editor");
+    await report(page,"Phase 15","Populated command palette");
+    await page.keyboard.press("Escape");
+    await button("Focus source editor").click();
+    await page.getByRole("dialog",{name:"Source editor"}).waitFor();
+    await report(page,"Phase 15","Editor focus dialog");
+    await button("Exit focus mode").click();
+    await button("Copy source code").click();
+    await page.locator(".copy-feedback").waitFor();
+    await report(page,"Phase 15","Clipboard feedback");
+    await page.route("**/api/health",route=>route.abort());
+    await open(page,base,"/compiler");
+    await page.getByText("The backend is offline.",{exact:false}).waitFor();
+    await report(page,"Phase 15","Compiler offline");
+    await page.unroute("**/api/health");
+    await open(page,base,"/learn");
+    await page.getByText("Interactive exercises",{exact:true}).click();
+    const library=page.getByRole("region",{name:"Interactive exercise library"});
+    await library.getByRole("button",{name:"Explore a syntax tree",exact:true}).click();
+    await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
+    await library.getByRole("radio",{name:"VariableDeclaration",exact:true}).check();
+    await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+    await library.getByRole("status").getByText("Try again",{exact:true}).waitFor();
+    await report(page,"Phase 15","Learning hint and retry");
+    await context.close();
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
+}
+
 async function auditThemeSemantics(privateWorker) {
   const base=candidate.replace(/\/$/,"");
   for (const theme of ["light","dark"]) {
@@ -202,6 +239,7 @@ try {
   if (scope==="--research-follow-through") await auditNewResearchStates();
   if (scope==="--scoped-dataflow") await auditScopedDataflow();
   if (scope==="--intention-evidence") await auditIntentionEvidence();
+  if (scope==="--theme-overlays") await auditThemeOverlays();
   if (scope==="--theme-semantics" || scope==="--theme-semantics-private")
     await auditThemeSemantics(scope==="--theme-semantics-private");
   const builds=scope ? [] :

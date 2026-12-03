@@ -31,6 +31,13 @@ export function ProductShell({ page, connection, execution, refresh, commands, s
   const header = useRef<HTMLElement>(null);
   const navigation = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const previousPage = useRef(page);
+  useLayoutEffect(() => {
+    if (previousPage.current === page) return;
+    previousPage.current = page;
+    main.current?.focus({preventScroll:true});
+  }, [page]);
   useEffect(() => watchFrame(window, "scroll", () => {
     header.current?.style.setProperty("--nav-progress", String(Math.min(1, Math.max(0, scrollY / 120))));
   }), []);
@@ -83,7 +90,7 @@ export function ProductShell({ page, connection, execution, refresh, commands, s
         </div>
       </header>
     </div>
-    <main id="workspace-main" data-destination={page} className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
+    <main ref={main} id="workspace-main" data-destination={page} className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
       {workspacePage && workspace && <WorkspaceHeader key={page} page={workspacePage} label={workspace.section}
         heading={workspace.heading} description={workspace.description}/>}
       {children}

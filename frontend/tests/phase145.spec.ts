@@ -184,6 +184,36 @@ test("history paths and shared draft survive route changes",async({page})=>{
   await expect(page.getByRole("link",{name:"Return to IntentForge"})).toBeVisible();
 });
 
+test("rapid navigation preserves the toolbar, draft and destination focus",async({page})=>{
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int retained(){return 7;}");
+  const primary=nav(page);
+  const workbench=page.getByRole("main");
+  await primary.evaluate(navigation=>navigation.setAttribute("data-original-navigation","true"));
+  for (const name of ["Intention","Research Lab","Learn"]) {
+    await primary.getByRole("link",{name,exact:true}).evaluate(link=>(link as HTMLAnchorElement).click());
+  }
+  await page.getByRole("link",{name:"IntentForge home"}).evaluate(link=>(link as HTMLAnchorElement).click());
+  await expect(workbench).toHaveAttribute("data-destination","home");
+  await expect(workbench).toBeFocused();
+  await primary.getByRole("link",{name:"Compiler",exact:true}).press("Enter");
+  await expect(workbench).toHaveAttribute("data-destination","compiler");
+  await expect(workbench).toBeFocused();
+  await expect(primary).toHaveAttribute("data-original-navigation","true");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("retained");
+  await page.goBack();
+  await expect(workbench).toHaveAttribute("data-destination","home");
+  await expect(workbench).toBeFocused();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await primary.getByRole("link",{name:"Research Lab",exact:true}).press("Enter");
+  await expect(workbench).toHaveAttribute("data-destination","research");
+  await expect(workbench.locator(".product-intro")).toHaveCSS("animation-name","none");
+  await expect(workbench).toBeFocused();
+});
+
 test("research tabs use live graph structure and preserve selection and view",async({page})=>{
   await page.goto("/research");
   await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();

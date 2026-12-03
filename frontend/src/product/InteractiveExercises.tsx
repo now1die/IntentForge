@@ -109,7 +109,7 @@ function Practice({ exercise, mark, load, request }: {
       }
     }
   }
-  return <article className="paper-card active-exercise">
+  return <article className="paper-card active-exercise enter">
     <small>{exercise.challenge ? "Challenge" : "Exercise"} · {exercise.chapter}</small>
     <h3>{exercise.title}</h3><p>{exercise.task}</p>
     {editing ? <div className="exercise-editor"><CodeEditor code={source} onChange={change} editorial/></div>
@@ -128,10 +128,10 @@ function Practice({ exercise, mark, load, request }: {
       <button type="button" onClick={()=>load({name:exercise.title,description:exercise.task,topic:exercise.chapter,source,level:"Beginner",
         route:exercise.check==="cfg"?"research":exercise.entry?"intention":"compiler",entry:exercise.entry,tests:exercise.cases})}>Open in workspace</button>
     </div>
-    {!!hints && <ol>{exercise.hints.slice(0,hints).map(hint=><li key={hint}>{hint}</li>)}</ol>}
+    {!!hints && <ol>{exercise.hints.slice(0,hints).map(hint=><li key={hint} className="enter">{hint}</li>)}</ol>}
     {feedback && <p key={feedback.type+feedback.text} data-feedback={feedback.type} className="exercise-feedback enter" role="status">
       <strong>{feedback.type==="success"?"Correct":feedback.type==="retry"?"Try again":"Check unavailable"}</strong> · {feedback.text}</p>}
-    <details><summary>Authored explanation</summary><p>{exercise.explanation}</p></details>
+    <details><summary>Authored explanation</summary><p className="enter">{exercise.explanation}</p></details>
   </article>;
 }
 
@@ -149,10 +149,12 @@ export function InteractiveExercises({load}: {load:(lesson:Lesson)=>void}) {
     <nav className="paper-card exercise-index" aria-label="Exercise chapters">
       <p>{completed} / {exercises.length} exercises completed</p>
       {chapters.map(chapter=><section key={chapter}><h4>{chapter}</h4>{exercises.filter(row=>row.chapter===chapter).map(row=>
-        <button key={row.id} aria-label={row.title} aria-describedby={`exercise-progress-${row.id}`}
-          aria-current={selected===row.id?"true":undefined} type="button" onClick={()=>setSelected(row.id)}>
-          <span>{row.title}</span><small id={`exercise-progress-${row.id}`} data-progress={progress[row.id]}>
-            {progressLabels[progress[row.id]] ?? "Not started"}</small></button>)}</section>)}
+        <div className="exercise-index-row" key={row.id}>
+          <button aria-describedby={`exercise-progress-${row.id}`} aria-current={selected===row.id?"true":undefined}
+            type="button" onClick={()=>setSelected(row.id)}>{row.title}</button>
+          <small id={`exercise-progress-${row.id}`} data-progress={progress[row.id]}>
+            {progressLabels[progress[row.id]] ?? "Not started"}</small>
+        </div>)}</section>)}
       <button type="button" disabled={!Object.keys(progress).length} onClick={()=>{
         if (!window.confirm("Clear local learning progress?")) return;
         request.current?.abort();

@@ -210,6 +210,29 @@ try {
       await page.locator("html[data-theme=light]").waitFor();
       await wait(300);
     });
+    await record("02c-interrupted-navigation-and-learning",async()=>{
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      await open("/compiler");
+      for (const name of ["Intention","Research Lab","Learn"]) {
+        await nav(name).evaluate(link=>link.click());
+        await wait(90);
+      }
+      await page.waitForFunction(()=>document.activeElement?.id==="workspace-main");
+      await page.getByText("Interactive exercises",{exact:true}).click();
+      const library=page.getByRole("region",{name:"Interactive exercise library"});
+      await library.getByRole("button",{name:"Explore a syntax tree",exact:true}).click();
+      await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
+      await library.getByRole("radio",{name:"VariableDeclaration",exact:true}).check();
+      await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+      await library.getByText("Try again",{exact:true}).waitFor();
+      await wait();
+      await library.getByText("Authored explanation",{exact:true}).click();
+      await library.getByRole("radio",{name:"BinaryExpression",exact:true}).check();
+      await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+      await library.getByText("Correct",{exact:true}).waitFor();
+      await library.getByText("1 / 8 exercises completed",{exact:true}).waitFor();
+      await wait();
+    });
     await record("03-execution",async()=>{
       await addition({trace:true});
       await page.getByText("Verified on supplied tests",{exact:true}).waitFor({timeout:15_000});

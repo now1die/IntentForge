@@ -594,22 +594,22 @@ test("keeps local Learning progress across failed attempts and resets only progr
   const chapters=library.getByRole("navigation",{name:"Exercise chapters"});
   const syntax=chapters.getByRole("button",{name:"Explore a syntax tree",exact:true});
   await expect(chapters).toContainText("1 / 8 exercises completed");
-  await expect(syntax).toContainText("Not started");
+  await expect(syntax).toHaveAccessibleDescription("Not started");
   await syntax.click();
   await expect(syntax).toHaveAttribute("aria-current","true");
   await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
   await expect(library.getByText("1 hint left",{exact:true})).toBeVisible();
-  await expect(syntax).toContainText("In progress");
+  await expect(syntax).toHaveAccessibleDescription("In progress");
   await library.getByRole("radio",{name:"VariableDeclaration",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
   await expect(library.getByRole("status")).toContainText("Try again");
-  await expect(syntax).toContainText("Previously attempted");
+  await expect(syntax).toHaveAccessibleDescription("Previously attempted");
   if (process.env.INTENTFORGE_LEARNING_CAPTURE) {
     await library.screenshot({path:process.env.INTENTFORGE_LEARNING_CAPTURE,type:"jpeg",quality:78});
   }
   await page.reload();
   await open();
-  await expect(syntax).toContainText("Previously attempted");
+  await expect(syntax).toHaveAccessibleDescription("Previously attempted");
   await syntax.click();
   await library.getByRole("radio",{name:"BinaryExpression",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
@@ -626,7 +626,7 @@ test("keeps local Learning progress across failed attempts and resets only progr
     chapters.getByRole("button",{name:"Reset learning progress",exact:true}).click(),
   ]);
   await expect(chapters).toContainText("0 / 8 exercises completed");
-  await expect(syntax).toContainText("Not started");
+  await expect(syntax).toHaveAccessibleDescription("Not started");
   await expect(library.getByRole("radio",{name:"BinaryExpression",exact:true})).toBeChecked();
   await expect.poll(()=>page.evaluate(key=>localStorage.getItem(key),progressKey)).toBe("{}");
 });
@@ -1455,6 +1455,17 @@ test("synchronizes real source and CFG while inspecting shadowed history and int
   await expect(local).toContainText("Uninitialized");
   await expect(page.locator('[data-trace=true][data-block]')).toHaveCount(0);
 
+  await panel.getByLabel("Speed").selectOption("0.25");
+  await panel.getByRole("button",{name:"Play trace"}).click();
+  const beforeHidden=await range.inputValue();
+  const changeVisibility=async(hidden:boolean)=>page.evaluate(value=>{
+    Object.defineProperty(document,"hidden",{value,configurable:true});
+    document.dispatchEvent(new Event("visibilitychange"));
+  },hidden);
+  await changeVisibility(true);
+  await expect(panel.getByRole("button",{name:"Play trace"})).toBeEnabled();
+  await changeVisibility(false);
+  await expect(range).toHaveValue(beforeHidden);
   await panel.getByRole("button",{name:"Play trace"}).click();
   await panel.getByLabel("Speed").selectOption("4");
   await range.press("End");

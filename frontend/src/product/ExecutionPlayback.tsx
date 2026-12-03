@@ -139,11 +139,19 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     if (!playing || position>=last || document.hidden) return;
     const stop = () => { if (document.hidden) setPlaying(false); };
     document.addEventListener("visibilitychange",stop);
-    const timer = window.setTimeout(()=> {
-      setPosition(position+1);
-      if (position+1===last) setPlaying(false);
+    let frame=0;
+    const timer=window.setTimeout(()=>{
+      frame=requestAnimationFrame(()=>{
+        if (document.hidden) return;
+        setPosition(position+1);
+        if (position+1===last) setPlaying(false);
+      });
     },480/speed);
-    return ()=>{ window.clearTimeout(timer); document.removeEventListener("visibilitychange",stop); };
+    return ()=>{
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange",stop);
+    };
   },[position,last,playing,speed]);
   function jump(index: number) {
     setPlaying(false);

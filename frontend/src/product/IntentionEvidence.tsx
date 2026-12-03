@@ -104,7 +104,7 @@ function EvidenceDiagram({ items, relations, selected, onSelect }: {
       if (!point) return null;
       const {tone,caption,symbol,radius}=evidencePresentation(item,effects.get(item.id));
       const label=item.label.replaceAll("_"," ");
-      return <g key={item.id} role="button" tabIndex={0} aria-label={`${caption} · ${label}`} aria-pressed={item.id===selected}
+      return <g className="relationship-node" key={item.id} role="button" tabIndex={0} aria-label={`${caption} · ${label}`} aria-pressed={item.id===selected}
         data-kind={item.kind} data-tone={tone} onClick={()=>onSelect(item.id)} onKeyDown={event=>{
           if (event.key==="Enter" || event.key===" ") {event.preventDefault();onSelect(item.id);}
         }} transform={`translate(${point.x} ${point.y})`}>

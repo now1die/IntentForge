@@ -256,7 +256,7 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction
         const point=positions.get(row.id)!;
         const hidden=collapsed.includes(row.id) ? row.argumentCount : undefined;
         const label=hidden ? `${row.label} · ${hidden} hidden` : row.label;
-        return <g key={row.id} data-filtered={query && !row.label.toLowerCase().includes(query) || undefined}
+        return <g className="relationship-node" key={row.id} data-filtered={query && !row.label.toLowerCase().includes(query) || undefined}
           role="button" aria-label={label} aria-pressed={selected===row.id} tabIndex={0}
           transform={`translate(${point.x} ${point.y})`} onClick={()=>setSelected(row.id)}
           onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelected(row.id);}}}>
