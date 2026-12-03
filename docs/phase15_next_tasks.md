@@ -16,7 +16,7 @@ Classic appearance, dashboard exports and advanced motion have passed their targ
 
 ## Batches E–H follow-through
 
-Deterministic ranking remains in place. No qualifying independent calibration labels were collected. The four pinned native replays reproduced, and the separate v2 and v3 paired summary and local resource measurements are tracked. Screening still needs eligible new documented defects and controls. The TypeScript/Vite production build and seven-route analysis-only smoke passed. The full Python suite passed with the current private worker. Complete the full Chromium pass and retain the external reviewer, root license, provider and release approvals in the backlog.
+Deterministic ranking remains in place. No qualifying independent calibration labels were collected. The four pinned native replays reproduced, and the separate v2 and v3 paired summary and local resource measurements are tracked. Screening still needs eligible new documented defects and controls. The TypeScript/Vite production build and seven-route analysis-only smoke passed. The full Python suite passed with the current private worker. The first full Chromium pass found two loading-state selector failures. Both passed targeted production reruns. Confirm the full corrected run and final GitHub checks, and retain the external reviewer, root license, provider and release approvals in the backlog.
 
 ## Outstanding rows
 

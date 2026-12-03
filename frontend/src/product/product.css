@@ -954,6 +954,10 @@ html:has(.product) { scroll-padding-top:94px; }
 .research-dashboard td meter { display:block; width:6em; max-width:100%; }
 .benchmark-print-context { display:none; }
 @media print {
+  :root:has(.research-dashboard),
+  :root:has(.research-dashboard) :is(body,.product,.research-center) {
+    color-scheme:light; color:#111; background-color:#fff!important; border-color:transparent;
+  }
   body:has(.research-dashboard) :is(.product-header,.product-intro,.source-column,.research-right,.research-controls,
     .research-source-evidence,.dashboard-controls,.research-dashboard .action-row,.research-dashboard label,.product-skip) { display:none!important; }
   body:has(.research-dashboard) .product-workspace { display:block!important; }

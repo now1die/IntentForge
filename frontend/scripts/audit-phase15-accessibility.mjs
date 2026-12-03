@@ -163,7 +163,7 @@ async function auditThemeOverlays() {
     await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
     await library.getByRole("radio",{name:"VariableDeclaration",exact:true}).check();
     await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-    await library.getByRole("status").getByText("Try again",{exact:true}).waitFor();
+    await library.getByRole("status",{name:"Exercise feedback"}).getByText("Try again",{exact:true}).waitFor();
     await report(page,"Phase 15","Learning hint and retry");
     await context.close();
   }

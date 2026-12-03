@@ -9,3 +9,5 @@ The targeted semantic audit uses live compiler, graph and repair data in Light a
 Light keeps the approved Optimus palette. Dark uses graphite surfaces with blue focus accents, distinct success/warning/error tones and semantic CFG colors. The workbench source editor keeps a dark code palette in both modes. Appearance applies to startup, navigation, inspector surfaces, evidence, comparison, charts and workspace controls.
 
 Classic compilation, selected tokens and source were preserved across live Light, Dark and System changes. The editor retains its established dark syntax palette. [Classic audit](../audit/phase15/verification/classic-theme.json)
+
+A printable benchmark report uses a light paper surface even when the workspace is in Dark mode. Chromium produced two populated A4 pages at both desktop and mobile viewport widths and matched all 18 family rows against the frozen report. [Dark workspace print verification](../audit/phase15/performance/dashboard-family-dark.json)

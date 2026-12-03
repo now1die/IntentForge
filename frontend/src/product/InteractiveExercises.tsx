@@ -35,6 +35,7 @@ function Practice({ exercise, mark, load, request }: {
   const [hints,setHints]=useState(0);
   const [feedback,setFeedback]=useState<{type:"success"|"retry"|"unavailable";text:string;diagnostic?:Diagnostic}|null>(null);
   const editor=useRef<EditorHandle|null>(null);
+  const [editorReady,setEditorReady]=useState(false);
   const [busy,setBusy]=useState(false);
   const editing=exercise.check==="compile" || exercise.check==="repair";
   useEffect(()=>()=>{
@@ -116,7 +117,7 @@ function Practice({ exercise, mark, load, request }: {
     <small>{exercise.challenge ? "Challenge" : "Exercise"} · {exercise.chapter}</small>
     <h3>{exercise.title}</h3><p>{exercise.task}</p>
     {editing ? <div className="exercise-editor"><CodeEditor code={source} onChange={change} diagnostics={feedback?.diagnostic ? [feedback.diagnostic] : undefined}
-        onReady={instance=>{editor.current=instance;}} editorial/></div>
+        onReady={instance=>{editor.current=instance;setEditorReady(true);}} editorial/></div>
       : <pre className="lesson-code"><code>{source}</code></pre>}
     {exercise.options && <fieldset><legend>Choose an answer</legend>{exercise.options.map(option=><label key={option}>
       <input type="radio" name="exercise-answer" value={option} checked={answer===option} disabled={busy}
@@ -133,9 +134,9 @@ function Practice({ exercise, mark, load, request }: {
         route:exercise.check==="cfg"?"research":exercise.entry?"intention":"compiler",entry:exercise.entry,tests:exercise.cases})}>Open in workspace</button>
     </div>
     {!!hints && <ol>{exercise.hints.slice(0,hints).map(hint=><li key={hint} className="enter">{hint}</li>)}</ol>}
-    {feedback && <p key={feedback.type+feedback.text} data-feedback={feedback.type} className="exercise-feedback enter" role="status">
+    {feedback && <p key={feedback.type+feedback.text} data-feedback={feedback.type} className="exercise-feedback enter" role="status" aria-label="Exercise feedback">
       <strong>{feedback.type==="success"?"Correct":feedback.type==="retry"?"Try again":"Check unavailable"}</strong> · {feedback.text}</p>}
-    {feedback?.diagnostic && <button type="button" className="enter" onClick={()=>{
+    {feedback?.diagnostic && <button type="button" className="enter" disabled={!editorReady} onClick={()=>{
       const diagnostic=feedback.diagnostic;
       if (!diagnostic || !editor.current?.getModel()) return;
       editor.current.setPosition({lineNumber:diagnostic.line,column:diagnostic.column});

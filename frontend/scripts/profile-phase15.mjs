@@ -24,6 +24,9 @@ const nav=(name)=>page.getByRole("navigation",{name:"Primary navigation"}).getBy
 const button=(name)=>page.getByRole("button",{name,exact:true});
 async function profileDashboard() {
   report.environment.viewport="1440×900 and 390×900";
+  const colorScheme=process.argv.includes("--dark") ? "dark" : "light";
+  report.environment.colorScheme=colorScheme;
+  await page.emulateMedia({colorScheme});
   await page.goto(base+"/research");
   await button("Benchmarks").click();
   const dataset=page.getByRole("combobox",{name:"Benchmark dataset"});
@@ -49,6 +52,8 @@ async function profileDashboard() {
     const file=process.env.INTENTFORGE_DASHBOARD_PDF;
     if (file) {
       await page.emulateMedia({media:"print"});
+      const paper=await page.locator(".research-center").evaluate(node=>getComputedStyle(node).backgroundColor);
+      assert.equal(paper,"rgb(255, 255, 255)","Printed research panel must use a light paper surface");
       const pdf=`${file}-${width}.pdf`;
       await page.pdf({path:pdf,format:"A4",printBackground:true});
       const frozenUrl=new URL("../../benchmarks/reports/phase15-contractual-development-v3.json",import.meta.url);

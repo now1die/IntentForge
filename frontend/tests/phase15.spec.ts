@@ -576,7 +576,7 @@ test("grades compiler, AST, CFG and ambiguity exercises against their evidence",
     await library.getByRole("radio",{name:answer,exact:true}).check();
     await library.getByRole("button",{name:"Reveal hint",exact:true}).click();
     await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-    await expect(library.getByRole("status")).toContainText("Correct");
+    await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Correct");
   }
   for (const [name,source] of [["Identify a lexical error","int f(){return 4;}"],["Repair a semantic error","bool f(){return true;}"]]) {
     await exercises.getByRole("button",{name,exact:true}).click();
@@ -584,7 +584,7 @@ test("grades compiler, AST, CFG and ambiguity exercises against their evidence",
     await page.keyboard.press("Control+A");
     await page.keyboard.insertText(source);
     await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-    await expect(library.getByRole("status")).toContainText("Correct");
+    await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Correct");
   }
   await expect(exercises).toContainText("5 / 8 exercises completed");
 });
@@ -596,7 +596,7 @@ test("links genuine exercise diagnostics to the source with reduced-motion suppo
   const library=page.getByRole("region",{name:"Interactive exercise library"});
   await library.getByRole("button",{name:"Identify a lexical error",exact:true}).click();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-  await expect(library.getByRole("status")).toContainText("Try again");
+  await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Try again");
   const link=library.getByRole("button",{name:/Go to source line/});
   await expect(link).toHaveCSS("animation-name","none");
   await link.click();
@@ -626,7 +626,7 @@ test("keeps local Learning progress across failed attempts and resets only progr
   await expect(syntax).toHaveAccessibleDescription("In progress");
   await library.getByRole("radio",{name:"VariableDeclaration",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-  await expect(library.getByRole("status")).toContainText("Try again");
+  await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Try again");
   await expect(syntax).toHaveAccessibleDescription("Previously attempted");
   if (process.env.INTENTFORGE_LEARNING_CAPTURE) {
     await library.screenshot({path:process.env.INTENTFORGE_LEARNING_CAPTURE,type:"jpeg",quality:78});
@@ -698,8 +698,8 @@ test("keeps real behavioral Learning checks unavailable in analysis-only mode",a
   await library.getByRole("button",{name:"Compare expected and observed results",exact:true}).click();
   await library.getByRole("radio",{name:"2",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-  await expect(library.getByRole("status")).toContainText("Check unavailable");
-  await expect(library.getByRole("status")).toContainText("Analysis-only mode");
+  await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Check unavailable");
+  await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Analysis-only mode");
   await library.getByText("Authored explanation",{exact:true}).click();
   await expect(library.getByText(/Subtraction produces 2/)).toBeVisible();
   await expect(library).toContainText("0 / 8 exercises completed");
@@ -735,7 +735,7 @@ test("loads the authored cohort on demand without showing results from an interr
     await page.goto("/research");
     await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
     const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
-    const dataset=dashboard.getByLabel("Benchmark dataset");
+    const dataset=dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true});
     const summary=dashboard.getByRole("table",{name:"Benchmark metrics"});
     await expect(summary).toBeVisible();
     expect(requests).toBe(0);
@@ -759,7 +759,7 @@ test("charts compatible benchmark denominators and exposes the frozen MicroPytho
   await page.goto("/research");
   await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
   const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
-  const dataset=dashboard.getByLabel("Benchmark dataset");
+  const dataset=dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true});
   const chart=dashboard.getByRole("img",{name:"Behavioral benchmark chart"});
   await dashboard.getByText("Ablation comparison",{exact:true}).click();
   const historical=dashboard.getByRole("table",{name:"Phase 12 ablations"});
@@ -807,7 +807,7 @@ test("charts compatible benchmark denominators and exposes the frozen MicroPytho
   await page.emulateMedia({media:"print"});
   await expect(dashboard.locator(".benchmark-print-context")).toContainText("phase15-documented-tick-difference-v3.json");
   await expect(dashboard.getByRole("table",{name:"Benchmark metrics"})).toBeVisible();
-  await expect(dashboard.getByLabel("Benchmark dataset")).not.toBeVisible();
+  await expect(dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true})).not.toBeVisible();
 });
 
 test("animates frozen chart geometry while current denominators update immediately",async({page})=>{
@@ -815,7 +815,7 @@ test("animates frozen chart geometry while current denominators update immediate
   await page.goto("/research");
   await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
   const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
-  await dashboard.getByLabel("Benchmark dataset").selectOption("tickDifference");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("tickDifference");
   const metric=dashboard.getByLabel("Chart metric");
   const chart=dashboard.getByRole("img",{name:"Behavioral benchmark chart"});
   const bar=chart.locator(".benchmark-bar").first();
@@ -948,12 +948,12 @@ test("checks loop repair and real observed values with the private worker",async
     const editor=library.getByRole("textbox",{name:"Mini-C source editor",exact:true});
     await editor.focus();await page.keyboard.press("Control+A");await page.keyboard.insertText(source);
     await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-    await expect(library.getByRole("status")).toContainText("Correct");
+    await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Correct");
   }
   await chapters.getByRole("button",{name:"Compare expected and observed results",exact:true}).click();
   await library.getByRole("radio",{name:"2",exact:true}).check();
   await library.getByRole("button",{name:"Check exercise",exact:true}).click();
-  await expect(library.getByRole("status")).toContainText("Observed 2, expected 8");
+  await expect(library.getByRole("status",{name:"Exercise feedback"})).toContainText("Observed 2, expected 8");
   await expect(chapters).toContainText("3 / 8 exercises completed");
 });
 
@@ -1276,17 +1276,17 @@ test("previews added and removed tokens in Monaco without editing the source", a
 test("shows separate authored and new documented results with their actual denominators",async({page})=>{
   await page.goto("/research");
   await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
-  await page.getByLabel("Benchmark dataset").selectOption("development");
+  await page.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("development");
   await page.getByLabel("Benchmark cohort").selectOption("selection · mutations");
   await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
   const table=page.getByRole("table",{name:"Benchmark metrics"});
   await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("4/7");
-  await page.getByLabel("Benchmark dataset").selectOption("extension");
+  await page.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("extension");
   await page.getByLabel("Benchmark profile").selectOption("shipped-13");
   await expect(table.getByRole("row").filter({hasText:"shipped 13"})).toContainText("1/1");
   await page.getByLabel("Benchmark evidence mode").selectOption("code_only");
   await expect(table.getByRole("row").filter({hasText:"shipped 13"})).toContainText("0/1");
-  await page.getByLabel("Benchmark dataset").selectOption("primeCache");
+  await page.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("primeCache");
   await expect(page.getByRole("region",{name:"Benchmark dashboard"})).toContainText("84 cache and rank pairs");
   await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
   await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("0/1");
@@ -1296,13 +1296,13 @@ test("shows separate authored and new documented results with their actual denom
   await page.getByRole("region",{name:"Benchmark case source"}).focus();
   await expect(page.getByRole("region",{name:"Benchmark case source"})).toBeFocused();
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
-  await page.getByLabel("Benchmark dataset").selectOption("bitWidth");
+  await page.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("bitWidth");
   await expect(page.getByRole("region",{name:"Benchmark dashboard"})).toContainText("483 value and width pairs");
   await page.getByLabel("Benchmark profile").selectOption("semantic-v2");
   await expect(table.getByRole("row").filter({hasText:"semantic v2"})).toContainText("0/1");
   await page.getByLabel("Inspect failed case").selectOption("semantic-v2/boltons-bit-width/documented-defects");
   await expect(page.getByText("The frozen semantic profile found no compatible edit for the supplied examples.")).toBeVisible();
-  await page.getByLabel("Benchmark dataset").selectOption("contractualDevelopment");
+  await page.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("contractualDevelopment");
   await page.getByLabel("Benchmark cohort").selectOption("selection · mutations");
   await page.getByLabel("Benchmark profile").selectOption("contractual-v3");
   await expect(table.getByRole("row").filter({hasText:"contractual v3"})).toContainText("6/7");
