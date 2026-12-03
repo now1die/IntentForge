@@ -72,11 +72,67 @@ def summarize():
     return report
 
 
+def resource_samples():
+    """Measure local candidate generation on the already exposed supplied inputs."""
+    from functools import partial
+    from statistics import median
+    from time import perf_counter_ns, process_time_ns
+    from types import SimpleNamespace
+    import tracemalloc
+
+    from ai.intention_context import Example, Requirement
+    from ai.intention_phase15_contractual import experiment_contractual
+    from ai.intention_phase15_semantic import experiment_semantic
+    from vm.behavioral_executor import MiniCOracle
+    from .phase15_evaluate import shipped
+    from .phase15_semantic_evaluate import vectors
+
+    oracle = MiniCOracle()
+    samples = []
+    for profile, files in COHORTS.items():
+        for file in files:
+            manifest, _ = case_pair(file)
+            supplied = tuple(tuple(value) if isinstance(value, list) else (value,) for value in manifest["supplied"])
+            entry = manifest["entry"]
+            reference = SimpleNamespace(entry=entry, reference=manifest["reference"], family=manifest["family"])
+            rows = vectors(oracle, reference, supplied)
+            examples = tuple(Example(row.arguments, row.expected) for row in rows)
+            for cohort, source in (("documented-defects", manifest["source"]), ("correct-controls", manifest["reference"])):
+                if profile == "contractual-v3":
+                    experimental = partial(experiment_contractual, source, entry, Requirement(examples=examples))
+                else:
+                    experimental = partial(experiment_semantic, source, entry, examples)
+                baseline = partial(shipped, source, entry, examples, "examples")
+                series = {profile: [], DEFAULT: []}
+                for _ in range(5):
+                    for name, run in ((profile, experimental), (DEFAULT, baseline)):
+                        start = perf_counter_ns()
+                        cpu = process_time_ns()
+                        run()
+                        series[name].append((perf_counter_ns() - start, process_time_ns() - cpu))
+                for name, run in ((profile, experimental), (DEFAULT, baseline)):
+                    tracemalloc.start()
+                    try:
+                        run()
+                        _, peak = tracemalloc.get_traced_memory()
+                    finally:
+                        tracemalloc.stop()
+                    elapsed, cpu = zip(*series[name], strict=True)
+                    samples.append({"cohort_profile": profile, "manifest": file, "cohort": cohort, "profile": name,
+                                    "runs": len(elapsed), "median_elapsed_ms": round(median(elapsed) / 1e6, 3),
+                                    "median_process_cpu_ms": round(median(cpu) / 1e6, 3),
+                                    "peak_traced_python_bytes": peak})
+    return {"scope": "Local guided candidate generation on exposed cohorts",
+            "memory": "New Python allocations in a separate traced call", "samples": samples}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check the tracked paired summary.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check the tracked paired summary.")
+    mode.add_argument("--resources", action="store_true", help="Measure local resources on exposed pairs.")
     args = parser.parse_args()
-    result = summarize()
+    result = resource_samples() if args.resources else summarize()
     if args.check:
         expected = ROOT / "reports" / "phase15-paired-review.json"
         if result != json.loads(expected.read_text()):
