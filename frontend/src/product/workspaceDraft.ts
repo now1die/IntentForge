@@ -25,7 +25,7 @@ export function draftConsent() {
 export function setDraftConsent(enabled:boolean) {
   try {
     if (enabled) localStorage.setItem(consentKey,"true");
-    else {localStorage.removeItem(consentKey);localStorage.removeItem(storageKey);}
+    else {localStorage.removeItem(storageKey);localStorage.removeItem(consentKey);}
     return true;
   } catch {return false;}
 }
@@ -56,7 +56,4 @@ export function writeWorkspaceDraft(value:WorkspaceDraft) {
     localStorage.setItem(storageKey,raw);
     return true;
   } catch {return false;}
-}
-export function clearWorkspaceDraft() {
-  try {localStorage.removeItem(storageKey);} catch { /* Storage may be unavailable. */ }
 }

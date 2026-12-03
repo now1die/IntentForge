@@ -287,6 +287,41 @@ test("stores drafts only with consent and restores without an analysis or approv
   expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
 });
 
+test("reports draft quota and deletion failures while keeping the current source editable",async({page})=>{
+  await page.addInitScript(()=>{
+    const set=Storage.prototype.setItem;
+    const remove=Storage.prototype.removeItem;
+    Storage.prototype.setItem=function(key,value) {
+      if (key==="intentforge.source-draft.v1") throw new DOMException("Quota reached","QuotaExceededError");
+      return set.call(this,key,value);
+    };
+    Storage.prototype.removeItem=function(key) {
+      if (key==="intentforge.source-draft.v1") throw new DOMException("Storage unavailable","SecurityError");
+      return remove.call(this,key);
+    };
+  });
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int unsaved(){return 27;}");
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  const consent=page.getByRole("checkbox",{name:"Save source and authored expectations on this browser"});
+  await consent.check();
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(page.getByRole("status").filter({hasText:"Local recovery could not save this draft."})).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem("intentforge.source-draft.v1"))).toBeNull();
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await page.getByRole("button",{name:"Clear saved draft",exact:true}).click();
+  await expect(consent).toBeChecked();
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(page.getByRole("status").filter({hasText:"Browser storage is unavailable."})).toBeVisible();
+  await editor.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.insertText(" // editable");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("editable");
+});
+
 test("records a declined repair and restores a history snapshot as a fresh draft", async ({page})=>{
   await page.goto("/learn");
   await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
@@ -387,6 +422,83 @@ test("inspects a scoped binding in Monaco and drops evidence after editing",asyn
   await expect(page.locator(".source-editor .minimap")).toBeVisible();
   await editor.focus();await page.keyboard.press("Control+Home");await page.keyboard.insertText("//edited\n");
   await expect(page.getByText("1 scoped reference · first use",{exact:true})).toHaveCount(0);
+});
+
+test("links Monaco hover and definitions to exact compiler-bound names",async({page})=>{
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText([
+    "int inc(int n){return n+1;}", "int f(int n){", " int x=0;", " if(n>0){int x=2;",
+    "  n+=inc(x); n+=x;", " }", " return x+5;", "}",
+  ].join("\n"));
+  await page.getByRole("button",{name:"Analyze Code",exact:true}).click();
+  await expect(page.getByText("2 scoped references · first use",{exact:true}).first()).toBeVisible();
+  const code=page.locator(".source-editor .view-line");
+  const hover=page.locator(".monaco-hover:not(.hidden)");
+  const activeLine=page.locator(".source-editor .line-numbers.active-line-number");
+  async function command(label:string) {
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox",{name:"Find a command"}).fill(label);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog",{name:"Search commands"})).toHaveCount(0);
+  }
+  async function position(line:string, token:string) {
+    const sourceLine=code.filter({hasText:line});
+    await page.mouse.move(2,2);
+    await sourceLine.scrollIntoViewIfNeeded();
+    return sourceLine.evaluate((row,text)=>{
+      const walker=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
+      let node=walker.nextNode();
+      while (node) {
+        const start=node.textContent?.indexOf(text) ?? -1;
+        if (start>=0) {
+          const range=document.createRange();
+          range.setStart(node,start);
+          range.setEnd(node,start+text.length);
+          const rect=range.getBoundingClientRect();
+          return {x:rect.left+Math.min(rect.width/3,5),y:rect.top+rect.height/2};
+        }
+        node=walker.nextNode();
+      }
+      throw new Error(`Could not find ${text} in the rendered source line`);
+    },token);
+  }
+  async function inspect(line:string, token:string, declaration:number) {
+    const point=await position(line,token);
+    await page.mouse.move(point.x,point.y);
+    await expect(hover).toContainText(`declared at line ${declaration}`);
+    return point;
+  }
+  await inspect("n+=inc(x);","x",4);
+  await expect(hover).toContainText("2 scoped references");
+  await expect(hover.locator("p").first()).toHaveCSS("color","rgb(230, 237, 249)");
+  if (process.env.INTENTFORGE_EDITOR_HOVER_CAPTURE) {
+    await page.screenshot({path:process.env.INTENTFORGE_EDITOR_HOVER_CAPTURE,type:"jpeg",quality:78});
+  }
+  await inspect("return x+5;","x",3);
+  await expect(hover).toContainText("1 scoped references");
+  const nonSymbol=await position("return x+5;","5");
+  await page.mouse.move(nonSymbol.x,nonSymbol.y);
+  await expect(hover).toHaveCount(0);
+  const call=await inspect("n+=inc(x);","inc",1);
+  await page.mouse.click(call.x,call.y);
+  await command("Go to lexical definition");
+  await expect(activeLine).toHaveText("1");
+  const inner=await inspect("n+=inc(x);","x",4);
+  await page.mouse.click(inner.x,inner.y);
+  await command("Find scoped references");
+  const references=page.locator(".reference-zone-widget");
+  await expect(references).toBeVisible();
+  await expect(references.locator(".monaco-list-row .referenceMatch")).toHaveCount(3);
+  await page.keyboard.press("Escape");
+  await expect(references).toHaveCount(0);
+  await editor.focus();
+  await page.keyboard.press("Control+Home");
+  await page.keyboard.insertText("// edited\n");
+  await expect(code.filter({hasText:"n+=inc(x);"})).toBeVisible();
+  await expect(page.getByText("2 scoped references · first use",{exact:true})).toHaveCount(0);
 });
 
 test("checks loop repair and real observed values with the private worker",async({page})=>{
@@ -505,6 +617,59 @@ test("tracks bookmark line shifts and rejects unsupported source imports before 
   const downloaded=page.waitForEvent("download");
   await workspace.getByRole("button",{name:"Export source"}).click();
   expect((await downloaded).suggestedFilename()).toBe("main.mc");
+});
+
+test("invalidates deleted bookmark anchors and verifies bounded local C and Mini-C file handling",async({page})=>{
+  await page.goto("/compiler");
+  const workspace=page.getByRole("region",{name:"Source workspace"});
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(){\n  int source=4;\n  return source;\n}");
+  await page.keyboard.press("Control+Home");
+  await page.keyboard.press("ArrowDown");
+  await workspace.getByText("Editor tools",{exact:true}).click();
+  const toggle=workspace.getByRole("button",{name:"Toggle line bookmark",exact:true});
+  await toggle.click();
+  const bookmarked=workspace.getByRole("button",{name:"Bookmark 2",exact:true});
+  await page.keyboard.press("Control+k");
+  await page.getByRole("combobox",{name:"Find a command"}).fill("Go to bookmark on line 2");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog",{name:"Search commands"})).toHaveCount(0);
+  await expect(editor).toBeFocused();
+  await expect(workspace.locator(".line-numbers.active-line-number")).toHaveText("2");
+  await toggle.click();
+  await expect(bookmarked).toHaveCount(0);
+  await toggle.click();
+  await bookmarked.click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Shift+ArrowDown");
+  await page.keyboard.press("Delete");
+  await expect(bookmarked).toHaveCount(0);
+  await expect(page.getByRole("status").filter({hasText:"Bookmarks cleared where source locations could not be preserved."})).toBeVisible();
+
+  const file=workspace.locator('input[type="file"]');
+  const editable=workspace.locator(".view-lines");
+  const before=await editable.textContent();
+  await file.setInputFiles({name:"bad.mc",mimeType:"text/plain",buffer:Buffer.from([0xc3,0x28])});
+  await expect(page.getByRole("status").filter({hasText:"The selected file is not valid UTF-8 source."})).toBeVisible();
+  await file.setInputFiles({name:"long.mc",mimeType:"text/plain",buffer:Buffer.alloc(48_001,32)});
+  await expect(page.getByRole("status").filter({hasText:"Source files must be at most 48 KB."})).toBeVisible();
+  expect(await editable.textContent()).toBe(before);
+
+  await page.getByRole("combobox",{name:"Language",exact:true}).selectOption("clang");
+  const c="int main(void) { return sizeof(int) > 0 ? 0 : 1; }\n";
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.accept()),
+    file.setInputFiles({name:"sample.c",mimeType:"text/plain",buffer:Buffer.from(c)}),
+  ]);
+  await expect(page.getByRole("textbox",{name:"C source editor",exact:true})).toHaveCount(1);
+  await expect(editable).toContainText("sizeof(int)");
+  const result=page.waitForEvent("download");
+  await workspace.getByRole("button",{name:"Export source",exact:true}).click();
+  const downloaded=await result;
+  expect(downloaded.suggestedFilename()).toBe("main.c");
+  expect(await readFile((await downloaded.path())!,"utf-8")).toBe(c);
 });
 
 test("follows compiler-known calls and collapses real dependency components",async({page})=>{

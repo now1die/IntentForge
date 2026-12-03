@@ -8,6 +8,7 @@ import "monaco-editor/languages/definitions/cpp/register";
 import "monaco-editor/editor/contrib/hover/browser/hoverContribution";
 import "monaco-editor/editor/contrib/codelens/browser/codelensController";
 import "monaco-editor/editor/contrib/gotoSymbol/browser/goToCommands";
+import "monaco-editor/editor/standalone/browser/referenceSearch/standaloneReferenceSearch";
 import { registerEvidence, type EditorEvidence, type InlinePreview } from "./editorEvidence";
 import EditorWorker from "monaco-editor/editor/editor.worker?worker";
 import type { ClangDiagnostic } from "../types/clang";
@@ -54,6 +55,8 @@ monaco.editor.defineTheme("intentforge-dark", {
     "editor.lineHighlightBackground": "#23272f",
     "editor.selectionBackground": "#253B66",
     "editorCursor.foreground": "#ABC2FF",
+    "editorHoverWidget.background": "#23272F",
+    "editorHoverWidget.foreground": "#E6EDF9",
     "editorIndentGuide.background1": "#303B50",
     "editorError.foreground": "#EAA097",
     "editorWarning.foreground": "#DCC58F",
@@ -112,6 +115,7 @@ export function CodeEditor({
           options:{
             inlineClassName:"inline-repair-preview",
             showIfCollapsed:true,
+            hoverMessage:{value:"Proposed edit from the selected repair. Review the complete change in Intention.",isTrusted:false,supportHtml:false},
             after:edit.proposed ? {
               content:` + ${firstLine.slice(0,64)}${shortened ? "…" : ""} `,
               inlineClassName:"inline-repair-addition",
@@ -183,7 +187,9 @@ export function CodeEditor({
     const range=model.validateRange(new monaco.Range(start.line,start.column,end.line,end.column));
     const decorations=editor.createDecorationsCollection([
       {range:new monaco.Range(start.line,1,start.line,1),options:{isWholeLine:true,className:"trace-source-line"}},
-      {range,options:{inlineClassName:"trace-source-span"}},
+      {range,options:{inlineClassName:"trace-source-span",
+        hoverMessage:{value:"Source location for the current recorded Mini-C event. Inspect the timeline for observed values.",
+          isTrusted:false,supportHtml:false}}},
     ]);
     editor.revealLineInCenterIfOutsideViewport(start.line,monaco.editor.ScrollType.Immediate);
     return ()=>decorations.clear();

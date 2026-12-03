@@ -38,6 +38,7 @@ class Binding(Record):
     declaration: Span
     extent: int | None
     references: list[str]
+    name_span: Span | None = None
 
 
 class ArrayState(Record):
@@ -172,11 +173,17 @@ def inspect(source):
                                 kind=type(node).__name__, span=mapper.span(node.span), binding=key,
                                 type_name=observed.display() if observed else None))
     if index:
+        tokens = context.parsed.tokens
+        token_indices = {token.offset: offset for offset, token in enumerate(tokens)}
         for symbol in index.symbols.values():
             key = binding_identity(symbol.id)
+            start = token_indices.get(symbol.declaration_span.start.offset)
+            name = next((token for token in tokens[start:start + 2]
+                         if token.type == "IDENTIFIER" and token.lexeme == symbol.name), None) if start is not None else None
             bindings[key] = Binding(id=key, name=symbol.name, kind=symbol.kind.value, scope=symbol.scope_id,
                                     type_name=symbol.type.display(), declaration=mapper.span(symbol.declaration_span),
-                                    extent=symbol.array_size, references=references.get(key, []))
+                                    extent=symbol.array_size, references=references.get(key, []),
+                                    name_span=mapper.span(name.span) if name else None)
     summaries, summaries_complete = contracts(admission, {}, admission.deadline)
     call_syntax = {row.node.span.start.offset: row.node for row in context.nodes
                    if isinstance(row.node, ast.FunctionCall)}

@@ -23,7 +23,7 @@ import { CodeEditor } from "./components/LazyCodeEditor";
 import type { EditorEvidence, InlinePreview } from "./components/editorEvidence";
 import type { RuntimeSpan } from "./product/ExecutionPlayback";
 import type { HistoryEvent, HistoryRecorder } from "./product/RepairTimeline";
-import { authoredIntention, clearWorkspaceDraft, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
+import { authoredIntention, draftConsent, readWorkspaceDraft, setDraftConsent, writeWorkspaceDraft,
   type AuthoredIntention, type WorkspaceDraft } from "./product/workspaceDraft";
 import type { EditorChanges, EditorHandle } from "./components/CodeEditor";
 import { AnalysisPanel } from "./components/AnalysisPanel";
@@ -618,15 +618,21 @@ export default function App() {
     const hasEditor = page === "compiler" || page === "intention" || page === "research";
     const layout = page === "compiler" ? compilerLayout : page === "intention" ? intentionLayout : researchLayout;
     const graphFocus = () => document.querySelector<HTMLButtonElement>('button[aria-label="Focus control-flow graph"]')?.click();
+    const runMonacoCommand = (id:string) => {
+      const instance=editor.current;
+      instance?.focus();
+      instance?.trigger("intentforge.command-palette",id,undefined);
+    };
     const commands = [
       { label:"Focus source editor", available:hasEditor, run:()=>document.querySelector<HTMLButtonElement>('button[aria-label="Focus source editor"]')?.click() },
       { label:"Analyze current source", available:hasEditor && !busy && (!fullC || clang?.status === "available"), run:()=>void run("analyze") },
       { label:"Toggle line bookmark", available:hasEditor,run:bookmark },
+      ...bookmarks.map(line=>({label:`Go to bookmark on line ${line}`,available:hasEditor,run:()=>jumpBookmark(line)})),
       { label:"Import source", available:hasEditor,run:()=>importInput.current?.click() },
       { label:"Export source", available:hasEditor,run:()=>void exportSource() },
       { label:"Toggle editor minimap", available:hasEditor,run:()=>setMinimap(value=>!value) },
-      { label:"Go to lexical definition", available:hasEditor && !!editorEvidence,run:()=>void editor.current?.getAction("editor.action.revealDefinition")?.run() },
-      { label:"Find scoped references", available:hasEditor && !!editorEvidence,run:()=>void editor.current?.getAction("editor.action.goToReferences")?.run() },
+      { label:"Go to lexical definition", available:hasEditor && !!editorEvidence,run:()=>runMonacoCommand("editor.action.revealDefinition") },
+      { label:"Find scoped references", available:hasEditor && !!editorEvidence,run:()=>runMonacoCommand("editor.action.referenceSearch.trigger") },
       { label:"Open intention evidence graph", available:page==="intention" && !!guided?.presentation,run:()=>{
         const panel=document.querySelector<HTMLDetailsElement>(".intention-evidence-panel");
         if(panel){panel.open=true;panel.scrollIntoView({block:"nearest"});}
@@ -654,7 +660,7 @@ export default function App() {
         Save source and authored expectations on this browser</label>
       <p>Recovery is optional. Saved drafts stay in this browser and require fresh analysis.</p>
       {recoverable && <button type="button" onClick={()=>restoreDraft(recoverable)}>Restore saved source draft</button>}
-      {draftEnabled && <button type="button" onClick={()=>{clearWorkspaceDraft();setRecoverable(null);setDraftConsent(false);setDraftEnabled(false);}}>
+      {draftEnabled && <button type="button" onClick={()=>toggleDraft(false)}>
         Clear saved draft</button>}
     </section>}>
       {page === "home" && <Suspense fallback={<RouteSkeleton label="Loading homepage" />}><Landing /></Suspense>}

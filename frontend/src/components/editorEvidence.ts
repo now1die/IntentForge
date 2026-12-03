@@ -10,15 +10,26 @@ export function registerEvidence(editor:monaco.editor.IStandaloneCodeEditor, evi
   if (!model) return () => {};
   const {code,program}=evidence;
   const nodes=new Map(program.nodes.map(node=>[node.id,node]));
-  const symbols=new Map(program.bindings.map(symbol=>[symbol.id,symbol]));
   const range=(span:typeof program.nodes[number]["span"])=>new monaco.Range(
     span.start.line,span.start.column,span.end.line,span.end.column);
   const active=(target:monaco.editor.ITextModel)=>target===model && model.getValue()===code;
-  const bindingAt=(position:monaco.Position)=>{
-    const matches=program.nodes.filter(node=>node.binding && range(node.span).containsPosition(position))
-      .sort((a,b)=>(a.span.end.byte_offset-a.span.start.byte_offset)-(b.span.end.byte_offset-b.span.start.byte_offset));
-    return symbols.get(matches[0]?.binding ?? "");
-  };
+  const tokensByLine=new Map<number,{symbol:typeof program.bindings[number]; span:monaco.Range}[]>();
+  for (const symbol of program.bindings) {
+    const spans=symbol.references.flatMap(ref=>{
+      const node=nodes.get(ref);
+      return node ? [node.span] : [];
+    });
+    if (symbol.name_span) spans.push(symbol.name_span);
+    for (const source of spans) {
+      const span=range(source);
+      const row=tokensByLine.get(span.startLineNumber) ?? [];
+      row.push({symbol,span});
+      tokensByLine.set(span.startLineNumber,row);
+    }
+  }
+  const tokenAt=(position:monaco.Position)=>
+    tokensByLine.get(position.lineNumber)?.find(({span})=>
+      position.column>=span.startColumn && position.column<span.endColumn);
   const commandRegistration=monaco.editor.registerCommand(command,(_accessor,line:number,column:number)=>{
     if (active(model)) {
       editor.setPosition({lineNumber:line,column});
@@ -29,20 +40,21 @@ export function registerEvidence(editor:monaco.editor.IStandaloneCodeEditor, evi
   const registrations=[
     commandRegistration,
     monaco.languages.registerHoverProvider("cpp",{provideHover(target,position){
-      const symbol=active(target) ? bindingAt(position) : undefined;
-      if (!symbol) return null;
+      const token=active(target) ? tokenAt(position) : undefined;
+      if (!token) return null;
+      const {symbol,span}=token;
       const location=symbol.declaration.start;
-      return {contents:[{value:`**${symbol.name}** · ${symbol.type_name}\n\nScope ${symbol.scope} · declared at line ${location.line} · ${symbol.references.length} scoped references`,
+      return {range:span,contents:[{value:`**${symbol.name}** · ${symbol.type_name}\n\nScope ${symbol.scope} · declared at line ${location.line} · ${symbol.references.length} scoped references`,
         isTrusted:false,supportHtml:false}]};
     }}),
     monaco.languages.registerDefinitionProvider("cpp",{provideDefinition(target,position){
-      const symbol=active(target) ? bindingAt(position) : undefined;
-      return symbol ? {uri:model.uri,range:range(symbol.declaration)} : null;
+      const symbol=active(target) ? tokenAt(position)?.symbol : undefined;
+      return symbol ? {uri:model.uri,range:range(symbol.name_span ?? symbol.declaration)} : null;
     }}),
     monaco.languages.registerReferenceProvider("cpp",{provideReferences(target,position,context){
-      const symbol=active(target) ? bindingAt(position) : undefined;
+      const symbol=active(target) ? tokenAt(position)?.symbol : undefined;
       if (!symbol) return [];
-      return [...(context.includeDeclaration ? [{uri:model.uri,range:range(symbol.declaration)}] : []),
+      return [...(context.includeDeclaration ? [{uri:model.uri,range:range(symbol.name_span ?? symbol.declaration)}] : []),
         ...symbol.references.flatMap(ref=>{
           const node=nodes.get(ref);
           return node ? [{uri:model.uri,range:range(node.span)}] : [];

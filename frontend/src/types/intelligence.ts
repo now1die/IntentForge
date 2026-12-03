@@ -28,7 +28,7 @@ export type ProgramEvidence = {
   schema_version: 1; analysis: string; source: { revision: string }; status: string;
   nodes: { id: string; parent: string | null; kind: string; span: EvidenceSpan; binding: string | null; type_name: string | null }[];
   bindings: { id: string; name: string; kind: string; type_name: string; scope: string; declaration: EvidenceSpan;
-    extent: number | null; references: string[] }[];
+    extent: number | null; references: string[]; name_span?: EvidenceSpan | null }[];
   functions: ProgramFunction[]; limitations: string[];
 };
 

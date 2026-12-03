@@ -949,6 +949,7 @@ html:has(.product) { scroll-padding-top:94px; }
 .scoped-graph text {fill:var(--ink);font:12px Geist,sans-serif;}
 .trace-source-span {background:#287b5760;border-bottom:2px solid #81d9a7;}
 .product .monaco-editor .codelens-decoration a {color:var(--editor-text);}
+.product .monaco-editor .monaco-hover p {color:inherit;}
 
 .candidate-evidence-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
 .candidate-evidence-comparison .evidence-inspector {min-width:0;overflow-wrap:anywhere;}

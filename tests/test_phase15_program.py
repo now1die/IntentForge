@@ -24,6 +24,29 @@ def test_lexical_bindings_and_branch_join_reaching_definitions():
     assert all(row.modality == "may" for row in reached)
 
 
+def test_declaration_name_ranges_use_tokens_even_with_comments_and_grouped_declarations():
+    source = """int /* misleading inc */ inc(int n) {return n + 1;}
+    int f(int n) {
+        int /* x */ x=0, y=inc(n);
+        if (n>0) {int x=2; y+=inc(x);}
+        return x+y;
+    }"""
+    encoded = source.encode()
+    report = inspect(source)
+    bindings = {binding.id: binding for binding in report.bindings}
+    for binding in bindings.values():
+        assert binding.name_span is not None
+        start, end = binding.name_span.start, binding.name_span.end
+        assert encoded[start.byte_offset:end.byte_offset].decode() == binding.name
+        assert binding.declaration.start.byte_offset <= start.byte_offset < end.byte_offset
+    helper = next(binding for binding in bindings.values() if binding.name == "inc")
+    assert helper.name_span.start.byte_offset == source.index("inc(int n)")
+    assert len(helper.references) == 2
+    inner, outer = sorted((binding for binding in bindings.values() if binding.name == "x"), key=lambda row: row.scope, reverse=True)
+    assert inner.name_span.start.line == 4 and outer.name_span.start.line == 3
+    assert set(inner.references).isdisjoint(outer.references)
+
+
 def test_call_parameters_global_effects_and_recursion():
     source = "int g; int f(int n){ if(n<=0)return g; g=n; return f(n-1); }"
     evidence = inspect(source)
