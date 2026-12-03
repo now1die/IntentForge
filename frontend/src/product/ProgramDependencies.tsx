@@ -17,7 +17,11 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
     {fn.call_sites.map((call,index)=><details key={index}><summary>{fn.name} → {call.target ?? "unknown target"}</summary>
       <button type="button" onClick={()=>onLocate(editorSpan(call.span))}>Source line {call.span.start.line}</button>
       <ul>{call.arguments.map(arg=><li key={arg.position}>Argument {arg.position+1} → {arg.parameter ?? "unknown parameter"}
-        {arg.dependencies.length>0 && <> · uses {arg.dependencies.map(name).join(", ")}</>}</li>)}</ul>
+        {arg.dependencies.length>0 && <> · uses {arg.dependencies.map(name).join(", ")}</>}
+        {arg.span && <button type="button" onClick={()=>onLocate(editorSpan(arg.span!))}>Argument {arg.position+1} source</button>}</li>)}</ul>
+      <p>{call.callee_result_inputs===null ? "Argument dependencies for the callee return are unavailable."
+        : call.callee_result_inputs.length ? `Callee return may depend on argument positions ${call.callee_result_inputs.map(position=>position+1).join(", ")}.`
+        : "The bounded summary found no argument dependencies for the callee return."}</p>
       <p>{call.feeds_return ? "May contribute to the return value." : "No return dependency recorded."}</p>
     </details>)}
     {!fn.call_sites.length && <p>No reachable call sites in this summary.</p>}

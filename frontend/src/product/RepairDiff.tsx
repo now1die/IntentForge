@@ -2,6 +2,13 @@ import { useState } from "react";
 import type { IntentionCandidate } from "../types/compiler";
 import { CopyControl, FocusRegion } from "./WorkspaceControls";
 
+export function ComparisonView({unified,onChange}: {unified:boolean;onChange:(value:boolean)=>void}) {
+  return <div role="group" aria-label="Comparison view">
+    <button type="button" aria-pressed={!unified} onClick={()=>onChange(false)}>Side by side</button>
+    <button type="button" aria-pressed={unified} onClick={()=>onChange(true)}>Unified</button>
+  </div>;
+}
+
 export function RepairDiff({ candidate, source, review = false }: { candidate: Pick<IntentionCandidate, "proposed_code" | "edits">; source: string; review?: boolean }) {
   const [unified,setUnified] = useState(false);
   const [expanded,setExpanded] = useState(false);
@@ -9,10 +16,7 @@ export function RepairDiff({ candidate, source, review = false }: { candidate: P
   const contextSize = expanded ? 4 : 1;
   const diff = (focus?: React.ReactNode) => <div className="repair-diff enter" aria-label="Source changes">
     <div className="diff-toolbar">
-      <div role="group" aria-label="Comparison view">
-        <button type="button" aria-pressed={!unified} onClick={()=>setUnified(false)}>Side by side</button>
-        <button type="button" aria-pressed={unified} onClick={()=>setUnified(true)}>Unified</button>
-      </div>
+      <ComparisonView unified={unified} onChange={setUnified}/>
       <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Less context":"More context"}</button>
       <CopyControl text={candidate.proposed_code} label="Copy proposed source"/>{focus}
     </div>

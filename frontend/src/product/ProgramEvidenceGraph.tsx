@@ -87,29 +87,58 @@ export function ProgramEvidenceGraph({evidence,fn,mode,onLocate,onSelectFunction
     } else if (mode==="calls" && fn) {
       nodes.push({id:fn.id,label:fn.name,lane:0,span:fn.span,kind:"function"});
       const functions=new Set(evidence.functions.map(row=>row.name));
-      const globals=new Map(evidence.bindings.map(row=>[row.id,row]));
+      const bindings=new Map(evidence.bindings.map(row=>[row.id,row]));
       for (const key of new Set([...fn.global_reads,...fn.global_writes])) {
-        const binding=globals.get(key);
+        const binding=bindings.get(key);
         if (!binding) continue;
         const id="global:"+key;
         nodes.push({id,label:`Global ${binding.name}`,lane:1,span:binding.declaration,kind:"global"});
         const access=[fn.global_reads.includes(key) ? "read" : "", fn.global_writes.includes(key) ? "write" : ""].filter(Boolean);
         relations.push({source:fn.id,target:id,label:`possible global ${access.join(" and ")}`});
       }
+      const shownBindings=new Set<string>();
+      const callerReturn=`${fn.id}:return`;
+      const returns=fn.blocks.filter(block=>block.reachable && block.kind==="return");
+      const returnSpan=returns.length===1 ? returns[0].span : fn.span;
+      let showCallerReturn=false;
       for (const [index,site] of fn.call_sites.entries()) {
-        const call="call:"+index;
+        const call=`call:${site.span.start.byte_offset}:${index}`;
+        const result=`${call}:result`;
         nodes.push({id:call,label:site.target ?? "Unknown call",lane:1,span:site.span,kind:"call",
           callee:site.target && site.target!==fn.name && functions.has(site.target) ? site.target : undefined,
           argumentCount:site.arguments.length});
         relations.push({source:fn.id,target:call,label:site.feeds_return?"may contribute to return":"direct call"});
+        if (site.callee_result_inputs!==null || site.feeds_return) {
+          nodes.push({id:result,label:`Result of ${site.target ?? "call"}`,lane:3,span:site.span,kind:"return"});
+          relations.push({source:call,target:result,label:site.callee_result_inputs===null
+            ? "argument dependencies unavailable" : "call result summary"});
+        }
+        if (site.feeds_return) {
+          showCallerReturn=true;
+          relations.push({source:result,target:callerReturn,label:"may feed caller return"});
+        }
         if (collapsed.includes(call)) continue;
         for (const [position,argument] of site.arguments.entries()) {
           const arg=`${call}:arg:${position}`;
           nodes.push({id:arg,label:`Argument ${position+1} → ${argument.parameter ?? "unknown"}`,
             lane:2,span:argument.span ?? site.span,kind:"argument"});
           relations.push({source:call,target:arg,label:"parameter mapping"});
+          if (site.callee_result_inputs?.includes(argument.position)) {
+            relations.push({source:arg,target:result,label:"callee return may depend on argument"});
+          }
+          for (const key of argument.dependencies) {
+            const binding=bindings.get(key);
+            if (!binding) continue;
+            const id=`read:${key}`;
+            if (!shownBindings.has(id)) {
+              nodes.push({id,label:`Binding ${binding.name}`,lane:3,span:binding.name_span ?? binding.declaration,kind:"binding"});
+              shownBindings.add(id);
+            }
+            relations.push({source:arg,target:id,label:"argument reads binding"});
+          }
         }
       }
+      if (showCallerReturn) nodes.push({id:callerReturn,label:`Return of ${fn.name}`,lane:4,span:returnSpan,kind:"return"});
     }
     const groups=mode==="dependency" ? dependencyComponents(nodes,relations) : [];
     const hidden=groups.find(group=>group.id===component)?.members;

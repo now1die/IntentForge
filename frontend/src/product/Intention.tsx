@@ -104,7 +104,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
   const [entry, setEntry] = useState(expected.entry);
   const [rows, setRows] = useState(() => draft(expected.examples));
   const [mode, setMode] = useState<IntentionMode>("examples");
-  const [result, setResult] = useState<{ source:string; staticResult: IntentionResponse; live: VerificationResponse | null } | null>(null);
+  const [result, setResult] = useState<{ source:string; staticResult: IntentionResponse; live: VerificationResponse | null;
+    sourceSnapshot?:number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [approval, setApproval] = useState(false);
   const [kept, setKept] = useState(false);
@@ -211,16 +212,18 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         if (field("conditionLocation")) requirement.condition_ordinal = Number(field("conditionLocation"));
       }
       if (requirement && mode === "natural_language") requirement.description = field("description");
-      onHistory("Original snapshot",code,"Source submitted for intention analysis.",authored);
-      onHistory("Requirements",code,`${mode.replaceAll("_"," ")} · ${cases.length} supplied cases`,authored);
+      const sourceSnapshot=onHistory("Original snapshot",code,"Source submitted for intention analysis.",authored);
+      onHistory("Requirements",code,`${mode.replaceAll("_"," ")} · ${cases.length} supplied cases`,authored,undefined,{sourceSnapshot});
       const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true");
       if (controller.signal.aborted) return;
-      setResult({ source:code, staticResult, live:null });
+      setResult({ source:code, staticResult, live:null,sourceSnapshot });
       setSelected(staticResult.candidates[0]?.id ?? null);
       onEvidence(staticResult);
       const identity = {
         analysis: staticResult.presentation?.analysis,
         revision: staticResult.presentation?.source.revision ?? staticResult.source_fingerprint,
+        sourceSnapshot,
+        evidence: staticResult.presentation?.items.slice(0,16).map(item=>item.id),
       };
       onHistory("Intention analysis",code,staticResult.finding.replaceAll("_"," "),authored,undefined,identity);
       if (staticResult.candidates.length) {
@@ -244,10 +247,18 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           ...(requirement?.condition ? {condition:requirement.condition} : {}),
         }, controller.signal);
         if (controller.signal.aborted) return;
-        setResult({source:code, staticResult, live:verification});
+        setResult({source:code, staticResult, live:verification,sourceSnapshot});
         onVerification(verification);
-        onHistory("Behavioral verification",code,
-          (verification.original?.status ?? verification.availability.status).replaceAll("_"," ").toLowerCase(),authored,undefined,identity);
+        const originalStatus=verification.original?.status ?? verification.availability.status;
+        onHistory("Behavioral verification",code,originalStatus.replaceAll("_"," ").toLowerCase(),authored,
+          staticResult.candidates,{...identity,worker:{
+            original:originalStatus,
+            observations:verification.original?.observations.length ?? 0,
+            diagnostic:verification.original?.execution?.issue?.code ?? verification.runtime_observation?.issue.code,
+            candidates:verification.candidates.slice(0,8).map(row=>({
+              id:row.id,status:row.behavior.status,observations:row.behavior.observations.length,
+            })),
+          }});
         const recommended = verification.candidates.find(row => row.id === verification.guided_evidence?.recommended_candidate);
         if (recommended) setSelected(staticResult.candidates.find(row => row.proposed_code === recommended.source)?.id ?? staticResult.candidates[0]?.id ?? null);
       }
@@ -387,7 +398,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
             <Check /> Review Repair</button>
             <button type="button" onClick={() => {setApproval(false);setKept(true);
               onHistory("Original retained",code,`Declined candidate ${choice.id}`,{entry:selectedEntry,mode,rows,fields},[choice],
-                {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision});}}>Keep Original</button></div>
+                {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision,
+                  sourceSnapshot:current.sourceSnapshot});}}>Keep Original</button></div>
           <CandidateEvidence candidate={choice} observed={behavior} locate={onLocate}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
@@ -401,7 +413,8 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
                 onClick={() => {setApproval(false);
                   onHistory("Repair approved",current.source,choice.id,{entry:selectedEntry,mode,rows,fields},[choice],
-                    {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision});
+                    {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision,
+                      sourceSnapshot:current.sourceSnapshot});
                   onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}
         </>}

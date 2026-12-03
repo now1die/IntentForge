@@ -319,13 +319,16 @@ export default function App() {
   }
   const recordHistory:HistoryRecorder = (event,source,detail,authored=intentionDraft,candidates,identity,snapshot) => {
     if (classic || source.length>24_000 || current.current!==source) return;
-    const item:HistoryEvent={schemaVersion:1,id:++historySequence.current,event,at:Date.now(),detail,identity,
+    const id=++historySequence.current;
+    const item:HistoryEvent={schemaVersion:1,id,event,at:Date.now(),detail,
+      identity:event==="Original snapshot" ? {sourceSnapshot:id} : identity,
       snapshot:snapshot ?? {schema:1,code:source,language,intention:authored ? authoredIntention(authored) : undefined},
       candidates:candidates?.slice(0,8).filter(row=>row.proposed_code.length<=24_000).map((row,index)=>({
         id:row.id,proposed_code:row.proposed_code,edits:row.edits.slice(0,12),compiler_valid:row.compiler_valid,
-        label:`Candidate ${index+1} · ${row.category.replaceAll("_"," ").toLowerCase()}`,
+        label:`${event==="Repair approved" ? "Approved repair" : `Candidate ${index+1}`} · ${row.category.replaceAll("_"," ").toLowerCase()}`,
       }))};
     setHistory(rows=>[...rows.slice(-19),item]);
+    return id;
   };
 
   async function run(mode: "analyze" | "correct", source = current.current, forceMini = false) {

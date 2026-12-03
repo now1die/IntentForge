@@ -878,12 +878,22 @@ html:has(.product) { scroll-padding-top:94px; }
 .history-card summary small { color:var(--muted); margin-inline-start:.3rem; }
 .repair-timeline { display:grid; gap:.55rem; margin-top:.6rem; }
 .timeline-layout { display:grid; grid-template-columns:minmax(120px,.55fr) minmax(0,1.45fr); gap:.6rem; }
-.timeline-layout ol { margin:0; padding-inline-start:1.55rem; max-height:27rem; overflow:auto; }
-.timeline-layout li button { display:grid; text-align:left; justify-items:start; margin-bottom:.25rem; }
+.timeline-layout ol { position:relative; margin:0; padding-inline-start:1.55rem; max-height:27rem; overflow:auto; }
+.timeline-layout ol[data-current-stage]::before { position:absolute; z-index:1; inset-inline-start:.35rem; top:0;
+  content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--graph-active);
+  transform:translateY(calc(var(--current-stage, 0px) - .225rem)); transition:transform var(--motion-page) var(--ease-out); }
+.timeline-event { animation:node-enter var(--motion-page) var(--ease-out) both; }
+.timeline-layout li button { display:grid; text-align:left; justify-items:start; margin-bottom:.25rem;
+  width:100%; white-space:normal; overflow-wrap:anywhere; }
 .timeline-layout [aria-pressed=true] { background:var(--rose); }
+.timeline-inspector { min-width:0; overflow-wrap:anywhere; }
 .timeline-diff { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.65rem 0; }
 .timeline-diff pre { overflow:auto; max-height:15rem; padding:.5rem; border:1px solid var(--border-subtle); border-radius:7px; }
-.timeline-diff pre span { display:block; }
+.timeline-diff pre > span { display:block; }
+.timeline-diff.diff-unified { grid-template-columns:minmax(0,1fr); }
+.timeline-diff .diff-line-number { display:inline-block; min-width:3ch; font-weight:400; }
+.timeline-diff mark { color:inherit; background:#db566036; border-radius:3px; }
+.timeline-diff [data-diff=added] mark { background:#49ac6550; }
 .timeline-diff [data-diff=removed] { background:var(--error-paper); color:var(--error-ink); }
 .timeline-diff [data-diff=added] { background:var(--success-paper); color:var(--success-ink); }
 @media(max-width:690px) { .timeline-layout,.timeline-diff { grid-template-columns:1fr; } }
