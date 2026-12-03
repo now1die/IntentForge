@@ -15,6 +15,7 @@ from ai.intention_v3_ranker import load_generalized_ranker
 from ai.intention_requirements import InvalidRequirement
 from ai.intention_presentation import presentation
 from ai.intention_phase15 import PROFILE as ARITHMETIC_PROFILE, experiment
+from ai.intention_phase15_bounded import PROFILE as BOUNDED_PROFILE, experiment_bounded
 from ai.intention_phase15_contractual import PROFILE as CONTRACTUAL_PROFILE, experiment_contractual
 from ai.intention_phase15_semantic import PROFILE as SEMANTIC_PROFILE, experiment_semantic
 from analysis_evidence.intelligence_contract import EvidenceNetwork
@@ -61,7 +62,7 @@ class IntentionRequest(BaseModel):
     include_context: bool = False
     include_presentation: bool = Field(default=False, strict=True)
     include_experiment: bool = Field(default=False, strict=True)
-    experiment_profile: Literal[ARITHMETIC_PROFILE, SEMANTIC_PROFILE, CONTRACTUAL_PROFILE] = ARITHMETIC_PROFILE
+    experiment_profile: Literal[ARITHMETIC_PROFILE, SEMANTIC_PROFILE, CONTRACTUAL_PROFILE, BOUNDED_PROFILE] = ARITHMETIC_PROFILE
     input_domain: Domain | None = None
     partial_inputs: PartialInputs = ()
     engine_version: Literal[2, 3, 4, 5, 55, 6, 65, 7, 75, 8, 85, 9, 95, 10, 105, 11, 115, 12, 13] = 2
@@ -164,7 +165,10 @@ def intention_analysis(request: IntentionRequest) -> dict:
         response["presentation"] = presentation(request.code, request.engine_version, request.mode,
                                                 request.requirement.model_dump() if request.requirement else None, response)
     if request.include_experiment:
-        if request.experiment_profile == CONTRACTUAL_PROFILE:
+        if request.experiment_profile == BOUNDED_PROFILE:
+            response["experiment"] = experiment_bounded(request.code, entry, requirement,
+                                                        request.input_domain, request.partial_inputs)
+        elif request.experiment_profile == CONTRACTUAL_PROFILE:
             response["experiment"] = experiment_contractual(request.code, entry, requirement,
                                                             request.input_domain, request.partial_inputs)
         elif request.experiment_profile == SEMANTIC_PROFILE:

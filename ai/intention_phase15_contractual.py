@@ -78,8 +78,8 @@ def extra_sites(context, program, model):
     return result
 
 
-def report_for(source):
-    return {"profile": PROFILE, "revision": source_revision(source), "trials": 0, "decision": "ABSTAIN",
+def report_for(source, profile):
+    return {"profile": profile, "revision": source_revision(source), "trials": 0, "decision": "ABSTAIN",
             "candidates": [], "hypotheses": [], "probes": [], "partial_observations": []}
 
 
@@ -171,8 +171,9 @@ def agrees(values, examples):
                for got, row in zip(values, examples, strict=True))
 
 
-def experiment_contractual(source, entry, requirement=None, bounds=None, partial=(), *, pairs=True):
-    report = report_for(source)
+def experiment_contractual(source, entry, requirement=None, bounds=None, partial=(), *, pairs=True,
+                           profile=PROFILE, sites=None):
+    report = report_for(source, profile)
     deadline = monotonic() + SECONDS
     try:
         context = build_context(source, requirement)
@@ -188,11 +189,11 @@ def experiment_contractual(source, entry, requirement=None, bounds=None, partial
         valid, inputs = inputs_for(spec)
         has_contract = requirement and (requirement.condition or requirement.return_expression or requirement.description)
         if not has_contract:
-            report = search(source, entry, examples, profile=PROFILE, augment=extra_sites, pairs=pairs,
+            report = search(source, entry, examples, profile=profile, augment=sites or extra_sites, pairs=pairs,
                             valid_input=valid, pinned_inputs=inputs, specification_id=identity, prepared=context)
         else:
             report["entry"] = entry
-            report["analysis"] = analysis_identity(report["revision"], PROFILE, [
+            report["analysis"] = analysis_identity(report["revision"], profile, [
                 entry, identity, requirement.description, requirement.condition, requirement.condition_ordinal,
                 requirement.return_expression, requirement.return_ordinal,
                 [(row.args, row.expected_return) for row in spec.examples],
