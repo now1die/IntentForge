@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import type { EditorHandle } from "../components/CodeEditor";
+import type { Diagnostic } from "../types/compiler";
 import { CodeEditor } from "../components/LazyCodeEditor";
 import { analyzeCode, analyzeIntention, getExecutionCapability, inspectProgram, verifyBehavior } from "../services/api";
 import type { Lesson } from "./Examples";
@@ -31,7 +33,8 @@ function Practice({ exercise, mark, load, request }: {
   const [source,setSource]=useState(exercise.source);
   const [answer,setAnswer]=useState("");
   const [hints,setHints]=useState(0);
-  const [feedback,setFeedback]=useState<{type:"success"|"retry"|"unavailable";text:string}|null>(null);
+  const [feedback,setFeedback]=useState<{type:"success"|"retry"|"unavailable";text:string;diagnostic?:Diagnostic}|null>(null);
+  const editor=useRef<EditorHandle|null>(null);
   const [busy,setBusy]=useState(false);
   const editing=exercise.check==="compile" || exercise.check==="repair";
   useEffect(()=>()=>{
@@ -54,7 +57,7 @@ function Practice({ exercise, mark, load, request }: {
         if (signal.aborted) return;
         if (!compiled.success) {
           const issue=[...compiled.lexical.errors,...compiled.syntax.errors,...compiled.semantic.errors][0];
-          setFeedback({type:"retry",text:issue ? `Compiler · ${issue.message}` : "The compiler reported an issue."});
+          setFeedback({type:"retry",text:issue ? `Compiler · ${issue.message}` : "The compiler reported an issue.",diagnostic:issue});
           return;
         }
         if (exercise.check==="compile") {matched=true;detail="Mini-C compiler checks passed.";}
@@ -112,7 +115,8 @@ function Practice({ exercise, mark, load, request }: {
   return <article className="paper-card active-exercise enter">
     <small>{exercise.challenge ? "Challenge" : "Exercise"} · {exercise.chapter}</small>
     <h3>{exercise.title}</h3><p>{exercise.task}</p>
-    {editing ? <div className="exercise-editor"><CodeEditor code={source} onChange={change} editorial/></div>
+    {editing ? <div className="exercise-editor"><CodeEditor code={source} onChange={change} diagnostics={feedback?.diagnostic ? [feedback.diagnostic] : undefined}
+        onReady={instance=>{editor.current=instance;}} editorial/></div>
       : <pre className="lesson-code"><code>{source}</code></pre>}
     {exercise.options && <fieldset><legend>Choose an answer</legend>{exercise.options.map(option=><label key={option}>
       <input type="radio" name="exercise-answer" value={option} checked={answer===option} disabled={busy}
@@ -131,6 +135,13 @@ function Practice({ exercise, mark, load, request }: {
     {!!hints && <ol>{exercise.hints.slice(0,hints).map(hint=><li key={hint} className="enter">{hint}</li>)}</ol>}
     {feedback && <p key={feedback.type+feedback.text} data-feedback={feedback.type} className="exercise-feedback enter" role="status">
       <strong>{feedback.type==="success"?"Correct":feedback.type==="retry"?"Try again":"Check unavailable"}</strong> · {feedback.text}</p>}
+    {feedback?.diagnostic && <button type="button" className="enter" onClick={()=>{
+      const diagnostic=feedback.diagnostic;
+      if (!diagnostic || !editor.current?.getModel()) return;
+      editor.current.setPosition({lineNumber:diagnostic.line,column:diagnostic.column});
+      editor.current.revealLineInCenter(diagnostic.line,1);
+      editor.current.focus();
+    }}>Go to source line {feedback.diagnostic.line}</button>}
     <details><summary>Authored explanation</summary><p className="enter">{exercise.explanation}</p></details>
   </article>;
 }
@@ -152,7 +163,8 @@ export function InteractiveExercises({load}: {load:(lesson:Lesson)=>void}) {
         <div className="exercise-index-row" key={row.id}>
           <button aria-describedby={`exercise-progress-${row.id}`} aria-current={selected===row.id?"true":undefined}
             type="button" onClick={()=>setSelected(row.id)}>{row.title}</button>
-          <small id={`exercise-progress-${row.id}`} data-progress={progress[row.id]}>
+          <small key={progress[row.id]} className={progress[row.id] ? "enter" : undefined}
+            id={`exercise-progress-${row.id}`} data-progress={progress[row.id]}>
             {progressLabels[progress[row.id]] ?? "Not started"}</small>
         </div>)}</section>)}
       <button type="button" disabled={!Object.keys(progress).length} onClick={()=>{

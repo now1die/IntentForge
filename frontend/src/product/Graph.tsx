@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowsOut, Minus, Plus, ArrowCounterClockwise } from "@phosphor-icons/react";
+import { useReducedMotion } from "./motion";
 import { CopyControl, FocusRegion } from "./WorkspaceControls";
 import type { FlowGraph, SourceSpan } from "../types/compiler";
 
@@ -162,7 +163,16 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
   const graph = useMemo(()=>collapsed==null ? original : collapsedGraph(original,collapsed,members),[original,collapsed,members]);
   const [local, setLocal] = useState<GraphState>({selected:graph.entry,view:initialGraphView});
   const {selected,view}=state ?? local;
-  const update=onState ?? setLocal;
+  const fitAnimation=useRef<Animation|null>(null);
+  const reduced=useReducedMotion();
+  useEffect(()=>{
+    if (reduced) fitAnimation.current?.cancel();
+    return ()=>fitAnimation.current?.cancel();
+  },[reduced]);
+  const update=(next:GraphState)=>{
+    fitAnimation.current?.cancel();
+    (onState ?? setLocal)(next);
+  };
   const setSelection=(id:number)=>update({selected:id,view});
   const setView=(next:GraphView)=>update({selected,view:next});
   const [hover, setHover] = useState<number | null>(null);
@@ -195,6 +205,17 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
     const line = sourceLine.slice(start.column - 1, start.line === end.line ? end.column - 1 : undefined).trim();
     return line ? line.length > 20 ? line.slice(0, 19) + "…" : line : names[node.kind];
   };
+  function fitGraph() {
+    const group=svg.current?.querySelector<SVGGElement>("[data-graph-transform]");
+    const transform=group && getComputedStyle(group).transform;
+    setView(initialGraphView);
+    if (!group?.animate || reduced || !transform || transform==="none" || view===initialGraphView) return;
+    const tokens=getComputedStyle(group);
+    fitAnimation.current=group.animate([{transform},{transform:"none"}],{
+      duration:Number.parseFloat(tokens.getPropertyValue("--motion-page")),
+      easing:tokens.getPropertyValue("--ease-out").trim(),
+    });
+  }
   function zoomBy(delta: number) {
     setView({...view, zoom:Math.max(.5,Math.min(3,view.zoom+delta))});
   }
@@ -260,7 +281,7 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
       {!compact && <div className="graph-tools" role="group" aria-label="Graph controls">
         <button type="button" title="Zoom in" aria-label="Zoom in" onClick={() => zoomBy(.25)}><Plus size={16} /></button>
         <button type="button" title="Zoom out" aria-label="Zoom out" onClick={() => zoomBy(-.25)}><Minus size={16} /></button>
-        <button type="button" title="Fit graph" aria-label="Fit graph" onClick={() => setView(initialGraphView)}><ArrowsOut size={16} /></button>
+        <button type="button" title="Fit graph" aria-label="Fit graph" onClick={fitGraph}><ArrowsOut size={16} /></button>
         <button type="button" title="Reset graph" aria-label="Reset graph" onClick={() => update({selected:graph.entry,view:initialGraphView})}><ArrowCounterClockwise size={16} /></button>
         {focusAction}<output aria-label="Graph zoom">{Math.round(view.zoom*100)}%</output>
       </div>}

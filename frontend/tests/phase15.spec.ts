@@ -96,6 +96,13 @@ test("searches, rearranges, collapses and exports an actual control-flow graph",
   await expect(page.getByRole("img",{name:"Graph minimap"})).toBeVisible();
   await page.getByRole("combobox",{name:"Layout",exact:true}).selectOption("horizontal");
   await expect(loop).not.toHaveAttribute("transform",initial!);
+  await page.getByRole("button",{name:"Zoom in",exact:true}).click();
+  await page.getByRole("button",{name:"Fit graph",exact:true}).click();
+  const transform=graph.locator("[data-graph-transform]");
+  expect(await transform.evaluate(element=>element.getAnimations().some(animation=>animation.playState==="running"))).toBe(true);
+  await page.getByRole("button",{name:"Zoom in",exact:true}).click();
+  await expect(graph).toHaveAttribute("data-zoom","1.25");
+  expect(await transform.evaluate(element=>element.getAnimations().length)).toBe(0);
   await page.getByRole("combobox",{name:"Node type",exact:true}).selectOption("loop_header");
   await expect(graph.locator('[data-filtered="true"]').first()).toBeVisible();
   await page.getByRole("combobox",{name:"Loop region",exact:true}).selectOption(await loop.getAttribute("data-block") ?? "");
@@ -580,6 +587,23 @@ test("grades compiler, AST, CFG and ambiguity exercises against their evidence",
     await expect(library.getByRole("status")).toContainText("Correct");
   }
   await expect(exercises).toContainText("5 / 8 exercises completed");
+});
+
+test("links genuine exercise diagnostics to the source with reduced-motion support",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/learn");
+  await page.getByText("Interactive exercises",{exact:true}).click();
+  const library=page.getByRole("region",{name:"Interactive exercise library"});
+  await library.getByRole("button",{name:"Identify a lexical error",exact:true}).click();
+  await library.getByRole("button",{name:"Check exercise",exact:true}).click();
+  await expect(library.getByRole("status")).toContainText("Try again");
+  const link=library.getByRole("button",{name:/Go to source line/});
+  await expect(link).toHaveCSS("animation-name","none");
+  await link.click();
+  await expect(library.getByRole("textbox",{name:"Mini-C source editor",exact:true})).toBeFocused();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(){return 4;}");
+  await expect(link).toHaveCount(0);
 });
 
 test("keeps local Learning progress across failed attempts and resets only progress",async({page})=>{
@@ -1227,7 +1251,16 @@ test("previews added and removed tokens in Monaco without editing the source", a
   const evidence=workspace.getByRole("region",{name:"Inline repair evidence"});
   await expect(evidence).toContainText("Candidate");
   await evidence.getByRole("button",{name:"Open full repair diff"}).click();
-  await expect(page.locator("#active-repair-diff")).toBeFocused();
+  const diff=page.locator("#active-repair-diff");
+  await expect(diff).toBeFocused();
+  await diff.getByRole("button",{name:"Unified",exact:true}).click();
+  await expect(diff.locator(".diff-unified [data-sign='−']")).toContainText("-");
+  await expect(diff.locator(".diff-unified [data-sign='+']")).toContainText("+");
+  await diff.getByRole("button",{name:"More context",exact:true}).click();
+  await diff.getByRole("button",{name:"Side by side",exact:true}).click();
+  await diff.getByRole("button",{name:"Less context",exact:true}).click();
+  await expect(diff.locator(".repair-pair .removed mark")).toHaveText("-");
+  await expect(diff.locator(".repair-pair .added mark")).toHaveText("+");
   await expect(page.getByRole("dialog",{name:"Review source change"})).toHaveCount(0);
   await workspace.getByRole("button",{name:"Inline repair preview",exact:true}).click();
   await expect(workspace.locator(".source-editor .view-lines")).toContainText("a - b");
@@ -1439,6 +1472,27 @@ async function recordSource(page:Page, source:string, expected=0) {
   await page.getByRole("link",{name:"Research Lab",exact:true}).click();
   return {payload, panel:page.getByRole("region",{name:"Execution trace playback"})};
 }
+
+test("shows a trace-shaped skeleton while loading a real recorded execution",async({page})=>{
+  test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
+  let releaseTrace=()=>{};
+  const pending=new Promise<void>(resolve=>{releaseTrace=resolve;});
+  await page.route(/\/ExecutionPlayback(?:\.tsx(?:\?|$)|-[^/]+\.js$)/,async route=>{
+    await pending;
+    await route.continue();
+  });
+  try {
+    const {panel}=await recordSource(page,"int f(){return 5;}",5);
+    await expect(page.getByRole("status",{name:"Loading execution trace…"})).toBeVisible();
+    await expect(panel).toHaveCount(0);
+    releaseTrace();
+    await expect(panel).toBeVisible();
+    await expect(panel.getByText("Matches supplied expectation",{exact:false})).toBeVisible();
+    await expect(page.getByRole("status",{name:"Loading execution trace…"})).toHaveCount(0);
+  } finally {
+    releaseTrace();
+  }
+});
 
 for (const fixture of runtimeCases) {
   test(`shows the private worker's ${fixture.code} evidence in Research`,async({page})=>{
