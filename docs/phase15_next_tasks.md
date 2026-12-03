@@ -12,16 +12,15 @@ Closed 5.7 and 8.2, 8.3, 8.5, 8.8 and 8.9. Targeted Chromium verified actual arg
 
 ## Batch C in progress
 
-Closed 9.7, 9.8, 12.8, 11.4 and 11.7. Next, extend `frontend/scripts/audit-phase15-accessibility.mjs --theme-semantics` to verify matched and mismatched private worker results, a selected token and expanded overlays in both themes. Resolve the Classic palette scope under 9.1 and 9.4. For 11.9 and 11.10, profile repeated profile, metric and family switches on the largest tracked cohort and verify PDF pagination and values with a populated family chart, then continue the advanced motion matrix.
+Closed 9.7, 9.8, 12.8, 11.4, 11.7, 11.9 and 11.10. The private semantic audit now covers a selected token, recorded match and mismatch, and populated repair dialogs in both themes. Resolve remaining theme coverage, including the Classic palette scope and manual review of contrast flags under 9.1, 9.4 and 9.5. Continue the advanced motion matrix using current recordings and targeted interruption checks.
 
 ## Outstanding rows
 
-The original 111 rows currently include 80 verified, 10 awaiting verification, 20 partial and one externally blocked. The additional 12 rows include two verified, three awaiting verification and seven partial.
+The original 111 rows currently include 82 verified, 10 awaiting verification, 18 partial and one externally blocked. The additional 12 rows include two verified, three awaiting verification and seven partial.
 
 | Module | Outstanding IDs |
 | --- | --- |
 | 06 | 9.1, 9.4, 9.5 |
-| 08 | 11.9, 11.10 |
 | 09 | 12.1–12.7, 12.9–12.11, 12.13, 12.14 |
 | 10 | 12A.1, 12A.3–12A.5 |
 | 11 | 12B.2, 12B.3 |

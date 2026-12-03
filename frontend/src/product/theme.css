@@ -146,7 +146,6 @@
 :root[data-theme=dark] .product .token-lexeme[data-class=Operator] {background:var(--warning-paper);color:var(--warning-ink);}
 :root[data-theme=dark] .repair-pair [data-sign="−"] {background:var(--error-paper);}
 :root[data-theme=dark] .repair-pair [data-sign="+"] {background:var(--success-paper);}
-:root[data-theme=dark] .product .token-inspector tr[data-token-selected] {background:var(--rose);}
 :root[data-theme=dark] .product {
   --line:#333d50;
   --border-subtle:var(--line);

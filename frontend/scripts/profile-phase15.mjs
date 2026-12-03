@@ -1,4 +1,6 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { chromium } from "playwright";
@@ -20,8 +22,62 @@ async function measure(name, action) {
 }
 const nav=(name)=>page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name,exact:true});
 const button=(name)=>page.getByRole("button",{name,exact:true});
-try {
-  await client.send("Performance.enable");
+async function profileDashboard() {
+  report.environment.viewport="1440×900 and 390×900";
+  await page.goto(base+"/research");
+  await button("Benchmarks").click();
+  const dataset=page.getByRole("combobox",{name:"Benchmark dataset"});
+  const profile=page.getByRole("combobox",{name:"Benchmark profile"});
+  const metric=page.getByRole("combobox",{name:"Chart metric"});
+  const family=page.getByRole("combobox",{name:"Defect family"});
+  const chart=page.getByRole("img",{name:"Behavioral benchmark chart"});
+  await dataset.selectOption("contractualDevelopment");
+  await profile.selectOption("contractual-v3");
+  await page.getByLabel("Chart grouping").selectOption("family");
+  for (const width of [1440,390]) {
+    await page.setViewportSize({width,height:900});
+    for (let i=0;i<5;i++) await measure(`authored-family-${width}-${i+1}`,async()=>{
+      await profile.selectOption("v3-tree");
+      await metric.selectOption("precisionRecall");
+      await family.selectOption({index:1});
+      await chart.getByText("Top-ranked precision",{exact:true}).waitFor();
+      await profile.selectOption("contractual-v3");
+      await family.selectOption("");
+      await metric.selectOption("agreement");
+      await page.getByRole("table",{name:"Defect family metrics"}).getByText("Exact reference match",{exact:true}).waitFor();
+    });
+    const file=process.env.INTENTFORGE_DASHBOARD_PDF;
+    if (file) {
+      await page.emulateMedia({media:"print"});
+      const pdf=`${file}-${width}.pdf`;
+      await page.pdf({path:pdf,format:"A4",printBackground:true});
+      const frozenUrl=new URL("../../benchmarks/reports/phase15-contractual-development-v3.json",import.meta.url);
+      const frozen=JSON.parse(await readFile(frozenUrl,"utf8"));
+      const expected=new Map();
+      for (const row of frozen.rows.filter(row=>row.mode==="examples")) {
+        const counts=expected.get(row.family) ?? {total:0,recall:0,exact:0};
+        if (!row.original_matches) {
+          const score=row.profiles["contractual-v3"];
+          counts.total++;
+          counts.recall+=Number(score.pool_recall);
+          counts.exact+=Number(score.pool_exact);
+        }
+        expected.set(row.family,counts);
+      }
+      const text=execFileSync("pdftotext",["-layout",pdf,"-"],{encoding:"utf8"});
+      const pages=text.split("\f").filter(sheet=>sheet.trim());
+      assert(text.includes("phase15-contractual-development-v3.json"),"Printable report provenance missing");
+      const lines=new Set(text.split(/\r?\n/).map(line=>line.trim().replace(/\s+/g," ")));
+      for (const [family,{total,recall,exact}] of expected) {
+        const values=total ? `${recall}/${total} ${exact}/${total}` : "Unavailable Unavailable";
+        assert(lines.has(`${family} ${values}`),`Missing PDF family row: ${family} ${values}`);
+      }
+      (report.print ??= {})[width]={populatedPages:pages.length,verifiedFamilyRows:expected.size};
+      await page.emulateMedia({media:"screen"});
+    }
+  }
+}
+async function profileWorkspaces() {
   await measure("cold-home",async()=>{
     await page.goto(base);
     await page.locator("canvas[data-frame]").waitFor();
@@ -86,6 +142,11 @@ try {
       }
     });
   }
+}
+try {
+  await client.send("Performance.enable");
+  if (process.argv.includes("--dashboard-family")) await profileDashboard();
+  else await profileWorkspaces();
   await mkdir(path.dirname(output),{recursive:true});
   await writeFile(output,JSON.stringify(report,null,2)+"\n");
 } finally {await browser.close();}

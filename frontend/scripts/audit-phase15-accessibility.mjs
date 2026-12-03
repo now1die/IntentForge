@@ -116,7 +116,7 @@ async function auditIntentionEvidence() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
-async function auditThemeSemantics() {
+async function auditThemeSemantics(privateWorker) {
   const base=candidate.replace(/\/$/,"");
   for (const theme of ["light","dark"]) {
     const context=await browser.newContext({viewport,reducedMotion:"reduce",colorScheme:theme});
@@ -156,6 +156,13 @@ async function auditThemeSemantics() {
     await page.locator('.diagnostic-row').first().getByText(/lexical · error/).waitFor();
     await report(page,"Phase 15","Compiler diagnostics");
     await contrast("Diagnostic text",".diagnostic-row strong","color",null,4.5);
+    await source("int f(){return 4;}");
+    await button("Analyze Code").click();
+    await button("Inspect tokens").click();
+    await page.locator(".token-location").first().click();
+    await page.locator("[data-token-selected]").waitFor();
+    await report(page,"Phase 15","Selected token");
+    await contrast("Selected token type","[data-token-selected] > .accent","color",null,4.5);
 
     await open(page,base,"/research");
     await source("int f(int n){int x=0;for(int i=0;i<n;i++){if(i==2)continue;x+=i;}return x;}");
@@ -170,11 +177,20 @@ async function auditThemeSemantics() {
     await button("Try Example: Addition or subtraction?").click();
     await button("Analyze Intention").click();
     await page.getByRole("heading",{name:"Suggested Fixes",exact:true}).waitFor();
+    if (privateWorker) {
+      await page.getByText("Verified on supplied tests",{exact:true}).waitFor();
+      await page.getByText("Intention evidence",{exact:true}).click();
+      await page.getByRole("button",{name:/^Failed check · MISMATCHES SUPPLIED TESTS/}).waitFor();
+      await page.getByRole("button",{name:/^Passed check · MATCHES SUPPLIED TESTS/}).waitFor();
+      await report(page,"Phase 15","Private match and mismatch");
+      await contrast("Verified badge",".intent-result .p14-badge.success","color",null,4.5);
+      await contrast("Mismatch outline",'.evidence-graph [data-tone="failure"] rect',"stroke","fill",3);
+    }
     await button("Review Repair").click();
     const dialog=page.getByRole("dialog",{name:"Review source change"});
     await dialog.waitFor();
-    await report(page,"Phase 15","Analysis-only repair dialog");
-    await contrast("Unverified badge",".intent-result .p14-badge.unverified","color",null,4.5);
+    await report(page,"Phase 15",privateWorker ? "Private repair dialog" : "Analysis-only repair dialog");
+    if (!privateWorker) await contrast("Unverified badge",".intent-result .p14-badge.unverified","color",null,4.5);
     await contrast("Removed diff text",'.repair-dialog [data-sign="−"]',"color",null,4.5);
     await contrast("Added diff text",'.repair-dialog [data-sign="+"]',"color",null,4.5);
     await context.close();
@@ -186,7 +202,8 @@ try {
   if (scope==="--research-follow-through") await auditNewResearchStates();
   if (scope==="--scoped-dataflow") await auditScopedDataflow();
   if (scope==="--intention-evidence") await auditIntentionEvidence();
-  if (scope==="--theme-semantics") await auditThemeSemantics();
+  if (scope==="--theme-semantics" || scope==="--theme-semantics-private")
+    await auditThemeSemantics(scope==="--theme-semantics-private");
   const builds=scope ? [] :
     [["Optimus", baseline, ["light"]], ["Phase 15", candidate, ["light", "dark"]]];
   for (const [build, url, themes] of builds) {

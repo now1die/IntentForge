@@ -739,7 +739,7 @@ html:has(.product) { scroll-padding-top:94px; }
 .token-inspector .table-scroll { max-height:370px; }
 .product .token-inspector th { position:sticky; top:0; z-index:1; }
 .product .token-location { min-height:25px; padding:1px 6px; border:0; color:#1749aa; }
-.product tr[data-token-selected] { background:var(--rose); }
+.product tr[data-token-selected] > td { background:var(--rose); }
 .product tr[data-token-selected] > :first-child { box-shadow:inset 3px 0 var(--graph-active); }
 @media(max-width:930px) {
   .product-top-nav { position:absolute; }
@@ -943,6 +943,7 @@ html:has(.product) { scroll-padding-top:94px; }
   .research-dashboard .benchmark-print-context { display:grid; grid-template-columns:max-content 1fr; gap:.2em .8em; }
   .research-dashboard .benchmark-print-context dd { margin:0; overflow-wrap:anywhere; }
   .research-dashboard .table-scroll { overflow:visible; max-height:none; }
+  .research-dashboard .benchmark-chart { display:block; max-height:210mm; margin-inline:auto; }
   .research-dashboard :is(tr,.benchmark-chart) { break-inside:avoid; }
 }
 

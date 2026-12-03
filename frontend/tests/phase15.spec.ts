@@ -698,6 +698,39 @@ test("filters frozen benchmark cases and exports current research data", async (
   expect((await download).suggestedFilename()).toBe("intentforge-benchmark.json");
 });
 
+test("loads the authored cohort on demand without showing results from an interrupted selection",async({page})=>{
+  let releaseReport=()=>{};
+  const reportReady=new Promise<void>(resolve=>{releaseReport=resolve;});
+  let requests=0;
+  await page.route(/phase15-contractual-development-v3(?:\.json(?:\?|$)|-[^/]+\.js$)/,async route=>{
+    requests++;
+    await reportReady;
+    await route.continue();
+  });
+  try {
+    await page.goto("/research");
+    await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+    const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
+    const dataset=dashboard.getByLabel("Benchmark dataset");
+    const summary=dashboard.getByRole("table",{name:"Benchmark metrics"});
+    await expect(summary).toBeVisible();
+    expect(requests).toBe(0);
+    await dataset.selectOption("contractualDevelopment");
+    await expect(dashboard.getByRole("status")).toHaveText("Loading frozen benchmark report…");
+    await expect(summary).toHaveCount(0);
+    await expect.poll(()=>requests).toBe(1);
+    await dataset.selectOption("tickDifference");
+    await expect(summary).toContainText("contractual v3");
+    releaseReport();
+    await dataset.selectOption("contractualDevelopment");
+    await dashboard.getByLabel("Benchmark cohort").selectOption("selection · mutations");
+    await expect(summary.getByRole("row",{name:/contractual v3/})).toContainText("6/7");
+    expect(requests).toBe(1);
+  } finally {
+    releaseReport();
+  }
+});
+
 test("charts compatible benchmark denominators and exposes the frozen MicroPython and ablation results",async({page})=>{
   await page.goto("/research");
   await page.getByRole("button",{name:"Benchmarks",exact:true}).click();

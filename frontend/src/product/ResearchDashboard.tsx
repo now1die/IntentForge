@@ -1,10 +1,8 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lesson } from "./Examples";
 import phase13 from "../../../benchmarks/reports/phase13-static-v1.json";
 import phase12 from "../../../benchmarks/reports/phase12-static-v1.json";
 import diagnostic from "../../../benchmarks/reports/phase15-external-diagnostic-v1.json";
-import development from "../../../benchmarks/reports/phase15-semantic-development-v2.json";
-import contractualDevelopment from "../../../benchmarks/reports/phase15-contractual-development-v3.json";
 import extension from "../../../benchmarks/reports/phase15-documented-extension-v2.json";
 import extensionSource from "../../../benchmarks/phase15_data/documented-extension-v2.json";
 import primeCache from "../../../benchmarks/reports/phase15-documented-prime-cache-v2.json";
@@ -47,8 +45,14 @@ function phase15Data(dataset:"diagnostic"|"documented",mode:string):Row[] {
     source:row.source,entry:row.entry,examples:row.examples,
   })));
 }
-function developmentData(dataset:"development"|"contractualDevelopment", mode:string):Row[] {
-  const report=dataset==="development" ? development : contractualDevelopment;
+const loadDevelopment = {
+  development: () => import("../../../benchmarks/reports/phase15-semantic-development-v2.json").then(module=>module.default),
+  contractualDevelopment: () => import("../../../benchmarks/reports/phase15-contractual-development-v3.json").then(module=>module.default),
+};
+type DevelopmentDataset=keyof typeof loadDevelopment;
+type DevelopmentReport=Awaited<ReturnType<(typeof loadDevelopment)[DevelopmentDataset]>>;
+
+function developmentData(report:DevelopmentReport, mode:string):Row[] {
   return report.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
     id:`${row.partition}/${row.cohort}/${row.family}`,family:row.family,cohort:`${row.partition} · ${row.cohort}`,name,
     actual:row.original_matches ? PASS : "DIFFERS_FROM_AUTHORED_REFERENCE",
@@ -115,7 +119,7 @@ function AblationScore({hits,total}: {hits:number;total:number}) {
 }
 
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
-  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|"development"|"contractualDevelopment"|keyof typeof extensions>("historical");
+  const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|DevelopmentDataset|keyof typeof extensions>("historical");
   const [mode,setMode]=useState("examples");
   const [family,setFamily]=useState("");
   const [cohort,setCohort]=useState("");
@@ -124,13 +128,29 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [metric,setMetric]=useState<keyof typeof chartMetrics>("behavior");
   const [chartGrouping,setChartGrouping]=useState<"profile"|"family">("profile");
   const [exportState,setExportState]=useState("");
+  const [ablationsOpen,setAblationsOpen]=useState(false);
   const chart=useRef<SVGSVGElement>(null);
+  const [reports,setReports]=useState<Partial<Record<DevelopmentDataset,DevelopmentReport>>>({});
+  const [loadFailure,setLoadFailure]=useState<DevelopmentDataset>();
+  const developmentDataset=dataset==="development" || dataset==="contractualDevelopment" ? dataset : null;
+  const prepared=developmentDataset ? reports[developmentDataset] : undefined;
+  const loading=Boolean(developmentDataset && !prepared);
+  useEffect(()=>{
+    if (!developmentDataset || prepared) return;
+    let current=true;
+    void loadDevelopment[developmentDataset]().then(report=>{
+      if (current) setReports(previous=>({...previous,[developmentDataset]:report}));
+    },()=>{
+      if (current) setLoadFailure(developmentDataset);
+    });
+    return ()=>{current=false;};
+  },[developmentDataset,prepared]);
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
-    if (dataset==="development" || dataset==="contractualDevelopment") return developmentData(dataset,mode);
+    if (dataset==="development" || dataset==="contractualDevelopment") return prepared ? developmentData(prepared,mode) : [];
     if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
-  },[dataset,mode]);
+  },[dataset,mode,prepared]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
     && (!profile || row.name===profile)),[rows,family,cohort,profile]);
   const profiles=useMemo(()=>[...new Set(rows.map(row=>row.name))],[rows]);
@@ -142,9 +162,9 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const inspected=failures.find(row=>`${row.name}/${row.id}`===failure);
   const clearFilters=()=>{setFamily("");setCohort("");setProfile("");setFailure("");setChartGrouping("profile");};
   const chartByFamily=chartGrouping==="family" && Boolean(profile);
-  const chartRows=chartByFamily ? [...new Set(visible.map(row=>row.family))].map(name=>({
+  const chartRows=useMemo(()=>chartByFamily ? [...new Set(visible.map(row=>row.family))].map(name=>({
     name,...measures(visible.filter(row=>row.family===name)),
-  })) : summaries;
+  })) : summaries,[chartByFamily,visible,summaries]);
   async function exportData(kind:"json"|"csv"|"svg"|"png") {
     try {
       const {saveFile,exportGraph}=await import("./graphExport");
@@ -191,6 +211,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         onChange={event=>{setMode(event.target.value);clearFilters();}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
         {dataset==="documented" && <option value="explicit">Explicit contract</option>}</select></label>}
+      {!loading && <>
       <label>Cohort <select aria-label="Benchmark cohort" value={cohort} onChange={event=>setCohort(event.target.value)}>
         <option value="">All cohorts</option>{[...new Set(rows.map(row=>row.cohort))].map(value=><option key={value}>{value}</option>)}</select></label>
       <label>Defect family <select aria-label="Defect family" value={family} onChange={event=>setFamily(event.target.value)}>
@@ -199,7 +220,12 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         setProfile(event.target.value);if (!event.target.value) setChartGrouping("profile");
       }}>
         <option value="">Compare profiles</option>{profiles.map(value=><option key={value} value={value}>{displayName(value)}</option>)}</select></label>
+      </>}
     </div>
+    {loading ? loadFailure===dataset ? <p role="alert">This frozen benchmark report is unavailable. You can select a different dataset.</p>
+      : <div className="route-loading" data-destination="benchmarks" role="status">
+        <span>Loading frozen benchmark report…</span><i aria-hidden="true"/><i aria-hidden="true"/>
+      </div> : <>
     <label>Chart metric <select aria-label="Chart metric" value={metric} onChange={event=>setMetric(event.target.value as typeof metric)}>
       <option value="behavior">Any held-out pass</option><option value="top">Top-ranked held-out pass</option><option value="exact">Exact reference match</option>
       <option value="agreement">Exact and behavioral recovery</option><option value="precisionRecall">Precision and recall</option>
@@ -242,7 +268,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
           <td>{ratio(row.falseAlerts,row.controls)}</td><td>{ratio(row.abstain,row.cases)}</td></tr>)}
       </tbody></table></div>
     <p>Precision is the share of proposed fault cases whose top candidate passed held-out tests. Control suggestions include static alternatives surfaced on already matching sources. A missing denominator is shown as unavailable.</p>
-    <details><summary>Ablation comparison</summary>
+    <details open={ablationsOpen} onToggle={event=>setAblationsOpen(event.currentTarget.open)}><summary>Ablation comparison</summary>
       {dataset==="historical" ? <>
         <p>Frozen Phase 12 documented defects. Each variant uses the same cases with state analysis enabled.</p>
         <div className="table-scroll" role="region" aria-label="Scrollable Phase 12 ablations" tabIndex={0}>
@@ -295,5 +321,6 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       <button type="button" onClick={()=>window.print()}>Print benchmark report</button>
     </div>
     {exportState && <p role="status">{exportState}</p>}
+    </>}
   </section>;
 }
