@@ -20,14 +20,14 @@ export function RepairDiff({ candidate, source, review = false }: { candidate: P
       <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Less context":"More context"}</button>
       <CopyControl text={candidate.proposed_code} label="Copy proposed source"/>{focus}
     </div>
-    {candidate.edits.map((edit,index) => {
+    {candidate.edits.map(edit => {
       const {start,end} = edit.span;
       const before = lines.slice(Math.max(0,start.line-1-contextSize),start.line-1);
       const after = lines.slice(end.line,end.line+contextSize);
       const prefix = (lines[start.line-1] ?? "").slice(0,start.column-1);
       const suffix = (lines[end.line-1] ?? "").slice(end.column-1);
       const context = (text:string[],number:number,key:string) => text.map((line,i)=>
-        <span key={key+i}><span className="diff-line-number">{number+i}</span><span className="diff-sign"> </span>{line}</span>);
+        <span className="diff-context-line" key={key+(number+i)}><span className="diff-line-number">{number+i}</span><span className="diff-sign"> </span>{line}</span>);
       function changed(text:string,sign:string) {
         const parts = text.split("\n");
         return parts.map((part,i)=><span key={i} data-changed="true" data-sign={sign}>
@@ -36,7 +36,7 @@ export function RepairDiff({ candidate, source, review = false }: { candidate: P
         </span>);
       }
       const above = context(before,start.line-before.length,"above");
-      return <div key={index} className="repair-location">
+      return <div key={JSON.stringify([start.offset,end.offset,edit.original,edit.proposed])} className="repair-location">
         <p>Line {start.line}, column {start.column}{end.line !== start.line && ` to line ${end.line}`}</p>
         {unified ? <div className="repair-pair diff-unified"><div><strong>Before and after</strong>
           <pre tabIndex={0}><code>{above}{changed(edit.original,"−")}{changed(edit.proposed,"+")}

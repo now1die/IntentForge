@@ -12,16 +12,16 @@ Closed 5.7 and 8.2, 8.3, 8.5, 8.8 and 8.9. Targeted Chromium verified actual arg
 
 ## Batch C in progress
 
-Closed 9.7, 9.8, 12.8, 11.4, 11.7, 11.9 and 11.10. The private semantic audit now covers a selected token, recorded match and mismatch, and populated repair dialogs in both themes. Resolve remaining theme coverage, including the Classic palette scope and manual review of contrast flags under 9.1, 9.4 and 9.5. The hero row 12.2 is verified. Continue with the preview-to-workspace artwork transition, recorded call-stack motion, and measurable candidate, chart and loading interruption checks. The existing recording covers rapid navigation and Learning hints and feedback.
+Closed 9.7, 9.8, 12.8, 11.4, 11.7, 11.9 and 11.10. The private semantic audit now covers a selected token, recorded match and mismatch, and populated repair dialogs in both themes. Classic now shares appearance settings and passed populated Light and Dark checks. Complete the remaining component review under 9.4 and 9.5. Rows 12.2, 12.3, 12.5, 12.6 and 12.9 are verified. Continue with progressive graph fit, rapid repair diff view and context changes, private trace-module pending state, and follow-through on Learning and motion acceptance.
 
 ## Outstanding rows
 
-The original 111 rows currently include 83 verified, 9 awaiting verification, 18 partial and one externally blocked. The additional 12 rows include two verified, three awaiting verification and seven partial.
+The original 111 rows currently include 88 verified, 6 awaiting verification, 16 partial and one externally blocked. The additional 12 rows include two verified, three awaiting verification and seven partial.
 
 | Module | Outstanding IDs |
 | --- | --- |
-| 06 | 9.1, 9.4, 9.5 |
-| 09 | 12.1, 12.3–12.7, 12.9–12.11, 12.13, 12.14 |
+| 06 | 9.4, 9.5 |
+| 09 | 12.1, 12.4, 12.7, 12.10, 12.11, 12.13, 12.14 |
 | 10 | 12A.1, 12A.3–12A.5 |
 | 11 | 12B.2, 12B.3 |
 | 12 | 12C.2–12C.4 |

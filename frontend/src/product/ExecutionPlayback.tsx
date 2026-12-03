@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { BehaviorEvidence, Span } from "../components/BehaviorDemo";
 import type { SourceSpan } from "../types/compiler";
 
@@ -130,11 +130,11 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     ? execution.issue : null;
   const faultPosition = issue ? timeline.findIndex(row=>row.kind==="fault" && row.detail===issue.code) : -1;
   const exactBlock = event?.mapping==="exact" && event.frame?.id===current?.id ? event.block : null;
-  useEffect(() => {
+  useLayoutEffect(() => {
     onCursor(event ? {span:follow ? event.span : null, activeFunction:current?.function,
       block:blockNumber(exactBlock), frames} : null);
   },[event,follow,current?.function,exactBlock,frames,onCursor]);
-  useEffect(()=>()=>onCursor(null),[onCursor]);
+  useLayoutEffect(()=>()=>onCursor(null),[onCursor]);
   useEffect(()=>{
     if (!playing || position>=last || document.hidden) return;
     const stop = () => { if (document.hidden) setPlaying(false); };
@@ -187,7 +187,7 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
       </p>
     </>}
     {(recorded?.truncated ?? execution?.trace_truncated) && <p>Recording reached its limit. Later events may be unavailable.</p>}
-    {issue ? <p className="p14-error"><strong>{issue.code}</strong> · {issue.message}
+    {issue ? <p className="p14-error trace-runtime-issue" data-trace-current={event?.kind==="fault" || undefined}><strong>{issue.code}</strong> · {issue.message}
       {faultPosition>=0 && <button type="button" onClick={()=>jump(faultPosition)}>Jump to recorded fault</button>}
       {issue.span && <button type="button" onClick={()=>onLocate(toSourceSpan(issue.span!))}>Show runtime location</button>}</p>
       : observation ? <p>Observed <strong>{String(observation.actual)}</strong> · expected <strong>{String(observation.vector.expected)}</strong>
@@ -196,8 +196,9 @@ export function ExecutionPlayback({ result, onCursor, onLocate }: {
     {!timeline.length && <p>No recorded events for this input.</p>}
     {recorded && <div className="execution-state">
       <section><h4>Call stack</h4>
-        {recovered.frames.length ? <ol>{recovered.frames.map((frame,index)=><li key={frame.id}>
-          <button type="button" aria-pressed={effectiveFrame?.id===frame.id} onClick={()=>setFrameId(frame.id)}>
+        {recovered.frames.length ? <ol>{recovered.frames.map((frame,index)=><li key={frame.id} className="trace-frame">
+          <button type="button" aria-current={current?.id===frame.id ? "step" : undefined}
+            aria-pressed={effectiveFrame?.id===frame.id} onClick={()=>setFrameId(frame.id)}>
             {frame.function}({frame.arguments.map(String).join(", ")})</button> <small>Depth {index+1} · {frame.id}</small>
         </li>)}</ol> : <p>No active frame at this event.</p>}
       </section>

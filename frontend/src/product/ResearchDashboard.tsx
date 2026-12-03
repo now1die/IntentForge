@@ -1,3 +1,4 @@
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lesson } from "./Examples";
 import phase13 from "../../../benchmarks/reports/phase13-static-v1.json";
@@ -223,9 +224,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       </>}
     </div>
     {loading ? loadFailure===dataset ? <p role="alert">This frozen benchmark report is unavailable. You can select a different dataset.</p>
-      : <div className="route-loading" data-destination="benchmarks" role="status">
-        <span>Loading frozen benchmark report…</span><i aria-hidden="true"/><i aria-hidden="true"/>
-      </div> : <>
+      : <WorkspaceSkeleton layout="benchmarks" label="Loading frozen benchmark report…"/> : <>
     <label>Chart metric <select aria-label="Chart metric" value={metric} onChange={event=>setMetric(event.target.value as typeof metric)}>
       <option value="behavior">Any held-out pass</option><option value="top">Top-ranked held-out pass</option><option value="exact">Exact reference match</option>
       <option value="agreement">Exact and behavioral recovery</option><option value="precisionRecall">Precision and recall</option>

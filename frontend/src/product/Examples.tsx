@@ -1,3 +1,4 @@
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 import { CopyControl } from "./WorkspaceControls";
 import { useReducedMotion } from "./motion";
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
@@ -113,7 +114,7 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
   return <>
     <details className="paper-card exercise-entrance" open={showExercises} onToggle={event=>setShowExercises(event.currentTarget.open)}>
       <summary>Interactive exercises</summary>
-      {showExercises && <Suspense fallback={<p role="status">Loading interactive exercises…</p>}><InteractiveExercises load={load}/></Suspense>}
+      {showExercises && <Suspense fallback={<WorkspaceSkeleton layout="learn" label="Loading interactive exercises…"/>}><InteractiveExercises load={load}/></Suspense>}
     </details>
     <section className="paper-card example-filters" aria-label="Filter examples">
       <label><span><MagnifyingGlass size={17} /> Search examples</span><input type="search" value={search} onChange={event => setSearch(event.target.value)}

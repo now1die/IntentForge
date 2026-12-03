@@ -116,6 +116,23 @@ async function auditIntentionEvidence() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
+async function auditClassicThemes() {
+  const base=candidate.replace(/\/$/,"");
+  for (const theme of ["light","dark"]) {
+    const context=await browser.newContext({viewport,reducedMotion:"reduce",colorScheme:theme});
+    const page=await context.newPage();
+    await page.goto(base+"/classic");
+    await page.locator(".source-editor .view-lines").waitFor();
+    await page.getByLabel("Appearance").selectOption(theme);
+    await page.getByRole("button",{name:"Analyze",exact:true}).click();
+    await page.getByRole("tab",{name:"Tokens",exact:true}).click();
+    await page.getByRole("table",{name:"Compiler token stream"}).waitFor();
+    await report(page,"Phase 15","Classic compiler and populated tokens");
+    await context.close();
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
+}
+
 async function auditThemeOverlays() {
   const base=candidate.replace(/\/$/,"");
   for (const theme of ["light","dark"]) {
@@ -240,6 +257,7 @@ try {
   if (scope==="--scoped-dataflow") await auditScopedDataflow();
   if (scope==="--intention-evidence") await auditIntentionEvidence();
   if (scope==="--theme-overlays") await auditThemeOverlays();
+  if (scope==="--classic-theme") await auditClassicThemes();
   if (scope==="--theme-semantics" || scope==="--theme-semantics-private")
     await auditThemeSemantics(scope==="--theme-semantics-private");
   const builds=scope ? [] :

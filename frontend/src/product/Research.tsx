@@ -1,3 +1,4 @@
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 import { CopyControl, Splitter, type WorkspaceSize } from "./WorkspaceControls";
 import { Link } from "./routes";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -182,7 +183,8 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
     </div>
     <div className="research-center paper-card"><h2><SectionIcon /> {section === "Control-flow graph" ? "Control-Flow Graph (CFG)" : section}</h2>
       {error && <p role="alert" className="p14-error">{error}</p>}
-      {busy && <p role="status">Collecting evidence…</p>}
+      {busy && (result ? <p role="status">Collecting evidence…</p>
+        : <WorkspaceSkeleton layout="research" label="Collecting evidence…"/>)}
       {result?.program_analysis?.status === "ANALYSIS_LIMITED" && <p>Analysis reached a work or source limit. Completed evidence appears below.</p>}
       <div className="research-content enter" key={section} data-section={section}>
       {section === "Control-flow graph" && <>
@@ -194,10 +196,10 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
             state={activeGraphState} onState={state=>setGraphState({key:graphKey,state})}/>
 
         </>
-          : <div className="workspace-empty"><GitBranch size={26} aria-hidden="true"/><p>{fullC ? "Control-flow graphs are available for Mini-C." : result && !result.compiler_valid ? "Compiler errors prevent graph construction."
+          : !busy && <div className="workspace-empty"><GitBranch size={26} aria-hidden="true"/><p>{fullC ? "Control-flow graphs are available for Mini-C." : result && !result.compiler_valid ? "Compiler errors prevent graph construction."
             : result ? "This profile or source did not return a graph." : "Run research analysis to build a graph for the current source."}</p></div>}
         {trace?.execution && (trace.execution.trace.length || trace.execution.playback || trace.execution.issue) ?
-          <Suspense fallback={<p role="status">Loading execution trace…</p>}><ExecutionPlayback
+          <Suspense fallback={<WorkspaceSkeleton layout="execution" label="Loading execution trace…"/>}><ExecutionPlayback
             key={JSON.stringify([trace.program,trace.execution.vectors,trace.execution.playback?.events.length])}
             result={trace} onCursor={followTrace} onLocate={locate}/></Suspense>
           : graph && <p className="trace-empty">No recorded trace. Enable runtime trace in Intention’s Advanced Settings and verify on the local worker.</p>}
@@ -266,7 +268,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
           {verification.candidates.map(candidate => <Evidence key={candidate.id} label={`Candidate ${candidate.static_rank}`} result={candidate.behavior} />)}
         </> : <p>Run Intention with supplied expectations to collect observations for the current source.</p>}
         <Link to="intention">Open Test Behavior</Link></>}
-      {section === "Benchmarks" && <Suspense fallback={<p role="status">Loading benchmark datasets…</p>}>
+      {section === "Benchmarks" && <Suspense fallback={<WorkspaceSkeleton layout="benchmarks" label="Loading benchmark datasets…"/>}>
         <ResearchDashboard onLoad={onLoadCase}/></Suspense>}
       {section === "Ablation Studies" && <><p>Phase 12 documented adaptations by enabled component, measured at freeze.</p>
         <table><thead><tr><th>Component</th><th>Behavioral</th><th>Exact</th></tr></thead><tbody>

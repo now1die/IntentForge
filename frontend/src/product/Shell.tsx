@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowClockwise, ArrowUpRight, BookOpen, BracketsCurly, Code, Flask, GearSix, GithubLogo, List, Target, X } from "@phosphor-icons/react";
-import { Link, type Destination } from "./routes";
+import { Link, takePreviewOrigin, type Destination } from "./routes";
 import { StartupDeparture } from "../components/StartupBoundary";
 import { Commands } from "./Commands";
 import { WorkspaceHeader } from "./WorkspaceHeader";
 import { useAppearance, type Theme } from "./theme";
-import { watchFrame } from "./motion";
+import { motionQuery, watchFrame } from "./motion";
 
 const destinations = {
   compiler: { Icon: Code, section: "Compiler", label: "Compiler", heading: "Compiler", description: "Check Mini-C source and inspect the evidence behind every diagnostic." },
@@ -36,7 +36,29 @@ export function ProductShell({ page, connection, execution, refresh, commands, s
   useLayoutEffect(() => {
     if (previousPage.current === page) return;
     previousPage.current = page;
-    main.current?.focus({preventScroll:true});
+    const destination=main.current;
+    destination?.focus({preventScroll:true});
+    const origin=takePreviewOrigin(page);
+    if (!origin || document.hidden || matchMedia(motionQuery).matches) return;
+    const caption=destination?.querySelector<HTMLElement>(".workspace-key");
+    if (!caption?.animate) return;
+    const target=caption.getBoundingClientRect();
+    const offset=(pixels:number)=>Math.max(-24,Math.min(24,pixels));
+    const tokens=getComputedStyle(caption);
+    const duration=Number.parseFloat(tokens.getPropertyValue("--motion-route"));
+    const animation=caption.animate([
+      {transform:`translate(${offset(origin.x-target.left)}px,${offset(origin.y-target.top)}px)`},
+      {transform:"translate(0,0)"},
+    ],{duration,easing:tokens.getPropertyValue("--ease-out").trim()});
+    const media=matchMedia(motionQuery);
+    const cancel=()=>{if (media.matches || document.hidden) animation.cancel();};
+    media.addEventListener("change",cancel);
+    document.addEventListener("visibilitychange",cancel);
+    return ()=>{
+      media.removeEventListener("change",cancel);
+      document.removeEventListener("visibilitychange",cancel);
+      animation.cancel();
+    };
   }, [page]);
   useEffect(() => watchFrame(window, "scroll", () => {
     header.current?.style.setProperty("--nav-progress", String(Math.min(1, Math.max(0, scrollY / 120))));

@@ -1,3 +1,4 @@
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 import { Link } from "./routes";
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
@@ -357,10 +358,11 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         {choice && <span className={`p14-badge ${verified ? "success" : contradicts ? "error" : "unverified"}`}>
           {verified ? "Verified on supplied tests" : contradicts ? "Contradicted" : "Unverified"}</span>}</div>
       {error && <p className="p14-error" role="alert">{error}</p>}
-      {busy && <p role="status">{current ? "Testing behavior in the private worker…" : "Analyzing intention…"}</p>}
+      {busy && (current ? <p role="status">Testing behavior in the private worker…</p>
+        : <WorkspaceSkeleton layout="intention" label="Analyzing intention…"/>)}
       {current?.staticResult.presentation && <details className="intention-evidence-panel" open={evidenceOpen} onToggle={event=>setEvidenceOpen(event.currentTarget.open)}>
         <summary>Intention evidence</summary>
-        {evidenceOpen && <Suspense fallback={<p role="status">Loading evidence…</p>}>
+        {evidenceOpen && <Suspense fallback={<WorkspaceSkeleton layout="intention" label="Loading evidence…"/>}>
           <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} source={current.source} verification={live}
             onLocate={onLocate} onCandidate={selectCandidate}/>
           {current.staticResult.experiment && <ExperimentEvidence report={current.staticResult.experiment} onLocate={onLocate}

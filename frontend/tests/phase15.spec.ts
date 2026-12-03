@@ -786,6 +786,38 @@ test("charts compatible benchmark denominators and exposes the frozen MicroPytho
   await expect(dashboard.getByLabel("Benchmark dataset")).not.toBeVisible();
 });
 
+test("animates frozen chart geometry while current denominators update immediately",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/research");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
+  await dashboard.getByLabel("Benchmark dataset").selectOption("tickDifference");
+  const metric=dashboard.getByLabel("Chart metric");
+  const chart=dashboard.getByRole("img",{name:"Behavioral benchmark chart"});
+  const bar=chart.locator(".benchmark-bar").first();
+  const barWidth=()=>bar.evaluate(node=>(node as SVGRectElement).getBBox().width);
+  await metric.selectOption("alerts");
+  await expect.poll(barWidth).toBe(0);
+  await metric.selectOption("abstention");
+  await expect(chart.locator("text").filter({hasText:"2/2"})).toHaveCount(3);
+  const intermediate=await bar.evaluate(async node=>{
+    for (let frame=0;frame<10;frame++) {
+      const width=(node as SVGRectElement).getBBox().width;
+      if (width>0 && width<252) return width;
+      await new Promise(requestAnimationFrame);
+    }
+    return 0;
+  });
+  expect(intermediate).toBeGreaterThan(0);
+  await metric.selectOption("alerts");
+  await expect(chart.locator("text").filter({hasText:"0/1"})).toHaveCount(3);
+  await expect.poll(barWidth).toBe(0);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await metric.selectOption("abstention");
+  await expect(chart.locator("text").filter({hasText:"2/2"})).toHaveCount(3);
+  expect(await barWidth()).toBe(252);
+});
+
 test("inspects a scoped binding in Monaco and drops evidence after editing",async({page})=>{
   await page.goto("/compiler");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
@@ -1166,7 +1198,18 @@ test("compares genuine ambiguous candidates without treating rank as verificatio
   await expect(comparison.first().getByRole("heading",{name:"Proposed changes"})).toBeVisible();
   await expect(comparison.last().getByRole("heading",{name:"Contradicting observations"})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Shared supporting evidence"})).toBeVisible();
-  await expect(page.getByRole("combobox",{name:"Evidence candidate"})).toBeVisible();
+  const candidate=page.getByRole("combobox",{name:"Evidence candidate"});
+  const graph=page.getByRole("group",{name:"Intention evidence graph"});
+  const candidateNodes=graph.getByRole("button",{name:/^Candidate ·/});
+  await expect(candidateNodes).toHaveCount(2);
+  await candidate.selectOption({index:1});
+  await expect(candidateNodes).toHaveCount(1);
+  const first=await candidateNodes.first().getAttribute("aria-label");
+  await candidate.selectOption({index:2});
+  await expect(candidateNodes).toHaveCount(1);
+  await expect(candidateNodes.first()).not.toHaveAttribute("aria-label",first!);
+  await candidate.selectOption({index:1});
+  await expect(candidateNodes.first()).toHaveAttribute("aria-label",first!);
   await page.setViewportSize({width:390,height:844});
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });

@@ -1,3 +1,5 @@
+import { ClassicAppearance } from "./product/ClassicAppearance";
+import { WorkspaceSkeleton } from "./product/WorkspaceSkeleton";
 import { CopyControl, FocusRegion, Splitter, useWorkspaceSize } from "./product/WorkspaceControls";
 import { ProductShell } from "./product/Shell";
 import { goTo, Link, readDestination, type Destination } from "./product/routes";
@@ -62,13 +64,6 @@ const RepairTimeline = lazy(()=>import("./product/RepairTimeline").then(module=>
 const ResearchWorkspace = lazy(() => import("./product/Research").then(module=>({default:module.ResearchWorkspace})));
 const Landing = lazy(() => import("./product/Landing"));
 const ExamplesWorkspace = lazy(() => import("./product/Examples").then(module => ({default:module.ExamplesWorkspace})));
-
-function RouteSkeleton({ label }: {label:string}) {
-  const destination=label==="Loading example library" ? "learn" : label.includes("research") ? "research" : "home";
-  return <section className="route-loading" data-destination={destination} role="status" aria-label={label}>
-    <span>{label}</span><i/><i/><i/>
-  </section>;
-}
 
 function initialClassicSource() {
   try {
@@ -666,7 +661,7 @@ export default function App() {
       {draftEnabled && <button type="button" onClick={()=>toggleDraft(false)}>
         Clear saved draft</button>}
     </section>}>
-      {page === "home" && <Suspense fallback={<RouteSkeleton label="Loading homepage" />}><Landing /></Suspense>}
+      {page === "home" && <Suspense fallback={<WorkspaceSkeleton layout="home" label="Loading homepage" />}><Landing /></Suspense>}
       {page === "missing" && <section className="missing-page"><h1>This page could not be found</h1><Link to="home">Return to IntentForge</Link></section>}
       {page !== "home" && page !== "missing" && <>
       {workspaceAlert && <div className="offline-banner" role="status">{workspaceAlert}
@@ -723,7 +718,7 @@ export default function App() {
           {page==="intention" && historyPanel}
         </div>
         <div className="research-slot" hidden={page !== "research"}>
-          {(page === "research" || visitedResearch) && <Suspense fallback={<RouteSkeleton label="Loading research workspace"/>}><ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
+          {(page === "research" || visitedResearch) && <Suspense fallback={<WorkspaceSkeleton layout="research" label="Loading research workspace"/>}><ResearchWorkspace sourceLine={sourceLine} visible={page === "research"} code={code} fullC={fullC} compiler={analysis} program={guided ?? program}
             entry={researchTests.entry} expected={researchTests.rows} verification={verification} onCompiler={() => void run("analyze")} locate={locate} execution={worker} workerReady={Boolean(health) && execution?.status==="available"} evidenceLayout={evidenceLayout} onTraceSpan={setTraceSpan} onLoadCase={lesson=>{if(dirty)setPendingExample(lesson);else loadExample(lesson);}} /></Suspense>}
           {page === "research" && <div className="research-source-evidence">
             <section className="paper-card"><h2>Program Evidence</h2><dl className="flow-facts">
@@ -738,7 +733,7 @@ export default function App() {
             </section>
           </div>}
         </div>
-        {page === "examples" && <Suspense fallback={<RouteSkeleton label="Loading example library" />}><ExamplesWorkspace load={example => {
+        {page === "examples" && <Suspense fallback={<WorkspaceSkeleton layout="learn" label="Loading example library" />}><ExamplesWorkspace load={example => {
           if (dirty) setPendingExample(example); else loadExample(example);
         }} /></Suspense>}
         </div>
@@ -788,6 +783,7 @@ export default function App() {
             <option value="mini">Mini-C</option><option value="clang">C / Clang</option>
           </select></label>
         </div>
+        <ClassicAppearance/>
         {!fullC && <a href="#demo-examples" onClick={() => {
           const panel = document.getElementById("demo-examples");
           if (panel instanceof HTMLDetailsElement) panel.open = true;

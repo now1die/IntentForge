@@ -153,6 +153,29 @@ test("startup pending and route loading keep meaningful status and navigation",a
   await expect(page.getByRole("region",{name:"Example library"})).toBeVisible();
 });
 
+test("shows only the destination analysis skeleton while the user switches workspaces",async({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  let releaseAnalysis=()=>{};
+  const waiting=new Promise<void>(resolve=>{releaseAnalysis=resolve;});
+  await page.route(/\/(?:analyze|v1\/intention-analysis)$/,async route=>{await waiting;await route.continue();});
+  try {
+    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+    await expect(page.getByRole("status",{name:"Analyzing intention…"})).toBeVisible();
+    await expect(page.locator("[data-destination=intention].route-loading i")).toHaveCount(3);
+    await nav(page).getByRole("link",{name:"Research Lab",exact:true}).click();
+    await expect(page.getByRole("status",{name:"Analyzing intention…"})).not.toBeVisible();
+    await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+    await expect(page.locator(".research-center").getByText("Collecting evidence…",{exact:true})).toBeVisible();
+    await expect(nav(page)).toBeVisible();
+    releaseAnalysis();
+    await expect(page.getByRole("group",{name:"Control-flow graph",exact:true})).toBeVisible();
+    await expect(page.locator(".research-center").getByText("Collecting evidence…",{exact:true})).not.toBeVisible();
+  } finally {
+    releaseAnalysis();
+  }
+});
+
 test("history paths and shared draft survive route changes",async({page})=>{
   await page.goto("/workbench");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
@@ -212,6 +235,57 @@ test("rapid navigation preserves the toolbar, draft and destination focus",async
   await expect(workbench).toHaveAttribute("data-destination","research");
   await expect(workbench.locator(".product-intro")).toHaveCSS("animation-name","none");
   await expect(workbench).toBeFocused();
+});
+
+test("hands a homepage preview to its workspace caption without delaying navigation",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/");
+  const preview=page.getByRole("link",{name:"Open Research Lab",exact:true});
+  await preview.scrollIntoViewIfNeeded();
+  await preview.click();
+  const main=page.getByRole("main");
+  await expect(main).toHaveAttribute("data-destination","research");
+  await expect(main).toBeFocused();
+  const moving=await main.locator(".workspace-key").evaluate(node=>node.getAnimations().some(animation=>{
+    const effect=animation.effect;
+    if (!(effect instanceof KeyframeEffect)) return false;
+    const [first,last]=effect.getKeyframes();
+    return first.transform!==last.transform && animation.playState==="running";
+  }));
+  expect(moving).toBe(true);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect.poll(()=>main.locator(".workspace-key").evaluate(node=>node.getAnimations().length)).toBe(0);
+});
+
+test("Classic shares Light, Dark and System preferences without losing compiler state",async({page})=>{
+  await page.emulateMedia({colorScheme:"light"});
+  await page.goto("/classic");
+  const appearance=page.getByLabel("Appearance");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int appearance_test(){return 5;}");
+  await page.getByRole("button",{name:"Analyze",exact:true}).click();
+  await page.getByRole("tab",{name:"Tokens",exact:true}).click();
+  const tokens=page.getByRole("table",{name:"Compiler token stream"});
+  await expect(tokens).toContainText("appearance_test");
+  const surface=page.locator(".inspector-tabs-wrap").first();
+  await appearance.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await expect(surface).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await appearance.selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(surface).toHaveCSS("background-color","rgb(25, 29, 30)");
+  await expect(tokens).toContainText("appearance_test");
+  await appearance.selectOption("system");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(tokens).toContainText("appearance_test");
+  await page.goto("/compiler");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await expect(page.getByLabel("Appearance")).toHaveValue("system");
 });
 
 test("research tabs use live graph structure and preserve selection and view",async({page})=>{

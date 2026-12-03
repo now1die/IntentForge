@@ -60,8 +60,8 @@ function withWorker(network: EvidenceNetwork, candidates: IntentionCandidate[], 
   return {...network,items,relations};
 }
 
-function EvidenceDiagram({ items, relations, selected, onSelect }: {
-  items:EvidenceItem[]; relations:EvidenceNetwork["relations"]; selected:string; onSelect:(id:string)=>void;
+function EvidenceDiagram({ items, relations, candidateNumbers, selected, onSelect }: {
+  candidateNumbers:ReadonlyMap<string,number>; items:EvidenceItem[]; relations:EvidenceNetwork["relations"]; selected:string; onSelect:(id:string)=>void;
 }) {
   const marker=useId();
   const lanes=[["source","requirement","observation","assumption","contradiction"],["hypothesis","candidate","abstention"],["validation"]];
@@ -84,7 +84,7 @@ function EvidenceDiagram({ items, relations, selected, onSelect }: {
       <path d="M0 0L8 4 0 8Z" fill="currentColor"/></marker>
       <clipPath id={`${marker}-label`}><rect x="-82" y="0" width="164" height="15"/></clipPath>
     </defs>
-    {relations.map((edge,index)=>{
+    {relations.map(edge=>{
       const from=layout.get(edge.source),to=layout.get(edge.target);
       if (!from || !to) return null;
       const side=from.x===to.x ? 1 : Math.sign(to.x-from.x);
@@ -93,7 +93,7 @@ function EvidenceDiagram({ items, relations, selected, onSelect }: {
       const middle=(start.x+end.x)/2;
       const bend=from.x===to.x ? middle+23 : middle;
       const evidenceLimit=edge.kind==="contradicts" && isEvidenceLimit(byId.get(edge.source));
-      return <path key={index} pathLength="1" className="evidence-link" markerEnd={`url(#${marker})`}
+      return <path key={JSON.stringify([edge.source,edge.target,edge.kind])} pathLength="1" className="evidence-link" markerEnd={`url(#${marker})`}
         data-evidence-limit={evidenceLimit || undefined}
         data-relationship={edge.kind} d={`M${start.x} ${start.y} C${bend} ${start.y} ${bend} ${end.y} ${end.x} ${end.y}`}>
         <title>{evidenceLimit ? "evidence limit" : edge.kind}</title>
@@ -104,13 +104,16 @@ function EvidenceDiagram({ items, relations, selected, onSelect }: {
       if (!point) return null;
       const {tone,caption,symbol,radius}=evidencePresentation(item,effects.get(item.id));
       const label=item.label.replaceAll("_"," ");
-      return <g className="relationship-node" key={item.id} role="button" tabIndex={0} aria-label={`${caption} · ${label}`} aria-pressed={item.id===selected}
+      const number=item.kind==="candidate" && item.candidate ? candidateNumbers.get(item.candidate) : undefined;
+      const displayCaption=number ? `${caption} ${number}` : caption;
+      const accessibleLabel=number ? `${caption} · ${label} · option ${number}` : `${caption} · ${label}`;
+      return <g className="relationship-node" key={item.id} role="button" tabIndex={0} aria-label={accessibleLabel} aria-pressed={item.id===selected}
         data-kind={item.kind} data-tone={tone} onClick={()=>onSelect(item.id)} onKeyDown={event=>{
           if (event.key==="Enter" || event.key===" ") {event.preventDefault();onSelect(item.id);}
         }} transform={`translate(${point.x} ${point.y})`}>
         <rect x="-92" y="-18" width="184" height="36" rx={radius}/>
         <path d={evidenceIcons[symbol]} transform="translate(-82 -12)" aria-hidden="true" className="evidence-symbol"/>
-        <text className="evidence-caption" x="-66" y="-3">{caption}</text>
+        <text className="evidence-caption" x="-66" y="-3">{displayCaption}</text>
         <text x="-82" y="11" clipPath={`url(#${marker}-label)`}>{` · ${label}`}</text>
       </g>;
     })}
@@ -183,6 +186,8 @@ export function IntentionEvidence({ report, source, verification, onLocate, onCa
   const [provenance,setProvenance]=useState("");
   const network=useMemo(()=>report.presentation ? withWorker(report.presentation,report.candidates,verification) : undefined,[report,verification]);
   if (!network) return null;
+  const ambiguous=report.candidates.length>1;
+  const candidateNumbers=new Map(ambiguous ? report.candidates.map((row,index)=>[row.id,index+1]) : []);
   const items=network.items.filter(row=>(!candidate || !row.candidate || candidate===row.candidate)
     && (!provenance || provenance===row.modality));
   const visible=items.slice(0,60);
@@ -204,9 +209,10 @@ export function IntentionEvidence({ report, source, verification, onLocate, onCa
           <option key={value}>{value}</option>)}</select></label>
     </div>
     {mode==="graph" ? <><p>Connections describe support, contradiction, requirements, edits or validation.</p>
-      <EvidenceDiagram items={visible} relations={network.relations} selected={current?.id ?? ""} onSelect={setSelected}/></>
+      <EvidenceDiagram items={visible} relations={network.relations} candidateNumbers={candidateNumbers} selected={current?.id ?? ""} onSelect={setSelected}/></>
       : <ul className="evidence-list">{visible.map(row=><li key={row.id}><button type="button" aria-pressed={row.id===current?.id}
-        onClick={()=>setSelected(row.id)}>{row.kind} · {row.label}</button></li>)}</ul>}
+        onClick={()=>setSelected(row.id)}>{row.kind} · {row.label}
+          {ambiguous && row.kind==="candidate" && row.candidate && <> · option {candidateNumbers.get(row.candidate)}</>}</button></li>)}</ul>}
     {items.length>visible.length && <p>Showing the first {visible.length} items. Filter to inspect a narrower set.</p>}
     {current && <section className="evidence-inspector" aria-label="Selected intention evidence">
       <h4>{current.label.replaceAll("_"," ")}</h4><p>{current.modality} · {current.provider}</p>
