@@ -64,3 +64,7 @@ The local profiling run sampled 72 invocations for each profile across the autho
 ## Scoped Dataflow checkpoint
 
 One serial local production preview measured 876 ms for three-route navigation and 145 ms for the 50-statement graph, with 88 ms of renderer task time during graph loading. Five benchmark drilldowns had a median of 42 ms at 1440 px and 31 ms at 390 px. The following 30-second idle intervals used 99 ms and 13 ms of renderer task time. The entry, landing and deferred particle scripts total 72.81 kB gzip against the 83.6 kB budget. The lazy Research dashboard is 19.87 kB gzip and includes the new frozen cohort, and the separate scoped graph is 3.86 kB gzip. These single-machine observations leave physical-device, longer-duration and comparative release testing open. [Raw samples](../audit/phase15/performance/closure-probes.json)
+
+### Compiler context reuse
+
+On the same local authored workload, each profile had 72 calls. The original v3 measured 3.172 ms median and 71.294 ms p95. The context-reuse revision measured 1.413 ms median and 47.351 ms p95. The shipped comparator in the second run measured 1.741 ms median and 5.424 ms p95. Both shipped and experimental timings moved between the two runs. These are local observations, and the v3 tail still exceeds the promotion threshold. Both frozen authored reports reproduced exactly. [Measurements](../audit/phase15/performance/compiler-context-reuse.json)

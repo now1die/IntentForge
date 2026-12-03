@@ -1,0 +1,49 @@
+{
+  "workload": "Frozen authored contractual development and selection",
+  "profiles": {
+    "baseline": {
+      "contractual-v3": {
+        "median": 3.172,
+        "n": 72,
+        "p95": 71.294
+      },
+      "semantic-v2": {
+        "median": 1.624,
+        "n": 72,
+        "p95": 15.382
+      },
+      "shipped-13": {
+        "median": 2.391,
+        "n": 72,
+        "p95": 5.611
+      },
+      "v3-single": {
+        "median": 3.05,
+        "n": 72,
+        "p95": 20.845
+      }
+    },
+    "reuse": {
+      "contractual-v3": {
+        "median": 1.413,
+        "n": 72,
+        "p95": 47.351
+      },
+      "semantic-v2": {
+        "median": 1.251,
+        "n": 72,
+        "p95": 12.25
+      },
+      "shipped-13": {
+        "median": 1.741,
+        "n": 72,
+        "p95": 5.424
+      },
+      "v3-single": {
+        "median": 1.36,
+        "n": 72,
+        "p95": 14.234
+      }
+    }
+  }
+}

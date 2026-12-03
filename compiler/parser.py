@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from threading import local
 from typing import Any
@@ -143,9 +144,11 @@ class MiniCParser:
         self._recovery_attempts = 0
         self._parser = yacc.yacc(module=self, start=self.start, debug=False, write_tables=False, errorlog=yacc.NullLogger())
 
-    def parse(self, source: str) -> ParseResult:
+    def parse(self, source: str, *, check_tokens: Callable[[Sequence[TokenInfo]], None] | None = None) -> ParseResult:
         lexer = MiniCLexer()
         tokens, lexical_errors = lexer.scan(source)
+        if check_tokens is not None:
+            check_tokens(tokens)
         self.source = source
         self._tokens = tokens
         self.syntax_errors = []
@@ -806,15 +809,16 @@ class MiniCParser:
 _PARSER_LOCAL = local()
 
 
-def parse(source: str) -> ParseResult:
+def parse(source: str, *, check_tokens: Callable[[Sequence[TokenInfo]], None] | None = None) -> ParseResult:
     """Parse source using a per-thread parser instance.
 
     Building PLY's LALR tables is expensive. Reusing one parser per thread keeps
     repeated candidate validation fast without sharing mutable parser state across
-    concurrent API requests.
+    concurrent API requests. Optional token admission runs on the lexer output
+    before the parser builds an AST.
     """
     parser = getattr(_PARSER_LOCAL, "parser", None)
     if parser is None:
         parser = MiniCParser()
         _PARSER_LOCAL.parser = parser
-    return parser.parse(source)
+    return parser.parse(source, check_tokens=check_tokens)

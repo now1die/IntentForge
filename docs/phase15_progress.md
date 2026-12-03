@@ -182,3 +182,8 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Closed 9.5, 12.1, 12.4, 12.7, 12.10, 12.11 and 12.13. Six targeted Chromium checks passed. They covered measured and interrupted graph fit, dense topology, actual unsigned and signed diff text, unchanged working source, real diagnostic navigation and real recorded-trace loading. The 138-frame interruption recording was inspected. [Interruption recording](../audit/phase15/animations/13-motion-interruptions.mp4)
 - The original rows now include 95 verified, 15 partial and one externally blocked. Manual component-level and physical-device motion review remain open under 9.4 and 12.14. The current contractual v3 baseline was measured independently of the browser run. On 72 authored calls, the median was 3.172 ms and the p95 was 71.294 ms. [Batch D continuation](phase15_next_tasks.md)
+
+### Batch D compiler context reuse
+
+- Token admission now checks the same lexer output the parser consumes, preserving source, nesting, expression and token limits. The v3 caller passes its compiler context into the same-request search for the exact source. Every revised candidate still receives compiler and static checks. The frozen v2 and v3 authored reports reproduced exactly and 153 focused Python checks passed.
+- In two 72-call authored runs, v3 moved from 3.172 ms median and 71.294 ms p95 to 1.413 ms median and 47.351 ms p95. The shipped comparator also moved. The remaining tail and bounded reasoning work stay open, and promotion remains gated. [Context measurements](../audit/phase15/performance/compiler-context-reuse.json)

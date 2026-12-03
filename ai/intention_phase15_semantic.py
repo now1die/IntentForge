@@ -15,7 +15,7 @@ from compiler.source_location import SourceSpan
 from compiler.symbol_table import SymbolKind
 
 from .intention_candidates import Edit, apply_edits, point
-from .intention_context import ContextLimit, build_context, overlapping
+from .intention_context import ContextLimit, IntentionContext, build_context, overlapping
 from .intention_phase11_flow import RelationalProgress, RelationalProjection
 from .intention_phase115 import BASE_PROJECTION
 from .intention_phase12 import logical_analysis
@@ -242,13 +242,14 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
 
 
 def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE,
-           augment=None, valid_input=None, pinned_inputs=(), specification_id=None):
+           augment=None, valid_input=None, pinned_inputs=(), specification_id=None,
+           prepared: IntentionContext | None = None):
     revision = source_revision(source)
     report = {"profile": profile, "revision": revision, "trials": 0, "candidates": [], "probes": [],
               "hypotheses": [], "decision": "ABSTAIN"}
     deadline = monotonic() + SECONDS
     try:
-        context = build_context(source)
+        context = prepared if prepared is not None and prepared.source == source else build_context(source)
     except (ContextLimit, RecursionError):
         return report | {"status": "analysis_limited"}
     if not context.compiler_valid:

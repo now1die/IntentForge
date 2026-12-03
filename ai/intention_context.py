@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, fields
 from typing import Any
 
 from compiler.ast_nodes import ASTNode, FunctionDefinition, Identifier
-from compiler.lexer import tokenize
+from compiler.lexer import TokenInfo
 from compiler.parser import ParseResult, parse
 from compiler.semantic_analyzer import SemanticResult, analyze_semantics
 from compiler.source_location import SourceSpan
@@ -145,10 +146,7 @@ class IntentionContext:
         }
 
 
-def build_context(source: str, requirement: Requirement | None = None) -> IntentionContext:
-    if len(source) > MAX_SOURCE:
-        raise ContextLimit("Source exceeds the intention-analysis character limit.")
-    tokens, _ = tokenize(source)
+def check_context_tokens(tokens: Sequence[TokenInfo]) -> None:
     if len(tokens) > MAX_TOKENS:
         raise ContextLimit("Source exceeds the intention-analysis token limit.")
     depth = expression_tokens = 0
@@ -160,7 +158,12 @@ def build_context(source: str, requirement: Requirement | None = None) -> Intent
         expression_tokens = 0 if token.lexeme in {";", "{", "}"} else expression_tokens + 1
         if depth > MAX_NESTING or expression_tokens > 180:
             raise ContextLimit("Source exceeds the nesting or expression limit.")
-    parsed = parse(source)
+
+
+def build_context(source: str, requirement: Requirement | None = None) -> IntentionContext:
+    if len(source) > MAX_SOURCE:
+        raise ContextLimit("Source exceeds the intention-analysis character limit.")
+    parsed = parse(source, check_tokens=check_context_tokens)
     semantic = analyze_semantics(parsed.ast) if parsed.valid and parsed.ast else None
     records: list[NodeContext] = []
     stack = [(parsed.ast, None, None, None)] if parsed.valid and parsed.ast else []

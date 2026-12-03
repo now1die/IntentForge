@@ -189,7 +189,7 @@ def experiment_contractual(source, entry, requirement=None, bounds=None, partial
         has_contract = requirement and (requirement.condition or requirement.return_expression or requirement.description)
         if not has_contract:
             report = search(source, entry, examples, profile=PROFILE, augment=extra_sites, pairs=pairs,
-                            valid_input=valid, pinned_inputs=inputs, specification_id=identity)
+                            valid_input=valid, pinned_inputs=inputs, specification_id=identity, prepared=context)
         else:
             report["entry"] = entry
             report["analysis"] = analysis_identity(report["revision"], PROFILE, [
