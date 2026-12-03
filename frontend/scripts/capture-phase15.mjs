@@ -192,6 +192,24 @@ try {
       for (const theme of ["dark","light","system"]) {await combo("Appearance").selectOption(theme);await wait(240);}
       await button("Close").click();
     });
+    await record("02b-theme-transitions",async()=>{
+      await page.emulateMedia({colorScheme:"light",reducedMotion:"no-preference"});
+      await page.goto(base);
+      await page.evaluate(()=>localStorage.setItem("intentforge.theme","system"));
+      await open("/");
+      await page.locator('canvas[data-running="true"]').waitFor();
+      await page.emulateMedia({colorScheme:"dark",reducedMotion:"no-preference"});
+      await page.locator("html[data-theme=dark]").waitFor();
+      await wait(320);
+      await nav("Research Lab").click();
+      await button("Run Research Analysis").click();
+      const graph=page.getByRole("group",{name:"Control-flow graph",exact:true});
+      await graph.waitFor();
+      await button("Zoom in").click();
+      await page.emulateMedia({colorScheme:"light",reducedMotion:"no-preference"});
+      await page.locator("html[data-theme=light]").waitFor();
+      await wait(300);
+    });
     await record("03-execution",async()=>{
       await addition({trace:true});
       await page.getByText("Verified on supplied tests",{exact:true}).waitFor({timeout:15_000});

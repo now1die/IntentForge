@@ -93,6 +93,12 @@
   .product,.product-header,.paper-card,.landing-main,.landing-hero,.product-dialog,.flow-canvas {
     transition:background-color 170ms ease,color 170ms ease,border-color 170ms ease;
   }
+  .product :is([data-cfg] [data-block] :is(rect,polygon),[data-cfg] [data-edge] :is(path,text),
+    .evidence-graph :is(rect,text,.evidence-link),.scoped-graph :is(rect,text,.evidence-link),
+    .benchmark-chart :is(text,.benchmark-track),.workspace-art :is(rect,polygon,text,.wave-ink,.wave-ink-2)) {
+    transition:fill 170ms ease,stroke 170ms ease;
+  }
+  .product .benchmark-chart .benchmark-bar {transition:width var(--motion-page),fill 170ms ease;}
 }
 
 :root[data-theme=dark] :is(.route-loading,.product .command-palette,.product .mobile-nav-toggle) {color:var(--ink);}

@@ -2,4 +2,6 @@
 
 Settings offers Light, Dark and System. The only stored appearance value is the selected preference. The document head resolves it before rendering and responds to OS changes in System mode. Theme changes update product tokens and the canvas palette in place, preserving source, analysis, graph and editor state. Color transitions respect the operating system's reduced-motion setting.
 
+The Home particle renderer interpolates its three pigment colors for 170 ms during a visible theme change, using the current blend when a change interrupts it. Graph, chart and illustration color changes use the same duration. A reduced-motion theme change uses the final palette immediately. Chromium sampled intermediate particle frames and checked the selected evidence, current repair view, analysis history, graph zoom and selection, recorded trace position and Learning answer after theme changes. [Theme transition recording](../audit/phase15/animations/02b-theme-transitions.mp4)
+
 Light keeps the approved Optimus palette. Dark uses graphite surfaces with blue focus accents, distinct success/warning/error tones and semantic CFG colors. The workbench source editor keeps a dark code palette in both modes. Appearance applies to startup, navigation, inspector surfaces, evidence, comparison, charts and workspace controls.

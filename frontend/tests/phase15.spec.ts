@@ -447,6 +447,117 @@ test("switches and persists appearance while retaining the edited source", async
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
 });
 
+async function setAppearance(page:Page, mode:"light"|"dark"|"system") {
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await page.getByRole("combobox",{name:"Appearance"}).selectOption(mode);
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+}
+
+test("animates the active particle palette and recolors immediately with reduced motion",async({page})=>{
+  await page.emulateMedia({colorScheme:"light",reducedMotion:"no-preference"});
+  await page.goto("/");
+  const particles=page.locator("canvas[data-frame]");
+  await expect(particles).toHaveAttribute("data-running","true");
+  await particles.evaluate(canvas=>{
+    const samples:number[]=[];
+    const watch=new MutationObserver(()=>{
+      const value=Number(canvas.dataset.paletteBlend);
+      if (value<1) {
+        samples.push(value);
+        canvas.dataset.testBlends=JSON.stringify(samples);
+      }
+    });
+    watch.observe(canvas,{attributes:true,attributeFilter:["data-palette-blend"]});
+  });
+  await page.emulateMedia({colorScheme:"dark",reducedMotion:"no-preference"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect.poll(async()=>(JSON.parse(await particles.getAttribute("data-test-blends") ?? "[]") as number[])
+    .some(value=>value>0 && value<1)).toBe(true);
+  await expect(particles).toHaveAttribute("data-palette-blend","1.00");
+  await page.emulateMedia({reducedMotion:"reduce",colorScheme:"light"});
+  await expect(particles).toHaveAttribute("data-running","false");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await expect(particles).toHaveAttribute("data-palette-blend","1.00");
+  await page.emulateMedia({reducedMotion:"reduce",colorScheme:"dark"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(particles).toHaveAttribute("data-running","false");
+});
+
+test("preserves live Intention, graph, playback and Learning state across theme changes",async({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  if (process.env.INTENTFORGE_VM_SOCKET) {
+    await page.getByText("Advanced Settings",{exact:true}).click();
+    await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+  }
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Review Repair",exact:true})).toBeEnabled();
+  await page.getByText("Intention evidence",{exact:true}).click();
+  const evidence=page.getByRole("group",{name:"Intention evidence graph"});
+  const candidate=evidence.locator('[data-kind="candidate"]').first();
+  await candidate.click();
+  await page.getByRole("button",{name:"Unified",exact:true}).click();
+  await chooseCommand(page,"Open repair history");
+  const snapshot=page.getByRole("region",{name:"Repair timeline"}).getByRole("button",{name:/Original snapshot/});
+  await snapshot.click();
+  await setAppearance(page,"dark");
+  await expect(candidate).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator("#active-repair-diff").getByRole("button",{name:"Unified",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(snapshot).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("return a - b;");
+
+  await page.getByRole("link",{name:"Research Lab",exact:true}).click();
+  const graph=page.getByRole("group",{name:"Control-flow graph",exact:true});
+  await expect(graph).toBeVisible();
+  await page.getByRole("button",{name:"Zoom in",exact:true}).click();
+  const block=graph.locator('[data-kind="return"]').first();
+  await block.click();
+  const fill=await block.locator("rect").evaluate(node=>getComputedStyle(node).fill);
+  if (process.env.INTENTFORGE_VM_SOCKET) {
+    const playback=page.getByRole("region",{name:"Execution trace playback"});
+    const slider=playback.getByLabel("Trace position");
+    await slider.press("ArrowRight");
+    const position=await slider.inputValue();
+    await setAppearance(page,"light");
+    await expect(slider).toHaveValue(position);
+    await playback.getByLabel("Speed").selectOption("0.25");
+    await playback.getByRole("button",{name:"Play trace",exact:true}).click();
+    await setAppearance(page,"dark");
+    const pause=playback.getByRole("button",{name:"Pause trace",exact:true});
+    await expect(pause).toBeVisible();
+    await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(Number(position));
+    await pause.click();
+    await setAppearance(page,"light");
+  } else {
+    await setAppearance(page,"light");
+  }
+  await expect(graph).toHaveAttribute("data-zoom","1.25");
+  await expect(block).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>block.locator("rect").evaluate(node=>getComputedStyle(node).fill)).not.toBe(fill);
+  await expect.poll(()=>block.locator("rect").evaluate(node=>getComputedStyle(node).transitionProperty)).toContain("fill");
+  const artwork=page.locator(".workspace-art .wave-ink").first();
+  await expect.poll(()=>artwork.evaluate(node=>getComputedStyle(node).transitionProperty)).toContain("stroke");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  const chart=page.getByRole("img",{name:"Behavioral benchmark chart",exact:true});
+  const bars=chart.locator(".benchmark-bar");
+  await expect(bars.first()).toBeVisible();
+  const chartFill=await bars.first().evaluate(node=>getComputedStyle(node).fill);
+  await setAppearance(page,"dark");
+  await expect.poll(()=>bars.first().evaluate(node=>getComputedStyle(node).fill)).not.toBe(chartFill);
+  await expect.poll(()=>bars.first().evaluate(node=>getComputedStyle(node).transitionProperty)).toContain("fill");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect.poll(()=>bars.first().evaluate(node=>getComputedStyle(node).transitionProperty)).toBe("none");
+  await page.getByRole("link",{name:"Learn",exact:true}).click();
+  await page.getByText("Interactive exercises",{exact:true}).click();
+  const practice=page.getByRole("region",{name:"Interactive exercise library"});
+  await practice.getByRole("button",{name:"Predict control flow",exact:true}).click();
+  await practice.getByRole("radio",{name:"2",exact:true}).check();
+  await setAppearance(page,"light");
+  await expect(practice.getByRole("radio",{name:"2",exact:true})).toBeChecked();
+  await practice.getByRole("button",{name:"Check exercise",exact:true}).click();
+  await expect(practice).toContainText("1 / 8 exercises completed");
+});
+
 test("grades compiler, AST, CFG and ambiguity exercises against their evidence", async ({page})=>{
   await page.goto("/learn");
   await page.getByText("Interactive exercises",{exact:true}).click();

@@ -5,6 +5,11 @@ import { wavePoint } from "./wave";
 import { useReducedMotion } from "./motion";
 
 const modes = ["AST", "CFG", "Intention", "Repair"] as const;
+const themeTones = {
+  dark:[[237,242,255],[163,178,201],[130,170,255]],
+  light:[[16,17,20],[66,73,86],[37,99,235]],
+};
+const paletteDuration=170;
 type Mode = typeof modes[number];
 type Point = readonly [number, number];
 type Edge = readonly [number, number];
@@ -72,9 +77,15 @@ export default function Particles() {
     let calm = 0, scroll = 0, startY = area.getBoundingClientRect().top + scrollY;
     const pointer = {x:0,y:0,velocity:0,visible:false};
     const ripple = {x:0,y:0,since:-10000};
-    const tones = () => document.documentElement.dataset.theme==="dark"
-      ? ["#edf2ff","#a3b2c9","#82aaff"] : ["#101114","#424956","#2563eb"];
-    let palette=tones();
+    const tones = () => themeTones[document.documentElement.dataset.theme==="dark" ? "dark" : "light"];
+    let origin=tones(),targetTones=origin,changedAt=-Infinity;
+    function paletteAt(time:number) {
+      const blend=reduced ? 1 : Math.min(1,Math.max(0,(time-changedAt)/paletteDuration));
+      return {blend,colors:blend===1 ? targetTones : origin.map((channels,index)=>
+        channels.map((value,channel)=>Math.round(value+(targetTones[index][channel]-value)*blend)))};
+    }
+    let palette=origin.map(rgb=>`rgb(${rgb.join(" ")})`);
+    element.dataset.paletteBlend="1.00";
     const columns = (navigator.hardwareConcurrency ?? 4) < 4 ? 76 : 126;
     const points = Array.from({length:columns * 52}, (_, i) => {
       const u = ((i % columns) + rand(i*3)*.29) / columns;
@@ -100,6 +111,12 @@ export default function Particles() {
       const interval = lastFrame === 0 ? 16.67 : Math.max(4,Math.min(50,time-lastFrame));
       lastFrame = time;
       ticks++;
+      if (changedAt!==-Infinity) {
+        const {blend,colors}=paletteAt(time);
+        palette=colors.map(rgb=>`rgb(${rgb.join(" ")})`);
+        element.dataset.paletteBlend=blend.toFixed(2);
+        if (blend===1) changedAt=-Infinity;
+      }
       ctx.clearRect(0,0,w,h);
       const targetMode = modeRef.current;
       calm = reduced ? 0 : Math.min(1, Math.max(0, (scroll - startY + h*.24)/(h*.93)));
@@ -201,7 +218,13 @@ export default function Particles() {
       Object.assign(ripple,{x:event.clientX-box.left,y:event.clientY-box.top,since:performance.now()});
     };
     onScroll();
-    const recolor=()=>{palette=tones();sync();};
+    const recolor=()=>{
+      const time=performance.now();
+      origin=paletteAt(time).colors;
+      targetTones=tones();
+      changedAt=time;
+      sync();
+    };
     document.addEventListener(themeEvent,recolor);
     document.addEventListener("visibilitychange",sync);
     window.addEventListener("scroll",onScroll,{passive:true});
