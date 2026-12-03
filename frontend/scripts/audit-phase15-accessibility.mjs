@@ -116,10 +116,77 @@ async function auditIntentionEvidence() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
+async function auditThemeSemantics() {
+  const base=candidate.replace(/\/$/,"");
+  for (const theme of ["light","dark"]) {
+    const context=await browser.newContext({viewport,reducedMotion:"reduce",colorScheme:theme});
+    const page=await context.newPage();
+    const button=name=>page.getByRole("button",{name,exact:true});
+    async function source(value) {
+      await page.getByRole("textbox",{name:"Mini-C source editor",exact:true}).focus();
+      await page.keyboard.press("Control+A");
+      await page.keyboard.insertText(value);
+    }
+    async function contrast(label,selector,fg,bg,minimum) {
+      const ratio=await page.locator(selector).first().evaluate((node,[fg,bg])=>{
+        function luminance(value) {
+          const channels=value.match(/[\d.]+/g)?.map(Number) ?? [];
+          if (channels.length!==3) throw new Error("Expected an opaque computed color: "+value);
+          return channels.reduce((sum,value,index)=>{
+            const s=value/255;
+            return sum+[.2126,.7152,.0722][index]*(s<=.04045 ? s/12.92 : ((s+.055)/1.055)**2.4);
+          },0);
+        }
+        function background(element) {
+          const value=getComputedStyle(element).backgroundColor;
+          return value==="rgba(0, 0, 0, 0)" ? background(element.parentElement) : value;
+        }
+        const styles=getComputedStyle(node);
+        const a=luminance(styles.getPropertyValue(fg)), b=luminance(bg ? styles.getPropertyValue(bg) : background(node));
+        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      },[fg,bg]);
+      const row=results.at(-1);
+      (row.contrast ??= []).push({label,ratio:Number(ratio.toFixed(2)),minimum,passed:ratio>=minimum});
+      console.log(theme,label,ratio.toFixed(2),minimum);
+      await writeFile(output,JSON.stringify(results,null,2)+"\n");
+    }
+    await open(page,base,"/compiler");
+    await source("int f(){return 4@;}");
+    await button("Analyze Code").click();
+    await page.locator('.diagnostic-row').first().getByText(/lexical · error/).waitFor();
+    await report(page,"Phase 15","Compiler diagnostics");
+    await contrast("Diagnostic text",".diagnostic-row strong","color",null,4.5);
+
+    await open(page,base,"/research");
+    await source("int f(int n){int x=0;for(int i=0;i<n;i++){if(i==2)continue;x+=i;}return x;}");
+    await button("Run Research Analysis").click();
+    await page.locator('[data-kind="loop_latch"] rect').first().waitFor();
+    await report(page,"Phase 15","Control flow with loop and condition");
+    await contrast("Condition outline",'[data-kind="branch"] polygon',"stroke","fill",3);
+    await contrast("Loop update outline",'[data-kind="loop_latch"] rect',"stroke","fill",3);
+    await contrast("Selected block outline",'[data-block][data-selected="true"] rect',"stroke","fill",3);
+
+    await open(page,base,"/learn");
+    await button("Try Example: Addition or subtraction?").click();
+    await button("Analyze Intention").click();
+    await page.getByRole("heading",{name:"Suggested Fixes",exact:true}).waitFor();
+    await button("Review Repair").click();
+    const dialog=page.getByRole("dialog",{name:"Review source change"});
+    await dialog.waitFor();
+    await report(page,"Phase 15","Analysis-only repair dialog");
+    await contrast("Unverified badge",".intent-result .p14-badge.unverified","color",null,4.5);
+    await contrast("Removed diff text",'.repair-dialog [data-sign="−"]',"color",null,4.5);
+    await contrast("Added diff text",'.repair-dialog [data-sign="+"]',"color",null,4.5);
+    await context.close();
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length || row.contrast?.some(check=>!check.passed))) process.exitCode=1;
+}
+
 try {
   if (scope==="--research-follow-through") await auditNewResearchStates();
   if (scope==="--scoped-dataflow") await auditScopedDataflow();
   if (scope==="--intention-evidence") await auditIntentionEvidence();
+  if (scope==="--theme-semantics") await auditThemeSemantics();
   const builds=scope ? [] :
     [["Optimus", baseline, ["light"]], ["Phase 15", candidate, ["light", "dark"]]];
   for (const [build, url, themes] of builds) {

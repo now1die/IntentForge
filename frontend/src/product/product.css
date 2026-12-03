@@ -183,6 +183,10 @@
 .compile-issues li:nth-child(2) { animation-delay:45ms; }
 .compile-issues button { text-align: left; justify-content: flex-start; width: 100%; }
 .compile-issues button small { margin-left: auto; white-space: nowrap; }
+.product .diagnostic-item { --diagnostic-ink:var(--error-ink); border-color:var(--border-subtle); }
+.product .diagnostic-item[data-severity=warning] { --diagnostic-ink:var(--warning-ink); }
+.product .diagnostic-item[data-severity=note] { --diagnostic-ink:var(--ink-muted); }
+.product .diagnostic-row :is(strong,svg) {color:var(--diagnostic-ink);}
 .compiler-inspector { grid-column: 1/-1; padding: 10px 14px 15px; }
 .product .inspector-tabs-wrap { border-bottom: 1px solid var(--border-rose); background: transparent; }
 .product .inspector-tabs { background: transparent; gap: 10px; padding: 2px 0 9px; }
@@ -434,7 +438,7 @@
 .relationships > div:nth-child(2) { background:#eef4ff; border-color:#b0c6f0; }
 [data-theme=dark] .relationships > div:nth-child(2) { background:var(--surface-warm); border-color:var(--border-subtle); }
 .relationships button { width:100%; margin-bottom:5px; white-space:normal; }
-.research-content button[aria-pressed=true] { border-color:#789cf0; background:#eef4ff; }
+.research-content button[aria-pressed=true] { border-color:var(--graph-active); background:var(--hover-paper); color:var(--focus-ink); }
 
 /* Compiler command bar and inspector */
 .compiler-commands { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:7px 12px; }
@@ -735,7 +739,8 @@ html:has(.product) { scroll-padding-top:94px; }
 .token-inspector .table-scroll { max-height:370px; }
 .product .token-inspector th { position:sticky; top:0; z-index:1; }
 .product .token-location { min-height:25px; padding:1px 6px; border:0; color:#1749aa; }
-.product tr[data-token-selected] { background:#e5eeff; }
+.product tr[data-token-selected] { background:var(--rose); }
+.product tr[data-token-selected] > :first-child { box-shadow:inset 3px 0 var(--graph-active); }
 @media(max-width:930px) {
   .product-top-nav { position:absolute; }
   .research-controls { grid-template-columns:minmax(0,1fr); }

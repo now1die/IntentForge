@@ -71,10 +71,17 @@
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=entry] rect,
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=exit] rect {fill:#263758;}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=loop_latch] rect {fill:#204039;}
-:root[data-theme=dark] .flow-canvas [data-cfg] [data-block] .graph-conditional {fill:#392c54;}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block] .graph-conditional {fill:#392c54;stroke:#c8aae8;}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=loop_latch] rect {stroke:var(--success-ink);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block][data-relation] :is(rect,polygon) {stroke:var(--focus-ink);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block]:focus-visible :is(rect,polygon) {
+  stroke:var(--graph-active);stroke-width:3.5;stroke-dasharray:5 2;
+}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-block][data-selected=true] :is(rect,polygon) {stroke:var(--graph-active);}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-block][data-trace] :is(rect,polygon) {stroke:var(--graph-observed);}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-edge] path {stroke:var(--graph-path);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-edge][data-linked=true] path {stroke:var(--graph-active);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-edge=back][data-linked=true] path {stroke:#c8aae8;}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-traversed] path {stroke:var(--graph-observed);}
 :root[data-theme=dark] .flow-canvas [data-edge] text {stroke:var(--canvas);fill:var(--ink);}
 :root[data-theme=dark] .flow-canvas [data-edge=true] text {fill:var(--success-ink);}
@@ -139,6 +146,7 @@
 :root[data-theme=dark] .product .token-lexeme[data-class=Operator] {background:var(--warning-paper);color:var(--warning-ink);}
 :root[data-theme=dark] .repair-pair [data-sign="−"] {background:var(--error-paper);}
 :root[data-theme=dark] .repair-pair [data-sign="+"] {background:var(--success-paper);}
+:root[data-theme=dark] .product .token-inspector tr[data-token-selected] {background:var(--rose);}
 :root[data-theme=dark] .product {
   --line:#333d50;
   --border-subtle:var(--line);
