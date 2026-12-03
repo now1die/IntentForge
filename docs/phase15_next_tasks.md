@@ -12,7 +12,7 @@ Closed 5.7 and 8.2, 8.3, 8.5, 8.8 and 8.9. Targeted Chromium verified actual arg
 
 ## Batch C implementation and targeted verification complete
 
-Classic appearance, dashboard exports and advanced motion have passed their targeted checks. The remaining manual theme and motion reviews under 9.4 and 12.14 stay in the acceptance backlog for integration. Continue through Batch D, then E–H. In Batch D, the duplicate lexer pass and original context rebuild were removed. Both frozen authored reports reproduced. Next, profile the slow candidate-validation cases by operation, then extend reusable bound and contract reasoning in a separate experiment with compiler and independent VM checks. The local v3 p95 is still above the promotion gate.
+Classic appearance, dashboard exports and advanced motion have passed their targeted checks. The remaining manual theme and motion reviews under 9.4 and 12.14 stay in the acceptance backlog for integration. Continue through Batch D, then E–H. In Batch D, the duplicate lexer pass and original context rebuild were removed. Both frozen authored reports reproduced. Profiling also found repeated lexer construction, which was removed and checked with concurrent inputs. Next, extend reusable bound and contract reasoning in a separate experiment with compiler and independent VM checks. The local v3 p95 is still above the promotion gate.
 
 ## Outstanding rows
 

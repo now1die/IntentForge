@@ -36,7 +36,7 @@ from .ast_nodes import (
 )
 from .errors import LexicalError, SyntaxDiagnostic
 from .error_recovery import CandidateGenerator, DelimiterTracker, RecoveryAction, TOKEN_TEXT, infer_context
-from .lexer import MiniCLexer, TokenInfo
+from .lexer import MiniCLexer, TokenInfo, tokenize
 from .source_location import SourceLocation, SourceSpan
 
 
@@ -145,8 +145,7 @@ class MiniCParser:
         self._parser = yacc.yacc(module=self, start=self.start, debug=False, write_tables=False, errorlog=yacc.NullLogger())
 
     def parse(self, source: str, *, check_tokens: Callable[[Sequence[TokenInfo]], None] | None = None) -> ParseResult:
-        lexer = MiniCLexer()
-        tokens, lexical_errors = lexer.scan(source)
+        tokens, lexical_errors = tokenize(source)
         if check_tokens is not None:
             check_tokens(tokens)
         self.source = source

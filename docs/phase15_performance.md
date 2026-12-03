@@ -68,3 +68,5 @@ One serial local production preview measured 876 ms for three-route navigation a
 ### Compiler context reuse
 
 On the same local authored workload, each profile had 72 calls. The original v3 measured 3.172 ms median and 71.294 ms p95. The context-reuse revision measured 1.413 ms median and 47.351 ms p95. The shipped comparator in the second run measured 1.741 ms median and 5.424 ms p95. Both shipped and experimental timings moved between the two runs. These are local observations, and the v3 tail still exceeds the promotion threshold. Both frozen authored reports reproduced exactly. [Measurements](../audit/phase15/performance/compiler-context-reuse.json)
+
+The follow-up profiler found 482 lexer constructions across 18 guided authored mutations. Thread-local lexer reuse removed that repeated construction and clears each scanned input. The third 72-call sample measured v3 at 1.091 ms median and 26.277 ms p95, and shipped at 1.386 ms and 3.424 ms. The tail gate remains open. [Measurements](../audit/phase15/performance/compiler-context-reuse.json)
