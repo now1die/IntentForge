@@ -301,3 +301,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Pinned the pandas archive and partitions at `ccf8cd9` before replay. The native NumPy-based method and Mini-C matched on 84 sorted triples per revision. Both profiles abstained, leaving v3 at 2/7 guided recoveries and shipped 13 at 1/7, with no additional alerts. The paired report uses seven v3 projects and families and preserves uncertainty. The local probe measured 220 guided calls. [Replay](../benchmarks/reports/phase15-documented-pandas-year-range-v3.json)
 - A clean full Python run at `68222e0` passed all 937 tests with the existing private worker.
+
+### Built regression and dependency safety checkpoint
+
+- The isolated single-worker Chromium run at `68222e0` finished with 154 passes, two mode-specific skips and zero failures. The two analysis-only cases passed separately with the refreshed build. The DOMPurify 3.5.0 lockfile, production build, four targeted Chromium cases, seven-route smoke and both npm audits passed. The desktop tool returned an unavailable browser runtime, so live background-tab and physical-device acceptance stay open.

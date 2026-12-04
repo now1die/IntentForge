@@ -59,7 +59,8 @@ def js_packages():
 def archive_notices():
     archive = ROOT / "benchmarks" / "phase15_data"
     return sorted(str(file.relative_to(ROOT)) for file in archive.glob("*/*")
-                  if file.name.lower().startswith(("license", "copying", "notice")))
+                  if file.name.lower().startswith(("license", "copying", "notice"))
+                  or file.stem.lower().endswith(("_license", "_notice")))
 
 
 if __name__ == "__main__":
