@@ -907,6 +907,7 @@
     "benchmarks/phase15_data/cyberchef/LICENSE",
     "benchmarks/phase15_data/dateutil/LICENSE.txt",
     "benchmarks/phase15_data/guava/COPYING",
+    "benchmarks/phase15_data/llama-cpp-slice/LICENSE",
     "benchmarks/phase15_data/micropython/LICENSE",
     "benchmarks/phase15_data/micropython/NOTICE",
     "benchmarks/phase15_data/more-itertools/LICENSE.txt",

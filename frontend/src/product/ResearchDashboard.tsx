@@ -14,6 +14,8 @@ import tickDifference from "../../../benchmarks/reports/phase15-documented-tick-
 import tickDifferenceSource from "../../../benchmarks/phase15_data/documented-tick-difference-v3.json";
 import median from "../../../benchmarks/reports/phase15-documented-cyberchef-median-v3.json";
 import medianSource from "../../../benchmarks/phase15_data/documented-cyberchef-median-v3.json";
+import negativeSlice from "../../../benchmarks/reports/phase15-documented-llama-cpp-slice-v3.json";
+import negativeSliceSource from "../../../benchmarks/phase15_data/documented-llama-cpp-slice-v3.json";
 import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
@@ -28,6 +30,7 @@ const extensions = {
   bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
   tickDifference: {report:tickDifference, source:tickDifferenceSource, id:"micropython-tick-difference"},
   median: {report:median, source:medianSource, id:"cyberchef-median"},
+  negativeSlice: {report:negativeSlice, source:negativeSliceSource, id:"llama-cpp-negative-slice"},
 };
 
 const caseMetadata=new Map(publishedCases.map(row=>[row.id,row]));
@@ -100,7 +103,7 @@ const reportNames={
   development:"phase15-semantic-development-v2.json",contractualDevelopment:"phase15-contractual-development-v3.json",
   extension:"phase15-documented-extension-v2.json",primeCache:"phase15-documented-prime-cache-v2.json",
   bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
-  median:"phase15-documented-cyberchef-median-v3.json",
+  median:"phase15-documented-cyberchef-median-v3.json",negativeSlice:"phase15-documented-llama-cpp-slice-v3.json",
 };
 type Summary=ReturnType<typeof measures>;
 type Counter=keyof Summary;
@@ -153,7 +156,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
     if (dataset==="development" || dataset==="contractualDevelopment") return prepared ? developmentData(prepared,mode) : [];
-    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference" || dataset==="median") return extensionData(dataset,mode);
+    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference" || dataset==="median" || dataset==="negativeSlice") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
   },[dataset,mode,prepared]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
@@ -197,6 +200,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
       : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
       : dataset==="median" ? `Documented CyberChef median defect. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${median.fidelity.tested_triples} declared integer triples.`
+      : dataset==="negativeSlice" ? `Documented llama.cpp negative slice bounds. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${negativeSlice.fidelity.tested_triples} declared integer triples.`
       : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
     <dl className="benchmark-print-context">
       <dt>Frozen report</dt><dd><code>{reportNames[dataset]}</code></dd>
@@ -213,7 +217,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="primeCache">Phase 15 documented SymPy extension</option>
         <option value="bitWidth">Phase 15 documented Boltons extension</option>
         <option value="tickDifference">Phase 15 documented MicroPython timer</option>
-        <option value="median">Phase 15 documented CyberChef median</option></select></label>
+        <option value="median">Phase 15 documented CyberChef median</option>
+        <option value="negativeSlice">Phase 15 documented negative slice</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);clearFilters();}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>
@@ -314,6 +319,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       <p>{inspected.any ? "A lower-ranked candidate passed held-out tests" : inspected.generated ?
         "No candidate passed the required evidence checks" : "No candidate emitted"}</p>
       {inspected.coverage==="unsupported_domain" && <p>The frozen semantic profile does not support this program structure.</p>}
+      {inspected.coverage==="analysis_limited" && <p>The frozen profile reached a bounded analysis limit.</p>}
       {inspected.coverage==="no_compatible_edit" && <p>The frozen semantic profile found no compatible edit for the supplied examples.</p>}
       {inspected.source && <><pre role="region" aria-label="Benchmark case source" tabIndex={0}>{inspected.source}</pre><button type="button" onClick={()=>onLoad({
         name:inspected.id,description:"Recorded benchmark source",source:inspected.source!,level:"Advanced",topic:inspected.family,

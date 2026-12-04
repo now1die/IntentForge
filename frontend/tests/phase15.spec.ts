@@ -1310,7 +1310,7 @@ test("shows separate authored and new documented results with their actual denom
   await expect(page.getByRole("img",{name:"Behavioral benchmark chart"})).toContainText("5/7");
 });
 
-test("presents the frozen median defect without combining cohort denominators",async({page})=>{
+test("presents fresh frozen defects without combining cohort denominators",async({page})=>{
   await page.goto("/research");
   await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
   const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
@@ -1323,6 +1323,11 @@ test("presents the frozen median defect without combining cohort denominators",a
   await expect(table.getByRole("row",{name:/shipped 13/}).getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("shipped-13/cyberchef-median/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int middle");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("negativeSlice");
+  await expect(dashboard).toContainText("216 declared integer triples");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/llama-cpp-negative-slice/documented-defects");
+  await expect(dashboard.getByText("The frozen profile reached a bounded analysis limit.")).toBeVisible();
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

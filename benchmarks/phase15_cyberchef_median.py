@@ -9,23 +9,18 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 from ai.behavior_oracle import ExecutionLimits, Status, Vector
-from ai.intention_context import Example, Requirement
-from ai.intention_phase15_contractual import experiment_contractual
 from vm.behavioral_executor import MiniCOracle
 
 from .phase15_contractual_data import CASES
 from .phase15_contractual_evaluate import REPORT as V3_FREEZE
-from .phase15_evaluate import shipped
 from .phase15_extension import DATA, checked_manifest
 from .phase15_semantic_data import Case
-from .phase15_semantic_evaluate import metrics, outcomes, shape_id
+from .phase15_fresh_case import V3_EXPOSURES, score_v3_case
+from .phase15_semantic_evaluate import shape_id
 
 MANIFEST = DATA / "documented-cyberchef-median-v3.json"
 REPORT = DATA.parent / "reports" / "phase15-documented-cyberchef-median-v3.json"
-EARLIER = (
-    "manifest-v1.json", "documented-v1.json", "documented-extension-v2.json",
-    "documented-prime-cache-v2.json", "documented-bit-width-v2.json", "documented-tick-difference-v3.json",
-)
+
 
 
 def native(path, inputs):
@@ -50,7 +45,7 @@ def expected(values):
 
 
 def replay():
-    fixture, integrity = checked_manifest(MANIFEST, "cyberchef", EARLIER)
+    fixture, integrity = checked_manifest(MANIFEST, "cyberchef", V3_EXPOSURES)
     authored = {shape_id(source) for case in CASES for source in (case.before, case.reference)}
     if any(shape_id(fixture[key]) in authored for key in ("source", "reference")):
         raise ValueError("Structural overlap with v3 authored cases")
@@ -80,23 +75,7 @@ def replay():
 
     case = Case(fixture["family"], fixture["partition"], fixture["source"], fixture["reference"],
                 supplied, held, fixture["entry"])
-    supplied_vectors, held_vectors = (
-        tuple(Vector(arguments=args, expected=expected(args)) for args in partition)
-        for partition in (supplied, held)
-    )
-    rows = []
-    for cohort, source in (("documented-defects", case.before), ("correct-controls", case.reference)):
-        original_verdict = oracle.verify(source, case.entry, supplied_vectors, ExecutionLimits()).status
-        for mode, offered in (("examples", supplied_vectors), ("code_only", ())):
-            examples = tuple(Example(row.arguments, row.expected) for row in offered)
-            experimental = experiment_contractual(source, case.entry, Requirement(examples=examples) if examples else None)
-            pools = {"contractual-v3": experimental["candidates"],
-                     "shipped-13": shipped(source, case.entry, examples, mode)}
-            observed = {name: outcomes(oracle, pool, case, offered, held_vectors) for name, pool in pools.items()}
-            rows.append({"cohort": cohort, "mode": mode, "original_supplied": original_verdict.value,
-                         "status": {"contractual-v3": experimental["status"]}, "outcomes": observed,
-                         "profiles": {name: metrics(pool, cohort == "correct-controls", guided=bool(offered))
-                                      for name, pool in observed.items()}})
+    rows = score_v3_case(oracle, case, expected)
     return {"schema_version": 1, "repository": fixture["repository"], "partition": fixture["partition"],
             "manifest_sha256": integrity, "authored_freeze_sha256": frozen_hash,
             "denominators": {"documented_defects": 1, "clean_controls": 1, "projects": 1, "families": 1},

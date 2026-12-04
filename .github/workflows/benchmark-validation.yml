@@ -95,5 +95,6 @@ jobs:
       - run: python -m benchmarks.phase15_contractual_evaluate --check
       - run: python -m benchmarks.phase15_tick_difference --check
       - run: python -m benchmarks.phase15_cyberchef_median --check
+      - run: python -m benchmarks.phase15_negative_slice --check
       - run: python -m benchmarks.phase15_paired_review --check
       - run: python -m benchmarks.phase15_bounded_ranking --check
