@@ -172,7 +172,7 @@ def agrees(values, examples):
 
 
 def experiment_contractual(source, entry, requirement=None, bounds=None, partial=(), *, pairs=True,
-                           profile=PROFILE, sites=None):
+                           profile=PROFILE, sites=None, model_for=select_models, values_for=checked_values):
     report = report_for(source, profile)
     deadline = monotonic() + SECONDS
     try:
@@ -190,7 +190,8 @@ def experiment_contractual(source, entry, requirement=None, bounds=None, partial
         has_contract = requirement and (requirement.condition or requirement.return_expression or requirement.description)
         if not has_contract:
             report = search(source, entry, examples, profile=profile, augment=sites or extra_sites, pairs=pairs,
-                            valid_input=valid, pinned_inputs=inputs, specification_id=identity, prepared=context)
+                            valid_input=valid, pinned_inputs=inputs, specification_id=identity, prepared=context,
+                            model_for=model_for, values_for=values_for)
         else:
             report["entry"] = entry
             report["analysis"] = analysis_identity(report["revision"], profile, [

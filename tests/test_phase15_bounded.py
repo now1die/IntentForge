@@ -72,3 +72,25 @@ def test_solves_for_loop_progress_with_unchanged_initial_value():
     assert not any(row["source"] == solved["source"] for row in experiment_contractual(source, "f", examples)["candidates"])
     modified = experiment_bounded(source.replace("n=n", "n=n+1"), "f", examples)
     assert all(edit["action"] != "loop_stride_constraint" for row in modified["candidates"] for edit in row["edits"])
+
+
+@pytest.mark.parametrize("body", ("n-=1;", "{n-=1;}"))
+def test_solves_while_progress_with_one_unconditional_update(body):
+    source = f"int f(int n){{while(n>=4){body}return n;}}"
+    supplied = ((9, 1), (8, 0), (5, 1), (3, 3))
+    examples = Requirement(examples=tuple(Example((argument,), expected) for argument, expected in supplied))
+    report = experiment_bounded(source, "f", examples)
+    solved, = [
+        candidate for candidate in report["candidates"]
+        if len(candidate["edits"]) == 1 and candidate["edits"][0]["action"] == "loop_stride_constraint"
+    ]
+    assert solved["edits"][0]["replacement"] == "4"
+    vectors = tuple(Vector(arguments=(argument,), expected=expected) for argument, expected in (*supplied, (26, 2)))
+    assert MiniCOracle().verify(solved["source"], "f", vectors, ExecutionLimits()).status == Status.MATCHES_SUPPLIED_TESTS
+
+
+def test_skips_while_progress_with_an_early_exit():
+    source = "int f(int n){while(n>=4){if(n==5)break;n-=1;}return n;}"
+    examples = Requirement(examples=(Example((9,), 1), Example((8,), 0)))
+    report = experiment_bounded(source, "f", examples)
+    assert all(edit["action"] != "loop_stride_constraint" for row in report["candidates"] for edit in row["edits"])

@@ -5,7 +5,8 @@ from compiler import ast_nodes as ast
 
 from .intention_candidates import Edit
 from .intention_phase15_contractual import experiment_contractual, extra_sites
-from .intention_phase15_semantic import Site
+from .intention_phase15_semantic import SemanticProgress, SemanticProjection, Site, select_models
+from .intention_phase95_flow import InvalidSample, Loop, project
 
 PROFILE = "phase15-bounded-v4"
 MAX_STRIDE = 16
@@ -59,8 +60,73 @@ def stride_sites(context, program, model, entry, examples):
     ]
 
 
+def loop_update(loop, bindings, key):
+    if isinstance(loop, ast.ForStatement):
+        initial = loop.initializer
+        if (not isinstance(loop.body, ast.Block) or loop.body.statements
+                or not isinstance(initial, ast.Assignment) or initial.operator != "="
+                or binding(bindings, initial.target) != key or binding(bindings, initial.value) != key):
+            return None
+        return loop.update
+
+    body = loop.body
+    if isinstance(body, ast.Block):
+        if len(body.statements) != 1:
+            return None
+        body = body.statements[0]
+    if isinstance(body, ast.ExpressionStatement):
+        return body.expression
+    return body
+
+
+class WhileCountdown(Loop):
+    __slots__ = ()
+
+
+class BoundedProjection(SemanticProjection):
+    def loop_site(self, item, block, initializations):
+        loop = block.syntax
+        if isinstance(loop, ast.WhileStatement):
+            guard = loop.condition
+            if isinstance(guard, ast.BinaryExpression) and guard.operator in {">", ">="}:
+                key = binding(self.bindings, guard.left)
+                update = loop_update(loop, self.bindings, key)
+                if (key in self.layout and type(scalar(guard.right)) is int
+                        and isinstance(update, ast.Assignment) and update.operator == "-="
+                        and binding(self.bindings, update.target) == key
+                        and type(scalar(update.value)) is int and scalar(update.value) > 0):
+                    return WhileCountdown(
+                        self.layout[key].value, -1, False, guard.span, guard.operator,
+                        self.context.text(guard.right.span), self.context.text(guard.left.span),
+                        self.context.text(update.span), (),
+                    )
+        return super().loop_site(item, block, initializations)
+
+
+class BoundedProgress(SemanticProgress):
+    def measure(self, summary, facts):
+        if isinstance(summary, WhileCountdown):
+            return facts[summary.slot]
+        return super().measure(summary, facts)
+
+    def progress(self, summary, facts, previous):
+        if isinstance(summary, WhileCountdown):
+            if facts[summary.slot] >= previous:
+                raise InvalidSample("NON_PROGRESSING_LATCH")
+            return
+        super().progress(summary, facts, previous)
+
+
+def bounded_models(context, entry, deadline):
+    return select_models(context, entry, deadline, projection=BoundedProjection)
+
+
+def bounded_values(model, entry, vectors, *, strict):
+    return [project(model, entry, args, observer=BoundedProgress(model, strict=strict)).value for args in vectors]
+
+
 def loop_stride_sites(context, program, entry, examples):
-    """Use the shared countdown constraint for an otherwise empty for loop."""
+    """Use the shared countdown constraint for loops with one unconditional update."""
     if len(examples) < 2:
         return []
     flow = next((item for item in program.functions if item.function.name == entry), None)
@@ -68,28 +134,24 @@ def loop_stride_sites(context, program, entry, examples):
         return []
     function = flow.function
     statements = function.body.statements
-    if (len(statements) != 2 or not isinstance(statements[0], ast.ForStatement)
+    if (len(statements) != 2 or not isinstance(statements[0], (ast.ForStatement, ast.WhileStatement))
             or not isinstance(statements[1], ast.ReturnStatement)):
         return []
     loop, returned = statements
     guard = loop.condition
-    if (not isinstance(loop.body, ast.Block) or loop.body.statements
-            or not isinstance(guard, ast.BinaryExpression) or guard.operator not in {">", ">="}):
+    if not isinstance(guard, ast.BinaryExpression) or guard.operator not in {">", ">="}:
         return []
-    update = loop.update
-    initial = loop.initializer
-    if (not isinstance(update, ast.Assignment) or update.operator != "-="
-            or not isinstance(initial, ast.Assignment) or initial.operator != "="):
-        return []
-    boundary = scalar(guard.right)
-    original = scalar(update.value)
     bindings = program.bindings
     key = binding(bindings, guard.left)
     parameters = [bindings.declaration(parameter) for parameter in function.parameters]
-    if (type(boundary) is not int or type(original) is not int or original <= 0 or key is None
-            or key not in parameters
-            or any(binding(bindings, operand) != key
-                   for operand in (initial.target, initial.value, update.target, returned.value))):
+    if key is None or key not in parameters or binding(bindings, returned.value) != key:
+        return []
+    update = loop_update(loop, bindings, key)
+    if not isinstance(update, ast.Assignment) or update.operator != "-=" or binding(bindings, update.target) != key:
+        return []
+    boundary = scalar(guard.right)
+    original = scalar(update.value)
+    if type(boundary) is not int or type(original) is not int or original <= 0:
         return []
     block = next((row for row in flow.flow.graph.blocks if row.syntax is loop and row.kind == "loop_header"), None)
     if block is None or block.id not in flow.reachable:
@@ -116,4 +178,7 @@ def experiment_bounded(source, entry, requirement=None, bounds=None, partial=())
             + extra_sites(context, program, model)
         )
 
-    return experiment_contractual(source, entry, requirement, bounds, partial, profile=PROFILE, sites=sites)
+    return experiment_contractual(
+        source, entry, requirement, bounds, partial, profile=PROFILE, sites=sites,
+        model_for=bounded_models, values_for=bounded_values,
+    )

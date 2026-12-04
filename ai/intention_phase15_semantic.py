@@ -223,11 +223,11 @@ def checked_values(model, entry, vectors, *, strict):
     return [project(model, entry, args, observer=SemanticProgress(model, strict=strict)).value for args in vectors]
 
 
-def select_models(context, entry, deadline):
+def select_models(context, entry, deadline, projection=SemanticProjection):
     analyzed = analyze_program(context, deadline)
     if analyzed.status != "AVAILABLE":
         raise ProjectionLimit
-    model = SemanticProjection(context, analyzed)
+    model = projection(context, analyzed)
     model.compile(entry)
     return analyzed, model
 
@@ -243,7 +243,7 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
 
 def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE,
            augment=None, valid_input=None, pinned_inputs=(), specification_id=None,
-           prepared: IntentionContext | None = None):
+           prepared: IntentionContext | None = None, model_for=select_models, values_for=checked_values):
     revision = source_revision(source)
     report = {"profile": profile, "revision": revision, "trials": 0, "candidates": [], "probes": [],
               "hypotheses": [], "decision": "ABSTAIN"}
@@ -284,11 +284,11 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
         report["vectors"] = [{"arguments": args, "expected": want} for args, want in unique.items()]
     mapper = SourceMap(source, "main.mc")
     try:
-        program, projection = select_models(context, entry, deadline)
+        program, projection = model_for(context, entry, deadline)
         sites = collect(context, program, projection, entry, Constraints(examples))
         if augment:
             sites.extend(augment(context, program, projection))
-        original = checked_values(projection, entry, unique, strict=False)
+        original = values_for(projection, entry, unique, strict=False)
     except UnsupportedProjection:
         return report | {"status": "unsupported_domain"}
     except ProjectionLimit:
@@ -332,8 +332,8 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
             revised = build_context(revised_source)
             if not revised.compiler_valid:
                 continue
-            _, candidate = select_models(revised, entry, deadline)
-            values = checked_values(candidate, entry, unique, strict=True)
+            _, candidate = model_for(revised, entry, deadline)
+            values = values_for(candidate, entry, unique, strict=True)
         except ProjectionLimit:
             limited = True
             continue
@@ -359,7 +359,7 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
             if monotonic() >= deadline or len(report["probes"]) == 4:
                 break
             try:
-                predictions = {row["id"]: checked_values(model, entry, (args,), strict=True)[0] for row, model in accepted}
+                predictions = {row["id"]: values_for(model, entry, (args,), strict=True)[0] for row, model in accepted}
             except (ProjectionLimit, UnsupportedProjection):
                 break
             if len({value for value in predictions.values() if value is not None}) > 1:

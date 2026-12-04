@@ -16,7 +16,7 @@ from .phase15_contractual_evaluate import DEV, context_features, features, model
 from .phase15_semantic_evaluate import matches, metrics, outcomes, vectors
 
 HERE = Path(__file__).resolve().parent
-REPORT = HERE / "reports" / "phase15-bounded-authored-ranking-v1.json"
+REPORT = HERE / "reports" / "phase15-bounded-authored-ranking-v2.json"
 
 
 def lexical_features(candidate, facts):
@@ -70,7 +70,10 @@ def run():
 
     return {
         "profile": PROFILE,
-        "engine_sha256": sha256((HERE.parent / "ai" / "intention_phase15_bounded.py").read_bytes()).hexdigest(),
+        "engine_sha256": {
+            name: sha256((HERE.parent / "ai" / f"intention_phase15_{name}.py").read_bytes()).hexdigest()
+            for name in ("bounded", "contractual", "semantic")
+        },
         "scikit_learn": sklearn.__version__,
         "scope": "authored development and selection only",
         "manifest_sha256": sha256((HERE / "phase15_contractual_data.py").read_bytes()).hexdigest(),

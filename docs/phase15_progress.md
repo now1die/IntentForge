@@ -234,3 +234,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Batch C recorded states and graph interruption
 
 - Six populated Chromium axe audits passed in light and dark across array and variable writes, runtime faults and repair history. The audit found and prompted a dark contrast fix for the selected array summary. A production Chromium regression passed for graph-fit cancellation on simulated document hide, and cross-workspace approval and restoration passed again. Manual and physical-device review remain open. [Recorded views audit](../audit/phase15/verification/recorded-views-theme.json)
+
+### Batches D and E checked while-loop follow-through
+
+- Added an opt-in projection for while loops with one unconditional parameter decrement. Both braced and unbraced examples recovered stride four, matched a separate VM holdout and rejected early-exit structure. All 27 targeted semantic, contractual and bounded tests passed. Both original frozen authored reports reproduced. The separate authored v4 ranking report reproduced with equal counts and updated engine digests. The default remains profile 13. [Engine scope](phase15_unified_engine.md) · [Authored replay](../benchmarks/reports/phase15-bounded-authored-ranking-v2.json)
