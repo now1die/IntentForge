@@ -1,0 +1,85 @@
+{
+  "adaptation": "Port the int.lcm negative-output defect for small signed operands. Exclude (0, 0), whose separate upstream exception has no comparable successful integer output. The Mini-C divisor helper reproduces Dart's nonnegative integer GCD, and the quotient truncates toward zero in both languages. The fixed candidate takes the absolute product and accounts for a zero operand. Iterable and BigInt paths are separate and excluded.",
+  "archive_sha256": {
+    "LICENSE": "de3beb428fb53ff41a86b9d44edb1ce00e4db9e8b5bdd9743b6fd05bca8d451e",
+    "after.dart.txt": "1dc3b322227077376073f0aa70ca14c3980312b435d850042a865633bbdc0c8a",
+    "before.dart.txt": "04c67c1d98e8b0368e6f9a69ca014d28e5bd89a1b4ba421eadebf65bc046ffd1"
+  },
+  "buggy_revision": "5a98abf6a7bd90f762b9e1fb09eaa6fffadf27c5",
+  "entry": "signed_multiple",
+  "family": "lcm-signed-product-normalization",
+  "fix": "https://github.com/renggli/dart-more/commit/db3d774ab2acd4f441f3d7374ffb7289fb941074",
+  "fixed_revision": "db3d774ab2acd4f441f3d7374ffb7289fb941074",
+  "held": [
+    [
+      -8,
+      7
+    ],
+    [
+      1,
+      -5
+    ],
+    [
+      -5,
+      -7
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      8,
+      -8
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      -1,
+      0
+    ]
+  ],
+  "issue": "https://github.com/renggli/dart-more/commit/db3d774ab2acd4f441f3d7374ffb7289fb941074",
+  "license": "MIT",
+  "partition": "documented-dart-more-lcm-v3",
+  "path": "lib/src/math/lcm.dart",
+  "range": [
+    -8,
+    8
+  ],
+  "reference": "int divisor(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    if (a < 0) return -a;\n    return a;\n}\nint signed_multiple(int x, int y) {\n    if (x == 0 || y == 0) return 0;\n    int product = (x / divisor(x, y)) * y;\n    if (product < 0) return -product;\n    return product;\n}\n",
+  "repository": "renggli/dart-more",
+  "source": "int divisor(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    if (a < 0) return -a;\n    return a;\n}\nint signed_multiple(int x, int y) {\n    return (x / divisor(x, y)) * y;\n}\n",
+  "supplied": [
+    [
+      -4,
+      6
+    ],
+    [
+      4,
+      -6
+    ],
+    [
+      -4,
+      -6
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}
