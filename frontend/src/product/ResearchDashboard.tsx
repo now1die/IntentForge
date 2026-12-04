@@ -14,6 +14,8 @@ import tickDifference from "../../../benchmarks/reports/phase15-documented-tick-
 import tickDifferenceSource from "../../../benchmarks/phase15_data/documented-tick-difference-v3.json";
 import median from "../../../benchmarks/reports/phase15-documented-cyberchef-median-v3.json";
 import medianSource from "../../../benchmarks/phase15_data/documented-cyberchef-median-v3.json";
+import pandasYearRange from "../../../benchmarks/reports/phase15-documented-pandas-year-range-v3.json";
+import pandasYearRangeSource from "../../../benchmarks/phase15_data/documented-pandas-year-range-v3.json";
 import juliaMod1 from "../../../benchmarks/reports/phase15-documented-julia-mod1-v3.json";
 import juliaMod1Source from "../../../benchmarks/phase15_data/documented-julia-mod1-v3.json";
 import itertoolsPad from "../../../benchmarks/reports/phase15-documented-itertools-pad-v4.json";
@@ -38,6 +40,7 @@ const extensions = {
   bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
   tickDifference: {report:tickDifference, source:tickDifferenceSource, id:"micropython-tick-difference"},
   median: {report:median, source:medianSource, id:"cyberchef-median"},
+  pandasYearRange: {report:pandasYearRange, source:pandasYearRangeSource, id:"pandas-year-range"},
   juliaMod1: {report:juliaMod1, source:juliaMod1Source, id:"julia-mod1"},
   itertoolsPad: {report:itertoolsPad, source:itertoolsPadSource, id:"itertools-pad"},
   goBinomial: {report:goBinomial, source:goBinomialSource, id:"go-binomial"},
@@ -116,6 +119,7 @@ const reportNames={
   development:"phase15-semantic-development-v2.json",contractualDevelopment:"phase15-contractual-development-v3.json",
   extension:"phase15-documented-extension-v2.json",primeCache:"phase15-documented-prime-cache-v2.json",
   bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
+  pandasYearRange:"phase15-documented-pandas-year-range-v3.json",
   juliaMod1:"phase15-documented-julia-mod1-v3.json",
   itertoolsPad:"phase15-documented-itertools-pad-v4.json",
   goBinomial:"phase15-documented-go-binomial-v3.json",
@@ -172,8 +176,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
     if (dataset==="development" || dataset==="contractualDevelopment") return prepared ? developmentData(prepared,mode) : [];
-    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference" || dataset==="median" || dataset==="negativeSlice" || dataset==="signedFraction" || dataset==="goBinomial" || dataset==="itertoolsPad" || dataset==="juliaMod1") return extensionData(dataset,mode);
-    return phase15Data(dataset,mode);
+    if (dataset==="diagnostic" || dataset==="documented") return phase15Data(dataset,mode);
+    return extensionData(dataset,mode);
   },[dataset,mode,prepared]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
     && (!profile || row.name===profile)),[rows,family,cohort,profile]);
@@ -216,6 +220,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
       : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
       : dataset==="median" ? `Documented CyberChef median defect. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${median.fidelity.tested_triples} declared integer triples.`
+      : dataset==="pandasYearRange" ? `Documented pandas calendar window. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${pandasYearRange.fidelity.tested_triples} declared sorted triples.`
       : dataset==="juliaMod1" ? `Documented Julia signed modulo. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${juliaMod1.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="itertoolsPad" ? `Documented Rust itertools padding defect. One separately frozen v4 defect and one matched control. Upstream and Mini-C versions agree on ${itertoolsPad.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="goBinomial" ? `Documented Go binomial lower bound. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${goBinomial.fidelity.tested_pairs} declared integer pairs.`
@@ -242,6 +247,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="signedFraction">Phase 15 documented signed fraction</option>
         <option value="goBinomial">Phase 15 documented Go binomial</option>
         <option value="juliaMod1">Phase 15 documented Julia signed modulo</option>
+        <option value="pandasYearRange">Phase 15 documented pandas calendar window</option>
         <option value="itertoolsPad">Bounded v4 documented iterator padding</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);clearFilters();}}>
