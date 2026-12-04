@@ -13,19 +13,19 @@ It also provides scoped program evidence, recorded private Mini-C playback, inte
 - **Research Lab** at `/research` shows real Mini-C control flow, program evidence, recorded traces and versioned benchmarks. The historical workbench is available at `/classic`.
 - **Learn** at `/learn` offers eight checked exercises, hints, explanations and prefilled workspace examples.
 
-![IntentForge homepage in Chromium](audit/phase14_5/screenshots/viewport-1440/home.jpg)
+![IntentForge homepage in Chromium](audit/phase15/screenshots/light/1440/home.jpg)
 
-[Phase 15 review](docs/PHASE_15_FINAL_REVIEW.md) · [Phase 14.5 review](docs/PHASE_14_5_FINAL_REVIEW.md) · [Visual validation](docs/phase14_5_visual_validation.md) · [Motion evidence](docs/phase14_5_motion_validation.md)
+[Phase 15 review](docs/PHASE_15_FINAL_REVIEW.md) · [Proposed 1.0.0-rc.1](docs/phase15_release_readiness.md) · [Visual validation](docs/phase14_5_visual_validation.md) · [Motion evidence](docs/phase15_motion_validation.md)
 
 ## Demonstrate IntentForge
 
 Open **Examples & Learning** to load a prefilled lesson. For the earlier demonstration workflow, open the historical workbench from Research Lab. The [five-minute walkthrough](docs/phase13_demo_guide.md) covers compiler evidence, a confirmed mismatch with a private worker, source review, approval, and abstention. Mini-C supports signed integers, booleans, scoped variables, checked one-dimensional arrays, loops and bounded calls. Full C uses optional Clang analysis. [Language reference](docs/phase4_supported_language.md)
 
-The compiler builds a syntax tree and resolves types and names. The selected intention profile uses that evidence and supplied expectations to propose source changes. Interactive execution runs through a private Linux worker. Public analysis uses the compiler with execution disabled. [Architecture](docs/phase13_architecture_stabilization.md) · [Security](docs/phase13_security_review.md)
+The compiler builds a syntax tree and resolves types and names. The selected intention profile uses that evidence and supplied expectations to propose source changes. Interactive execution runs through a private Linux worker. Public analysis uses the compiler with execution disabled. [Architecture](docs/phase15_architecture.md) · [Security](docs/phase15_security_review.md)
 
-![Reviewed source change in the production preview](audit/phase13/diff-4173.png)
+![Reviewed source change in the production preview](audit/phase15/screenshots/intention/repair-review.jpg)
 
-Phase 13 compares five profiles on the same frozen inputs, reports exact and behavioral agreement separately, and reserves held-out inputs for private verification. [Evaluation](docs/phase13_generalization_evaluation.md) · [Known limitations](docs/phase13_known_limitations.md) · [Release review](docs/PHASE_13_FINAL_REVIEW.md)
+Research Lab compares profiles on frozen input sets and reports exact and behavioral agreement separately. Profile 13 remains the default. Phase 15 experimental results are versioned and report their input partitions and sample sizes. [Evaluation](docs/phase15_independent_evaluation.md) · [Model card](docs/phase15_ml_audit_and_model_card.md) · [Known limitations](docs/phase15_known_limitations.md)
 
 For private execution, open Intention with typed examples, enable runtime trace in Advanced Settings, and open the Research CFG after verification. Use Settings for Light, Dark, System or optional browser-local recovery. Learn includes interactive compiler, evidence and worker-backed exercises. Research Lab → Benchmarks exports filtered reports locally.
 
@@ -75,20 +75,20 @@ proposals. `POST /correction-options` returns ranked choices.
 covers syntax and supported semantic checks. Behavioral correctness depends on
 the intended program.
 
-## Verify Phase 1
+## Verify locally
 
 ```sh
 python -m pytest -q
 python -m benchmarks.run
-python -m benchmarks.audit_training
-python -m scripts.verify_ollama
+python -m benchmarks.phase15_contractual_evaluate --check
+python -m benchmarks.phase15_paired_review --check
 npm --prefix frontend run build
 npm --prefix frontend exec -- playwright install chromium
 npm --prefix frontend test
 ```
 
-The Ollama probe exits with status 1 if the service, configured model, or a
-valid inference result is unavailable. The benchmark keeps that mode optional.
+Run `python -m scripts.verify_ollama` to check the optional Ollama integration.
+It exits with status 1 when the service, configured model, or a valid inference result is unavailable. The benchmark keeps that mode optional.
 Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
 Keep the virtual environment active when running Playwright so it can launch
 the backend.
@@ -122,7 +122,7 @@ and [API documentation](docs/api.md).
 
 The [final review](docs/PHASE_1_FINAL_REVIEW.md) records the 111-case corpus,
 safety decisions, hosted CI, and live Ollama status. The
-[workbench evidence](audit/phase1-final/README.md) contains fresh screenshots and
+[workbench evidence](audit/ui-ux-polish/) contains fresh screenshots and
 reproduction commands. To validate corpus references and reproduce decisions:
 
 ```sh

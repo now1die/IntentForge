@@ -92,3 +92,46 @@ test("compares two recorded interpolation candidates without applying either",as
   await expect(diff.locator('[data-diff="removed"]')).not.toHaveCount(0);
   await expect(timeline.getByRole("button",{name:/apply/i})).toHaveCount(0);
 });
+
+test("scopes approval and history to the restored draft across workspaces",async({page})=>{
+  const destination=(name:string)=>page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name,exact:true});
+  const review=page.getByRole("button",{name:"Review Repair",exact:true});
+  const analyze=page.getByRole("button",{name:"Analyze Intention",exact:true});
+  const source=page.locator(".source-editor .view-lines");
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  await analyze.click();
+  await review.click();
+  await page.getByRole("dialog",{name:"Review source change"}).getByRole("button",{name:"Cancel",exact:true}).click();
+  await page.getByRole("button",{name:"Keep Original",exact:true}).click();
+  await destination("Research Lab").click();
+  await expect(source).toContainText("a - b");
+  await expect(page.getByRole("heading",{name:"Expected Behavior",exact:true})).toBeVisible();
+  await expect(page.getByRole("table").getByRole("cell",{name:"[5,3]",exact:true})).toBeVisible();
+  await destination("Compiler").click();
+  const language=page.getByRole("combobox",{name:"Language",exact:true});
+  await language.selectOption("clang");
+  await expect(source).toContainText("a - b");
+  await language.selectOption("mini");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+Home");
+  await page.keyboard.insertText("// current draft\n");
+  await destination("Intention").click();
+  await expect(page.getByLabel("Case 1 expected output",{exact:true})).toHaveValue("8");
+  await expect(review).toHaveCount(0);
+  await page.getByText(/Repair history \d+ events/).click();
+  const history=page.getByRole("region",{name:"Repair timeline"});
+  await history.getByRole("button",{name:/Original retained/}).click();
+  await Promise.all([
+    page.waitForEvent("dialog").then(dialog=>dialog.accept()),
+    history.getByRole("button",{name:"Restore snapshot",exact:true}).click(),
+  ]);
+  await expect(source).toContainText("a - b");
+  await expect(source).not.toContainText("current draft");
+  await expect(page.getByLabel("Case 1 expected output",{exact:true})).toHaveValue("8");
+  await expect(review).toHaveCount(0);
+  await analyze.click();
+  await expect(review).toBeEnabled();
+  await expect(page.getByRole("dialog",{name:"Review source change"})).toHaveCount(0);
+});
