@@ -83,6 +83,7 @@
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-edge][data-linked=true] path {stroke:var(--graph-active);}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-edge=back][data-linked=true] path {stroke:#c8aae8;}
 :root[data-theme=dark] .flow-canvas [data-cfg] [data-traversed] path {stroke:var(--graph-observed);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block] text {stroke:none;}
 :root[data-theme=dark] .flow-canvas [data-edge] text {stroke:var(--canvas);fill:var(--ink);}
 :root[data-theme=dark] .flow-canvas [data-edge=true] text {fill:var(--success-ink);}
 :root[data-theme=dark] .flow-canvas [data-edge=false] text {fill:var(--error-ink);}

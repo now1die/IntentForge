@@ -242,6 +242,19 @@ test("hands a homepage preview to its workspace caption without delaying navigat
   await page.goto("/");
   const preview=page.getByRole("link",{name:"Open Research Lab",exact:true});
   await preview.scrollIntoViewIfNeeded();
+  // Pause the actual handoff at creation so browser scheduling cannot consume
+  // its short duration before the test observes the transform and cancels it.
+  await page.evaluate(()=>{
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(keyframes,options){
+      const animation=animate.call(this,keyframes,options);
+      if (this.classList.contains("workspace-key")) {
+        animation.pause();
+        animation.currentTime=0;
+      }
+      return animation;
+    };
+  });
   await preview.click();
   const main=page.getByRole("main");
   await expect(main).toHaveAttribute("data-destination","research");
@@ -250,7 +263,7 @@ test("hands a homepage preview to its workspace caption without delaying navigat
     const effect=animation.effect;
     if (!(effect instanceof KeyframeEffect)) return false;
     const [first,last]=effect.getKeyframes();
-    return first.transform!==last.transform && animation.playState==="running";
+    return first.transform!==last.transform && animation.playState==="paused";
   }));
   expect(moving).toBe(true);
   await page.emulateMedia({reducedMotion:"reduce"});
@@ -393,9 +406,11 @@ test("compiler pending and failed requests keep truthful states",async({page})=>
   await expect(page.getByRole("alert").filter({hasText:"The backend could not complete"})).toBeVisible();
   await capture(page,"states","request-error");
   await page.route("**/api/**",route=>route.abort());
+  const failedHealth=page.waitForEvent("requestfailed",{predicate:request=>new URL(request.url()).pathname==="/api/health"});
   await page.reload();
-  await expect(page.getByText("Backend offline",{exact:true})).toBeVisible();
-  await expect(page.locator(".source-editor .monaco-editor")).toBeVisible();
+  await failedHealth;
+  await expect(page.getByText("Backend offline",{exact:true})).toBeVisible({timeout:15000});
+  await expect(page.locator(".source-editor .monaco-editor")).toBeVisible({timeout:15000});
   await capture(page,"states","backend-offline");
 });
 

@@ -549,6 +549,7 @@ test("preserves live Intention, graph, playback and Learning state across theme 
   await page.getByRole("button",{name:"Zoom in",exact:true}).click();
   const block=graph.locator('[data-kind="return"]').first();
   await block.click();
+  await expect(block.locator("text")).toHaveCSS("stroke","none");
   const fill=await block.locator("rect").evaluate(node=>getComputedStyle(node).fill);
   if (process.env.INTENTFORGE_VM_SOCKET) {
     const playback=page.getByRole("region",{name:"Execution trace playback"});

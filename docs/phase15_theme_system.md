@@ -11,3 +11,5 @@ Light keeps the approved Optimus palette. Dark uses graphite surfaces with blue 
 Classic compilation, selected tokens and source were preserved across live Light, Dark and System changes. The editor retains its established dark syntax palette. [Classic audit](../audit/phase15/verification/classic-theme.json)
 
 A printable benchmark report uses a light paper surface even when the workspace is in Dark mode. Chromium produced two populated A4 pages at both desktop and mobile viewport widths and matched all 18 family rows against the frozen report. [Dark workspace print verification](../audit/phase15/performance/dashboard-family-dark.json)
+
+Manual inspection of the archived populated Dark graph and repair review and Light array history and runtime fault frames identified a bright outline around the Dark graph labels. Dark node labels now use the normal light foreground without that outline. A production Chromium check measured the change on an actual return node while exercising theme switching. Archive inspection does not establish physical-device or live touch coverage.

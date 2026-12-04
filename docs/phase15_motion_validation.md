@@ -11,3 +11,5 @@ The interruption walkthrough records fast workspace navigation and actual Learni
 The advanced interruption recording adds actual graph fit and zoom interruption, chart metrics and pagination-scale bars, source-bound comparison changes, and Learning diagnostic navigation. Six focused browser checks measured motion or verified the resulting real state. A gated trace module showed a skeleton only until the genuine private playback loaded. [Advanced interruption recording](../audit/phase15/animations/13-motion-interruptions.mp4)
 
 The graph fit animation cancels when the document becomes hidden. The Chromium regression starts an actual fit, checks that it is active, dispatches a simulated visibility change, and verifies cancellation.
+
+A manual visual sample of the existing interruption recording checked the startup-to-workspace presentation, the retained navigation shell, the Intention diff and Learning layout. This review used the recorded browser session. Live device timing, touch, and actual background tab behavior remain open.

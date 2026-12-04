@@ -291,3 +291,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Paired uncertainty and family coverage
 
 - The derived paired report now computes per-family top-ranked recovery and control-alert counts and Wilson intervals for each measured top-ranked recovery rate. It reproduced without changing the archived case outcomes or gate. [Paired review](../benchmarks/reports/phase15-paired-review.json)
+
+### Built-asset test mode and visual follow-through
+
+- Serial development Chromium at `68b670f` reported 152 passes, two cold-load failures and two analysis-only skips. A clean built-asset rerun passed the six startup, lesson, particle, editor and contract regressions. The built suite uses the unchanged trusted loopback origin and one worker.
+- Focused production Chromium also passed the actual caption animation, disabled/offline health transition and dark CFG label checks. The caption test pauses the real animation at creation to inspect it independently of machine scheduling. The health check waits for the actual failed request. Existing screenshots and a sampled interruption recording were visually reviewed. Physical touch and OS background behavior remain open.

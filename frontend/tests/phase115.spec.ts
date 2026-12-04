@@ -42,7 +42,7 @@ test("workbench routes the API on the frontend origin and shows compiler readine
 });
 
 test("lazy workbench failure shows a reload action without displaying internal errors", async ({page}) => {
-  await page.route("**/src/App.tsx*", (route) => route.abort());
+  await page.route(/\/src\/App\.tsx(?:\?|$)|\/assets\/App-[^/]+\.js$/, (route) => route.abort());
   await page.goto("/classic");
   const fallback=page.getByRole("alert").filter({hasText:"Workbench could not load"});
   await expect(fallback.getByRole("button",{name:"Reload workbench"})).toBeVisible();
@@ -51,7 +51,7 @@ test("lazy workbench failure shows a reload action without displaying internal e
 });
 
 test("failed entry module leaves a static troubleshooting message", async ({page}) => {
-  await page.route("**/src/main.tsx*", (route) => route.abort());
+  await page.route(/\/src\/main\.tsx(?:\?|$)|\/assets\/index-[^/]+\.js$/, (route) => route.abort());
   await page.goto("/classic");
   await expect(page.getByRole("heading",{name:"Loading Compiler Workbench…"})).toBeVisible();
   await expect(page.getByText("If this message stays visible",{exact:false})).toBeVisible();
