@@ -5,6 +5,7 @@ from ai.behavior_oracle import ExecutionLimits, Status, Vector
 from ai.intention_context import Example, Requirement
 from ai.intention_phase15_bounded import PROFILE, experiment_bounded
 from ai.intention_phase15_contractual import experiment_contractual
+from ai.specification import Bounds
 from backend.app.main import app
 from vm.behavioral_executor import MiniCOracle
 
@@ -118,3 +119,34 @@ def test_solves_forwarded_helper_stride_with_permuted_arguments_and_returns():
         unsupported = experiment_bounded(source.replace("drain(amount,side)", body), "entry", examples)
         assert all(edit["action"] != "loop_stride_constraint"
                    for candidate in unsupported["candidates"] for edit in candidate["edits"])
+
+
+def test_finite_contract_reports_defined_returns_for_every_domain_input():
+    source = "int f(int n){return n+1;}"
+    requirement = Requirement(function="f", return_expression="n * 2")
+    report = experiment_bounded(source, "f", requirement, (Bounds(minimum=-2, maximum=2),))
+    assert report["status"] == "compatible_contract"
+    candidate, = report["candidates"]
+    assert report["contract_domain"] == {
+        "status": "checked_returns", "checked": 5, "size": 5, "source_revision": candidate["revision"],
+    }
+    assert "contract_domain" not in experiment_contractual(source, "f", requirement, (Bounds(minimum=-2, maximum=2),))
+    assert report["decision"] == "ABSTAIN"
+
+
+def test_finite_contract_rejects_faults_away_from_user_examples():
+    source = "int divide(int x){return 12/x;}int f(int n){return divide(n)+1;}"
+    requirement = Requirement(function="f", return_expression="divide(n)",
+                              examples=(Example((-1,), -12), Example((1,), 12)))
+    report = experiment_bounded(source, "f", requirement, (Bounds(minimum=-1, maximum=1),))
+    assert report["status"] == "contract_domain_undefined"
+    assert report["contract_domain"]["counterexample"] == (0,)
+    assert report["candidates"] == []
+
+
+def test_finite_contract_reports_truncated_domains_without_claiming_coverage():
+    requirement = Requirement(function="f", return_expression="n * 2")
+    report = experiment_bounded("int f(int n){return n+1;}", "f", requirement, (Bounds(minimum=1, maximum=33),))
+    assert report["status"] == "contract_domain_limit"
+    assert report["contract_domain"] == {"status": "too_large", "checked": 0, "size": 33}
+    assert report["candidates"] == []

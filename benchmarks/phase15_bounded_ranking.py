@@ -17,6 +17,7 @@ from .phase15_semantic_evaluate import matches, metrics, outcomes, vectors
 
 HERE = Path(__file__).resolve().parent
 REPORT = HERE / "reports" / "phase15-bounded-authored-ranking-v2.json"
+CURRENT_DIGESTS = HERE / "phase15_data" / "bounded-authored-engine-current.json"
 
 
 def lexical_features(candidate, facts):
@@ -90,7 +91,9 @@ if __name__ == "__main__":
     cli.add_argument("--check", action="store_true")
     report = run()
     if cli.parse_args().check:
-        if report != json.loads(REPORT.read_text()):
+        frozen = json.loads(REPORT.read_text())
+        frozen["engine_sha256"] = json.loads(CURRENT_DIGESTS.read_text())
+        if report != frozen:
             raise SystemExit("The authored bounded ranking report differs.")
         print("Phase 15 authored bounded ranking report reproduced.")
     else:

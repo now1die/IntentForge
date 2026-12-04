@@ -115,7 +115,7 @@ def observe_partial(context, spec, report, deadline):
                                       for args, value in zip(spec.partial, values, strict=True)]
 
 
-def check_contract(context, spec, report, deadline):
+def check_contract(context, spec, report, deadline, *, project_values=projected, check_domain=None):
     targets, notes = resolve_targets(context, enhanced=True, generalized=True)
     if not targets or any("no unique location" in note for note in notes):
         report["clarification"] = "Select a unique return or condition, or state an explicit Mini-C expression."
@@ -125,11 +125,15 @@ def check_contract(context, spec, report, deadline):
     if not mismatch:
         if supplied:
             try:
-                values = projected(context, spec, deadline, supplied, strict=True)
+                values = project_values(context, spec, deadline, supplied, strict=True)
             except UnsupportedProjection:
                 return "unsupported_domain"
             if not agrees(values, spec.examples):
                 return "contract_conflicts_with_examples"
+        if check_domain:
+            domain_status = check_domain(context, spec, report, deadline)
+            if domain_status:
+                return domain_status
         return "contract_structure_matches"
     if any(target.observed is None for target in mismatch):
         return "unsupported_contract_target"
@@ -144,13 +148,17 @@ def check_contract(context, spec, report, deadline):
         matched, _ = resolve_targets(revised, enhanced=True, generalized=True)
         if len(matched) != len(targets) or not all(target.matches for target in matched):
             return "contract_edit_unresolved"
-        predictions = projected(revised, spec, deadline, supplied, strict=True)
+        predictions = project_values(revised, spec, deadline, supplied, strict=True)
     except UnsupportedProjection:
         return "unsupported_domain"
     except (ContextLimit, ProjectionLimit, RecursionError):
         return "analysis_limited"
     if not agrees(predictions, spec.examples):
         return "contract_conflicts_with_examples"
+    if check_domain:
+        domain_status = check_domain(revised, spec, report, deadline)
+        if domain_status:
+            return domain_status
     digest = source_revision(new_source)
     report["candidates"].append({
         "id": candidate_identity(report["revision"], digest), "source": new_source, "revision": digest,
@@ -172,7 +180,8 @@ def agrees(values, examples):
 
 
 def experiment_contractual(source, entry, requirement=None, bounds=None, partial=(), *, pairs=True,
-                           profile=PROFILE, sites=None, model_for=select_models, values_for=checked_values):
+                           profile=PROFILE, sites=None, model_for=select_models, values_for=checked_values,
+                           check_domain=None):
     report = report_for(source, profile)
     deadline = monotonic() + SECONDS
     try:
@@ -200,7 +209,12 @@ def experiment_contractual(source, entry, requirement=None, bounds=None, partial
                 [(row.args, row.expected_return) for row in spec.examples],
             ])
             report["vectors"] = [{"arguments": row.args, "expected": row.expected_return} for row in spec.examples]
-            report["status"] = check_contract(context, spec, report, deadline)
+            def project_values(current, spec, cutoff, vectors, *, strict):
+                _, model = model_for(current, spec.function, cutoff)
+                return values_for(model, spec.function, vectors, strict=strict)
+
+            report["status"] = check_contract(context, spec, report, deadline,
+                                              project_values=project_values, check_domain=check_domain)
         observe_partial(context, spec, report, deadline)
         report["specification"] = spec.summary()
         return report

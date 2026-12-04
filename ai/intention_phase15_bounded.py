@@ -1,7 +1,10 @@
 """Opt-in v4 synthesis for supported, bounded scalar recurrence contracts."""
 from dataclasses import replace
+from itertools import product
+from math import prod
+from time import monotonic
 
-from analysis_evidence.identity import binding_identity, block_identity, node_identity
+from analysis_evidence.identity import binding_identity, block_identity, node_identity, source_revision
 from analysis_evidence.semantic_state import binding, scalar
 from compiler import ast_nodes as ast
 
@@ -9,10 +12,13 @@ from .intention_candidates import Edit
 from .intention_context import Example
 from .intention_phase15_contractual import experiment_contractual, extra_sites
 from .intention_phase15_semantic import SemanticProgress, SemanticProjection, Site, select_models
+from .intention_phase8 import ProjectionLimit, UnsupportedProjection
 from .intention_phase95_flow import InvalidSample, Loop, project
+from .specification import typed
 
 PROFILE = "phase15-bounded-v4"
 MAX_STRIDE = 16
+MAX_CONTRACT_INPUTS = 32
 
 
 def compatible_strides(boundary, examples, index, original):
@@ -194,6 +200,42 @@ def forwarded_stride_sites(context, program, model, entry, examples):
     return [replace(site, bindings=(*site.bindings, origin)) for site in sites]
 
 
+def check_finite_contract(context, spec, report, deadline):
+    """Check defined, correctly typed returns on every explicitly admitted input."""
+    if spec.bounds is None:
+        return None
+    axes = []
+    for (_, kind), axis in zip(spec.parameters, spec.bounds, strict=True):
+        if kind == "bool":
+            axes.append((False, True))
+        elif axis is None:
+            report["contract_domain"] = {"status": "unbounded", "checked": 0}
+            return None
+        else:
+            axes.append(range(axis.minimum, axis.maximum + 1))
+    count = prod(map(len, axes))
+    if count > MAX_CONTRACT_INPUTS:
+        report["contract_domain"] = {"status": "too_large", "checked": 0, "size": count}
+        return "contract_domain_limit"
+    evidence = {"status": "checking", "checked": 0, "size": count, "source_revision": source_revision(context.source)}
+    report["contract_domain"] = evidence
+    try:
+        _, model = bounded_models(context, spec.function, deadline)
+        for arguments in product(*axes):
+            if monotonic() >= deadline:
+                raise ProjectionLimit
+            observation = project(model, spec.function, arguments, observer=BoundedProgress(model, strict=True))
+            evidence["checked"] += 1
+            if not typed(observation.value, spec.return_type):
+                evidence.update(status="undefined_return", counterexample=arguments, issue=observation.issue)
+                return "contract_domain_undefined"
+    except (UnsupportedProjection, ProjectionLimit):
+        evidence["status"] = "incomplete"
+        return "contract_domain_incomplete"
+    evidence["status"] = "checked_returns"
+    return None
+
+
 def experiment_bounded(source, entry, requirement=None, bounds=None, partial=()):
     examples = requirement.examples if requirement is not None else ()
 
@@ -210,5 +252,5 @@ def experiment_bounded(source, entry, requirement=None, bounds=None, partial=())
 
     return experiment_contractual(
         source, entry, requirement, bounds, partial, profile=PROFILE, sites=sites,
-        model_for=bounded_models, values_for=bounded_values,
+        model_for=bounded_models, values_for=bounded_values, check_domain=check_finite_contract,
     )
