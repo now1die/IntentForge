@@ -358,3 +358,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Ninth frozen V3 pair
 
 - Pinned dart-more at `69fa4df` before scoring. Both native Dart revisions matched their respective Mini-C adapters on 288 signed pairs. The corrected result agreed with the independent LCM reference. Both profiles abstained. The frozen V3 cohort now reports 2/9 versus 1/9 guided top-ranked recovery, exact paired p=1 and zero guided control alerts. The pinned replay repeated exactly and a built Chromium dashboard check passed. The screening registry verified 16 registrations and 13 exclusions. [Frozen replay](../benchmarks/reports/phase15-documented-dart-more-lcm-v3.json)
+
+### Production visual review and sustained Research window
+
+- Manually inspected current Classic Light and Dark token views and a settled compiler hover, and reused the archived Dark chart, call-stack, dependency graph and offline captures. Captured only the missing Classic states and settled hover. Three targeted production Chromium checks passed, including the current V3 and V4 dashboard selections.
+- The seven-route production smoke passed. Two 120-second Research idle windows measured 132 ms and 8 ms of renderer task time at desktop and emulated mobile widths. The latest build's landing entry, destination and particle JavaScript totaled 73.10 kB gzip, within the 83.6 kB budget. The lazy Research dashboard was 24.49 kB gzip. [Raw measurements](../audit/phase15/performance/sustained-research.json)
