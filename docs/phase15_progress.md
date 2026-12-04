@@ -342,3 +342,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Inductive bounds through loop bodies
 
 - Extended the constant-stride analysis to for-loop bodies that preserve the counter, including a conditional continue and writes to another local. The proof also recognizes increments, decrements and direct affine assignments. The UI scopes the interval to a false guard after at least one iteration. Twenty-nine focused Python checks and the updated Chromium proof scenario passed.
+
+### Live background-tab motion check
+
+- Headed Chromium used native X11 Ctrl+Tab on the built Home and Compiler pages. The visible Home increased its particle frame counter. After Chromium hid the tab, the application reported paused and held frame 119 across one second of observations. This adds genuine desktop browser evidence for Home. Physical touch and broader live motion remain open. [Native tab evidence](../audit/phase15/verification/native-tab-visibility.json)
