@@ -166,8 +166,13 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
   const fitAnimation=useRef<Animation|null>(null);
   const reduced=useReducedMotion();
   useEffect(()=>{
+    const pause=()=>{if (document.hidden) fitAnimation.current?.cancel();};
+    document.addEventListener("visibilitychange",pause);
     if (reduced) fitAnimation.current?.cancel();
-    return ()=>fitAnimation.current?.cancel();
+    return ()=>{
+      document.removeEventListener("visibilitychange",pause);
+      fitAnimation.current?.cancel();
+    };
   },[reduced]);
   const update=(next:GraphState)=>{
     fitAnimation.current?.cancel();
@@ -209,7 +214,7 @@ export function FlowDiagram({ graph:original, code, onLocate, compact = false, s
     const group=svg.current?.querySelector<SVGGElement>("[data-graph-transform]");
     const transform=group && getComputedStyle(group).transform;
     setView(initialGraphView);
-    if (!group?.animate || reduced || !transform || transform==="none" || view===initialGraphView) return;
+    if (!group?.animate || reduced || document.hidden || !transform || transform==="none" || view===initialGraphView) return;
     const tokens=getComputedStyle(group);
     fitAnimation.current=group.animate([{transform},{transform:"none"}],{
       duration:Number.parseFloat(tokens.getPropertyValue("--motion-page")),

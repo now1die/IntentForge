@@ -97,12 +97,29 @@ test("searches, rearranges, collapses and exports an actual control-flow graph",
   await page.getByRole("combobox",{name:"Layout",exact:true}).selectOption("horizontal");
   await expect(loop).not.toHaveAttribute("transform",initial!);
   await page.getByRole("button",{name:"Zoom in",exact:true}).click();
-  await page.getByRole("button",{name:"Fit graph",exact:true}).click();
+  const fit=page.getByRole("button",{name:"Fit graph",exact:true});
   const transform=graph.locator("[data-graph-transform]");
-  expect(await transform.evaluate(element=>element.getAnimations().some(animation=>animation.playState==="running"))).toBe(true);
+  const moving=await fit.evaluate(element=>{
+    (element as HTMLButtonElement).click();
+    const group=document.querySelector("[data-graph-transform]");
+    return group?.getAnimations().some(animation=>animation.playState==="running");
+  });
+  expect(moving).toBe(true);
   await page.getByRole("button",{name:"Zoom in",exact:true}).click();
   await expect(graph).toHaveAttribute("data-zoom","1.25");
   expect(await transform.evaluate(element=>element.getAnimations().length)).toBe(0);
+  const stopped=await fit.evaluate(element=>{
+    (element as HTMLButtonElement).click();
+    const group=document.querySelector("[data-graph-transform]");
+    const animated=group?.getAnimations().some(animation=>animation.playState==="running");
+    Object.defineProperty(document,"hidden",{value:true,configurable:true});
+    document.dispatchEvent(new Event("visibilitychange"));
+    const cancelled=group?.getAnimations().length===0;
+    Reflect.deleteProperty(document,"hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+    return animated && cancelled;
+  });
+  expect(stopped).toBe(true);
   await page.getByRole("combobox",{name:"Node type",exact:true}).selectOption("loop_header");
   await expect(graph.locator('[data-filtered="true"]').first()).toBeVisible();
   await page.getByRole("combobox",{name:"Loop region",exact:true}).selectOption(await loop.getAttribute("data-block") ?? "");

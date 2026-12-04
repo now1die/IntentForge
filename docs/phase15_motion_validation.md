@@ -9,3 +9,5 @@ The recordings contain 23 Chromium walkthroughs. The execution walkthroughs show
 The interruption walkthrough records fast workspace navigation and actual Learning feedback. The active destination received focus with the navbar and source preserved. Targeted Chromium also checked reduced motion, private playback speed and scrubbing, and pausing on a simulated hidden document. [Interruption recording](../audit/phase15/animations/02c-interrupted-navigation-and-learning.mp4)
 
 The advanced interruption recording adds actual graph fit and zoom interruption, chart metrics and pagination-scale bars, source-bound comparison changes, and Learning diagnostic navigation. Six focused browser checks measured motion or verified the resulting real state. A gated trace module showed a skeleton only until the genuine private playback loaded. [Advanced interruption recording](../audit/phase15/animations/13-motion-interruptions.mp4)
+
+The graph fit animation cancels when the document becomes hidden. The Chromium regression starts an actual fit, checks that it is active, dispatches a simulated visibility change, and verifies cancellation.

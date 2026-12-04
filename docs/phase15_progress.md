@@ -230,3 +230,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Pinned the llama.cpp negative slice bug and clean control before replay at `b0f8205`. Native and Mini-C behavior agreed on all 216 declared triples. Neither engine emitted a repair or flagged the control. V3 now has three projects and three families, 1/3 guided behavioral recovery versus 0/3 shipped, and exact paired p=1. The remaining threshold is 17 eligible pairs and one additional family. [Frozen replay](../benchmarks/reports/phase15-documented-llama-cpp-slice-v3.json)
 - Shared v3 scoring reproduced both recent native reports. The updated paired table, 140-call resource probe and ten archived dependency notices are reproducible. TypeScript and two targeted Chromium checks passed, including case inspection and per-dataset denominators.
+
+### Batch C recorded states and graph interruption
+
+- Six populated Chromium axe audits passed in light and dark across array and variable writes, runtime faults and repair history. The audit found and prompted a dark contrast fix for the selected array summary. A production Chromium regression passed for graph-fit cancellation on simulated document hide, and cross-workspace approval and restoration passed again. Manual and physical-device review remain open. [Recorded views audit](../audit/phase15/verification/recorded-views-theme.json)

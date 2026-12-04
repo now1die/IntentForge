@@ -170,6 +170,45 @@ async function auditThemeOverlays() {
   if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
 }
 
+async function auditRecordedViews() {
+  const base=candidate.replace(/\/$/,"");
+  for (const theme of ["light","dark"]) {
+    const context=await browser.newContext({viewport,reducedMotion:"reduce",colorScheme:theme});
+    const page=await context.newPage();
+    const button=name=>page.getByRole("button",{name,exact:true});
+    const nav=page.getByRole("navigation",{name:"Primary navigation"});
+    await open(page,base,"/learn");
+    await button("Try Example: An exclusive loop bound").click();
+    await page.getByText("Advanced Settings",{exact:true}).click();
+    await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+    const requested=page.waitForResponse(response=>response.request().method()==="POST" &&
+      new URL(response.url()).pathname.endsWith("/v1/behavioral-verification"));
+    await button("Analyze Intention").click();
+    const recorded=await (await requested).json();
+    const events=recorded.original?.execution?.playback?.events;
+    const write=events?.filter(event=>event.vector===0).findIndex(event=>
+      event.changes.some(change=>change.operation==="write" && change.name==="a"));
+    if (write==null || write<0) throw new Error("The private worker did not record an array write");
+    await nav.getByRole("link",{name:"Research Lab",exact:true}).click();
+    const trace=page.getByRole("region",{name:"Execution trace playback"});
+    await trace.getByLabel("Trace position").fill(String(write));
+    await trace.locator("details summary").filter({hasText:/a · int\[\]/}).click();
+    await trace.locator(".execution-cells li[data-changed]").first().waitFor();
+    await report(page,"Phase 15","Recorded array and variable state");
+    await trace.getByRole("button",{name:"Jump to recorded fault"}).click();
+    await trace.locator(".trace-runtime-issue[data-trace-current]").waitFor();
+    await report(page,"Phase 15","Recorded runtime fault");
+    await nav.getByRole("link",{name:"Intention",exact:true}).click();
+    await page.getByText(/Repair history \d+ events/).click();
+    const history=page.getByRole("region",{name:"Repair timeline"});
+    await history.getByRole("button",{name:/Behavioral verification/}).last().click();
+    await history.getByText("Recorded worker results",{exact:true}).click();
+    await report(page,"Phase 15","Repair history with private observations");
+    await context.close();
+  }
+  if (results.some(row=>row.width[1]>row.width[0] || row.violations.length)) process.exitCode=1;
+}
+
 async function auditThemeSemantics(privateWorker) {
   const base=candidate.replace(/\/$/,"");
   for (const theme of ["light","dark"]) {
@@ -257,6 +296,7 @@ try {
   if (scope==="--scoped-dataflow") await auditScopedDataflow();
   if (scope==="--intention-evidence") await auditIntentionEvidence();
   if (scope==="--theme-overlays") await auditThemeOverlays();
+  if (scope==="--recorded-views") await auditRecordedViews();
   if (scope==="--classic-theme") await auditClassicThemes();
   if (scope==="--theme-semantics" || scope==="--theme-semantics-private")
     await auditThemeSemantics(scope==="--theme-semantics-private");

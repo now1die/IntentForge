@@ -845,6 +845,7 @@ html:has(.product) { scroll-padding-top:94px; }
 .execution-cells { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:.4rem; list-style:none; padding-inline-start:0 !important; }
 .execution-cells li { border:1px solid var(--border-subtle); border-radius:6px; padding:.35rem; }
 .execution-state [data-changed] { background:var(--rose); color:var(--focus-ink); }
+.product .execution-state details[data-changed] > summary { color:var(--focus-ink); }
 .graph-node[data-visited]:not([data-trace]) :is(rect,polygon) { stroke:var(--graph-observed); stroke-dasharray:3 2; }
 .graph-edge[data-traversed] path { stroke:var(--graph-observed); stroke-width:3; }
 
