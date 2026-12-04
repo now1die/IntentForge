@@ -82,3 +82,7 @@ Three alternating serial passes of the 72-call authored v3 benchmark measured a 
 ### Reuse AST field descriptors
 
 Profiling 18 guided authored mutations found 20,084 repeated calls to dataclass field introspection. The shared AST walk now caches the field names by compiler node type. Walk order, compiler admission and checked candidate validation remain in the same path. Three alternate serial runs measured v3 at 1.002 ms median and 26.646 ms p95 at `91ce010`, and 0.946 ms median and 25.383 ms p95 with the cache. The median and p95 are medians across the three run summaries. The p95 still exceeds the comparative gate. The measurements cover the existing authored corpus. [Raw observations](../audit/phase15/performance/ast-field-reuse.json)
+
+### Two-minute research idle observations
+
+The built analysis-only preview at `69fa4df` passed all seven route checks before profiling. After five live benchmark drilldowns at each width, the 120-second idle windows accumulated 132 ms of renderer tasks at 1440 px and 8 ms at an emulated 390 px. The JavaScript heap fell by 4,057,004 bytes on desktop and rose by 120 bytes at the narrower viewport. Cold Home took 697 ms, Monaco readiness took 518 ms, and ten theme switches took 334 ms. Run `profile-phase15.mjs` with `--sustained-research` to repeat the two-minute windows. These samples cover one local Chromium instance under reduced motion. [Raw measurements](../audit/phase15/performance/sustained-research.json)

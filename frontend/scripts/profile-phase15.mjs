@@ -118,7 +118,9 @@ async function profileWorkspaces() {
       await page.getByRole("combobox",{name:"Defect family"}).selectOption("recursive-argument-order");
       await page.getByRole("combobox",{name:"Chart metric"}).selectOption("exact");
     });
-    if (process.argv.includes("--research-follow-through")) {
+    const sustained = process.argv.includes("--sustained-research");
+    if (sustained || process.argv.includes("--research-follow-through")) {
+      const idleSeconds = sustained ? 120 : 30;
       const target=page.getByRole("combobox",{name:"Benchmark profile"});
       const failures=page.getByRole("combobox",{name:"Inspect failed case"});
       const findings=page.getByRole("region",{name:"Benchmark case source"});
@@ -133,7 +135,7 @@ async function profileWorkspaces() {
             await findings.waitFor();
           });
         }
-        await measure(`benchmark-idle-30s-${width}`,()=>page.waitForTimeout(30_000));
+        await measure(`benchmark-idle-${idleSeconds}s-${width}`,()=>page.waitForTimeout(idleSeconds * 1000));
       }
       await page.setViewportSize({width:1440,height:900});
     }
