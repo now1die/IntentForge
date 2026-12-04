@@ -322,3 +322,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - A clean archive at `2653dd5` passed 154 private Chromium checks, with two analysis-only skips and no failures. Both skipped scenarios passed in the separate sanitizer production run.
 - Pinned mathjs sparse-cell GCD at `854c56b` before scoring. Both native revisions matched their respective Mini-C adapters on 169 pairs. Frozen v3 and shipped 13 abstained. The eight-pair v3 cohort reports 2/8 versus 1/8 guided top-ranked recovery, exact paired p=1 and zero guided control alerts. The built Chromium dashboard scenario and 36 focused Python tests passed. The screening command verified 13 pinned registrations and nine exclusions. [Replay](../benchmarks/reports/phase15-documented-mathjs-sparse-gcd-v3.json)
+
+### AST walk profiling
+
+- The full private-worker Python suite at `91ce010` passed 940 tests. Field-name reuse removed repeated AST dataclass introspection in the experimental engine's hottest authored path. Three alternating authored runs recorded a lower median and p95. Both frozen authored reports and the separate native V4 replay reproduced. The comparative tail gate remains open. [Raw observations](../audit/phase15/performance/ast-field-reuse.json)

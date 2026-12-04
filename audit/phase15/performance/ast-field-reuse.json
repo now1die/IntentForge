@@ -1,0 +1,181 @@
+{
+  "baseline_revision": "91ce010ac547ae5df1de298e46a590031c958cbd",
+  "command": "OPENBLAS_NUM_THREADS=1 python -m benchmarks.phase15_contractual_evaluate --latency",
+  "median_across_runs": {
+    "after": {
+      "contractual-v3": {
+        "median": 0.946,
+        "p95": 25.383
+      },
+      "semantic-v2": {
+        "median": 0.806,
+        "p95": 9.505
+      },
+      "shipped-13": {
+        "median": 1.38,
+        "p95": 3.68
+      },
+      "v3-single": {
+        "median": 0.927,
+        "p95": 8.555
+      }
+    },
+    "before": {
+      "contractual-v3": {
+        "median": 1.002,
+        "p95": 26.646
+      },
+      "semantic-v2": {
+        "median": 0.842,
+        "p95": 8.806
+      },
+      "shipped-13": {
+        "median": 1.455,
+        "p95": 3.293
+      },
+      "v3-single": {
+        "median": 0.972,
+        "p95": 9.222
+      }
+    }
+  },
+  "runs": {
+    "after": [
+      {
+        "contractual-v3": {
+          "median": 0.944,
+          "n": 72,
+          "p95": 25.383
+        },
+        "semantic-v2": {
+          "median": 0.802,
+          "n": 72,
+          "p95": 9.375
+        },
+        "shipped-13": {
+          "median": 1.376,
+          "n": 72,
+          "p95": 3.784
+        },
+        "v3-single": {
+          "median": 0.927,
+          "n": 72,
+          "p95": 8.555
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 0.946,
+          "n": 72,
+          "p95": 24.699
+        },
+        "semantic-v2": {
+          "median": 0.807,
+          "n": 72,
+          "p95": 9.505
+        },
+        "shipped-13": {
+          "median": 1.38,
+          "n": 72,
+          "p95": 3.276
+        },
+        "v3-single": {
+          "median": 0.906,
+          "n": 72,
+          "p95": 8.205
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 1.028,
+          "n": 72,
+          "p95": 26.574
+        },
+        "semantic-v2": {
+          "median": 0.806,
+          "n": 72,
+          "p95": 9.733
+        },
+        "shipped-13": {
+          "median": 1.447,
+          "n": 72,
+          "p95": 3.68
+        },
+        "v3-single": {
+          "median": 0.967,
+          "n": 72,
+          "p95": 8.583
+        }
+      }
+    ],
+    "before": [
+      {
+        "contractual-v3": {
+          "median": 1.002,
+          "n": 72,
+          "p95": 26.646
+        },
+        "semantic-v2": {
+          "median": 0.842,
+          "n": 72,
+          "p95": 8.83
+        },
+        "shipped-13": {
+          "median": 1.455,
+          "n": 72,
+          "p95": 3.872
+        },
+        "v3-single": {
+          "median": 0.972,
+          "n": 72,
+          "p95": 9.017
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 1.0,
+          "n": 72,
+          "p95": 28.143
+        },
+        "semantic-v2": {
+          "median": 0.87,
+          "n": 72,
+          "p95": 8.806
+        },
+        "shipped-13": {
+          "median": 1.48,
+          "n": 72,
+          "p95": 3.293
+        },
+        "v3-single": {
+          "median": 0.971,
+          "n": 72,
+          "p95": 9.222
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 1.002,
+          "n": 72,
+          "p95": 26.263
+        },
+        "semantic-v2": {
+          "median": 0.833,
+          "n": 72,
+          "p95": 8.714
+        },
+        "shipped-13": {
+          "median": 1.448,
+          "n": 72,
+          "p95": 3.186
+        },
+        "v3-single": {
+          "median": 0.974,
+          "n": 72,
+          "p95": 9.3
+        }
+      }
+    ]
+  },
+  "scope": "Three serial alternating authored runs with 72 invocations per profile and run"
+}

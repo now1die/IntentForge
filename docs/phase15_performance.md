@@ -78,3 +78,7 @@ Three serial Chromium runs on `6ea5d40` measured median elapsed times of 643 ms 
 ### Check supplied agreement before repair search
 
 Three alternating serial passes of the 72-call authored v3 benchmark measured a median-of-medians of 1.125 ms at `08a2965` and 1.019 ms with the early agreement return. Median-of-p95s were 27.209 and 27.195 ms. Shipped profile 13 measured 1.527 ms median and 3.598 ms p95 across the revised runs. The change retains compiler admission and checked projection on the original. It skips hypothesis generation only after all supplied returns agree. It provides no measured tail improvement, and the promotion tail gate remains open. [Raw observations](../audit/phase15/performance/checked-agreement-first.json)
+
+### Reuse AST field descriptors
+
+Profiling 18 guided authored mutations found 20,084 repeated calls to dataclass field introspection. The shared AST walk now caches the field names by compiler node type. Walk order, compiler admission and checked candidate validation remain in the same path. Three alternate serial runs measured v3 at 1.002 ms median and 26.646 ms p95 at `91ce010`, and 0.946 ms median and 25.383 ms p95 with the cache. The median and p95 are medians across the three run summaries. The p95 still exceeds the comparative gate. The measurements cover the existing authored corpus. [Raw observations](../audit/phase15/performance/ast-field-reuse.json)

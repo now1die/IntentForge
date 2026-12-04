@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass, fields
+from functools import lru_cache
 from typing import Any
 
 from compiler.ast_nodes import ASTNode, FunctionDefinition, Identifier
@@ -62,13 +63,20 @@ def overlapping(left: SourceSpan, right: SourceSpan) -> bool:
     return left.start.offset < right.end.offset and right.start.offset < left.end.offset
 
 
+@lru_cache(maxsize=64)
+def _ast_field_names(node_type: type[ASTNode]) -> tuple[str, ...]:
+    return tuple(descriptor.name for descriptor in fields(node_type))
+
+
 def ast_children(node: ASTNode):
-    for descriptor in fields(node):
-        member = getattr(node, descriptor.name)
+    for name in _ast_field_names(type(node)):
+        member = getattr(node, name)
         if isinstance(member, ASTNode):
-            yield descriptor.name, member
+            yield name, member
         elif isinstance(member, list):
-            yield from ((descriptor.name, item) for item in member if isinstance(item, ASTNode))
+            for item in member:
+                if isinstance(item, ASTNode):
+                    yield name, item
 
 
 @dataclass(slots=True)
