@@ -244,41 +244,54 @@ test("rewinds genuine playback and synchronizes exact blocks without further exe
 });
 
 test("shows the same scoped intention evidence in graph and list views", async ({page})=>{
-  await page.goto("/learn");
-  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
-  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
-  await page.getByText("Intention evidence",{exact:true}).click();
-  const graph=page.getByRole("group",{name:"Intention evidence graph"});
-  await expect(graph).toBeVisible();
-  await expect(graph.locator("[data-relationship=supports]").first()).toBeAttached();
-  const requirement=graph.getByRole("button",{name:/^Requirement · .*supplied examples/});
-  await expect(requirement).toHaveAttribute("data-tone","requirement");
-  await expect(requirement.locator("text.evidence-caption")).toHaveText("Requirement");
-  await expect(requirement.locator("path.evidence-symbol")).toBeVisible();
-  await requirement.press("Enter");
-  await expect(requirement).toHaveAttribute("aria-pressed","true");
-  const panel=page.getByRole("region",{name:"Selected intention evidence"});
-  await panel.getByRole("button",{name:/^requires ·/}).first().click();
-  await expect(graph.locator('[data-kind="hypothesis"][aria-pressed="true"]')).toBeVisible();
-  const candidate=graph.locator('[data-kind="candidate"]').first();
-  await candidate.click();
-  if (process.env.INTENTFORGE_VM_SOCKET) {
-    await expect(graph.getByRole("button",{name:"Failed check · MISMATCHES SUPPLIED TESTS",exact:true})).toHaveAttribute("data-tone","failure");
-    await expect(graph.getByRole("button",{name:"Passed check · MATCHES SUPPLIED TESTS",exact:true})).toHaveAttribute("data-tone","support");
-  } else {
-    await expect(panel.getByText("Behavior remains unverified for this candidate.",{exact:true})).toBeVisible();
-    await expect(graph.getByRole("button",{name:/SUPPLIED TESTS/})).toHaveCount(0);
+  let releaseEditor=()=>{};
+  const editorDelay=new Promise<void>(resolve=>{releaseEditor=resolve;});
+  await page.route(/\/CodeEditor(?:\.tsx(?:\?|$)|-[^/]+\.js$)/,async route=>{
+    await editorDelay;
+    await route.continue();
+  });
+  try {
+    await page.goto("/learn");
+    await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+    await page.getByText("Intention evidence",{exact:true}).click();
+    const graph=page.getByRole("group",{name:"Intention evidence graph"});
+    await expect(graph).toBeVisible();
+    await expect(graph.locator("[data-relationship=supports]").first()).toBeAttached();
+    const requirement=graph.getByRole("button",{name:/^Requirement · .*supplied examples/});
+    await expect(requirement).toHaveAttribute("data-tone","requirement");
+    await expect(requirement.locator("text.evidence-caption")).toHaveText("Requirement");
+    await expect(requirement.locator("path.evidence-symbol")).toBeVisible();
+    await requirement.press("Enter");
+    await expect(requirement).toHaveAttribute("aria-pressed","true");
+    const panel=page.getByRole("region",{name:"Selected intention evidence"});
+    await panel.getByRole("button",{name:/^requires ·/}).first().click();
+    await expect(graph.locator('[data-kind="hypothesis"][aria-pressed="true"]')).toBeVisible();
+    const candidate=graph.locator('[data-kind="candidate"]').first();
+    await candidate.click();
+    if (process.env.INTENTFORGE_VM_SOCKET) {
+      await expect(graph.getByRole("button",{name:"Failed check · MISMATCHES SUPPLIED TESTS",exact:true})).toHaveAttribute("data-tone","failure");
+      await expect(graph.getByRole("button",{name:"Passed check · MATCHES SUPPLIED TESTS",exact:true})).toHaveAttribute("data-tone","support");
+    } else {
+      await expect(panel.getByText("Behavior remains unverified for this candidate.",{exact:true})).toBeVisible();
+      await expect(graph.getByRole("button",{name:/SUPPLIED TESTS/})).toHaveCount(0);
+    }
+    const candidateFilter=page.getByRole("combobox",{name:"Evidence candidate"});
+    await candidateFilter.selectOption({index:1});
+    await page.getByRole("button",{name:"List view",exact:true}).click();
+    await expect(page.locator(".evidence-list button[aria-pressed=true]")).toContainText("candidate");
+    await panel.getByRole("button",{name:/^changes · Proposed edit location/}).click();
+    await expect(panel.getByLabel("Source excerpt")).toContainText("a - b");
+    await panel.getByRole("button",{name:/^Source line/}).click();
+    const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+    await expect(editor).toHaveCount(0);
+    releaseEditor();
+    await expect(editor).toBeFocused({timeout:15000});
+    await page.getByRole("button",{name:/validation · Candidate passed compiler validation/}).first().click();
+    await expect(panel).toContainText("mini-c-compiler");
+  } finally {
+    releaseEditor();
   }
-  const candidateFilter=page.getByRole("combobox",{name:"Evidence candidate"});
-  await candidateFilter.selectOption({index:1});
-  await page.getByRole("button",{name:"List view",exact:true}).click();
-  await expect(page.locator(".evidence-list button[aria-pressed=true]")).toContainText("candidate");
-  await panel.getByRole("button",{name:/^changes · Proposed edit location/}).click();
-  await expect(panel.getByLabel("Source excerpt")).toContainText("a - b");
-  await panel.getByRole("button",{name:/^Source line/}).click();
-  await expect(page.getByRole("textbox",{name:"Mini-C source editor",exact:true})).toBeFocused();
-  await page.getByRole("button",{name:/validation · Candidate passed compiler validation/}).first().click();
-  await expect(panel).toContainText("mini-c-compiler");
 });
 
 const semanticEvidenceCases=[

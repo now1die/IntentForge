@@ -182,6 +182,7 @@ export default function App() {
   const [notice, setNotice] = useState("Ready to analyze");
   const [selected, setSelected] = useState<Diagnostic | null>(null);
   const editor = useRef<EditorHandle | null>(null);
+  const pendingLocation = useRef<{span:SourceSpan; source:string; page:typeof page} | null>(null);
   const current = useRef(initial.code);
   const task = useRef<AbortController | null>(null);
   const tokenTask = useRef<AbortController | null>(null);
@@ -248,6 +249,7 @@ export default function App() {
   },[draftEnabled,recoverable,classic,dirty,code,language,intentionDraft]);
 
   function changeSource(value: string, event?: EditorChanges) {
+    if (value !== current.current) pendingLocation.current = null;
     const previousBookmarks=bookmarkLines.current;
     if (previousBookmarks.length) {
       const mapped=event && !event.isFlush ? previousBookmarks.flatMap(line=>{
@@ -402,10 +404,14 @@ export default function App() {
   }
   function locate(span: SourceSpan) {
     const instance = editor.current;
-    instance?.revealLineInCenter(span.start.line, reduced ? 1 : 0);
-    instance?.setSelection({startLineNumber:span.start.line, startColumn:span.start.column,
+    if (!instance) {
+      pendingLocation.current = {span, source:current.current, page};
+      return;
+    }
+    instance.revealLineInCenter(span.start.line, reduced ? 1 : 0);
+    instance.setSelection({startLineNumber:span.start.line, startColumn:span.start.column,
       endLineNumber:span.end.line,endColumn:span.end.column});
-    instance?.focus();
+    instance.focus();
     setSourceLine(span.start.line);
   }
   function focusClang(span: ClangSpan) {
@@ -556,6 +562,9 @@ export default function App() {
                 if (viewState.current?.source === current.current && viewState.current.value) instance.restoreViewState(viewState.current.value);
                 if (!classic) instance.onDidChangeCursorPosition(event=>setSourceLine(event.position.lineNumber));
                 instance.onDidDispose(() => { if (editor.current === instance) editor.current = null; });
+                const request = pendingLocation.current;
+                pendingLocation.current = null;
+                if (request?.source === current.current && request.page === page) locate(request.span);
               }}
             />
           </div>

@@ -262,3 +262,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Bidirectional loop and logical prefix checks
 
 - The opt-in v4 solver now admits checked monotonic progress in either direction and a guarded last-active-cell edit. Authored Mini-C holdouts passed for both loop forms and the logical prefix. The solver abstained from proposing the prefix rule without a nonempty path guard. All 34 focused tests passed. The authored v3 and v4 results and frozen negative-slice replay reproduced.
+
+### Comprehensive Chromium rerun and editor startup race
+
+- At `bcb955d`, a clean archive, fresh dependencies and a single Chromium test worker used the configured isolated Mini-C service. The full run passed 154, skipped the two analysis-only cases and had zero failures. Both skipped cases then passed against the analysis-only production build. A later CI run exposed source navigation before Monaco mounts. A regression delays the editor bundle, clicks the existing evidence link and verifies that the loaded editor receives focus. The delayed-load case passed with both analysis-only scenarios.
