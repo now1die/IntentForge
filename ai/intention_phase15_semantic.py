@@ -282,19 +282,20 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
     report["entry"] = entry
     if examples:
         report["vectors"] = [{"arguments": args, "expected": want} for args, want in unique.items()]
-    mapper = SourceMap(source, "main.mc")
     try:
         program, projection = model_for(context, entry, deadline)
+        if examples:
+            original = values_for(projection, entry, unique, strict=False)
+            if original == expected and all(type(value) is return_type for value in original):
+                return report | {"status": "constraints_already_agree"}
         sites = collect(context, program, projection, entry, Constraints(examples))
         if augment:
             sites.extend(augment(context, program, projection))
-        original = values_for(projection, entry, unique, strict=False)
     except UnsupportedProjection:
         return report | {"status": "unsupported_domain"}
     except ProjectionLimit:
         return report | {"status": "analysis_limited"}
-    if examples and original == expected and all(type(value) is return_type for value in original):
-        return report | {"status": "constraints_already_agree"}
+    mapper = SourceMap(source, "main.mc")
     if allowed is not None:
         sites = [site for site in sites if site.operator in allowed]
     # Round-robin across operator families keeps one dense expression from crowding out other evidence.

@@ -74,3 +74,7 @@ The follow-up profiler found 482 lexer constructions across 18 guided authored m
 ### Serial local production repeats
 
 Three serial Chromium runs on `6ea5d40` measured median elapsed times of 643 ms for cold Home, 492 ms to Monaco readiness, 799 ms for the three-route sequence and 151 ms for the 50-statement graph. Median graph filtering took 89 ms, chart filtering took 40 ms and ten theme switches took 293 ms. Cold Home requested the particles chunk and deferred the editor and Research scripts. The observations use headless Chromium with reduced motion at 1440 × 900. They do not establish hosted or physical-device limits. [Raw repeats](../audit/phase15/performance/local-release-repeats.json)
+
+### Check supplied agreement before repair search
+
+Three alternating serial passes of the 72-call authored v3 benchmark measured a median-of-medians of 1.125 ms at `08a2965` and 1.019 ms with the early agreement return. Median-of-p95s were 27.209 and 27.195 ms. Shipped profile 13 measured 1.527 ms median and 3.598 ms p95 across the revised runs. The change retains compiler admission and checked projection on the original. It skips hypothesis generation only after all supplied returns agree. It provides no measured tail improvement, and the promotion tail gate remains open. [Raw observations](../audit/phase15/performance/checked-agreement-first.json)

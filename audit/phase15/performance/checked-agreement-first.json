@@ -1,0 +1,141 @@
+{
+  "baseline_revision": "08a2965",
+  "change": "Check original agreement before generating repair hypotheses",
+  "workload": "Frozen authored v3 development and selection benchmark. Alternating serial runs, milliseconds.",
+  "baseline": [
+    {
+      "contractual-v3": {
+        "median": 1.125,
+        "n": 72,
+        "p95": 27.209
+      },
+      "semantic-v2": {
+        "median": 0.914,
+        "n": 72,
+        "p95": 9.66
+      },
+      "shipped-13": {
+        "median": 1.473,
+        "n": 72,
+        "p95": 3.343
+      },
+      "v3-single": {
+        "median": 1.111,
+        "n": 72,
+        "p95": 9.088
+      }
+    },
+    {
+      "contractual-v3": {
+        "median": 1.06,
+        "n": 72,
+        "p95": 28.514
+      },
+      "semantic-v2": {
+        "median": 1.048,
+        "n": 72,
+        "p95": 10.408
+      },
+      "shipped-13": {
+        "median": 1.759,
+        "n": 72,
+        "p95": 9.549
+      },
+      "v3-single": {
+        "median": 1.279,
+        "n": 72,
+        "p95": 10.044
+      }
+    },
+    {
+      "contractual-v3": {
+        "median": 1.159,
+        "n": 72,
+        "p95": 26.729
+      },
+      "semantic-v2": {
+        "median": 0.858,
+        "n": 72,
+        "p95": 8.977
+      },
+      "shipped-13": {
+        "median": 1.477,
+        "n": 72,
+        "p95": 3.62
+      },
+      "v3-single": {
+        "median": 1.08,
+        "n": 72,
+        "p95": 9.153
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "contractual-v3": {
+        "median": 1.019,
+        "n": 72,
+        "p95": 26.359
+      },
+      "semantic-v2": {
+        "median": 0.854,
+        "n": 72,
+        "p95": 8.95
+      },
+      "shipped-13": {
+        "median": 1.527,
+        "n": 72,
+        "p95": 3.598
+      },
+      "v3-single": {
+        "median": 1.038,
+        "n": 72,
+        "p95": 8.999
+      }
+    },
+    {
+      "contractual-v3": {
+        "median": 1.033,
+        "n": 72,
+        "p95": 33.266
+      },
+      "semantic-v2": {
+        "median": 0.867,
+        "n": 72,
+        "p95": 8.917
+      },
+      "shipped-13": {
+        "median": 1.43,
+        "n": 72,
+        "p95": 3.546
+      },
+      "v3-single": {
+        "median": 1.013,
+        "n": 72,
+        "p95": 9.06
+      }
+    },
+    {
+      "contractual-v3": {
+        "median": 0.995,
+        "n": 72,
+        "p95": 27.195
+      },
+      "semantic-v2": {
+        "median": 0.934,
+        "n": 72,
+        "p95": 8.961
+      },
+      "shipped-13": {
+        "median": 1.611,
+        "n": 72,
+        "p95": 4.669
+      },
+      "v3-single": {
+        "median": 1.091,
+        "n": 72,
+        "p95": 9.903
+      }
+    }
+  ]
+}

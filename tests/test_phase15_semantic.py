@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 from ai.behavior_oracle import ExecutionLimits, Status, Vector
 from ai.intention_context import Example
-from ai.intention_phase15_semantic import MAX_TRIALS, PROFILE, experiment_semantic
+from ai.intention_phase15_semantic import MAX_TRIALS, PROFILE, experiment_semantic, search
 from backend.app.main import app
 from vm.behavioral_executor import MiniCOracle
 
@@ -67,3 +67,15 @@ def test_analysis_does_not_change_a_matching_program_or_admit_global_state():
     assert matching["status"] == "constraints_already_agree" and not matching["candidates"]
     unsupported = experiment_semantic("int g; int f(int n){g=n;return g;}", "f", cases)
     assert unsupported["status"] == "unsupported_domain" and not unsupported["candidates"]
+
+
+
+def test_checked_original_agreement_skips_candidate_generation():
+    def unexpected_augmentation(*_):
+        pytest.fail("Matching inputs must not generate candidate edits")
+
+    report = search("int f(int n){return n+2;}", "f",
+                    (Example((1,), 3), Example((-1,), 1)), augment=unexpected_augmentation)
+    assert report["status"] == "constraints_already_agree"
+    assert report["trials"] == 0
+    assert report["candidates"] == report["hypotheses"] == []

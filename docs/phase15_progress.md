@@ -266,3 +266,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Comprehensive Chromium rerun and editor startup race
 
 - At `bcb955d`, a clean archive, fresh dependencies and a single Chromium test worker used the configured isolated Mini-C service. The full run passed 154, skipped the two analysis-only cases and had zero failures. Both skipped cases then passed against the analysis-only production build. A later CI run exposed source navigation before Monaco mounts. A regression delays the editor bundle, clicks the existing evidence link and verifies that the loaded editor receives focus. The delayed-load case passed with both analysis-only scenarios.
+
+### Checked agreement before repair generation
+
+- Guided requests now check every supplied result on the admitted original model before building candidate sites. Matching controls return without synthesis. Three alternating authored samples measured 1.125 → 1.019 ms median and 27.209 → 27.195 ms p95. Frozen authored and documented outputs reproduced. The comparative tail gate remains open. [Measurements](../audit/phase15/performance/checked-agreement-first.json)
