@@ -12,6 +12,7 @@ from .function_summary import analyze_program, recursive_relation
 from .identity import SourceIdentity, analysis_identity, binding_identity, block_identity, edge_identity, node_identity, source_revision
 from .intelligence_contract import Record
 from .interprocedural import contracts
+from .loop_invariants import LoopInvariant, invariants
 from .semantic_state import propagate
 from .source_map import SourceMap
 
@@ -105,6 +106,7 @@ class FunctionEvidence(Record):
     recursive_component: list[str]
     effects_unknown: bool
     complete: bool
+    loop_invariants: list[LoopInvariant] = Field(default_factory=list)
 
 
 class ProgramEvidence(Record):
@@ -257,6 +259,7 @@ def inspect(source):
                                           recursion=recursive_relation(function.name, call_graph),
                                           recursive_component=components.get(function.name, []),
                                           effects_unknown=summary["effects_unknown"],
+                                          loop_invariants=list(invariants(item, states, index, fn)) if states is not None else [],
                                           complete=flow.complete and summary["complete"] and state_complete and not truncated))
     status = admission.status if summaries_complete and all(row.complete for row in functions) else "ANALYSIS_LIMITED"
     return ProgramEvidence(source=identity, analysis=analysis_identity(revision, "program-v1"), status=status,

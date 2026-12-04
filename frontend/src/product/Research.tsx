@@ -12,7 +12,7 @@ import { analyzeIntention, inspectProgram } from "../services/api";
 import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/compiler";
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
 import type { Lesson } from "./Examples";
-import type { ExperimentProfile, ProgramEvidence } from "../types/intelligence";
+import { editorSpan, type ExperimentProfile, type ProgramEvidence } from "../types/intelligence";
 import { ArrayInitialization, ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor, RuntimeSpan } from "./ExecutionPlayback";
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
@@ -220,6 +220,18 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         {active && functions.length>1 && <label>State function <select value={active.name} onChange={event=>setFn(event.target.value)}>
           {functions.map(row=><option key={row.name}>{row.name}</option>)}</select></label>}
         {activeEvidence && semanticEvidence && <ArrayInitialization evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>}
+        {!!activeEvidence?.loop_invariants?.length && <section aria-label="Proven loop invariants">
+          <h3>Proven loop invariants</h3>
+          <p>Each latch preserves the starting value modulo the stride. The exit interval applies after at least one latch.</p>
+          <ul>{activeEvidence.loop_invariants.map(fact=>{
+            const header=activeEvidence.blocks.find(block=>block.id===fact.header);
+            const name=semanticEvidence?.bindings.find(binding=>binding.id===fact.binding)?.name ?? "Induction variable";
+            return <li key={fact.header}>
+              {header && <button type="button" onClick={()=>locate(editorSpan(header.span))}>Loop on line {header.span.start.line}</button>}
+              <p>{name} changes by {fact.step}. Exit after iteration {fact.ordinary_exit_interval[0]} to {fact.ordinary_exit_interval[1]}.</p>
+            </li>;
+          })}</ul>
+        </section>}
         {result?.program_analysis?.phase12 ?
         <SemanticStateEvidence analysis={result.program_analysis.phase12} onLocate={locate} /> : <p>No bounded state evidence is available for the selected profile and source.</p>}
         <SymbolTableView symbols={compiler?.symbols ?? null} /></>}

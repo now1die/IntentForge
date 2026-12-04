@@ -22,6 +22,8 @@ export type ProgramFunction = {
     position: number; parameter: string | null; dependencies: string[]; span?: EvidenceSpan | null;
   }[]; feeds_return: boolean; callee_result_inputs: number[] | null }[];
   return_parameter_inputs: number[]; global_reads: string[]; global_writes: string[];
+  loop_invariants?: {header:string; binding:string; step:number; exit_relation:">="|"<="; exit_boundary:number;
+    ordinary_exit_interval:[number,number]; maximum_latches:number}[];
   recursion: string; recursive_component?: string[]; effects_unknown?: boolean; complete: boolean;
 };
 export type ProgramEvidence = {

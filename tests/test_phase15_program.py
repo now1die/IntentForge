@@ -148,3 +148,32 @@ def test_reports_recursive_component_without_including_reaching_callers():
     key, = [binding.id for binding in evidence.bindings if binding.name == "g"]
     assert key in functions["entry"].global_reads
     assert not functions["entry"].effects_unknown
+
+
+def test_inductive_loop_evidence_is_scoped_and_checks_the_full_integer_range():
+    report = inspect("int f(int n){while(-2>=n){n+=5;}return n;}")
+    function, = report.functions
+    invariant, = function.loop_invariants
+    parameter, = [binding for binding in report.bindings if binding.kind == "parameter"]
+    assert invariant.binding == parameter.id
+    assert invariant.header == next(block.id for block in function.blocks if block.kind == "loop_header")
+    assert invariant.exit_relation == ">="
+    assert invariant.step == 5 and invariant.ordinary_exit_interval == (-1, 3)
+    assert invariant.maximum_latches == 429496730
+
+    for source in (
+        "int f(int n){while(n<=2147483646){n+=2;}return n;}",
+        "int g;int f(){while(g>0){g-=1;}return g;}",
+        "int f(int n){while(n>0){if(n==3)break;n-=1;}return n;}",
+        "int f(){int n;while(n>0){n-=1;}return n;}",
+    ):
+        assert all(not function.loop_invariants for function in inspect(source).functions)
+
+
+def test_inductive_loop_evidence_describes_a_decreasing_local_for_loop():
+    report = inspect("int f(){for(int k=12;k>=4;k-=3){}return 0;}")
+    function, = report.functions
+    invariant, = function.loop_invariants
+    assert invariant.exit_relation == "<="
+    assert invariant.step == -3 and invariant.ordinary_exit_interval == (1, 3)
+    assert invariant.maximum_latches == 715827882

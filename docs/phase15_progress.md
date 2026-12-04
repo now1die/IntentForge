@@ -309,3 +309,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Recruitment registry
 
 - Added a reproducible eligibility check for 12 pinned archives and nine previously screened exclusions. It verifies digests, disjoint inputs, and separation of the v2/v3 final, v4 final and external selection groups. Historical shared v2/v3 results remain separate in the paired report. [Screening registry](../benchmarks/phase15_screening.py)
+
+### Inductive loop evidence
+
+- Added source-linked checked exit intervals and conservative latch bounds for single constant-stride updates in Program State. Targeted Python coverage passed 25 tests, and the built Chromium proof and source-navigation scenario passed. Both frozen candidate profiles keep their existing configuration.

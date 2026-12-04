@@ -1662,3 +1662,17 @@ test("synchronizes real source and CFG while inspecting shadowed history and int
   await expect(range).toHaveValue("0");
   expect(runs).toBe(1);
 });
+
+test("shows source-linked inductive loop evidence without runtime claims",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int move(int n){while(n<=-2){n+=5;}return n;}");
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program State",exact:true}).click();
+  const evidence=page.getByRole("region",{name:"Proven loop invariants"});
+  await expect(evidence).toContainText("n changes by 5. Exit after iteration -1 to 3.");
+  await evidence.getByRole("button",{name:"Loop on line 1"}).click();
+  await expect(editor).toBeFocused();
+});
