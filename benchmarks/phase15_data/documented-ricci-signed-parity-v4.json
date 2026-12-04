@@ -1,0 +1,71 @@
+{
+  "adaptation": "Port the pinned scalar isOdd helper only. The original comparison returns false for negative odd integers. The fixed C++ implicit conversion from signed remainder to bool is represented by an explicit != 0 comparison in Mini-C. Restrict to signed integers -48 through 48, well within both runtimes.",
+  "archive_sha256": {
+    "LICENSE": "b626a24cfa9f70363d7ff12a72e62a52caa34f146583c2d21abf7b9bacc60d7a",
+    "after.cc.txt": "d124da3da5042b415ef151867ea9890246b28f0a5b82d6d073e3d0425baf203d",
+    "before.cc.txt": "9d665aa88645f7c71cce762622c79475f24c5c68abc6162fdef18fde97003d67"
+  },
+  "buggy_revision": "9e1cc903af47782073633eb6d6b24909eafa0c1f",
+  "entry": "is_odd",
+  "family": "negative-integer-parity-classification",
+  "fix": "https://github.com/BlackHolePerturbationToolkit/SecondOrderRicci/commit/3c64677a12014a83509ca789c15cf34ff46597ef",
+  "fixed_revision": "3c64677a12014a83509ca789c15cf34ff46597ef",
+  "held": [
+    [
+      -47
+    ],
+    [
+      -23
+    ],
+    [
+      -10
+    ],
+    [
+      -9
+    ],
+    [
+      -1
+    ],
+    [
+      1
+    ],
+    [
+      16
+    ],
+    [
+      41
+    ]
+  ],
+  "issue": "https://github.com/BlackHolePerturbationToolkit/SecondOrderRicci/commit/3c64677a12014a83509ca789c15cf34ff46597ef",
+  "license": "NCSA",
+  "partition": "documented-ricci-signed-parity-v4",
+  "path": "utils.cc",
+  "range": [
+    -48,
+    48
+  ],
+  "reference": "bool is_odd(int n) { return (n % 2) != 0; }\n",
+  "repository": "BlackHolePerturbationToolkit/SecondOrderRicci",
+  "source": "bool is_odd(int n) { return (n % 2) == 1; }\n",
+  "supplied": [
+    [
+      -19
+    ],
+    [
+      -7
+    ],
+    [
+      -4
+    ],
+    [
+      0
+    ],
+    [
+      3
+    ],
+    [
+      8
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}
