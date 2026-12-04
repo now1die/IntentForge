@@ -29,6 +29,7 @@ ARCHIVES = {
     "documented-julia-mod1-v3": "julia-mod1",
     "documented-pandas-year-range-v3": "pandas-year-range",
     "documented-mathjs-sparse-gcd-v3": "mathjs-sparse-gcd",
+    "documented-dart-more-lcm-v3": "dart-more-lcm",
     "external-selection-commons-lang-range": "commons-lang-range",
     "external-selection-ethiocal-new-year": "ethiocal-new-year",
     **V4_ARCHIVES,

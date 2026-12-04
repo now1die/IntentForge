@@ -1382,6 +1382,11 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/mathjs-sparse-gcd/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int sparse_cell_gcd");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("dartMoreLcm");
+  await expect(dashboard).toContainText("288 declared integer pairs");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/dart-more-lcm/documented-defects");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int signed_multiple");
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("itertoolsPad");
   await expect(dashboard).toContainText("64 declared integer pairs");
   await expect(v3).toHaveCount(0);

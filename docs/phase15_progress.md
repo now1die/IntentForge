@@ -350,3 +350,11 @@ Report the same Chromium measurements before and after. The initial production e
 ### Second frozen V4 pair
 
 - Pinned SecondOrderRicci signed parity at `2f2150e` before replay. Native C++, Mini-C and the independent corrected reference agreed on the declared 97-value domain. Both engines abstained, and the dashboard keeps the pair and comparator results in the existing separate V4 dataset selector. The repeat replay, registry and paired checks passed, along with the built Chromium dashboard case. The registry also rejects copied source or AST shapes within a cohort. [Frozen replay](../benchmarks/reports/phase15-documented-ricci-signed-parity-v4.json)
+
+### Successful isolated comprehensive regression
+
+- A clean archive at `341e74e` passed 157 private Chromium checks with two analysis-only skips and zero failures. The two skipped scenarios passed against the separate public preview, and the full Python suite passed 943 tests with 161 warnings. The test used built assets at the existing trusted origin. A disposable second worker could not start because the Docker storage layer ran out of space. The retry used the already verified isolated worker serially without a competing execution suite.
+
+### Ninth frozen V3 pair
+
+- Pinned dart-more at `69fa4df` before scoring. Both native Dart revisions matched their respective Mini-C adapters on 288 signed pairs. The corrected result agreed with the independent LCM reference. Both profiles abstained. The frozen V3 cohort now reports 2/9 versus 1/9 guided top-ranked recovery, exact paired p=1 and zero guided control alerts. The pinned replay repeated exactly and a built Chromium dashboard check passed. The screening registry verified 16 registrations and 13 exclusions. [Frozen replay](../benchmarks/reports/phase15-documented-dart-more-lcm-v3.json)
