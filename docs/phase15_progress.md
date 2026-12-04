@@ -371,3 +371,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Dark private runtime visual sampling
 
 - Reviewed live worker-backed Dark array selection, a source-linked array bounds diagnostic and a selected recursive frame at `c092d4a`. The recordings exposed index 2, the recorded bounds fault and a depth-two parameter. Reused the existing Light captures for comparison. [Dark playback evidence](../audit/phase15/screenshots/execution/)
+
+### Dart CI verification
+
+- GitHub rejected a truncated SDK checksum in the Dart workflow step at `093673e`. The release checksum was restored to its full 64 digits. Executing the exact corrected workflow step locally verified the SDK archive and reproduced the frozen Dart report.
