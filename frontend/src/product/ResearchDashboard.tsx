@@ -14,6 +14,8 @@ import tickDifference from "../../../benchmarks/reports/phase15-documented-tick-
 import tickDifferenceSource from "../../../benchmarks/phase15_data/documented-tick-difference-v3.json";
 import median from "../../../benchmarks/reports/phase15-documented-cyberchef-median-v3.json";
 import medianSource from "../../../benchmarks/phase15_data/documented-cyberchef-median-v3.json";
+import itertoolsPad from "../../../benchmarks/reports/phase15-documented-itertools-pad-v4.json";
+import itertoolsPadSource from "../../../benchmarks/phase15_data/documented-itertools-pad-v4.json";
 import goBinomial from "../../../benchmarks/reports/phase15-documented-go-binomial-v3.json";
 import goBinomialSource from "../../../benchmarks/phase15_data/documented-go-binomial-v3.json";
 import signedFraction from "../../../benchmarks/reports/phase15-documented-commons-numbers-fraction-v3.json";
@@ -34,6 +36,7 @@ const extensions = {
   bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
   tickDifference: {report:tickDifference, source:tickDifferenceSource, id:"micropython-tick-difference"},
   median: {report:median, source:medianSource, id:"cyberchef-median"},
+  itertoolsPad: {report:itertoolsPad, source:itertoolsPadSource, id:"itertools-pad"},
   goBinomial: {report:goBinomial, source:goBinomialSource, id:"go-binomial"},
   signedFraction: {report:signedFraction, source:signedFractionSource, id:"commons-numbers-signed-fraction"},
   negativeSlice: {report:negativeSlice, source:negativeSliceSource, id:"llama-cpp-negative-slice"},
@@ -77,11 +80,12 @@ function extensionData(dataset:keyof typeof extensions, mode:string):Row[] {
   const {report,source,id}=extensions[dataset];
   return report.rows.filter(row=>row.mode===mode).flatMap(row=>Object.entries(row.profiles).map(([name,score])=>({
     id:`${id}/${row.cohort}`,family:source.family,cohort:row.cohort,name,
-    actual:row.cohort==="correct-controls" ? PASS : "DIFFERS_FROM_DOCUMENTED_REFERENCE",
+    actual:row.cohort==="correct-controls" || row.cohort==="matched-control" ? PASS : "DIFFERS_FROM_DOCUMENTED_REFERENCE",
     any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
     coverage:"semantic_status" in row && name==="semantic-v2" ? row.semantic_status :
+      "experimental_status" in row && name==="bounded-v4" ? row.experimental_status :
       "status" in row ? Object.entries(row.status).find(([profile])=>profile===name)?.[1] : undefined,
-    entry:source.entry,source:row.cohort==="correct-controls" ? source.reference : source.source,
+    entry:source.entry,source:row.cohort==="correct-controls" || row.cohort==="matched-control" ? source.reference : source.source,
   })));
 }
 function measures(rows:Row[]) {
@@ -109,6 +113,7 @@ const reportNames={
   development:"phase15-semantic-development-v2.json",contractualDevelopment:"phase15-contractual-development-v3.json",
   extension:"phase15-documented-extension-v2.json",primeCache:"phase15-documented-prime-cache-v2.json",
   bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
+  itertoolsPad:"phase15-documented-itertools-pad-v4.json",
   goBinomial:"phase15-documented-go-binomial-v3.json",
   signedFraction:"phase15-documented-commons-numbers-fraction-v3.json",
   median:"phase15-documented-cyberchef-median-v3.json",negativeSlice:"phase15-documented-llama-cpp-slice-v3.json",
@@ -163,7 +168,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
     if (dataset==="development" || dataset==="contractualDevelopment") return prepared ? developmentData(prepared,mode) : [];
-    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference" || dataset==="median" || dataset==="negativeSlice" || dataset==="signedFraction" || dataset==="goBinomial") return extensionData(dataset,mode);
+    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference" || dataset==="median" || dataset==="negativeSlice" || dataset==="signedFraction" || dataset==="goBinomial" || dataset==="itertoolsPad") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
   },[dataset,mode,prepared]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
@@ -207,6 +212,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
       : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
       : dataset==="median" ? `Documented CyberChef median defect. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${median.fidelity.tested_triples} declared integer triples.`
+      : dataset==="itertoolsPad" ? `Documented Rust itertools padding defect. One separately frozen v4 defect and one matched control. Upstream and Mini-C versions agree on ${itertoolsPad.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="goBinomial" ? `Documented Go binomial lower bound. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${goBinomial.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="signedFraction" ? `Documented Apache Commons Numbers signed fraction order. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${signedFraction.fidelity.tested_triples} declared integer triples.`
       : dataset==="negativeSlice" ? `Documented llama.cpp negative slice bounds. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${negativeSlice.fidelity.tested_triples} declared integer triples.`
@@ -229,7 +235,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="median">Phase 15 documented CyberChef median</option>
         <option value="negativeSlice">Phase 15 documented negative slice</option>
         <option value="signedFraction">Phase 15 documented signed fraction</option>
-        <option value="goBinomial">Phase 15 documented Go binomial</option></select></label>
+        <option value="goBinomial">Phase 15 documented Go binomial</option>
+        <option value="itertoolsPad">Bounded v4 documented iterator padding</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);clearFilters();}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>

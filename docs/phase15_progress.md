@@ -279,3 +279,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### External ML selection seed
 
 - Pinned the Commons Lang range accessor before replay at `41d9586`. Java and Mini-C agreed on 66 bounded input pairs per version. V4's one top candidate passed the supplied and separately held inputs and matched the reference source. The clean control generated no candidates. The selection case stays outside fresh research cohorts and supplies one positive label, below the calibration gate. [Selection replay](../benchmarks/reports/phase15-external-selection-v1.json)
+
+### First separate bounded v4 independent replay
+
+- The deterministic v4 freeze preceded the Rust itertools archive and its input-partition pin at `9447280`. Rust and Mini-C matched on all 64 declared pairs per version. Both engines abstained, and neither flagged the control. The fixture remains outside v3 and ML selection. [Freeze](../benchmarks/phase15_data/bounded-v4-freeze.json) · [Replay](../benchmarks/reports/phase15-documented-itertools-pad-v4.json)
