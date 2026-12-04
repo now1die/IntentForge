@@ -1,0 +1,15 @@
+{
+  "authored_ranker_artifact": "benchmarks/reports/phase15-bounded-authored-ranking-v2.json",
+  "candidate_pool": "existing bounded v4 API implementation",
+  "configuration_revision": "d218019bec8603b9cdb33de5dd41a61f6ddb7bf8",
+  "evidence_modes": [
+    "examples",
+    "code_only"
+  ],
+  "paired_baseline": "shipped-13",
+  "primary_metric": "guided top-ranked held-out behavioral recovery",
+  "profile": "phase15-bounded-v4",
+  "ranking": "deterministic",
+  "replay_command": "python -m benchmarks.phase15_v4_independent --check",
+  "scope": "Fresh v4 cases only. Exclude every earlier expression of a family from training, selection and frozen v2/v3 evaluation."
+}
