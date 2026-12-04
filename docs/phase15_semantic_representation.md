@@ -11,3 +11,7 @@ The additive schema 1 fields preserve existing stable IDs. A function's `recursi
 ## Inductive loop evidence
 
 A function's additive `loop_invariants` field reports source-linked facts for initialized local integers in `for` loops with an empty block or `while` loops with one unconditional constant-stride update. The checked comparison must be monotone along the update. The exit interval applies after at least one latch. The maximum latch count is a conservative signed 32-bit bound, and the analysis omits a fact if a possible latch can overflow. The Research Program State view links each fact to the associated CFG header.
+
+## Logical array scan regions
+
+The additive `array_regions` field identifies scoped fixed-array accesses indexed by an unmodified unit-stride induction variable under an unmodified integer length parameter. Each row links the loop header and the array and length bindings. A proven capacity bound records the source guards carried to the loop header. A conditional bound requires a length within physical capacity. The region describes the indexed scan, and its cells may still require initialization.

@@ -7,6 +7,7 @@ from pydantic import Field
 from ai.intention_context import build_context
 from compiler import ast_nodes as ast
 
+from .array_regions import ArrayRegion, regions
 from .contract import Span
 from .function_summary import analyze_program, recursive_relation
 from .identity import SourceIdentity, analysis_identity, binding_identity, block_identity, edge_identity, node_identity, source_revision
@@ -107,6 +108,7 @@ class FunctionEvidence(Record):
     effects_unknown: bool
     complete: bool
     loop_invariants: list[LoopInvariant] = Field(default_factory=list)
+    array_regions: list[ArrayRegion] = Field(default_factory=list)
 
 
 class ProgramEvidence(Record):
@@ -260,6 +262,8 @@ def inspect(source):
                                           recursive_component=components.get(function.name, []),
                                           effects_unknown=summary["effects_unknown"],
                                           loop_invariants=list(invariants(item, states, index, fn)) if states is not None else [],
+                                          array_regions=list(regions(item, states, index, arrays, fn, admission.deadline))
+                                          if states is not None and arrays else [],
                                           complete=flow.complete and summary["complete"] and state_complete and not truncated))
     status = admission.status if summaries_complete and all(row.complete for row in functions) else "ANALYSIS_LIMITED"
     return ProgramEvidence(source=identity, analysis=analysis_identity(revision, "program-v1"), status=status,

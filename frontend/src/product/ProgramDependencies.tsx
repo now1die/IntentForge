@@ -81,3 +81,29 @@ export function ArrayInitialization({ evidence, fn, onLocate }: {
     </div>
   </section>;
 }
+
+export function LogicalArrayRegions({ evidence, fn, onLocate }: {
+  evidence: ProgramEvidence; fn: ProgramFunction; onLocate: (span:SourceSpan)=>void;
+}) {
+  if (!fn.array_regions?.length) return null;
+  const names = new Map(evidence.bindings.map(symbol=>[symbol.id,symbol.name]));
+  const blocks = new Map(fn.blocks.map(block=>[block.id,block]));
+  return <section className="relation-details" aria-label="Logical array scan regions">
+    <h3>Logical array scan regions</h3>
+    <p>These bounds describe indices used by the scan. Cell initialization is reported separately.</p>
+    <ul>{fn.array_regions.map(region=>{
+      const length=names.get(region.length_binding) ?? region.length_binding;
+      const header=blocks.get(region.header);
+      return <li key={`${region.header}/${region.binding}`}>
+        <p><strong>{names.get(region.binding) ?? region.binding}</strong> scans [{region.first_index}, {length}).
+          {" "}{region.bound_status==="proven" ? "Source guards prove the capacity bound." : `Requires 0 ≤ ${length} ≤ ${region.capacity}.`}</p>
+        {header && <button type="button" onClick={()=>onLocate(editorSpan(header.span))}>Scan on line {header.span.start.line}</button>}
+        {region.guard_blocks.map(id=>{
+          const guard=blocks.get(id);
+          return guard && <button type="button" key={id} onClick={()=>onLocate(editorSpan(guard.span))}>
+            Guard on line {guard.span.start.line}</button>;
+        })}
+      </li>;
+    })}</ul>
+  </section>;
+}

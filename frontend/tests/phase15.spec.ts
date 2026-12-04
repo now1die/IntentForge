@@ -1672,7 +1672,22 @@ test("shows source-linked inductive loop evidence without runtime claims",async(
   await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
   await page.getByRole("button",{name:"Program State",exact:true}).click();
   const evidence=page.getByRole("region",{name:"Proven loop invariants"});
-  await expect(evidence).toContainText("n changes by 5. Exit after iteration -1 to 3.");
+  await expect(evidence).toContainText("n changes by 5. After at least one iteration, n exits between -1 and 3.");
   await evidence.getByRole("button",{name:"Loop on line 1"}).click();
+  await expect(editor).toBeFocused();
+});
+
+test("distinguishes guarded and conditional array scan bounds",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int f(int n){\nint a[8];int b[4];\nif(n<0||n>8)return 0;\nfor(int i=0;i<n;i++){a[i]=i;b[i]=i;}return 1;}");
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program State",exact:true}).click();
+  const evidence=page.getByRole("region",{name:"Logical array scan regions"});
+  await expect(evidence).toContainText("a scans [0, n). Source guards prove the capacity bound.");
+  await expect(evidence).toContainText("b scans [0, n). Requires 0 ≤ n ≤ 4.");
+  await evidence.getByRole("button",{name:"Guard on line 3"}).click();
   await expect(editor).toBeFocused();
 });

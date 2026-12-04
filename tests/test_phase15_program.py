@@ -177,3 +177,33 @@ def test_inductive_loop_evidence_describes_a_decreasing_local_for_loop():
     assert invariant.exit_relation == "<="
     assert invariant.step == -3 and invariant.ordinary_exit_interval == (1, 3)
     assert invariant.maximum_latches == 715827882
+
+
+def test_logical_array_regions_distinguish_capacity_guards_from_initialization():
+    source = """
+    int f(int size) {
+        int a[6], total = 0;
+        if (size < 1 || 7 <= size) return 0;
+        for (int i = 1; i < size; ++i) {
+            a[i] = size;
+            total += a[i];
+        }
+        return total;
+    }
+    """
+    report = inspect(source)
+    fn, = report.functions
+    scan, = fn.array_regions
+    assert scan.bound_status == "proven" and scan.capacity == 6 and scan.first_index == 1
+    assert scan.binding == next(row.id for row in report.bindings if row.name == "a")
+    assert scan.length_binding == next(row.id for row in report.bindings if row.name == "size")
+    guard, = scan.guard_blocks
+    assert next(row for row in fn.blocks if row.id == guard).kind == "branch"
+    assert any(state.initialized_prefix == 0 for block in fn.blocks for state in block.array_state)
+
+    incomplete, = inspect(source.replace(" || 7 <= size", "")).functions
+    region, = incomplete.array_regions
+    assert region.bound_status == "conditional" and not region.guard_blocks
+
+    reassigned, = inspect(source.replace("            a[i]", "            size -= 1; a[i]")).functions
+    assert not reassigned.array_regions

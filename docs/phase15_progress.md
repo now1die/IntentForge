@@ -313,3 +313,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Inductive loop evidence
 
 - Added source-linked checked exit intervals and conservative latch bounds for single constant-stride updates in Program State. Targeted Python coverage passed 25 tests, and the built Chromium proof and source-navigation scenario passed. Both frozen candidate profiles keep their existing configuration.
+
+### Logical array scan evidence
+
+- Program State now distinguishes a guarded logical scan bound from a conditional bound and links the source guard. The proof uses the existing scoped loop recognizer and CFG assumptions. Eleven Python program-evidence tests passed. The production build and two Chromium scenarios covered mixed capacities and source navigation.
