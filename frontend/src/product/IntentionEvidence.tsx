@@ -282,12 +282,21 @@ function ExperimentalWorkerComparison({ report, candidate, source }: {
 export function ExperimentEvidence({ report, onLocate, workerSource }: {
   report:Experiment;onLocate:(span:SourceSpan)=>void;workerSource?:string;
 }) {
-  const semantic = report.profile==="phase15-semantic-v2" || report.profile==="phase15-contractual-v3";
+  const bounded = report.profile==="phase15-bounded-v4";
+  const semantic = bounded || report.profile==="phase15-semantic-v2" || report.profile==="phase15-contractual-v3";
   const title = semantic ? "Experimental semantic search" : "Experimental arithmetic search";
+  const domain = report.contract_domain;
   return <section className="evidence-inspector" aria-label={title}>
     <h4>{title}</h4>
     <p>{report.status.replaceAll("_"," ")} · {report.trials} trials.</p>
+    {bounded && <p>Bounded v4</p>}
     {report.clarification && <p>{report.clarification}</p>}
+    {domain?.status==="checked_returns" && <p>Checked static returns for all {domain.size} declared inputs.</p>}
+    {domain?.status==="undefined_return" && <p>Static counterexample: ({domain.counterexample?.join(", ")})
+      {domain.issue ? ` · ${domain.issue.replaceAll("_"," ").toLowerCase()}` : ""}.</p>}
+    {domain?.status==="too_large" && <p>The {domain.size}-input domain exceeds the exhaustive check limit.</p>}
+    {domain?.status==="unbounded" && <p>Declare a finite interval for each integer parameter to check the full domain.</p>}
+    {domain?.status==="incomplete" && <p>The static domain check stopped after {domain.checked} of {domain.size} inputs.</p>}
     {Boolean(report.hypotheses?.length) && <details><summary>Source-grounded hypotheses</summary>
       <ul>{report.hypotheses?.map(row=><li key={row.id}>
         <button type="button" onClick={()=>onLocate(editorSpan(row.span))}>Line {row.span.start.line}</button>{" "}

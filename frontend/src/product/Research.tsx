@@ -1,5 +1,5 @@
 import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
-import { CopyControl, Splitter, type WorkspaceSize } from "./WorkspaceControls";
+import { CopyControl, ExperimentProfileSelect, Splitter, type WorkspaceSize } from "./WorkspaceControls";
 import { Link } from "./routes";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { CaretRight, ChartBar, ChartLine, CirclesThreePlus, Flask, GitBranch, Graph, ListChecks, Play, Stack, TreeStructure } from "@phosphor-icons/react";
@@ -12,7 +12,7 @@ import { analyzeIntention, inspectProgram } from "../services/api";
 import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/compiler";
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
 import type { Lesson } from "./Examples";
-import type { ProgramEvidence } from "../types/intelligence";
+import type { ExperimentProfile, ProgramEvidence } from "../types/intelligence";
 import { ArrayInitialization, ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor, RuntimeSpan } from "./ExecutionPlayback";
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
@@ -92,6 +92,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
   const [semanticError,setSemanticError] = useState("");
   const [busy,setBusy] = useState(false);
   const [experiment,setExperiment] = useState(false);
+  const [experimentProfile,setExperimentProfile] = useState<ExperimentProfile>("phase15-contractual-v3");
   const [semanticGraph,setSemanticGraph]=useState(false);
   const [error,setError] = useState("");
   const [activeDefinition,setDefinition]=useState<number | null>(null);
@@ -141,7 +142,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
     try {
       const guided = [7,75,8,85,9,95,10,105,11,115,12,13].some(v => v === engine) && entry && expected.length > 0;
       const result = await analyzeIntention(code,guided ? {function:entry,examples:expected} : null,
-        guided ? "examples" : "code_only",controller.signal,engine,undefined,true,experiment && engine===13);
+        guided ? "examples" : "code_only",controller.signal,engine,undefined,true,experiment && engine===13 && experimentProfile);
       if (!controller.signal.aborted) setLast({code,engine,entry,expected,result});
     } catch (failure) {
       if (!controller.signal.aborted) setError((failure as Error).message);
@@ -245,6 +246,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       {section === "Candidate Evidence" && <>
         <label><input type="checkbox" checked={experiment} onChange={event=>setExperiment(event.target.checked)}/>
           Include experimental semantic evidence on the next analysis</label>
+        {experiment && <ExperimentProfileSelect value={experimentProfile} onChange={setExperimentProfile}/>}
         {result?.presentation && <Suspense fallback={<p role="status">Loading evidence…</p>}>
           <IntentionEvidence key={result.presentation.analysis} report={result} source={code} verification={verification} onLocate={locate}/>
           {result.experiment && <ExperimentEvidence report={result.experiment} onLocate={locate}

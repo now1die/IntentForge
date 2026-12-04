@@ -40,6 +40,7 @@ export type EvidenceNetwork = {
   schema_version: 1; source: {revision: string}; analysis: string; items: EvidenceItem[];
   relations: {source: string; target: string; kind: string}[];
 };
+export type ExperimentProfile = "phase15-contractual-v3" | "phase15-bounded-v4";
 export type Experiment = {
   profile: string; revision: string; status: string; trials: number; clarification?:string;
   analysis?:string; entry?:string; vectors?:{arguments:(number|boolean)[];expected:number|boolean}[];
@@ -48,5 +49,7 @@ export type Experiment = {
   candidates: {id: string; source: string; revision?: string; cost: number; edits: {span: EvidenceSpan; replacement: string; action: string; evidence?:string[]}[];
     validation: string}[];
   probes: {arguments: (number|boolean)[]; static_predictions: Record<string,number|boolean|null>}[];
+  contract_domain?: {status:string; checked:number; size?:number; source_revision?:string;
+    counterexample?:(number|boolean)[]; issue?:string|null};
   partial_observations?: {arguments: (number|boolean)[]; original_static_prediction: number|boolean|null}[];
 };

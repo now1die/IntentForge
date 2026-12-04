@@ -9,6 +9,8 @@ import type { InlinePreview } from "../components/editorEvidence";
 import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
+import type { ExperimentProfile } from "../types/intelligence";
+import { ExperimentProfileSelect } from "./WorkspaceControls";
 import type { AuthoredIntention } from "./workspaceDraft";
 import type { getFunctions } from "./compiler";
 
@@ -115,6 +117,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const [raw, setRaw] = useState("[]");
+  const [experimentProfile,setExperimentProfile] = useState<ExperimentProfile>("phase15-contractual-v3");
   const [fields, setFields] = useState<Record<string,string>>({});
   const setField = (name:string, value:string) => setFields(old => ({...old,[name]:value}));
   const fieldProps = (name:string) => ({name, value:fields[name] ?? "",
@@ -215,7 +218,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
       if (requirement && mode === "natural_language") requirement.description = field("description");
       const sourceSnapshot=onHistory("Original snapshot",code,"Source submitted for intention analysis.",authored);
       onHistory("Requirements",code,`${mode.replaceAll("_"," ")} · ${cases.length} supplied cases`,authored,undefined,{sourceSnapshot});
-      const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true");
+      const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true" && experimentProfile);
       if (controller.signal.aborted) return;
       setResult({ source:code, staticResult, live:null,sourceSnapshot });
       setSelected(staticResult.candidates[0]?.id ?? null);
@@ -338,6 +341,10 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           <label><input type="checkbox" checked={fields.experiment==="true"} onChange={event=>{
             invalidate(true);setField("experiment",String(event.target.checked));
           }}/> Include experimental semantic evidence</label>
+            {fields.experiment==="true" && <ExperimentProfileSelect value={experimentProfile} onChange={profile=>{
+              invalidate(true);
+              setExperimentProfile(profile);
+            }}/>}
             <small>Verification accepts integer and Boolean arguments. Use scalar parameters to fill local arrays.</small>
             <label>Input domain (JSON)<textarea {...fieldProps("domain")} maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
             <label>Partial inputs (JSON)<textarea {...fieldProps("partial")} maxLength={2000} placeholder="[[2,3]]" /></label>

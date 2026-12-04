@@ -270,3 +270,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Checked agreement before repair generation
 
 - Guided requests now check every supplied result on the admitted original model before building candidate sites. Matching controls return without synthesis. Three alternating authored samples measured 1.125 → 1.019 ms median and 27.209 → 27.195 ms p95. Frozen authored and documented outputs reproduced. The comparative tail gate remains open. [Measurements](../audit/phase15/performance/checked-agreement-first.json)
+
+### Bounded v4 evidence and Go binomial replay
+
+- Intention and Research now present v4 as an opt-in profile alongside the existing v3 default. Intention shows the checked finite-domain result, invalidates stale evidence when switching profiles and retains the separate explicit review controls. Production TypeScript/Vite and three focused Chromium scenarios passed.
+- The Go binomial pin at `edb1245` preceded native and Mini-C replay of 247 declared pairs. Both frozen profiles recovered the held-out behavior, without exact recovery or control alerts. The separate v3 cohort now has five pairs, with 2/5 versus 1/5 top-ranked recovery and exact paired p=1. Paired reporting reproduced, and the resource probe measured 180 calls. [Evaluation](phase15_independent_evaluation.md)

@@ -1364,6 +1364,10 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/commons-numbers-signed-fraction/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int compare_fraction");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("goBinomial");
+  await expect(dashboard).toContainText("247 declared integer pairs");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("1/1");
+  await expect(table.getByRole("row",{name:/shipped 13/}).getByRole("cell").nth(1)).toHaveText("1/1");
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{
@@ -1437,6 +1441,22 @@ test("distinguishes a selected contract and unlabelled inputs from private obser
   await evidence.getByText("Candidate 1 · 1 edits",{exact:true}).click();
   await expect(evidence).toContainText("selected expression matches the contract · runtime unverified");
   await expect(evidence).toContainText("Input 6 · original static prediction 5");
+  await expect(evidence.getByRole("button",{name:/apply|private worker/i})).toHaveCount(0);
+
+  await page.getByLabel("Experimental profile",{exact:true}).selectOption("phase15-bounded-v4");
+  await expect(evidence).toHaveCount(0);
+  const pendingBounded=page.waitForResponse(response=>response.request().method()==="POST" &&
+    response.url().endsWith("/v1/intention-analysis") &&
+    response.request().postDataJSON().experiment_profile==="phase15-bounded-v4");
+  await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+  const bounded=await (await pendingBounded).json();
+  expect(bounded.experiment.contract_domain).toMatchObject({status:"checked_returns",checked:5,size:5});
+  expect(bounded.experiment.decision).toBe("ABSTAIN");
+  const evidenceSummary=page.getByText("Intention evidence",{exact:true});
+  if (!(await evidenceSummary.evaluate(summary=>summary.parentElement instanceof HTMLDetailsElement && summary.parentElement.open))) {
+    await evidenceSummary.click();
+  }
+  await expect(evidence).toContainText("Checked static returns for all 5 declared inputs.");
   await expect(evidence.getByRole("button",{name:/apply|private worker/i})).toHaveCount(0);
 });
 
