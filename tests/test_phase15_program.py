@@ -207,3 +207,37 @@ def test_logical_array_regions_distinguish_capacity_guards_from_initialization()
 
     reassigned, = inspect(source.replace("            a[i]", "            size -= 1; a[i]")).functions
     assert not reassigned.array_regions
+
+
+def test_bounded_integer_returns_propagate_through_two_forwarding_calls():
+    report = inspect("""
+        int entry(int x){return wrapper(x);}
+        int wrapper(int x){return clamp(x);}
+        int clamp(int x){if(x < -2) return -2; if(x > 5) return 5; return x;}
+        int too_deep(int x){return entry(x);}
+        int unchecked(int x){if(x < -2) return -2; return x + 9;}
+        int recursive(int x){if(x <= 0) return 1; return recursive(x - 1);}
+    """)
+    functions = {row.name: row for row in report.functions}
+    for name in ("entry", "wrapper", "clamp"):
+        result = functions[name].successful_int_return
+        assert result is not None and result.interval == (-2, 5)
+        assert set(result.return_blocks) == {block.id for block in functions[name].blocks if block.kind == "return"}
+    assert functions["entry"].successful_int_return.direct_callees == ["wrapper"]
+    assert functions["wrapper"].successful_int_return.direct_callees == ["clamp"]
+    assert functions["clamp"].successful_int_return.direct_callees == []
+    for name in ("too_deep", "unchecked", "recursive"):
+        assert functions[name].successful_int_return is None
+
+
+def test_return_contract_uses_joined_constants_and_omits_stale_guards():
+    report = inspect("""
+        int definite(int p){int x; if(p < 0) x = 3; else x = 3; return x;}
+        int stale(int p){if(p < 0)return p; p += 1; return p;}
+        int global;
+        int external(){return global;}
+    """)
+    functions = {row.name: row for row in report.functions}
+    assert functions["definite"].successful_int_return.interval == (3, 3)
+    for name in ("stale", "external"):
+        assert functions[name].successful_int_return is None

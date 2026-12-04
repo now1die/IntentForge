@@ -330,3 +330,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Ethiocal external selection
 
 - Pinned Ethiocal separately from every final cohort at `ad8d305`. The native Go and Mini-C pairs matched on all 20 declared years. The fixed outputs agreed with the separate year-length reference. V4 emitted eight supplied-only candidates, all of which failed held-out checks. The selection collection now records one positive and one negative top-candidate label from different groups. [Frozen selection replay](../benchmarks/reports/phase15-external-selection-ethiocal-v1.json)
+
+### Scoped integer return contracts
+
+- Added source-linked bounds for successful integer returns over reachable CFG branches and up to two direct forwarding calls. The evidence omits unsupported expressions, incomplete returns and unresolved forwarding. Thirteen focused Python cases and the built Chromium source-navigation scenario passed. [Schema](phase15_semantic_representation.md)

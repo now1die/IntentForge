@@ -26,6 +26,7 @@ export type ProgramFunction = {
     ordinary_exit_interval:[number,number]; maximum_latches:number}[];
   array_regions?: {header:string; binding:string; length_binding:string; first_index:number; capacity:number;
     bound_status:"proven"|"conditional"; guard_blocks:string[]}[];
+  successful_int_return?: {interval:[number,number]; return_blocks:string[]; direct_callees:string[]} | null;
   recursion: string; recursive_component?: string[]; effects_unknown?: boolean; complete: boolean;
 };
 export type ProgramEvidence = {

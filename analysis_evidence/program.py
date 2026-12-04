@@ -14,6 +14,7 @@ from .identity import SourceIdentity, analysis_identity, binding_identity, block
 from .intelligence_contract import Record
 from .interprocedural import contracts
 from .loop_invariants import LoopInvariant, invariants
+from .return_contracts import ReturnContract, return_contracts
 from .semantic_state import propagate
 from .source_map import SourceMap
 
@@ -109,6 +110,7 @@ class FunctionEvidence(Record):
     complete: bool
     loop_invariants: list[LoopInvariant] = Field(default_factory=list)
     array_regions: list[ArrayRegion] = Field(default_factory=list)
+    successful_int_return: ReturnContract | None = None
 
 
 class ProgramEvidence(Record):
@@ -194,11 +196,13 @@ def inspect(source):
     call_graph = {row.function.name: row.direct_calls() for row in admission.functions}
     components = recursive_components(call_graph, admission.status == "AVAILABLE")
     functions, remaining, array_budget = [], MAX_DEPENDENCIES, MAX_ARRAY_STATES
+    states_by_function = {}
     for item in admission.functions:
         function, flow = item.function, item.flow
         fn = ordinal[id(function)]
         cfg = flow.graph
         states, arrays = propagate(item, index, admission.deadline)
+        states_by_function[function.name] = states
         state_complete = states is not None
         blocks, dependencies = [], []
         truncated = False
@@ -265,6 +269,9 @@ def inspect(source):
                                           array_regions=list(regions(item, states, index, arrays, fn, admission.deadline))
                                           if states is not None and arrays else [],
                                           complete=flow.complete and summary["complete"] and state_complete and not truncated))
+    proven_returns = return_contracts(admission, states_by_function, ordinal)
+    functions = [function.model_copy(update={"successful_int_return": proven_returns[function.name]})
+                 if function.name in proven_returns else function for function in functions]
     status = admission.status if summaries_complete and all(row.complete for row in functions) else "ANALYSIS_LIMITED"
     return ProgramEvidence(source=identity, analysis=analysis_identity(revision, "program-v1"), status=status,
                            nodes=nodes, bindings=list(bindings.values()), functions=functions,

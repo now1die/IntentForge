@@ -15,3 +15,7 @@ A function's additive `loop_invariants` field reports source-linked facts for in
 ## Logical array scan regions
 
 The additive `array_regions` field identifies scoped fixed-array accesses indexed by an unmodified unit-stride induction variable under an unmodified integer length parameter. Each row links the loop header and the array and length bindings. A proven capacity bound records the source guards carried to the loop header. A conditional bound requires a length within physical capacity. The region describes the indexed scan, and its cells may still require initialization.
+
+## Successful integer return bounds
+
+The optional `successful_int_return` contract combines every reachable explicit integer return. It uses checked literals, local constants, retained integer guards and known intervals from direct forwarded returns. Three rounds allow up to two forwarding calls. A missing bound means the analysis established no narrower interval. The contract includes returns and direct callees for source navigation. The bound concerns successful return values and leaves termination and runtime faults unverified.

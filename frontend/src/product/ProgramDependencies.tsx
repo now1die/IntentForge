@@ -12,6 +12,7 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
   const name = (id: string) => symbols.get(id)?.name ?? id;
   const dependencies = fn.dependencies.filter(row=>
     (!binding || row.binding===binding) && (!returnsOnly || blocks.get(row.use)?.kind==="return"));
+  const returnContract=fn.successful_int_return;
   if (relationships) return <section className="relation-details">
     <h3>Call sites and arguments</h3><p>{fn.complete ? "Bounded call summaries" : "Partial call summaries"} · {fn.recursion.toLowerCase()}</p>
     {fn.call_sites.map((call,index)=><details key={index}><summary>{fn.name} → {call.target ?? "unknown target"}</summary>
@@ -25,6 +26,18 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
       <p>{call.feeds_return ? "May contribute to the return value." : "No return dependency recorded."}</p>
     </details>)}
     {!fn.call_sites.length && <p>No reachable call sites in this summary.</p>}
+    {returnContract && <section aria-label="Successful integer return bounds">
+      <h4>Successful integer return bounds</h4>
+      <p>Every successful return is within [{returnContract.interval.join(", ")}].
+        {returnContract.direct_callees.length>0 && <> Includes bounds from {returnContract.direct_callees.join(", ")}.</>}</p>
+      <ul>{returnContract.return_blocks.map(id=>{
+        const block=blocks.get(id);
+        return block && <li key={id}>
+          <button type="button" onClick={()=>onLocate(editorSpan(block.span))}>
+            Return on line {block.span.start.line}</button>
+        </li>;
+      })}</ul>
+    </section>}
     {fn.effects_unknown && <p>Transitive effects are incomplete. The reported global sets conservatively include possible accesses.</p>}
     {Boolean(fn.recursive_component?.length) && <p>Recursive component · {fn.recursive_component?.join(", ")}</p>}
     <dl><dt>Possible global reads</dt><dd>{fn.global_reads.map(name).join(", ") || "None recorded"}</dd>

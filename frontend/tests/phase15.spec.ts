@@ -1696,3 +1696,20 @@ test("distinguishes guarded and conditional array scan bounds",async({page})=>{
   await evidence.getByRole("button",{name:"Guard on line 3"}).click();
   await expect(editor).toBeFocused();
 });
+
+test("shows bounded return contracts across direct forwarding calls",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int top(int x){return middle(x);}\nint middle(int x){return clamp(x);}\nint clamp(int x){if(x<-2)return -2;if(x>5)return 5;return x;}\nint unknown(int x){return x+9;}");
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program Relationships",exact:true}).click();
+  await page.getByLabel("Relationship function").selectOption("top");
+  const bounds=page.getByRole("region",{name:"Successful integer return bounds"});
+  await expect(bounds).toContainText("Every successful return is within [-2, 5]. Includes bounds from middle.");
+  await bounds.getByRole("button",{name:"Return on line 1"}).click();
+  await expect(editor).toBeFocused();
+  await page.getByLabel("Relationship function").selectOption("unknown");
+  await expect(bounds).toHaveCount(0);
+});
