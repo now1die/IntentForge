@@ -911,6 +911,7 @@
     "benchmarks/phase15_data/dateutil/LICENSE.txt",
     "benchmarks/phase15_data/go-binomial/LICENSE",
     "benchmarks/phase15_data/guava/COPYING",
+    "benchmarks/phase15_data/julia-mod1/LICENSE.md",
     "benchmarks/phase15_data/llama-cpp-slice/LICENSE",
     "benchmarks/phase15_data/micropython/LICENSE",
     "benchmarks/phase15_data/micropython/NOTICE",

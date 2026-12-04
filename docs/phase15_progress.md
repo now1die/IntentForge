@@ -283,3 +283,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### First separate bounded v4 independent replay
 
 - The deterministic v4 freeze preceded the Rust itertools archive and its input-partition pin at `9447280`. Rust and Mini-C matched on all 64 declared pairs per version. Both engines abstained, and neither flagged the control. The fixture remains outside v3 and ML selection. [Freeze](../benchmarks/phase15_data/bounded-v4-freeze.json) · [Replay](../benchmarks/reports/phase15-documented-itertools-pad-v4.json)
+
+### Julia signed modulo and held-out failure evidence
+
+- Pinned the Julia defect before replay at `faaef36`. Both native and Mini-C revisions matched on 190 inputs. Frozen v3 emitted one candidate that passed supplied examples and failed held-out tests. The case adds no recovery or control alert. The v3 cohort is now six pairs, with 2/6 versus 1/6 top-ranked guided recovery and exact paired p=1. The raw local probe sampled 200 calls. TypeScript/Vite and the dashboard denominator and failure inspection scenario passed. [Frozen replay](../benchmarks/reports/phase15-documented-julia-mod1-v3.json)

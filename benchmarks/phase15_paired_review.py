@@ -11,9 +11,10 @@ MEDIAN = "documented-cyberchef-median-v3"
 SLICE = "documented-llama-cpp-slice-v3"
 FRACTION = "documented-commons-numbers-fraction-v3"
 BINOMIAL = "documented-go-binomial-v3"
+MOD1 = "documented-julia-mod1-v3"
 COHORTS = {
     "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK),
-    "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL),
+    "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1),
 }
 DEFAULT = "shipped-13"
 

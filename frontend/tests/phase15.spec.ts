@@ -1368,6 +1368,11 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(dashboard).toContainText("247 declared integer pairs");
   await expect(v3.getByRole("cell").nth(1)).toHaveText("1/1");
   await expect(table.getByRole("row",{name:/shipped 13/}).getByRole("cell").nth(1)).toHaveText("1/1");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("juliaMod1");
+  await expect(dashboard).toContainText("190 declared integer pairs");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/julia-mod1/documented-defects");
+  await expect(dashboard.getByText("No candidate passed the required evidence checks")).toBeVisible();
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("itertoolsPad");
   await expect(dashboard).toContainText("64 declared integer pairs");
   await expect(v3).toHaveCount(0);

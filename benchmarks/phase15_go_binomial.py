@@ -9,13 +9,12 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
-from ai.behavior_oracle import ExecutionLimits, Status, Vector
 from vm.behavioral_executor import MiniCOracle
 
 from .phase15_contractual_data import CASES
 from .phase15_contractual_evaluate import REPORT as V3_FREEZE
 from .phase15_extension import DATA, checked_manifest
-from .phase15_fresh_case import V3_EXPOSURES, score_v3_case
+from .phase15_fresh_case import V3_EXPOSURES, score_v3_case, verify_adaptation
 from .phase15_semantic_data import Case
 from .phase15_semantic_evaluate import shape_id
 
@@ -84,14 +83,7 @@ def replay():
     if fixed != tuple(map(expected, domain)):
         raise ValueError("Fixed Go results disagree with the independent reference")
     oracle = MiniCOracle()
-    for key, outputs in (("source", old), ("reference", fixed)):
-        vectors = tuple(Vector(arguments=args, expected=result) for args, result in zip(domain, outputs, strict=True))
-        for offset in range(0, len(vectors), 8):
-            batch = vectors[offset:offset + 8]
-            verdict = oracle.verify(fixture[key], fixture["entry"], batch, ExecutionLimits())
-            if len(verdict.observations) != len(batch) or verdict.status != Status.MATCHES_SUPPLIED_TESTS:
-                raise ValueError(f"Mini-C adaptation differs at {key} batch {offset}")
-    changed = {args for args, before, after in zip(domain, old, fixed, strict=True) if before != after}
+    changed = verify_adaptation(oracle, fixture, domain, (old, fixed))
     if not (changed.intersection(supplied) and changed.intersection(held)):
         raise ValueError("Each partition needs an upstream mismatch")
     case = Case(fixture["family"], fixture["partition"], fixture["source"], fixture["reference"],
