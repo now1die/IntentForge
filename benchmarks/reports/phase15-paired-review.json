@@ -1,16 +1,17 @@
 {
   "contractual-v3": {
-    "additional_defect_pairs_needed": 17,
+    "additional_defect_pairs_needed": 16,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 3,
+        "experimental": 4,
         "experimental_only": 0,
-        "pairs": 3,
-        "shipped": 3,
+        "pairs": 4,
+        "shipped": 4,
         "shipped_only": 0
       },
       "experimental_outcomes": [
+        "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples"
@@ -19,7 +20,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -27,7 +28,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -35,7 +36,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -43,7 +44,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -51,7 +52,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       }
@@ -59,14 +60,15 @@
     "examples": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 2,
+        "experimental": 3,
         "experimental_only": 0,
-        "pairs": 3,
-        "shipped": 3,
+        "pairs": 4,
+        "shipped": 4,
         "shipped_only": 1
       },
       "experimental_outcomes": [
         "no_compatible_edit",
+        "analysis_limited",
         "analysis_limited",
         "analysis_limited"
       ],
@@ -74,7 +76,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -82,7 +84,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -90,7 +92,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -98,7 +100,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -106,17 +108,18 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 3,
+        "pairs": 4,
         "shipped": 0,
         "shipped_only": 0
       }
     },
-    "families": 3,
-    "projects": 3,
+    "families": 4,
+    "projects": 4,
     "reports": [
       "phase15-documented-tick-difference-v3.json",
       "phase15-documented-cyberchef-median-v3.json",
-      "phase15-documented-llama-cpp-slice-v3.json"
+      "phase15-documented-llama-cpp-slice-v3.json",
+      "phase15-documented-commons-numbers-fraction-v3.json"
     ],
     "target_defect_pairs": 20
   },

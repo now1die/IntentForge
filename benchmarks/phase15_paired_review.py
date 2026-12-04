@@ -9,9 +9,10 @@ ROOT = Path(__file__).resolve().parent
 CLOCK = "documented-tick-difference-v3"
 MEDIAN = "documented-cyberchef-median-v3"
 SLICE = "documented-llama-cpp-slice-v3"
+FRACTION = "documented-commons-numbers-fraction-v3"
 COHORTS = {
     "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK),
-    "contractual-v3": (CLOCK, MEDIAN, SLICE),
+    "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION),
 }
 DEFAULT = "shipped-13"
 

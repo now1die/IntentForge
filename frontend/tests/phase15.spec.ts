@@ -1346,6 +1346,11 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/llama-cpp-negative-slice/documented-defects");
   await expect(dashboard.getByText("The frozen profile reached a bounded analysis limit.")).toBeVisible();
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("signedFraction");
+  await expect(dashboard).toContainText("312 declared integer triples");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/commons-numbers-signed-fraction/documented-defects");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int compare_fraction");
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{
