@@ -275,3 +275,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Intention and Research now present v4 as an opt-in profile alongside the existing v3 default. Intention shows the checked finite-domain result, invalidates stale evidence when switching profiles and retains the separate explicit review controls. Production TypeScript/Vite and three focused Chromium scenarios passed.
 - The Go binomial pin at `edb1245` preceded native and Mini-C replay of 247 declared pairs. Both frozen profiles recovered the held-out behavior, without exact recovery or control alerts. The separate v3 cohort now has five pairs, with 2/5 versus 1/5 top-ranked recovery and exact paired p=1. Paired reporting reproduced, and the resource probe measured 180 calls. [Evaluation](phase15_independent_evaluation.md)
+
+### External ML selection seed
+
+- Pinned the Commons Lang range accessor before replay at `41d9586`. Java and Mini-C agreed on 66 bounded input pairs per version. V4's one top candidate passed the supplied and separately held inputs and matched the reference source. The clean control generated no candidates. The selection case stays outside fresh research cohorts and supplies one positive label, below the calibration gate. [Selection replay](../benchmarks/reports/phase15-external-selection-v1.json)

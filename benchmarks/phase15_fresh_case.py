@@ -7,9 +7,12 @@ from .phase15_evaluate import shipped
 from .phase15_semantic_evaluate import metrics, outcomes
 
 
+EXTERNAL_SELECTION_ARCHIVES = ("external-selection-commons-lang-range.json",)
+
 V3_EXPOSURES = (
     "manifest-v1.json", "documented-v1.json", "documented-extension-v2.json",
     "documented-prime-cache-v2.json", "documented-bit-width-v2.json", "documented-tick-difference-v3.json",
+    *EXTERNAL_SELECTION_ARCHIVES,
 )
 
 
