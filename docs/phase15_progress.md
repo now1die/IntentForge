@@ -363,3 +363,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Manually inspected current Classic Light and Dark token views and a settled compiler hover, and reused the archived Dark chart, call-stack, dependency graph and offline captures. Captured only the missing Classic states and settled hover. Three targeted production Chromium checks passed, including the current V3 and V4 dashboard selections.
 - The seven-route production smoke passed. Two 120-second Research idle windows measured 132 ms and 8 ms of renderer task time at desktop and emulated mobile widths. The latest build's landing entry, destination and particle JavaScript totaled 73.10 kB gzip, within the 83.6 kB budget. The lazy Research dashboard was 24.49 kB gzip. [Raw measurements](../audit/phase15/performance/sustained-research.json)
+
+### Sustained worker verification
+
+- All 120 serial private verification requests passed in two roughly one-minute windows. The repeat measured 316.807 ms median and 631.162 ms p95. Supervisor RSS grew 32 KiB in the repeat after an initial 2,532 KiB increase. The lifetime high-water mark stayed flat. Longer-run and child peak memory evidence remain open. [Raw measurements](../audit/phase15/performance/sustained-worker.json)

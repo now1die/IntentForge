@@ -86,3 +86,9 @@ Profiling 18 guided authored mutations found 20,084 repeated calls to dataclass 
 ### Two-minute research idle observations
 
 The built analysis-only preview at `69fa4df` passed all seven route checks before profiling. After five live benchmark drilldowns at each width, the 120-second idle windows accumulated 132 ms of renderer tasks at 1440 px and 8 ms at an emulated 390 px. The JavaScript heap fell by 4,057,004 bytes on desktop and rose by 120 bytes at the narrower viewport. Cold Home took 697 ms, Monaco readiness took 518 ms, and ten theme switches took 334 ms. Run `profile-phase15.mjs` with `--sustained-research` to repeat the two-minute windows. These samples cover one local Chromium instance under reduced motion. [Raw measurements](../audit/phase15/performance/sustained-research.json)
+
+### Repeated private worker load
+
+Two serial runs sent 60 source-bound requests each at one-second intervals. Each request verified three bounded Mini-C vectors with recording enabled. All 120 requests returned matching evidence. Median round-trip times were 322.585 ms and 316.807 ms, with p95 at 629.283 ms and 631.162 ms. The supervisor RSS moved from 39,244 to 41,776 KiB in the first window and from 41,776 to 41,808 KiB in the repeat. Its lifetime high-water mark stayed at 48,552 KiB. The reaped child processes used 20.4 and 20.1 CPU seconds respectively. These two windows do not establish long-run behavior or child peak memory. [Raw observations](../audit/phase15/performance/sustained-worker.json)
+
+Repeat against an existing authorized loopback gateway with `python -m scripts.phase15_profile_worker --port 8055 --container WORKER_CONTAINER --revision REVIEWED_COMMIT`. The profiler samples the existing container and uses the same trusted-origin API and limits as the application.
