@@ -136,7 +136,6 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const [metric,setMetric]=useState<keyof typeof chartMetrics>("behavior");
   const [chartGrouping,setChartGrouping]=useState<"profile"|"family">("profile");
   const [exportState,setExportState]=useState("");
-  const [ablationsOpen,setAblationsOpen]=useState(false);
   const chart=useRef<SVGSVGElement>(null);
   const [reports,setReports]=useState<Partial<Record<DevelopmentDataset,DevelopmentReport>>>({});
   const [loadFailure,setLoadFailure]=useState<DevelopmentDataset>();
@@ -278,7 +277,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
           <td>{ratio(row.falseAlerts,row.controls)}</td><td>{ratio(row.abstain,row.cases)}</td></tr>)}
       </tbody></table></div>
     <p>Precision is the share of proposed fault cases whose top candidate passed held-out tests. Control suggestions include static alternatives surfaced on already matching sources. A missing denominator is shown as unavailable.</p>
-    <details open={ablationsOpen} onToggle={event=>setAblationsOpen(event.currentTarget.open)}><summary>Ablation comparison</summary>
+    </>}
+    <details hidden={loading}><summary>Ablation comparison</summary>
       {dataset==="historical" ? <>
         <p>Frozen Phase 12 documented defects. Each variant uses the same cases with state analysis enabled.</p>
         <div className="table-scroll" role="region" aria-label="Scrollable Phase 12 ablations" tabIndex={0}>
@@ -312,6 +312,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
           .map(row=><li key={row.name}>{displayName(row.name)} · {ratio(row.behavior,row.faults)} held-out</li>)}</ul>
         : <p>No ablation runs are available for these filters.</p>}
     </details>
+    {!loading && <>
     <label>Inspect failed case <select aria-label="Inspect failed case" value={inspected ? failure : ""} onChange={event=>setFailure(event.target.value)}>
       <option value="">Choose a case</option>{failures.map(row=><option value={`${row.name}/${row.id}`} key={`${row.name}/${row.id}`}>
         {row.id} · {displayName(row.name)}</option>)}</select></label>

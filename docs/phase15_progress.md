@@ -238,3 +238,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Batches D and E checked while-loop follow-through
 
 - Added an opt-in projection for while loops with one unconditional parameter decrement. Both braced and unbraced examples recovered stride four, matched a separate VM holdout and rejected early-exit structure. All 27 targeted semantic, contractual and bounded tests passed. Both original frozen authored reports reproduced. The separate authored v4 ranking report reproduced with equal counts and updated engine digests. The default remains profile 13. [Engine scope](phase15_unified_engine.md) · [Authored replay](../benchmarks/reports/phase15-bounded-authored-ranking-v2.json)
+
+### Batch H dashboard integration regression
+
+- At `33e593c` the GitHub frontend PR job returned 121 passes and one failure when a lazy report replacement closed the ablation panel. The panel now keeps its native disclosure state while its report loads. Two serial production Chromium checks passed for the historical and v3 ablations and actual frozen metrics. A separate local two-worker run reported 145 passes, nine failures and two skips, including a shared worker capacity response. The full integration gate remains open.

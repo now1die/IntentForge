@@ -784,6 +784,7 @@ test("charts compatible benchmark denominators and exposes the frozen MicroPytho
   await expect(historical.getByRole("row",{name:/Combined/})).toContainText("None");
   await dataset.selectOption("contractualDevelopment");
   await dashboard.getByLabel("Benchmark cohort").selectOption("selection · mutations");
+  await expect(dashboard.locator("details").filter({hasText:"Ablation comparison"})).toHaveJSProperty("open",true);
   const ablations=dashboard.getByRole("table",{name:"Contractual v3 ablations"});
   await expect(ablations.getByRole("row",{name:/Deterministic full search/})).toContainText("6/7");
   await expect(ablations.getByRole("row",{name:/Logistic order without semantic context/})).toContainText("4/7");
