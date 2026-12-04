@@ -242,3 +242,9 @@ Report the same Chromium measurements before and after. The initial production e
 ### Batch H dashboard integration regression
 
 - At `33e593c` the GitHub frontend PR job returned 121 passes and one failure when a lazy report replacement closed the ablation panel. The panel now keeps its native disclosure state while its report loads. Two serial production Chromium checks passed for the historical and v3 ablations and actual frozen metrics. A separate local two-worker run reported 145 passes, nine failures and two skips, including a shared worker capacity response. The full integration gate remains open.
+
+### Bounded helper calls and browser follow-through
+
+- The opt-in v4 solver propagates typed output expectations through a direct forwarding call with reordered distinct parameters. The fixture passed a separate Mini-C holdout at the original entry and rechecked the call-site evidence. Duplicated arguments and modified returns are outside the new solver. All nine bounded tests passed.
+- Six outstanding scenarios passed a serial production Chromium rerun. The remaining trace-loading check first reached the analysis-only preview origin, which cannot request private execution. It passed on the existing trusted loopback origin with no gateway policy changes. These were targeted reruns.
+- The full private-worker Python suite passed all 930 tests. The authored ranking comparison reproduced with unchanged metrics and an updated engine digest. [Authored replay](../benchmarks/reports/phase15-bounded-authored-ranking-v2.json)

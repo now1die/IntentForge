@@ -94,3 +94,27 @@ def test_skips_while_progress_with_an_early_exit():
     examples = Requirement(examples=(Example((9,), 1), Example((8,), 0)))
     report = experiment_bounded(source, "f", examples)
     assert all(edit["action"] != "loop_stride_constraint" for row in report["candidates"] for edit in row["edits"])
+
+
+def test_solves_forwarded_helper_stride_with_permuted_arguments_and_returns():
+    source = (
+        "int drain(int n,int other){while(n>=4)n-=1;return n;}"
+        "int entry(int side,int amount){return drain(amount,side);}"
+    )
+    supplied = (((81, 9), 1), ((9, 8), 0), ((4, 5), 1), ((-2, 3), 3))
+    examples = Requirement(examples=tuple(Example(arguments, expected) for arguments, expected in supplied))
+    report = experiment_bounded(source, "entry", examples)
+    solved, = [
+        candidate for candidate in report["candidates"]
+        if len(candidate["edits"]) == 1 and candidate["edits"][0]["action"] == "loop_stride_constraint"
+    ]
+    assert solved["edits"][0]["replacement"] == "4"
+    assert solved["edits"][0]["function"] == "drain"
+    assert any(ref.startswith("ast:") for ref in solved["edits"][0]["evidence"])
+    vectors = tuple(Vector(arguments=args, expected=result) for args, result in (*supplied, ((43, 26), 2)))
+    assert MiniCOracle().verify(solved["source"], "entry", vectors, ExecutionLimits()).status == Status.MATCHES_SUPPLIED_TESTS
+
+    for body in ("drain(amount,amount)", "drain(amount,side)+1"):
+        unsupported = experiment_bounded(source.replace("drain(amount,side)", body), "entry", examples)
+        assert all(edit["action"] != "loop_stride_constraint"
+                   for candidate in unsupported["candidates"] for edit in candidate["edits"])

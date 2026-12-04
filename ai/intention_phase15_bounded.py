@@ -1,9 +1,12 @@
 """Opt-in v4 synthesis for supported, bounded scalar recurrence contracts."""
-from analysis_evidence.identity import binding_identity, block_identity
+from dataclasses import replace
+
+from analysis_evidence.identity import binding_identity, block_identity, node_identity
 from analysis_evidence.semantic_state import binding, scalar
 from compiler import ast_nodes as ast
 
 from .intention_candidates import Edit
+from .intention_context import Example
 from .intention_phase15_contractual import experiment_contractual, extra_sites
 from .intention_phase15_semantic import SemanticProgress, SemanticProjection, Site, select_models
 from .intention_phase95_flow import InvalidSample, Loop, project
@@ -165,6 +168,32 @@ def loop_stride_sites(context, program, entry, examples):
     ]
 
 
+def forwarded_stride_sites(context, program, model, entry, examples):
+    """Project labelled outputs through one unconditional forwarding call."""
+    if len(examples) < 2:
+        return []
+    caller = next((item.function for item in program.functions if item.function.name == entry), None)
+    if caller is None or len(caller.body.statements) != 1:
+        return []
+    returned = caller.body.statements[0]
+    if not isinstance(returned, ast.ReturnStatement) or not isinstance(returned.value, ast.FunctionCall):
+        return []
+    call = returned.value
+    if not isinstance(call.callee, ast.Identifier) or call.callee.name == entry or call.callee.name not in model.models:
+        return []
+    bindings = program.bindings
+    parameters = tuple(bindings.declaration(param) for param in caller.parameters)
+    forwarded = tuple(binding(bindings, arg) for arg in call.arguments)
+    if len(forwarded) != len(parameters) or set(forwarded) != set(parameters):
+        return []
+    positions = [parameters.index(key) for key in forwarded]
+    mapped = tuple(Example(tuple(row.args[index] for index in positions), row.expected_return) for row in examples)
+    helper = call.callee.name
+    sites = stride_sites(context, program, model, helper, mapped) + loop_stride_sites(context, program, helper, mapped)
+    origin = node_identity(next(row.node_id for row in context.nodes if row.node is call))
+    return [replace(site, bindings=(*site.bindings, origin)) for site in sites]
+
+
 def experiment_bounded(source, entry, requirement=None, bounds=None, partial=()):
     examples = requirement.examples if requirement is not None else ()
 
@@ -175,6 +204,7 @@ def experiment_bounded(source, entry, requirement=None, bounds=None, partial=())
         return (
             stride_sites(context, program, model, selected, examples)
             + loop_stride_sites(context, program, selected, examples)
+            + forwarded_stride_sites(context, program, model, selected, examples)
             + extra_sites(context, program, model)
         )
 
