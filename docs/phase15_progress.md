@@ -334,3 +334,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Scoped integer return contracts
 
 - Added source-linked bounds for successful integer returns over reachable CFG branches and up to two direct forwarding calls. The evidence omits unsupported expressions, incomplete returns and unresolved forwarding. Thirteen focused Python cases and the built Chromium source-navigation scenario passed. [Schema](phase15_semantic_representation.md)
+
+### Private comparison capacity recovery
+
+- The built suite at `32c1688` passed 155 checks, skipped two analysis-only cases and failed one check when the explicit worker comparison reported unavailable. The comparison now shares the bounded capacity retry already used in the workbench. Chromium injected one pre-execution busy response and observed exactly two requests reach the real worker. The original mismatched supplied tests and the proposed code matched them. Four targeted built-asset checks passed.

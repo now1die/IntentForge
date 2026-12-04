@@ -96,5 +96,13 @@ export async function getExecutionCapability(signal: AbortSignal) {
 export const verifyBehavior = (payload: unknown, signal: AbortSignal) =>
   request<import("../components/InteractiveBehavior").VerificationResponse>("/v1/behavioral-verification", payload, signal);
 
+export async function verifyBehaviorWithCapacityRetry(payload: unknown, signal: AbortSignal) {
+  const result = await verifyBehavior(payload, signal);
+  if (result.availability.status !== "capacity_reached" || result.original || signal.aborted) return result;
+  // The gateway rejected this request before running the supplied tests.
+  await new Promise(resolve => setTimeout(resolve, 650));
+  return signal.aborted ? result : verifyBehavior(payload, signal);
+}
+
 export const inspectProgram = (code: string, signal: AbortSignal) =>
   request<import("../types/intelligence").ProgramEvidence>("/v1/program-evidence", {language:"mini-c",code}, signal);

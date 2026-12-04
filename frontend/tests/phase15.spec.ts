@@ -1405,7 +1405,7 @@ test("keeps experimental semantic suggestions separate from shipped review",asyn
   await expect(page.getByRole("button",{name:"Review Repair",exact:true})).toBeVisible();
 });
 
-test("compares the experimental candidate and original only on explicit private worker request",async({page})=>{
+test("compares only on explicit private request and retries a rejected busy response",async({page})=>{
   test.skip(!process.env.INTENTFORGE_VM_SOCKET,"Requires the private loopback worker");
   await page.goto("/learn");
   await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
@@ -1418,16 +1418,27 @@ test("compares the experimental candidate and original only on explicit private 
   const compare=experiment.getByRole("button",{name:"Compare supplied tests on private worker",exact:true});
   await expect(compare).toBeVisible();
   const calls:string[]=[];
-  page.on("request",request=>{
-    if (request.method()==="POST" && request.url().endsWith("/v1/behavioral-verification")) {
-      const body=request.postDataJSON();
-      if (body.compare_candidates===false) calls.push(body.source);
+  let rejected=0;
+  await page.route("**/v1/behavioral-verification",async route=>{
+    const request=route.request();
+    if (request.method()!=="POST" || request.postDataJSON().compare_candidates!==false) {
+      await route.continue();
+      return;
     }
+    if (!rejected) {
+      rejected++;
+      await route.fulfill({json:{availability:{status:"capacity_reached",detail:"The worker is busy."}}});
+      return;
+    }
+    calls.push(request.postDataJSON().source);
+    await route.continue();
   });
   await expect(experiment.getByRole("status")).toHaveCount(0);
+  expect(rejected).toBe(0);
   await compare.click();
   await expect(experiment.getByRole("status")).toContainText("Original · mismatches supplied tests");
   await expect(experiment.getByRole("status")).toContainText("Candidate · matches supplied tests");
+  expect(rejected).toBe(1);
   expect(calls).toHaveLength(2);
   expect(calls[0]).toMatch(/return a - b/);
   expect(calls[1]).toMatch(/return a \+ b/);

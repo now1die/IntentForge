@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { verifyBehavior } from "../services/api";
+import { verifyBehaviorWithCapacityRetry } from "../services/api";
 import type { VerificationResponse } from "../components/InteractiveBehavior";
 import type { IntentionCandidate, IntentionEvidence as CandidateFact, IntentionResponse, SourceSpan } from "../types/compiler";
 import { editorSpan, type EvidenceItem, type EvidenceNetwork, type Experiment } from "../types/intelligence";
@@ -254,10 +254,14 @@ function ExperimentalWorkerComparison({ report, candidate, source }: {
       const parameters={entry_point:report.entry,vectors:report.vectors,engine_version:13,compare_candidates:false,trace:false};
       const statuses=[];
       for (const [program,digest] of [[source,report.revision],[candidate.source,candidate.revision]]) {
-        const reply=await verifyBehavior({...parameters,source:program},controller.signal);
+        const reply=await verifyBehaviorWithCapacityRetry({...parameters,source:program},controller.signal);
         if (controller.signal.aborted) return;
-        if (reply.program!==digest || reply.original?.entry_point!==report.entry || reply.availability.status!=="available") {
-          setResult(["Private comparison unavailable."]);
+        if (reply.availability.status!=="available") {
+          setResult(["Private comparison unavailable.", reply.availability.detail]);
+          return;
+        }
+        if (reply.program!==digest || reply.original?.entry_point!==report.entry) {
+          setResult(["Private comparison evidence did not match this source and entry point."]);
           return;
         }
         statuses.push(reply.original.status.replaceAll("_"," ").toLowerCase());
