@@ -150,3 +150,34 @@ def test_finite_contract_reports_truncated_domains_without_claiming_coverage():
     assert report["status"] == "contract_domain_limit"
     assert report["contract_domain"] == {"status": "too_large", "checked": 0, "size": 33}
     assert report["candidates"] == []
+
+
+@pytest.mark.parametrize("loop", ("while(n<=-2)n+=1;", "for(n=n;n<=-2;n+=1){}"))
+def test_solves_increasing_loop_from_exit_and_congruence(loop):
+    source = f"int f(int n){{{loop}return n;}}"
+    supplied = ((-11, -1), (-7, 3), (-5, 0), (0, 0))
+    examples = Requirement(examples=tuple(Example((argument,), expected) for argument, expected in supplied))
+    report = experiment_bounded(source, "f", examples)
+    solved, = [candidate for candidate in report["candidates"]
+               if len(candidate["edits"]) == 1 and candidate["edits"][0]["action"] == "loop_stride_constraint"]
+    assert solved["edits"][0]["replacement"] == "5"
+    vectors = tuple(Vector(arguments=(arg,), expected=result) for arg, result in (*supplied, (-24, 1)))
+    assert MiniCOracle().verify(solved["source"], "f", vectors, ExecutionLimits()).status == Status.MATCHES_SUPPLIED_TESTS
+
+
+def test_uses_the_last_active_cell_of_a_guarded_prefix():
+    source = ("int f(int n){int a[5];"
+              "for(int i=0;i<n;i++){a[i]=i*3+2;}"
+              "if(n>0)return a[n];return -1;}")
+    supplied = ((0, -1), (2, 5), (4, 11))
+    examples = Requirement(examples=tuple(Example((argument,), expected) for argument, expected in supplied))
+    report = experiment_bounded(source, "f", examples)
+    solved, = [candidate for candidate in report["candidates"]
+               if len(candidate["edits"]) == 1 and candidate["edits"][0]["action"] == "logical_last_active_index"]
+    assert solved["edits"][0]["replacement"] == "(n - 1)"
+    assert len([ref for ref in solved["edits"][0]["evidence"] if ref.startswith("cfg:")]) == 2
+    vectors = tuple(Vector(arguments=(argument,), expected=expected) for argument, expected in (*supplied, (5, 14)))
+    assert MiniCOracle().verify(solved["source"], "f", vectors, ExecutionLimits()).status == Status.MATCHES_SUPPLIED_TESTS
+    unsupported = experiment_bounded(source.replace("if(n>0)return a[n];return -1;", "return a[n];"), "f", examples)
+    assert all(edit["action"] != "logical_last_active_index"
+               for candidate in unsupported["candidates"] for edit in candidate["edits"])

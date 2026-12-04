@@ -5,11 +5,12 @@ from math import prod
 from time import monotonic
 
 from analysis_evidence.identity import binding_identity, block_identity, node_identity, source_revision
-from analysis_evidence.semantic_state import binding, scalar
+from analysis_evidence.semantic_state import binding, propagate, scalar
 from compiler import ast_nodes as ast
 
 from .intention_candidates import Edit
 from .intention_context import Example
+from .intention_phase12 import loop_prefixes
 from .intention_phase15_contractual import experiment_contractual, extra_sites
 from .intention_phase15_semantic import SemanticProgress, SemanticProjection, Site, select_models
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection
@@ -88,39 +89,54 @@ def loop_update(loop, bindings, key):
     return body
 
 
-class WhileCountdown(Loop):
+class WhileStride(Loop):
     __slots__ = ()
+
+
+def loop_stride_shape(loop, bindings):
+    guard = loop.condition
+    if not isinstance(guard, ast.BinaryExpression) or guard.operator not in {"<", "<=", ">", ">="}:
+        return None
+    key = binding(bindings, guard.left)
+    boundary = scalar(guard.right)
+    if key is None or type(boundary) is not int:
+        return None
+    direction = 1 if guard.operator in {"<", "<="} else -1
+    update = loop_update(loop, bindings, key)
+    if (not isinstance(update, ast.Assignment) or update.operator != ("+=" if direction > 0 else "-=")
+            or binding(bindings, update.target) != key):
+        return None
+    original = scalar(update.value)
+    if type(original) is not int or original <= 0:
+        return None
+    return key, boundary, direction, update, original
 
 
 class BoundedProjection(SemanticProjection):
     def loop_site(self, item, block, initializations):
         loop = block.syntax
-        if isinstance(loop, ast.WhileStatement):
-            guard = loop.condition
-            if isinstance(guard, ast.BinaryExpression) and guard.operator in {">", ">="}:
-                key = binding(self.bindings, guard.left)
-                update = loop_update(loop, self.bindings, key)
-                if (key in self.layout and type(scalar(guard.right)) is int
-                        and isinstance(update, ast.Assignment) and update.operator == "-="
-                        and binding(self.bindings, update.target) == key
-                        and type(scalar(update.value)) is int and scalar(update.value) > 0):
-                    return WhileCountdown(
-                        self.layout[key].value, -1, False, guard.span, guard.operator,
-                        self.context.text(guard.right.span), self.context.text(guard.left.span),
-                        self.context.text(update.span), (),
-                    )
+        if isinstance(loop, (ast.ForStatement, ast.WhileStatement)) and (shape := loop_stride_shape(loop, self.bindings)):
+            key, _, direction, update, _ = shape
+            if key in self.layout:
+                guard = loop.condition
+                summary = WhileStride if isinstance(loop, ast.WhileStatement) else Loop
+                return summary(
+                    self.layout[key].value, direction, False, guard.span, guard.operator,
+                    self.context.text(guard.right.span), self.context.text(guard.left.span),
+                    self.context.text(update.span), (),
+                )
         return super().loop_site(item, block, initializations)
 
 
 class BoundedProgress(SemanticProgress):
     def measure(self, summary, facts):
-        if isinstance(summary, WhileCountdown):
+        if isinstance(summary, WhileStride):
             return facts[summary.slot]
         return super().measure(summary, facts)
 
     def progress(self, summary, facts, previous):
-        if isinstance(summary, WhileCountdown):
-            if facts[summary.slot] >= previous:
+        if isinstance(summary, WhileStride):
+            if (facts[summary.slot] - previous) * summary.direction <= 0:
                 raise InvalidSample("NON_PROGRESSING_LATCH")
             return
         super().progress(summary, facts, previous)
@@ -147,30 +163,28 @@ def loop_stride_sites(context, program, entry, examples):
             or not isinstance(statements[1], ast.ReturnStatement)):
         return []
     loop, returned = statements
-    guard = loop.condition
-    if not isinstance(guard, ast.BinaryExpression) or guard.operator not in {">", ">="}:
-        return []
     bindings = program.bindings
-    key = binding(bindings, guard.left)
+    shape = loop_stride_shape(loop, bindings)
+    if shape is None:
+        return []
+    key, boundary, direction, update, original = shape
     parameters = [bindings.declaration(parameter) for parameter in function.parameters]
-    if key is None or key not in parameters or binding(bindings, returned.value) != key:
-        return []
-    update = loop_update(loop, bindings, key)
-    if not isinstance(update, ast.Assignment) or update.operator != "-=" or binding(bindings, update.target) != key:
-        return []
-    boundary = scalar(guard.right)
-    original = scalar(update.value)
-    if type(boundary) is not int or type(original) is not int or original <= 0:
+    if key not in parameters or binding(bindings, returned.value) != key:
         return []
     block = next((row for row in flow.flow.graph.blocks if row.syntax is loop and row.kind == "loop_header"), None)
     if block is None or block.id not in flow.reachable:
         return []
     ordinal = next(row.node_id for row in context.nodes if row.node is function)
-    cut = boundary - (guard.operator == ">=")
+    # Normalize increasing progress to descent so the same exit and
+    # congruence checks apply to either direction.
+    position = parameters.index(key)
+    cut = -direction * boundary - (loop.condition.operator in {"<=", ">="})
+    normalized = tuple(Example((-direction * row.args[position],), -direction * row.expected_return)
+                       for row in examples)
     return [
         Site("loop_stride_constraint", Edit(update.value.span, str(stride)), entry,
              block_identity(ordinal, block.id), (binding_identity(key),))
-        for stride in compatible_strides(cut, examples, parameters.index(key), original)
+        for stride in compatible_strides(cut, normalized, 0, original)
     ]
 
 
@@ -198,6 +212,44 @@ def forwarded_stride_sites(context, program, model, entry, examples):
     sites = stride_sites(context, program, model, helper, mapped) + loop_stride_sites(context, program, helper, mapped)
     origin = node_identity(next(row.node_id for row in context.nodes if row.node is call))
     return [replace(site, bindings=(*site.bindings, origin)) for site in sites]
+
+
+def logical_tail_sites(context, program, entry, examples):
+    """For a proven active-prefix read, try its greatest active index."""
+    if len(examples) < 2:
+        return []
+    item = next((item for item in program.functions if item.function.name == entry), None)
+    if item is None:
+        return []
+    index = program.bindings
+    graph = item.flow.graph
+    if not any(block.kind == "return" and isinstance(block.expression, ast.ArrayAccess) for block in graph.blocks):
+        return []
+    states, arrays = propagate(item, index, program.deadline)
+    if states is None:
+        raise ProjectionLimit
+    ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
+    sites = []
+    for prefix, array, length, position in loop_prefixes(item, index, arrays):
+        lengths = {row.args[position] for row in examples}
+        if any(not 0 <= value <= arrays[array] for value in lengths) or sum(value > 0 for value in lengths) < 2:
+            continue
+        bypass = graph.reachable(excluding=prefix.id)
+        for block in graph.blocks:
+            read = block.expression
+            if (block.kind != "return" or block.id not in states or block.id in bypass
+                    or not isinstance(read, ast.ArrayAccess) or binding(index, read.array) != array
+                    or binding(index, read.index) != length):
+                continue
+            if any(definition.site != item.flow.graph.entry for definition in item.flow.for_binding(block.id, length)):
+                continue
+            if not any(key == length and (operator == ">" and value >= 0 or operator in {">=", "=="} and value >= 1)
+                       for key, operator, value, *_ in states[block.id].paths):
+                continue
+            sites.append(Site("logical_last_active_index", Edit(read.index.span, f"({index.symbols[length].name} - 1)"),
+                              entry, block_identity(ordinal, block.id),
+                              (binding_identity(array), binding_identity(length), block_identity(ordinal, prefix.id))))
+    return sites
 
 
 def check_finite_contract(context, spec, report, deadline):
@@ -247,6 +299,7 @@ def experiment_bounded(source, entry, requirement=None, bounds=None, partial=())
             stride_sites(context, program, model, selected, examples)
             + loop_stride_sites(context, program, selected, examples)
             + forwarded_stride_sites(context, program, model, selected, examples)
+            + logical_tail_sites(context, program, selected, examples)
             + extra_sites(context, program, model)
         )
 

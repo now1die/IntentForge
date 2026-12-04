@@ -258,3 +258,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### V4 finite function contract checks
 
 - V4 now checks all inputs in explicitly declared scalar domains up to 32 vectors. It rejected a helper division fault absent from the supplied examples and recorded the exact checked source revision. Tests covered complete checks, counterexamples and bounds. Twenty-two bounded and contractual tests passed. The frozen authored reports reproduced, and the authored v4 outcome artifact was preserved with an independently tracked current revision digest.
+
+### Bidirectional loop and logical prefix checks
+
+- The opt-in v4 solver now admits checked monotonic progress in either direction and a guarded last-active-cell edit. Authored Mini-C holdouts passed for both loop forms and the logical prefix. The solver abstained from proposing the prefix rule without a nonempty path guard. All 34 focused tests passed. The authored v3 and v4 results and frozen negative-slice replay reproduced.
