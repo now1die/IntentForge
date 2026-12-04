@@ -107,6 +107,7 @@ jobs:
           tar -xzf "$julia_archive" -C "$RUNNER_TEMP"
           INTENTFORGE_JULIA="$RUNNER_TEMP/julia-1.10.10/bin/julia" python -m benchmarks.phase15_julia_mod1 --check
       - run: python -m benchmarks.phase15_pandas_year_range --check
+      - run: python -m benchmarks.phase15_mathjs_sparse_gcd --check
       - run: python -m benchmarks.phase15_external_selection --check
       - run: python -m benchmarks.phase15_v4_independent --check
       - run: python -m benchmarks.phase15_paired_review --check

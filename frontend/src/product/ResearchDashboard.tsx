@@ -14,6 +14,8 @@ import tickDifference from "../../../benchmarks/reports/phase15-documented-tick-
 import tickDifferenceSource from "../../../benchmarks/phase15_data/documented-tick-difference-v3.json";
 import median from "../../../benchmarks/reports/phase15-documented-cyberchef-median-v3.json";
 import medianSource from "../../../benchmarks/phase15_data/documented-cyberchef-median-v3.json";
+import mathjsSparseGcd from "../../../benchmarks/reports/phase15-documented-mathjs-sparse-gcd-v3.json";
+import mathjsSparseGcdSource from "../../../benchmarks/phase15_data/documented-mathjs-sparse-gcd-v3.json";
 import pandasYearRange from "../../../benchmarks/reports/phase15-documented-pandas-year-range-v3.json";
 import pandasYearRangeSource from "../../../benchmarks/phase15_data/documented-pandas-year-range-v3.json";
 import juliaMod1 from "../../../benchmarks/reports/phase15-documented-julia-mod1-v3.json";
@@ -40,6 +42,7 @@ const extensions = {
   bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
   tickDifference: {report:tickDifference, source:tickDifferenceSource, id:"micropython-tick-difference"},
   median: {report:median, source:medianSource, id:"cyberchef-median"},
+  mathjsSparseGcd: {report:mathjsSparseGcd, source:mathjsSparseGcdSource, id:"mathjs-sparse-gcd"},
   pandasYearRange: {report:pandasYearRange, source:pandasYearRangeSource, id:"pandas-year-range"},
   juliaMod1: {report:juliaMod1, source:juliaMod1Source, id:"julia-mod1"},
   itertoolsPad: {report:itertoolsPad, source:itertoolsPadSource, id:"itertools-pad"},
@@ -119,6 +122,7 @@ const reportNames={
   development:"phase15-semantic-development-v2.json",contractualDevelopment:"phase15-contractual-development-v3.json",
   extension:"phase15-documented-extension-v2.json",primeCache:"phase15-documented-prime-cache-v2.json",
   bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
+  mathjsSparseGcd:"phase15-documented-mathjs-sparse-gcd-v3.json",
   pandasYearRange:"phase15-documented-pandas-year-range-v3.json",
   juliaMod1:"phase15-documented-julia-mod1-v3.json",
   itertoolsPad:"phase15-documented-itertools-pad-v4.json",
@@ -220,6 +224,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
       : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
       : dataset==="median" ? `Documented CyberChef median defect. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${median.fidelity.tested_triples} declared integer triples.`
+      : dataset==="mathjsSparseGcd" ? `Documented mathjs sparse-cell GCD. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${mathjsSparseGcd.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="pandasYearRange" ? `Documented pandas calendar window. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${pandasYearRange.fidelity.tested_triples} declared sorted triples.`
       : dataset==="juliaMod1" ? `Documented Julia signed modulo. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${juliaMod1.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="itertoolsPad" ? `Documented Rust itertools padding defect. One separately frozen v4 defect and one matched control. Upstream and Mini-C versions agree on ${itertoolsPad.fidelity.tested_pairs} declared integer pairs.`
@@ -247,6 +252,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="signedFraction">Phase 15 documented signed fraction</option>
         <option value="goBinomial">Phase 15 documented Go binomial</option>
         <option value="juliaMod1">Phase 15 documented Julia signed modulo</option>
+        <option value="mathjsSparseGcd">Phase 15 documented mathjs sparse-cell GCD</option>
         <option value="pandasYearRange">Phase 15 documented pandas calendar window</option>
         <option value="itertoolsPad">Bounded v4 documented iterator padding</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}

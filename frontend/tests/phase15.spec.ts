@@ -1377,6 +1377,11 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("pandasYearRange");
   await expect(dashboard).toContainText("84 declared sorted triples");
   await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("mathjsSparseGcd");
+  await expect(dashboard).toContainText("169 declared integer pairs");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/mathjs-sparse-gcd/documented-defects");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int sparse_cell_gcd");
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("itertoolsPad");
   await expect(dashboard).toContainText("64 declared integer pairs");
   await expect(v3).toHaveCount(0);

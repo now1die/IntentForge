@@ -317,3 +317,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Logical array scan evidence
 
 - Program State now distinguishes a guarded logical scan bound from a conditional bound and links the source guard. The proof uses the existing scoped loop recognizer and CFG assumptions. Eleven Python program-evidence tests passed. The production build and two Chromium scenarios covered mixed capacities and source navigation.
+
+### Sanitizer regression and mathjs recruitment
+
+- A clean archive at `2653dd5` passed 154 private Chromium checks, with two analysis-only skips and no failures. Both skipped scenarios passed in the separate sanitizer production run.
+- Pinned mathjs sparse-cell GCD at `854c56b` before scoring. Both native revisions matched their respective Mini-C adapters on 169 pairs. Frozen v3 and shipped 13 abstained. The eight-pair v3 cohort reports 2/8 versus 1/8 guided top-ranked recovery, exact paired p=1 and zero guided control alerts. The built Chromium dashboard scenario and 36 focused Python tests passed. The screening command verified 13 pinned registrations and nine exclusions. [Replay](../benchmarks/reports/phase15-documented-mathjs-sparse-gcd-v3.json)
