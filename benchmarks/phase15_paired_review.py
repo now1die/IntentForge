@@ -19,6 +19,13 @@ COHORTS = {
 DEFAULT = "shipped-13"
 
 
+def recovery_intervals(paired):
+    from .phase2_evaluate import _wilson
+
+    return {key: [round(bound, 6) for bound in _wilson(paired[key], paired["pairs"])]
+            for key in ("experimental", "shipped")}
+
+
 def case_pair(name):
     manifest_bytes = (ROOT / "phase15_data" / f"{name}.json").read_bytes()
     manifest = json.loads(manifest_bytes)
@@ -50,12 +57,14 @@ def summarize():
     for profile, files in COHORTS.items():
         pairs = [case_pair(file) for file in files]
         repositories = {manifest["repository"] for manifest, _ in pairs}
-        families = {manifest["family"] for manifest, _ in pairs}
+        family_indices = {}
+        for index, (manifest, _) in enumerate(pairs):
+            family_indices.setdefault(manifest["family"], []).append(index)
         if len({manifest["source"] for manifest, _ in pairs}) != len(pairs):
             raise ValueError(f"Duplicated defect source for {profile}")
         dataset = {
             "reports": [f"phase15-{file}.json" for file in files],
-            "projects": len(repositories), "families": len(families),
+            "projects": len(repositories), "families": len(family_indices),
             "target_defect_pairs": 20, "additional_defect_pairs_needed": max(0, 20 - len(pairs)),
         }
         for mode in ("examples", "code_only"):
@@ -67,6 +76,20 @@ def summarize():
             metrics["false_alert"] = comparison(
                 [row[profile]["false_alert"] for row in clean], [row[DEFAULT]["false_alert"] for row in clean],
             )
+            metrics["top1_wilson_95"] = recovery_intervals(metrics["top1"])
+            metrics["families"] = {
+                family: {
+                    "top1": comparison(
+                        [faults[i][profile]["top1"] for i in indices],
+                        [faults[i][DEFAULT]["top1"] for i in indices],
+                    ),
+                    "false_alert": comparison(
+                        [clean[i][profile]["false_alert"] for i in indices],
+                        [clean[i][DEFAULT]["false_alert"] for i in indices],
+                    ),
+                }
+                for family, indices in sorted(family_indices.items())
+            }
             metrics["experimental_outcomes"] = [
                 rows[mode, "documented-defects"].get("status", {}).get(profile)
                 or rows[mode, "documented-defects"]["semantic_status"]
