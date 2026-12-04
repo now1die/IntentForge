@@ -326,3 +326,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### AST walk profiling
 
 - The full private-worker Python suite at `91ce010` passed 940 tests. Field-name reuse removed repeated AST dataclass introspection in the experimental engine's hottest authored path. Three alternating authored runs recorded a lower median and p95. Both frozen authored reports and the separate native V4 replay reproduced. The comparative tail gate remains open. [Raw observations](../audit/phase15/performance/ast-field-reuse.json)
+
+### Ethiocal external selection
+
+- Pinned Ethiocal separately from every final cohort at `ad8d305`. The native Go and Mini-C pairs matched on all 20 declared years. The fixed outputs agreed with the separate year-length reference. V4 emitted eight supplied-only candidates, all of which failed held-out checks. The selection collection now records one positive and one negative top-candidate label from different groups. [Frozen selection replay](../benchmarks/reports/phase15-external-selection-ethiocal-v1.json)

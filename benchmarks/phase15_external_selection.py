@@ -51,6 +51,18 @@ class RangeReplay {
     return tuple(map(int, result.stdout.splitlines()))
 
 
+def score_candidates(oracle, case, expected):
+    discovery = tuple(Vector(arguments=args, expected=expected(args)) for args in case.supplied)
+    holdout = tuple(Vector(arguments=args, expected=expected(args)) for args in case.held)
+    request = Requirement(examples=tuple(Example(row.arguments, row.expected) for row in discovery))
+    rows = []
+    for cohort, source in (("defect", case.before), ("control", case.reference)):
+        report = experiment_bounded(source, case.entry, request)
+        observed = outcomes(oracle, report["candidates"], case, discovery, holdout)
+        rows.append({"cohort": cohort, "status": report["status"], "observations": observed})
+    return rows
+
+
 def replay():
     earlier = (*(name for name in V3_EXPOSURES if name != MANIFEST.name), "documented-cyberchef-median-v3.json", "documented-llama-cpp-slice-v3.json",
                "documented-commons-numbers-fraction-v3.json", "documented-go-binomial-v3.json")
@@ -81,14 +93,7 @@ def replay():
                 raise ValueError(f"Mini-C adaptation differs in {key}")
     case = Case(fixture["family"], fixture["partition"], fixture["source"], fixture["reference"],
                 supplied, held, fixture["entry"])
-    discovery = tuple(Vector(arguments=args, expected=max(args)) for args in supplied)
-    holdout = tuple(Vector(arguments=args, expected=max(args)) for args in held)
-    request = Requirement(examples=tuple(Example(row.arguments, row.expected) for row in discovery))
-    rows = []
-    for cohort, source in (("defect", case.before), ("control", case.reference)):
-        report = experiment_bounded(source, case.entry, request)
-        observed = outcomes(oracle, report["candidates"], case, discovery, holdout)
-        rows.append({"cohort": cohort, "status": report["status"], "observations": observed})
+    rows = score_candidates(oracle, case, max)
     return {"schema_version": 1, "cohort": fixture["partition"], "repository": fixture["repository"],
             "family": fixture["family"], "manifest_sha256": integrity, "native_fidelity_pairs": len(domain),
             "top_candidate_labels": sum(bool(row["observations"]) for row in rows),

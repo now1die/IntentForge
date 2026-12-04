@@ -10,6 +10,10 @@ from .phase15_paired_review import COHORTS, case_pair
 from .phase15_semantic_evaluate import shape_id
 
 V4_ARCHIVES = {"documented-itertools-pad-v4": "rust-itertools-pad"}
+SELECTION_REPORTS = {
+    "external-selection-commons-lang-range": "phase15-external-selection-v1.json",
+    "external-selection-ethiocal-new-year": "phase15-external-selection-ethiocal-v1.json",
+}
 ARCHIVES = {
     "documented-extension-v2": "guava",
     "documented-prime-cache-v2": "sympy",
@@ -23,6 +27,7 @@ ARCHIVES = {
     "documented-pandas-year-range-v3": "pandas-year-range",
     "documented-mathjs-sparse-gcd-v3": "mathjs-sparse-gcd",
     "external-selection-commons-lang-range": "commons-lang-range",
+    "external-selection-ethiocal-new-year": "ethiocal-new-year",
     **V4_ARCHIVES,
 }
 
@@ -38,7 +43,7 @@ def verify():
     final_archives = set().union(*COHORTS.values())
     v4 = set(V4_ARCHIVES)
     selection = {name.removesuffix(".json") for name in EXTERNAL_SELECTION_ARCHIVES}
-    if set(ARCHIVES) != final_archives | v4 | selection:
+    if set(ARCHIVES) != final_archives | v4 | selection or set(SELECTION_REPORTS) != selection:
         raise ValueError("Every registered research archive needs a named partition")
     occupied = {}
     authored = {shape_id(source) for case in CASES for source in (case.before, case.reference)}
@@ -49,7 +54,7 @@ def verify():
             if stem in final_archives:
                 case_pair(stem)
             else:
-                report_name = f"phase15-{stem}.json" if stem in v4 else "phase15-external-selection-v1.json"
+                report_name = f"phase15-{stem}.json" if stem in v4 else SELECTION_REPORTS[stem]
                 report = json.loads((DATA.parent / "reports" / report_name).read_text())
                 if report["manifest_sha256"] != digest:
                     raise ValueError(f"Report provenance mismatch in {stem}")
