@@ -367,3 +367,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Sustained worker verification
 
 - All 120 serial private verification requests passed in two roughly one-minute windows. The repeat measured 316.807 ms median and 631.162 ms p95. Supervisor RSS grew 32 KiB in the repeat after an initial 2,532 KiB increase. The lifetime high-water mark stayed flat. Longer-run and child peak memory evidence remain open. [Raw measurements](../audit/phase15/performance/sustained-worker.json)
+
+### Dark private runtime visual sampling
+
+- Reviewed live worker-backed Dark array selection, a source-linked array bounds diagnostic and a selected recursive frame at `c092d4a`. The recordings exposed index 2, the recorded bounds fault and a depth-two parameter. Reused the existing Light captures for comparison. [Dark playback evidence](../audit/phase15/screenshots/execution/)
