@@ -338,3 +338,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Private comparison capacity recovery
 
 - The built suite at `32c1688` passed 155 checks, skipped two analysis-only cases and failed one check when the explicit worker comparison reported unavailable. The comparison now shares the bounded capacity retry already used in the workbench. Chromium injected one pre-execution busy response and observed exactly two requests reach the real worker. The original mismatched supplied tests and the proposed code matched them. Four targeted built-asset checks passed.
+
+### Inductive bounds through loop bodies
+
+- Extended the constant-stride analysis to for-loop bodies that preserve the counter, including a conditional continue and writes to another local. The proof also recognizes increments, decrements and direct affine assignments. The UI scopes the interval to a false guard after at least one iteration. Twenty-nine focused Python checks and the updated Chromium proof scenario passed.

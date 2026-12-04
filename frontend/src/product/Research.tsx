@@ -225,13 +225,13 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         </>}
         {!!activeEvidence?.loop_invariants?.length && <section aria-label="Proven loop invariants">
           <h3>Proven loop invariants</h3>
-          <p>Each latch preserves the starting value modulo the stride. The exit interval applies after at least one latch.</p>
+          <p>Each latch preserves the starting value modulo the stride. The interval applies when the loop condition becomes false after at least one latch.</p>
           <ul>{activeEvidence.loop_invariants.map(fact=>{
             const header=activeEvidence.blocks.find(block=>block.id===fact.header);
             const name=semanticEvidence?.bindings.find(binding=>binding.id===fact.binding)?.name ?? "Induction variable";
             return <li key={fact.header}>
               {header && <button type="button" onClick={()=>locate(editorSpan(header.span))}>Loop on line {header.span.start.line}</button>}
-              <p>{name} changes by {fact.step}. After at least one iteration, {name} exits between {fact.ordinary_exit_interval[0]} and {fact.ordinary_exit_interval[1]}.</p>
+              <p>{name} changes by {fact.step}. On condition exit after at least one iteration, {name} is between {fact.ordinary_exit_interval[0]} and {fact.ordinary_exit_interval[1]}.</p>
             </li>;
           })}</ul>
         </section>}

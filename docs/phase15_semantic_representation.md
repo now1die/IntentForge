@@ -10,7 +10,7 @@ The additive schema 1 fields preserve existing stable IDs. A function's `recursi
 
 ## Inductive loop evidence
 
-A function's additive `loop_invariants` field reports source-linked facts for initialized local integers in `for` loops with an empty block or `while` loops with one unconditional constant-stride update. The checked comparison must be monotone along the update. The exit interval applies after at least one latch. The maximum latch count is a conservative signed 32-bit bound, and the analysis omits a fact if a possible latch can overflow. The Research Program State view links each fact to the associated CFG header.
+A function's additive `loop_invariants` field reports source-linked facts for initialized local integers in `for` loops whose body preserves the counter and in `while` loops with one unconditional constant-stride update. The checked comparison must be monotone along the update. The interval applies when the guard becomes false after at least one latch. The maximum latch count is a conservative signed 32-bit bound, and the analysis omits a fact if a possible latch can overflow. The Research Program State view links each fact to the associated CFG header.
 
 ## Logical array scan regions
 

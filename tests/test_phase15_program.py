@@ -241,3 +241,24 @@ def test_return_contract_uses_joined_constants_and_omits_stale_guards():
     assert functions["definite"].successful_int_return.interval == (3, 3)
     for name in ("stale", "external"):
         assert functions[name].successful_int_return is None
+
+
+def test_induction_accepts_independent_body_writes_and_rejects_counter_changes():
+    source = """
+    int f(int n) {
+        int total = 0;
+        for (int i = 0; i < 10; i = 3 + i) {
+            if (i == n) continue;
+            total += 1;
+        }
+        return total;
+    }
+    """
+    function, = inspect(source).functions
+    invariant, = function.loop_invariants
+    assert invariant.step == 3 and invariant.ordinary_exit_interval == (10, 12)
+    changed, = inspect(source.replace("total += 1", "i += 1")).functions
+    assert changed.loop_invariants == []
+    decreasing, = inspect("int f(int n){while(n>2)--n;return n;}").functions
+    invariant, = decreasing.loop_invariants
+    assert invariant.step == -1 and invariant.ordinary_exit_interval == (2, 2)
