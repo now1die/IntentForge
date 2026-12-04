@@ -916,6 +916,8 @@
     "benchmarks/phase15_data/micropython/LICENSE",
     "benchmarks/phase15_data/micropython/NOTICE",
     "benchmarks/phase15_data/more-itertools/LICENSE.txt",
+    "benchmarks/phase15_data/pandas-year-range/LICENSE",
+    "benchmarks/phase15_data/pandas-year-range/NP_LICENSE.txt",
     "benchmarks/phase15_data/quixbugs/LICENSE.txt",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-APACHE",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-MIT",

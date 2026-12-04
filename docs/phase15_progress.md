@@ -296,3 +296,8 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Serial development Chromium at `68b670f` reported 152 passes, two cold-load failures and two analysis-only skips. A clean built-asset rerun passed the six startup, lesson, particle, editor and contract regressions. The built suite uses the unchanged trusted loopback origin and one worker.
 - Focused production Chromium also passed the actual caption animation, disabled/offline health transition and dark CFG label checks. The caption test pauses the real animation at creation to inspect it independently of machine scheduling. The health check waits for the actual failed request. Existing screenshots and a sampled interruption recording were visually reviewed. Physical touch and OS background behavior remain open.
+
+### Pandas endpoint replay
+
+- Pinned the pandas archive and partitions at `ccf8cd9` before replay. The native NumPy-based method and Mini-C matched on 84 sorted triples per revision. Both profiles abstained, leaving v3 at 2/7 guided recoveries and shipped 13 at 1/7, with no additional alerts. The paired report uses seven v3 projects and families and preserves uncertainty. The local probe measured 220 guided calls. [Replay](../benchmarks/reports/phase15-documented-pandas-year-range-v3.json)
+- A clean full Python run at `68222e0` passed all 937 tests with the existing private worker.
