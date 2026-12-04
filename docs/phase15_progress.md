@@ -305,3 +305,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Built regression and dependency safety checkpoint
 
 - The isolated single-worker Chromium run at `68222e0` finished with 154 passes, two mode-specific skips and zero failures. The two analysis-only cases passed separately with the refreshed build. The DOMPurify 3.5.0 lockfile, production build, four targeted Chromium cases, seven-route smoke and both npm audits passed. The desktop tool returned an unavailable browser runtime, so live background-tab and physical-device acceptance stay open.
+
+### Recruitment registry
+
+- Added a reproducible eligibility check for 12 pinned archives and nine previously screened exclusions. It verifies digests, disjoint inputs, and separation of the v2/v3 final, v4 final and external selection groups. Historical shared v2/v3 results remain separate in the paired report. [Screening registry](../benchmarks/phase15_screening.py)

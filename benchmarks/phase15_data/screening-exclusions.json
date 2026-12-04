@@ -1,0 +1,11 @@
+[
+  {"repository":"fable-compiler/Fable","fixed_revision":"f3cb7f2bfc9e46e558763867d6c1ba323bcf281c","license":"MIT","reason":"Euclidean GCD family already exposed in the QuixBugs diagnostic."},
+  {"repository":"TheAlgorithms/JavaScript","fixed_revision":"f13eec1bbb94484912d10a4e5376aacf533b3de6","license":"GPL-3.0","reason":"Calendar ordinal computation was already exposed in the dateutil pilot."},
+  {"repository":"TheAlgorithms/JavaScript","fixed_revision":"19ecb18f0af35a83542410e59c16975bd8ddd4c3","license":"GPL-3.0","reason":"The changed behavior requires type-dependent exceptions on empty or heterogeneous arrays."},
+  {"repository":"apache/commons-numbers","fixed_revision":"8cfc04e8719d00bde40b3faba19180cc92e20f9e","license":"Apache-2.0","reason":"The 32-bit domain offers only one changed vector and cannot provide two disjoint affected partitions."},
+  {"repository":"openjdk/jdk","fixed_revision":"66d1faa7847b645f20ab2e966adf0a523e3ffeb2","license":"GPL-2.0 with Classpath Exception","reason":"No changed behavior on supported nonzero remainders."},
+  {"repository":"ruby/ruby","fixed_revision":"3a7b9ca93b91dcc086b9ac8b9957e59268f9493b","license":"Ruby OR BSD-2-Clause","reason":"The approximation error needs a floating-point input or arithmetic outside the supported signed integer domain."},
+  {"repository":"ruby/ruby","fixed_revision":"85e24491a6f2df6c764a743940651448e8d487b0","license":"Ruby","reason":"The changed historical branch requires arbitrary-precision inputs."},
+  {"repository":"dlang/phobos","fixed_revision":"abc8897ead0ed709addbf7d1a73668beb1de9d38","license":"BSL-1.0","reason":"The trigger depends on the comparison rules for mixed signed and unsigned values."},
+  {"repository":"boostorg/algorithm","fixed_revision":"3401f0398fc7417a1db470a37db8fa151cf83be9","license":"BSL-1.0","reason":"The fix changes admissible C++ iterator constness rather than scalar runtime behavior."}
+]
