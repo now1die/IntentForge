@@ -54,3 +54,21 @@ def test_opt_in_does_not_change_default_intention_response():
     response = opt_in.json()
     assert response.pop("experiment")["profile"] == PROFILE
     assert response == baseline.json()
+
+
+
+def test_solves_for_loop_progress_with_unchanged_initial_value():
+    source = "int f(int n){for(n=n;n>0;n-=1){}return n;}"
+    supplied = ((8,-6), (7,0), (1,-6), (-3,-3))
+    examples = Requirement(examples=tuple(Example((argument,), expected) for argument, expected in supplied))
+    report = experiment_bounded(source, "f", examples)
+    solved, = [
+        candidate for candidate in report["candidates"]
+        if len(candidate["edits"]) == 1 and candidate["edits"][0]["action"] == "loop_stride_constraint"
+    ]
+    assert solved["edits"][0]["replacement"] == "7"
+    vectors = tuple(Vector(arguments=(argument,), expected=expected) for argument, expected in (*supplied, (44,-5)))
+    assert MiniCOracle().verify(solved["source"], "f", vectors, ExecutionLimits()).status == Status.MATCHES_SUPPLIED_TESTS
+    assert not any(row["source"] == solved["source"] for row in experiment_contractual(source, "f", examples)["candidates"])
+    modified = experiment_bounded(source.replace("n=n", "n=n+1"), "f", examples)
+    assert all(edit["action"] != "loop_stride_constraint" for row in modified["candidates"] for edit in row["edits"])
