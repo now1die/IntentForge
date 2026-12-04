@@ -1,23 +1,24 @@
 {
   "contractual-v3": {
-    "additional_defect_pairs_needed": 19,
+    "additional_defect_pairs_needed": 18,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 1,
+        "experimental": 2,
         "experimental_only": 0,
-        "pairs": 1,
-        "shipped": 1,
+        "pairs": 2,
+        "shipped": 2,
         "shipped_only": 0
       },
       "experimental_outcomes": [
+        "insufficient_examples",
         "insufficient_examples"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -25,7 +26,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -33,7 +34,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -41,7 +42,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -49,7 +50,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       }
@@ -59,18 +60,19 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 0,
-        "pairs": 1,
-        "shipped": 1,
-        "shipped_only": 0
+        "pairs": 2,
+        "shipped": 2,
+        "shipped_only": 1
       },
       "experimental_outcomes": [
-        "no_compatible_edit"
+        "no_compatible_edit",
+        "analysis_limited"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -78,23 +80,23 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
       "pool_recall": {
         "exact_paired_p": 1.0,
-        "experimental": 0,
-        "experimental_only": 0,
-        "pairs": 1,
+        "experimental": 1,
+        "experimental_only": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1": {
         "exact_paired_p": 1.0,
-        "experimental": 0,
-        "experimental_only": 0,
-        "pairs": 1,
+        "experimental": 1,
+        "experimental_only": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -102,15 +104,16 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 1,
+        "pairs": 2,
         "shipped": 0,
         "shipped_only": 0
       }
     },
-    "families": 1,
-    "projects": 1,
+    "families": 2,
+    "projects": 2,
     "reports": [
-      "phase15-documented-tick-difference-v3.json"
+      "phase15-documented-tick-difference-v3.json",
+      "phase15-documented-cyberchef-median-v3.json"
     ],
     "target_defect_pairs": 20
   },

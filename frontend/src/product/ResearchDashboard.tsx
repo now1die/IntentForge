@@ -12,6 +12,8 @@ import bitWidth from "../../../benchmarks/reports/phase15-documented-bit-width-v
 import bitWidthSource from "../../../benchmarks/phase15_data/documented-bit-width-v2.json";
 import tickDifference from "../../../benchmarks/reports/phase15-documented-tick-difference-v3.json";
 import tickDifferenceSource from "../../../benchmarks/phase15_data/documented-tick-difference-v3.json";
+import median from "../../../benchmarks/reports/phase15-documented-cyberchef-median-v3.json";
+import medianSource from "../../../benchmarks/phase15_data/documented-cyberchef-median-v3.json";
 import documented from "../../../benchmarks/reports/phase15-documented-pilot-v1.json";
 import publishedCases from "../../../benchmarks/phase13_data/cases-v1.json";
 
@@ -25,6 +27,7 @@ const extensions = {
   primeCache: {report:primeCache, source:primeCacheSource, id:"sympy-prime-cache"},
   bitWidth: {report:bitWidth, source:bitWidthSource, id:"boltons-bit-width"},
   tickDifference: {report:tickDifference, source:tickDifferenceSource, id:"micropython-tick-difference"},
+  median: {report:median, source:medianSource, id:"cyberchef-median"},
 };
 
 const caseMetadata=new Map(publishedCases.map(row=>[row.id,row]));
@@ -68,7 +71,7 @@ function extensionData(dataset:keyof typeof extensions, mode:string):Row[] {
     actual:row.cohort==="correct-controls" ? PASS : "DIFFERS_FROM_DOCUMENTED_REFERENCE",
     any:score.pool_recall,top:score.top1,exact:score.pool_exact,generated:score.emitted>0,supplied:score.any_supplied,
     coverage:"semantic_status" in row && name==="semantic-v2" ? row.semantic_status :
-      "status" in row && (name==="contractual-v3" || name==="semantic-v2") ? row.status[name] : undefined,
+      "status" in row ? Object.entries(row.status).find(([profile])=>profile===name)?.[1] : undefined,
     entry:source.entry,source:row.cohort==="correct-controls" ? source.reference : source.source,
   })));
 }
@@ -97,6 +100,7 @@ const reportNames={
   development:"phase15-semantic-development-v2.json",contractualDevelopment:"phase15-contractual-development-v3.json",
   extension:"phase15-documented-extension-v2.json",primeCache:"phase15-documented-prime-cache-v2.json",
   bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
+  median:"phase15-documented-cyberchef-median-v3.json",
 };
 type Summary=ReturnType<typeof measures>;
 type Counter=keyof Summary;
@@ -149,7 +153,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
   const rows=useMemo(()=>{
     if (dataset==="historical") return historicalData();
     if (dataset==="development" || dataset==="contractualDevelopment") return prepared ? developmentData(prepared,mode) : [];
-    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference") return extensionData(dataset,mode);
+    if (dataset==="extension" || dataset==="primeCache" || dataset==="bitWidth" || dataset==="tickDifference" || dataset==="median") return extensionData(dataset,mode);
     return phase15Data(dataset,mode);
   },[dataset,mode,prepared]);
   const visible=useMemo(()=>rows.filter(row=>(!family || row.family===family) && (!cohort || row.cohort===cohort)
@@ -192,6 +196,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="primeCache" ? `Documented SymPy extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${primeCache.fidelity.cache_and_rank_pairs} cache and rank pairs.`
       : dataset==="bitWidth" ? `Documented Boltons extension. One defect and one matched correct control. Upstream and Mini-C versions agree on ${bitWidth.fidelity.value_and_width_pairs} value and width pairs.`
       : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
+      : dataset==="median" ? `Documented CyberChef median defect. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${median.fidelity.tested_triples} declared integer triples.`
       : "Documented pilot. Two defects from two unrelated projects. The sample and diversity requirements for promotion remain unmet."}</p>
     <dl className="benchmark-print-context">
       <dt>Frozen report</dt><dd><code>{reportNames[dataset]}</code></dd>
@@ -207,7 +212,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="extension">Phase 15 documented Guava extension</option>
         <option value="primeCache">Phase 15 documented SymPy extension</option>
         <option value="bitWidth">Phase 15 documented Boltons extension</option>
-        <option value="tickDifference">Phase 15 documented MicroPython timer</option></select></label>
+        <option value="tickDifference">Phase 15 documented MicroPython timer</option>
+        <option value="median">Phase 15 documented CyberChef median</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
         onChange={event=>{setMode(event.target.value);clearFilters();}}>
         <option value="examples">Supplied examples</option><option value="code_only">Code only</option>

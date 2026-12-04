@@ -215,3 +215,8 @@ Report the same Chromium measurements before and after. The initial production e
 - All five GitHub workflow job groups passed on both triggers at `b777e09`. Optional Ollama skipped on both. The corrected local parallel browser run reported 151 passed, two skipped, and one cold editor readiness timeout. The same workspace split and Monaco focus scenario passed its serial rerun.
 
 - Batch E added an independently reproducible, authored-only v4 ranking comparison. Its same-pool lexical logistic, shallow tree and hybrid rankings each tied deterministic at 5/7 top-ranked recovery. CFG-only logistic reached 4/7, shared candidate recall was 6/7, and guided control alerts were 0/9. The registered independent calibration gate remains open. [Versioned report](../benchmarks/reports/phase15-bounded-authored-ranking-v1.json)
+
+### Batch F documented median extension
+
+- Pinned CyberChef's median defect, matched control, archive license, input partitions and original v3 freeze at `685bfa2` before replay. Both native/adapted variants agreed across 125 triples. V3 recovered the case under supplied and held-out vectors, without an exact patch match. Shipped recovered no repair. V3 now has 1/2 guided behavioral recovery versus 0/2 shipped, with exact paired p=1 and no guided control alerts. [Median replay](../benchmarks/reports/phase15-documented-cyberchef-median-v3.json)
+- The paired report and local 120-call resource sample retain separate frozen cohorts. TypeScript and both targeted dashboard browser checks passed. The workflow now includes the median replay, paired report and v4 authored ranking reproduction. The latest full private Python run passed 926 tests. [Continuation backlog](phase15_next_tasks.md)

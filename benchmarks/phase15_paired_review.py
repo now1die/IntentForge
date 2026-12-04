@@ -7,9 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CLOCK = "documented-tick-difference-v3"
+MEDIAN = "documented-cyberchef-median-v3"
 COHORTS = {
     "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK),
-    "contractual-v3": (CLOCK,),
+    "contractual-v3": (CLOCK, MEDIAN),
 }
 DEFAULT = "shipped-13"
 

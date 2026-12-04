@@ -1310,6 +1310,21 @@ test("shows separate authored and new documented results with their actual denom
   await expect(page.getByRole("img",{name:"Behavioral benchmark chart"})).toContainText("5/7");
 });
 
+test("presents the frozen median defect without combining cohort denominators",async({page})=>{
+  await page.goto("/research");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  const dashboard=page.getByRole("region",{name:"Benchmark dashboard"});
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("median");
+  await expect(dashboard).toContainText("125 declared integer triples");
+  const table=dashboard.getByRole("table",{name:"Benchmark metrics"});
+  const v3=table.getByRole("row",{name:/contractual v3/});
+  await expect(v3.getByRole("cell").nth(0)).toHaveText("0/1");
+  await expect(v3.getByRole("cell").nth(1)).toHaveText("1/1");
+  await expect(table.getByRole("row",{name:/shipped 13/}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("shipped-13/cyberchef-median/documented-defects");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int middle");
+});
+
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{
   await page.goto("/learn");
   await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
