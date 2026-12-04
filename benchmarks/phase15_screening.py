@@ -9,7 +9,10 @@ from .phase15_fresh_case import EXTERNAL_SELECTION_ARCHIVES
 from .phase15_paired_review import COHORTS, case_pair
 from .phase15_semantic_evaluate import shape_id
 
-V4_ARCHIVES = {"documented-itertools-pad-v4": "rust-itertools-pad"}
+V4_ARCHIVES = {
+    "documented-itertools-pad-v4": "rust-itertools-pad",
+    "documented-ricci-signed-parity-v4": "ricci-signed-parity",
+}
 SELECTION_REPORTS = {
     "external-selection-commons-lang-range": "phase15-external-selection-v1.json",
     "external-selection-ethiocal-new-year": "phase15-external-selection-ethiocal-v1.json",
@@ -46,6 +49,7 @@ def verify():
     if set(ARCHIVES) != final_archives | v4 | selection or set(SELECTION_REPORTS) != selection:
         raise ValueError("Every registered research archive needs a named partition")
     occupied = {}
+    registered_shapes = {}
     authored = {shape_id(source) for case in CASES for source in (case.before, case.reference)}
     for group, stems in (("v2/v3 final", final_archives), ("v4 final", v4), ("external selection", selection)):
         for stem in sorted(stems):
@@ -68,7 +72,11 @@ def verify():
             shapes = set(fingerprint(manifest))
             if shapes & authored:
                 raise ValueError(f"Authored program overlap in {stem}")
-            for key in shapes | {manifest["family"], manifest["repository"].lower()}:
+            for key in shapes:
+                previous = registered_shapes.setdefault(key, stem)
+                if previous != stem:
+                    raise ValueError(f"Duplicated program or AST shape in {previous} and {stem}")
+            for key in {manifest["family"], manifest["repository"].lower()}:
                 if occupied.setdefault(key, group) != group:
                     raise ValueError(f"Cross-cohort overlap in {stem}")
     excluded = json.loads((DATA / "screening-exclusions.json").read_text())

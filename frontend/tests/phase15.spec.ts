@@ -1386,6 +1386,12 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(dashboard).toContainText("64 declared integer pairs");
   await expect(v3).toHaveCount(0);
   await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("ricciParity");
+  await expect(dashboard).toContainText("97 declared integers");
+  await expect(v3).toHaveCount(0);
+  await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("bounded-v4/ricci-signed-parity/documented-defect");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("bool is_odd");
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

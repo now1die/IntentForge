@@ -346,3 +346,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Live background-tab motion check
 
 - Headed Chromium used native X11 Ctrl+Tab on the built Home and Compiler pages. The visible Home increased its particle frame counter. After Chromium hid the tab, the application reported paused and held frame 119 across one second of observations. This adds genuine desktop browser evidence for Home. Physical touch and broader live motion remain open. [Native tab evidence](../audit/phase15/verification/native-tab-visibility.json)
+
+### Second frozen V4 pair
+
+- Pinned SecondOrderRicci signed parity at `2f2150e` before replay. Native C++, Mini-C and the independent corrected reference agreed on the declared 97-value domain. Both engines abstained, and the dashboard keeps the pair and comparator results in the existing separate V4 dataset selector. The repeat replay, registry and paired checks passed, along with the built Chromium dashboard case. The registry also rejects copied source or AST shapes within a cohort. [Frozen replay](../benchmarks/reports/phase15-documented-ricci-signed-parity-v4.json)

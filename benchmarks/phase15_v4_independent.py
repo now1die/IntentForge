@@ -78,8 +78,8 @@ fn main() {
     return values[::2], values[1::2]
 
 
-def score(oracle, case):
-    supplied, held = (tuple(Vector(arguments=args, expected=expected(args)) for args in partition)
+def score(oracle, case, expected_return=expected):
+    supplied, held = (tuple(Vector(arguments=args, expected=expected_return(args)) for args in partition)
                       for partition in (case.supplied, case.held))
     rows = []
     for cohort, source in (("documented-defect", case.before), ("matched-control", case.reference)):

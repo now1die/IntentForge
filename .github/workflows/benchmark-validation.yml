@@ -111,6 +111,7 @@ jobs:
       - run: python -m benchmarks.phase15_external_selection --check
       - run: python -m benchmarks.phase15_ethiocal_selection --check
       - run: python -m benchmarks.phase15_v4_independent --check
+      - run: python -m benchmarks.phase15_ricci_parity --check
       - run: python -m benchmarks.phase15_paired_review --check
       - run: python -m benchmarks.phase15_screening
       - run: python -m benchmarks.phase15_bounded_ranking --check
