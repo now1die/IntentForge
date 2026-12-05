@@ -100,3 +100,7 @@ Three alternating authored runs compared collecting the full visible scope with 
 ### Expanded paired cohort resource sample
 
 An alternating serial probe measured five guided generations per source and profile on exposed cases. V2 and shipped 13 measured median times of 4.555 and 7.867 ms and p95 of 206.020 and 28.837 ms. V3 and shipped 13 measured 4.287 and 6.508 ms median and 220.018 and 14.829 ms p95. The separate V4 pair set measured 3.161 and 3.746 ms median and 98.520 and 10.958 ms p95. The raw artifact records 340 timed calls with process CPU time and separately traced Python allocations. The p95 comparisons exceed the registered ratios in all three samples. The full promotion sample sizes remain unmet. [Raw observations](../audit/phase15/performance/current-exposed-cohort-resources.json)
+
+### Completed V3 cohort resource probe
+
+The serial probe over the 20 exposed V3 pairs captured 200 candidate-generation calls per profile. V3 median and p95 were 3.406 ms and 215.307 ms. Profile 13 recorded 6.505 ms and 17.571 ms. The 12.25× p95 ratio exceeds the 1.5× gate. Separate traced calls recorded up to 2,031,867 allocated Python bytes for V3 and 449,721 bytes for profile 13. The same command recorded 100 separate V2 calls. These exposed-input observations exclude held-out oracle execution and whole-process memory. [Raw samples](../audit/phase15/performance/frozen-v3-complete-cohort-resources.json)

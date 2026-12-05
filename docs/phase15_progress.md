@@ -451,3 +451,8 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Pinned the final six archived cases before scoring at `3befde2`, `93d19a4` and `6e212be`. The complete nine-case shared native replay passed and the screening registry verified 30 registrations and 15 exclusions. Both frozen paired summaries reproduced. The final dashboard drilldown passed against built assets.
 - V3 guided behavioral recovery finished at 5/20 and profile 13 at 3/20. Both recovered one exact reference. Neither recorded a code-only success or control alert. The exact paired p-value was 0.5. Profile 13 remains default. V2, V4, independent human review and final application acceptance remain open.
+
+### Authored affine repair and complete-cohort V3 latency
+
+- A development-only solver used checked declaration and expression sites to infer unique integral changes to one or two affine return literals without replacing the expression. Three authored defects recovered on all 12 VM holdouts. Shipped 13, frozen V3 and frozen V4 abstained on the same supplied examples. Five ambiguity, unsupported or clean checks abstained. These authored cases remain separate from external evaluation and calibration.
+- The complete V3 resource probe recorded 400 timed calls and the separate V2 sample recorded 100. V3 p95 was 215.307 ms and profile 13 p95 was 17.571 ms. The registered latency gate remains unmet.
