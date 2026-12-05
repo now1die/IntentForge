@@ -383,3 +383,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Narrow graph touch gestures
 
 - Preserved the pending graph regression and verified two consecutive built Chromium runs at 390 px with touch emulation. Tap controls zoom in and out, and a touch drag moves the graph without horizontal document overflow. A tap sent immediately after the raw CDP drag produced touch events without a click during diagnosis. The test checks the tap controls before the CDP drag. Physical touch and the post-drag tap sequence remain open.
+
+### Tenth frozen V3 pair
+
+- Pinned Ray bisect scheduling at `8db001a` before scoring. Both native variants matched the respective Mini-C exact index sets on 63 pairs, and the fixed variant agreed with the independent sampling-interval calculation. Both profiles abstained. V3 and profile 13 now show 2/10 and 1/10 guided top-ranked recoveries, paired p=1 and zero guided control alerts. The repeat replay, screening registry, paired statistics, production build and two targeted Chromium scenarios passed. [Frozen replay](../benchmarks/reports/phase15-documented-ray-bisect-indices-v3.json)

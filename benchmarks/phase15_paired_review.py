@@ -15,9 +15,10 @@ MOD1 = "documented-julia-mod1-v3"
 PANDAS = "documented-pandas-year-range-v3"
 MATHJS = "documented-mathjs-sparse-gcd-v3"
 DART_LCM = "documented-dart-more-lcm-v3"
+RAY = "documented-ray-bisect-indices-v3"
 COHORTS = {
     "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK),
-    "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM),
+    "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY),
 }
 DEFAULT = "shipped-13"
 

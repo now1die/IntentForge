@@ -116,6 +116,7 @@ jobs:
           printf '%s  %s\n' '0d58c010a361f3f1588b1c2f57942f7ccaf7b7abbe03404fef7a102eb638f09d' "$dart_archive" | sha256sum -c -
           unzip -q "$dart_archive" -d "$RUNNER_TEMP/dart-3.8.1"
           INTENTFORGE_DART="$RUNNER_TEMP/dart-3.8.1/dart-sdk/bin/dart" python -m benchmarks.phase15_dart_more_lcm --check
+      - run: python -m benchmarks.phase15_ray_bisect --check
       - run: python -m benchmarks.phase15_external_selection --check
       - run: python -m benchmarks.phase15_ethiocal_selection --check
       - run: python -m benchmarks.phase15_v4_independent --check
