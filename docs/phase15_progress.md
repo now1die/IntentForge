@@ -379,3 +379,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Guarded arithmetic return contracts
 
 - Confirmed all ten required GitHub checks passed at `5f4e012`, including both corrected Dart benchmark jobs. Extended successful-return evidence to checked arithmetic over guarded locals and bounded callees. Overflowing outcomes stay outside successful intervals, and caller-local writes make the expression ineligible. Thirty focused Python checks passed. The frozen candidate generators were untouched.
+
+### Narrow graph touch gestures
+
+- Preserved the pending graph regression and verified two consecutive built Chromium runs at 390 px with touch emulation. Tap controls zoom in and out, and a touch drag moves the graph without horizontal document overflow. A tap sent immediately after the raw CDP drag produced touch events without a click during diagnosis. The test checks the tap controls before the CDP drag. Physical touch and the post-drag tap sequence remain open.

@@ -1735,3 +1735,40 @@ test("shows bounded return contracts across direct forwarding calls",async({page
   await page.getByLabel("Relationship function").selectOption("unknown");
   await expect(bounds).toHaveCount(0);
 });
+
+test("pans and zooms a populated graph with emulated touch",async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+  try {
+    const page=await context.newPage();
+    await page.goto("/research");
+    await page.getByRole("button",{name:"Run Research Analysis",exact:true}).tap();
+    const graph=page.getByRole("group",{name:"Control-flow graph",exact:true});
+    await expect(graph.locator("[data-block]").first()).toBeVisible();
+    await page.getByRole("button",{name:"Zoom in",exact:true}).tap();
+    await expect(graph).toHaveAttribute("data-zoom","1.25");
+    const zoomOut=page.getByRole("button",{name:"Zoom out",exact:true});
+    await zoomOut.evaluate(button=>button.scrollIntoView({block:"center",behavior:"instant"}));
+    await zoomOut.tap();
+    await expect(graph).toHaveAttribute("data-zoom","1");
+    const initial=await graph.getAttribute("data-pan-x");
+    await graph.scrollIntoViewIfNeeded();
+    const point=await graph.evaluate(element=>{
+      const box=element.getBoundingClientRect();
+      const x=Math.round(box.left+30);
+      const y=Math.round(box.top+box.height/2);
+      const target=document.elementFromPoint(x,y);
+      if (!target || !element.contains(target) || target.closest("[data-block]")) {
+        throw new Error("Could not find a visible graph background for the gesture.");
+      }
+      return {x,y};
+    });
+    const input=await context.newCDPSession(page);
+    await input.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
+    await input.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:point.x+55,y:point.y}]});
+    await input.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await expect(graph).not.toHaveAttribute("data-pan-x",initial!);
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  } finally {
+    await context.close();
+  }
+});
