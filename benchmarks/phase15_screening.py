@@ -6,13 +6,9 @@ import re
 from .phase15_contractual_data import CASES
 from .phase15_extension import DATA, checked_manifest
 from .phase15_fresh_case import EXTERNAL_SELECTION_ARCHIVES
-from .phase15_paired_review import COHORTS, case_pair
+from .phase15_paired_review import COHORTS, V4_ARCHIVES, V4_COHORT_LABELS, case_pair
 from .phase15_semantic_evaluate import shape_id
 
-V4_ARCHIVES = {
-    "documented-itertools-pad-v4": "rust-itertools-pad",
-    "documented-ricci-signed-parity-v4": "ricci-signed-parity",
-}
 SELECTION_REPORTS = {
     "external-selection-commons-lang-range": "phase15-external-selection-v1.json",
     "external-selection-ethiocal-new-year": "phase15-external-selection-ethiocal-v1.json",
@@ -60,9 +56,10 @@ def verify():
             manifest, digest = checked_manifest(path, ARCHIVES[stem], ("manifest-v1.json", "documented-v1.json"))
             if stem in final_archives:
                 case_pair(stem)
+            elif stem in v4:
+                case_pair(stem, V4_COHORT_LABELS)
             else:
-                report_name = f"phase15-{stem}.json" if stem in v4 else SELECTION_REPORTS[stem]
-                report = json.loads((DATA.parent / "reports" / report_name).read_text())
+                report = json.loads((DATA.parent / "reports" / SELECTION_REPORTS[stem]).read_text())
                 if report["manifest_sha256"] != digest:
                     raise ValueError(f"Report provenance mismatch in {stem}")
             revisions = [manifest.get("buggy_revision", manifest.get("before")),

@@ -96,3 +96,7 @@ Repeat against an existing authorized loopback gateway with `python -m scripts.p
 ### Single-binding lookup experiment
 
 Three alternating authored runs compared collecting the full visible scope with resolving only the requested binding. Median V3 elapsed time across run medians moved from 0.957 ms to 0.913 ms, while p95 moved from 25.416 ms to 27.321 ms. The frozen V2 and V3 authored reports and the Ray replay reproduced. The variant was dropped and the tail gate remains open. [Raw timings](../audit/phase15/performance/single-binding-experiment.json)
+
+### Expanded paired cohort resource sample
+
+An alternating serial probe measured five guided generations per source and profile on exposed cases. V2 and shipped 13 measured median times of 4.555 and 7.867 ms and p95 of 206.020 and 28.837 ms. V3 and shipped 13 measured 4.287 and 6.508 ms median and 220.018 and 14.829 ms p95. The separate V4 pair set measured 3.161 and 3.746 ms median and 98.520 and 10.958 ms p95. The raw artifact records 340 timed calls with process CPU time and separately traced Python allocations. The p95 comparisons exceed the registered ratios in all three samples. The full promotion sample sizes remain unmet. [Raw observations](../audit/phase15/performance/current-exposed-cohort-resources.json)

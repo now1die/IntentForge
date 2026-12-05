@@ -407,3 +407,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Scoped array-read preconditions
 
 - Added capacity preconditions for direct affine array reads over unchanged integer inputs, with source-linked guard coverage. Verified guarded, partially guarded and overwritten inputs. Thirty-four focused Python checks and two built Chromium Program State scenarios passed.
+
+### Isolated integration and separate V4 summary
+
+- A clean built regression at `e18a85f` passed 159 private Chromium checks and skipped two analysis-only cases. Both passed separately, and full Python passed 946 tests with 161 warnings. The next engine additions passed targeted Python and Chromium checks.
+- Added a distinct paired V4 report without modifying individual replays or combining cohorts. V2/V3 and V4 aggregate checks reproduced. The expanded local probe recorded 340 guided calls. All three experimental p95 ratios exceeded the registered gate. [Raw sample](../audit/phase15/performance/current-exposed-cohort-resources.json)
