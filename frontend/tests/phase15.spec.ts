@@ -1723,6 +1723,7 @@ test("shows source-linked inductive loop evidence without runtime claims",async(
   const evidence=page.getByRole("region",{name:"Proven loop invariants"});
   await expect(evidence).toContainText("n changes by 5. On condition exit after at least one iteration, n is between -1 and 3.");
   await expect(evidence).toContainText("At most 3 updates from the entry range [0, 0].");
+  await expect(evidence).toContainText("From those entries, a condition exit leaves i in [9, 9].");
   await evidence.getByRole("button",{name:"Loop on line 1"}).click();
   await expect(editor).toBeFocused();
 });

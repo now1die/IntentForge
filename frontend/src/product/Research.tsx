@@ -234,6 +234,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
               {header && <button type="button" onClick={()=>locate(editorSpan(header.span))}>Loop on line {header.span.start.line}</button>}
               <p>{name} changes by {fact.step}. On condition exit after at least one iteration, {name} is between {fact.ordinary_exit_interval[0]} and {fact.ordinary_exit_interval[1]}.</p>
               {fact.entry_interval && fact.entry_latch_bound != null && <p>At most {fact.entry_latch_bound} updates from the entry range [{fact.entry_interval.join(", ")}].</p>}
+              {fact.entry_guard_exit_interval && <p>From those entries, a condition exit leaves {name} in [{fact.entry_guard_exit_interval.join(", ")}].</p>}
             </li>;
           })}</ul>
         </section>}

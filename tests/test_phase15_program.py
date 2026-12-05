@@ -324,14 +324,21 @@ def test_inductive_latch_bound_uses_only_proven_non_back_edge_values():
     invariant, = function.loop_invariants
     assert invariant.entry_interval == (1, 7)
     assert invariant.entry_latch_bound == 4
+    assert invariant.entry_guard_exit_interval == (13, 13)
 
     function, = inspect("int f(int n){while(n<3)n+=1;return n;}").functions
     invariant, = function.loop_invariants
     assert invariant.entry_interval is None and invariant.entry_latch_bound is None
+    assert invariant.entry_guard_exit_interval is None
 
     function, = inspect("int f(){for(int n=15;n>20;n-=2){}return 5;}").functions
     invariant, = function.loop_invariants
     assert invariant.entry_interval == (15, 15) and invariant.entry_latch_bound == 0
+    assert invariant.entry_guard_exit_interval == (15, 15)
+
+    function, = inspect("int f(bool b){int n;if(b)n=31;else n=2;while(n>6)n-=4;return n;}").functions
+    invariant, = function.loop_invariants
+    assert invariant.entry_guard_exit_interval == (2, 3)
 
 
 def test_array_read_preconditions_require_an_unchanged_parameter_and_distinguish_guards():

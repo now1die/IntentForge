@@ -437,3 +437,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - The Phaser JavaScript revisions matched Mini-C on all 40 inputs. Both profiles abstained without any control alerts. V4 stands at 0/3 guided for both profiles. The V2 and V3 aggregates were preserved.
 - Built Chromium at `98bb737` passed 161 private scenarios and both separate analysis-only cases. The Python run reached the Unix socket path limit in its long scratch directory. A complete rerun with a short pytest base and the isolated worker passed 952 tests with 161 warnings, including the branch-sensitive postcondition test. The SDL dashboard also passed its targeted built check.
+
+### Loop exit bounds from proven entry states
+
+- Program State now derives the guard-exit counter interval from each known incoming value, including entries that take zero updates. Verified converging residues, a descending loop with two distinct exits and unknown inputs that still omit the entry-specific evidence.

@@ -19,6 +19,7 @@ class LoopInvariant(Record):
     maximum_latches: int
     entry_interval: tuple[int, int] | None = None
     entry_latch_bound: int | None = None
+    entry_guard_exit_interval: tuple[int, int] | None = None
 
 
 def stride_update(item, loop, key):
@@ -60,8 +61,8 @@ def signed_stride(index, update, key):
     return value if operator == "+" else -value
 
 
-def entry_interval(flow, header, key, states, index, arrays):
-    """Take the hull of known counter values on all reachable non-back edges."""
+def entry_values(flow, header, key, states, index, arrays):
+    """Collect known counter values from every reachable non-back edge."""
     values = []
     for edge in flow.graph.edges:
         if edge.target != header or edge.kind == "back" or edge.source not in states:
@@ -71,7 +72,7 @@ def entry_interval(flow, header, key, states, index, arrays):
         if value is None or not INT_MIN <= value <= INT_MAX:
             return None
         values.append(value)
-    return (min(values), max(values)) if values else None
+    return values
 
 
 def invariants(item, states, index, arrays, function_ordinal):
@@ -108,12 +109,17 @@ def invariants(item, states, index, arrays, function_ordinal):
             relation = "<="
         else:
             continue
-        initial = entry_interval(item.flow, block.id, key, states, index, arrays)
-        entry_bound = None
-        if initial is not None:
-            from_entry = exit_boundary - initial[0] if step > 0 else initial[1] - exit_boundary
-            entry_bound = (max(0, from_entry) + stride - 1) // stride
+        values = entry_values(item.flow, block.id, key, states, index, arrays)
+        initial, entry_bound, entry_exit = None, None, None
+        if values:
+            initial = min(values), max(values)
+            distances = [exit_boundary - value if step > 0 else value - exit_boundary for value in values]
+            updates = [(max(0, distance) + stride - 1) // stride for distance in distances]
+            entry_bound = max(updates)
+            exits = [value + count * step for value, count in zip(values, updates, strict=True)]
+            entry_exit = min(exits), max(exits)
         yield LoopInvariant(header=block_identity(function_ordinal, block.id), binding=binding_identity(key),
                             step=step, exit_relation=relation, exit_boundary=exit_boundary,
                             ordinary_exit_interval=interval, maximum_latches=(distance + stride - 1) // stride,
-                            entry_interval=initial, entry_latch_bound=entry_bound)
+                            entry_interval=initial, entry_latch_bound=entry_bound,
+                            entry_guard_exit_interval=entry_exit)

@@ -25,7 +25,7 @@ export type ProgramFunction = {
   global_postconditions?:Record<string,number|boolean>;
   loop_invariants?: {header:string; binding:string; step:number; exit_relation:">="|"<="; exit_boundary:number;
     ordinary_exit_interval:[number,number]; maximum_latches:number;
-    entry_interval?:[number,number] | null; entry_latch_bound?:number | null}[];
+    entry_interval?:[number,number] | null; entry_latch_bound?:number | null; entry_guard_exit_interval?:[number,number] | null}[];
   array_regions?: {header:string; binding:string; length_binding:string; first_index:number; capacity:number;
     bound_status:"proven"|"conditional"; guard_blocks:string[]; initializes_on_guard_exit?:boolean}[];
   array_read_preconditions?: {block:string; binding:string; parameter:string; offset:number;
