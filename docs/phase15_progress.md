@@ -432,3 +432,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Eleventh frozen V3 pair
 
 - Pinned SDL viewport scissor arithmetic at `41b1ef5` before scoring. The two native functions matched Mini-C on all 144 rectangles. Both profiles abstained and neither raised a control alert. Guided recovery is 2/11 for V3 and 1/11 for profile 13. Frozen V2 and V4 results were preserved. The registry and both paired summary checks reproduced.
+
+### Third frozen V4 pair and serial integration
+
+- The Phaser JavaScript revisions matched Mini-C on all 40 inputs. Both profiles abstained without any control alerts. V4 stands at 0/3 guided for both profiles. The V2 and V3 aggregates were preserved.
+- Built Chromium at `98bb737` passed 161 private scenarios and both separate analysis-only cases. The Python run reached the Unix socket path limit in its long scratch directory. A complete rerun with a short pytest base and the isolated worker passed 952 tests with 161 warnings, including the branch-sensitive postcondition test. The SDL dashboard also passed its targeted built check.

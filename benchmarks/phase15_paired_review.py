@@ -25,6 +25,7 @@ COHORTS = {
 V4_ARCHIVES = {
     "documented-itertools-pad-v4": "rust-itertools-pad",
     "documented-ricci-signed-parity-v4": "ricci-signed-parity",
+    "documented-phaser-zero-selection-v4": "phaser-zero-selection",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

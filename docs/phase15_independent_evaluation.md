@@ -161,3 +161,7 @@ The two V4 reports now reproduce a separate aggregate with per-family counts and
 ### SDL inclusive viewport scissor edges
 
 Both pinned native viewport functions matched their Mini-C adapters on all 144 nonempty rectangles. The fixed coordinates agreed with the maximum occupied pixel on each axis. The harness observes register operands on a desktop without rendering or using a PlayStation 2. All six supplied and eight held-out rectangles distinguish the revisions. Both profiles abstained with and without examples. Neither emitted a control alert. [Upstream fix](https://github.com/libsdl-org/SDL/commit/6dc2b2c866ee926bed6cfda891dcdee62dd81bc4) · [Replay](../benchmarks/reports/phase15-documented-sdl-scissor-edges-v3.json)
+
+### Phaser integer value preservation
+
+Pinned the MIT-licensed selection method at `8d1f065`. On a bounded integer array, the documented bug turned a present zero into a missing value. Both JavaScript revisions matched their corresponding Mini-C programs over 40 inputs. The independent index map matched the fix on every input. Five inputs distinguished the revisions, including one supplied input and four held-out inputs. Both profiles abstained in both modes and neither raised a control alert. Guided top-ranked recovery is 0/3 for both profiles in the separate V4 cohort. Seventeen pairs remain. [Upstream fix](https://github.com/phaserjs/phaser/commit/bdacef8170d9d5ab592dd3ba281ccc8015ba2f7c) · [Replay](../benchmarks/reports/phase15-documented-phaser-zero-selection-v4.json)

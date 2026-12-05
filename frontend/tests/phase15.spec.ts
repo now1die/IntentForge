@@ -1413,6 +1413,12 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("bounded-v4/ricci-signed-parity/documented-defect");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("bool is_odd");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("phaserSelection");
+  await expect(dashboard).toContainText("40 declared inputs");
+  await expect(v3).toHaveCount(0);
+  await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("bounded-v4/phaser-zero-selection/documented-defect");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int selected_item");
 });
 
 test("keeps experimental semantic suggestions separate from shipped review",async({page})=>{

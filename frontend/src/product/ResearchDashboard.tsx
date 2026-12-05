@@ -28,6 +28,8 @@ import pandasYearRange from "../../../benchmarks/reports/phase15-documented-pand
 import pandasYearRangeSource from "../../../benchmarks/phase15_data/documented-pandas-year-range-v3.json";
 import juliaMod1 from "../../../benchmarks/reports/phase15-documented-julia-mod1-v3.json";
 import juliaMod1Source from "../../../benchmarks/phase15_data/documented-julia-mod1-v3.json";
+import phaserSelection from "../../../benchmarks/reports/phase15-documented-phaser-zero-selection-v4.json";
+import phaserSelectionSource from "../../../benchmarks/phase15_data/documented-phaser-zero-selection-v4.json";
 import ricciParity from "../../../benchmarks/reports/phase15-documented-ricci-signed-parity-v4.json";
 import ricciParitySource from "../../../benchmarks/phase15_data/documented-ricci-signed-parity-v4.json";
 import itertoolsPad from "../../../benchmarks/reports/phase15-documented-itertools-pad-v4.json";
@@ -59,6 +61,7 @@ const extensions = {
   mathjsSparseGcd: {report:mathjsSparseGcd, source:mathjsSparseGcdSource, id:"mathjs-sparse-gcd"},
   pandasYearRange: {report:pandasYearRange, source:pandasYearRangeSource, id:"pandas-year-range"},
   juliaMod1: {report:juliaMod1, source:juliaMod1Source, id:"julia-mod1"},
+  phaserSelection: {report:phaserSelection, source:phaserSelectionSource, id:"phaser-zero-selection"},
   ricciParity: {report:ricciParity, source:ricciParitySource, id:"ricci-signed-parity"},
   itertoolsPad: {report:itertoolsPad, source:itertoolsPadSource, id:"itertools-pad"},
   goBinomial: {report:goBinomial, source:goBinomialSource, id:"go-binomial"},
@@ -144,6 +147,7 @@ const reportNames={
   mathjsSparseGcd:"phase15-documented-mathjs-sparse-gcd-v3.json",
   pandasYearRange:"phase15-documented-pandas-year-range-v3.json",
   juliaMod1:"phase15-documented-julia-mod1-v3.json",
+  phaserSelection:"phase15-documented-phaser-zero-selection-v4.json",
   ricciParity:"phase15-documented-ricci-signed-parity-v4.json",
   itertoolsPad:"phase15-documented-itertools-pad-v4.json",
   goBinomial:"phase15-documented-go-binomial-v3.json",
@@ -251,6 +255,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="mathjsSparseGcd" ? `Documented mathjs sparse-cell GCD. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${mathjsSparseGcd.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="pandasYearRange" ? `Documented pandas calendar window. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${pandasYearRange.fidelity.tested_triples} declared sorted triples.`
       : dataset==="juliaMod1" ? `Documented Julia signed modulo. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${juliaMod1.fidelity.tested_pairs} declared integer pairs.`
+      : dataset==="phaserSelection" ? `Documented Phaser zero selection. One fresh v4 defect and one matched control. Native and Mini-C selections agree on ${phaserSelection.fidelity.tested_pairs} declared inputs.`
       : dataset==="ricciParity" ? `Documented SecondOrderRicci signed parity. One separately frozen v4 defect and one matched control. Native and Mini-C versions agree on ${ricciParity.fidelity.tested_pairs} declared integers.`
       : dataset==="itertoolsPad" ? `Documented Rust itertools padding defect. One separately frozen v4 defect and one matched control. Upstream and Mini-C versions agree on ${itertoolsPad.fidelity.tested_pairs} declared integer pairs.`
       : dataset==="goBinomial" ? `Documented Go binomial lower bound. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${goBinomial.fidelity.tested_pairs} declared integer pairs.`
@@ -283,6 +288,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="dartMoreLcm">Phase 15 documented dart-more signed LCM</option>
         <option value="mathjsSparseGcd">Phase 15 documented mathjs sparse-cell GCD</option>
         <option value="pandasYearRange">Phase 15 documented pandas calendar window</option>
+        <option value="phaserSelection">Phase 15 documented Phaser zero selection</option>
         <option value="ricciParity">Phase 15 documented SecondOrderRicci signed parity</option>
         <option value="itertoolsPad">Bounded v4 documented iterator padding</option></select></label>
       {dataset!=="historical" && <label>Evidence mode <select aria-label="Benchmark evidence mode" value={mode}
