@@ -1,9 +1,9 @@
 {
-  "adaptation": "Run the archived method over synthetic, numbered elapsed and upcoming trials. The declared domain restricts abs(offset) to elapsed, isolating the documented rejection of valid past trials. Both offset directions and zero are included. A native None maps to -1. Access before the beginning of elapsed history and presentation of trials are outside the experiment.",
+  "adaptation": "Observe TrialHandler2.getEarlierTrial over synthetic, numbered elapsed and upcoming trials. The declared domain restricts abs(offset) to elapsed, isolating the documented rejection of valid past trials. Both offset directions and zero are included. A native None maps to -1. Access before the beginning of elapsed history and presentation of trials are outside the experiment.",
   "archive_sha256": {
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-    "buggy.py.txt": "172419b76c4d9fdcb886f3288478b7a6f5fbd0f3192f3311891b17749846efc0",
-    "fixed.py.txt": "172419b76c4d9fdcb886f3288478b7a6f5fbd0f3192f3311891b17749846efc0"
+    "buggy.py.txt": "0b6756e6dba20b4263d71a67f0895419ff3553c34df472f4db298c7910ae70d6",
+    "fixed.py.txt": "307917db65c18352b97917b902b257c5bf64838c7271ee72b88a7e90d9cd25e0"
   },
   "buggy_revision": "958ba8f40bf6e58ef0d997e5ae53e5d4df610861",
   "eligibility": "development_and_selection_only",
