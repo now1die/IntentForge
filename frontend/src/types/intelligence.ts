@@ -27,6 +27,8 @@ export type ProgramFunction = {
     entry_interval?:[number,number] | null; entry_latch_bound?:number | null}[];
   array_regions?: {header:string; binding:string; length_binding:string; first_index:number; capacity:number;
     bound_status:"proven"|"conditional"; guard_blocks:string[]; initializes_on_guard_exit?:boolean}[];
+  array_read_preconditions?: {block:string; binding:string; parameter:string; offset:number;
+    interval:[number,number]; guard_status:"covered"|"unproved"; guard_blocks:string[]}[];
   successful_int_return?: {interval:[number,number]; return_blocks:string[]; direct_callees:string[]} | null;
   recursion: string; recursive_component?: string[]; effects_unknown?: boolean; complete: boolean;
 };

@@ -403,3 +403,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Entry-specific induction bounds
 
 - Derived tighter latch bounds from the counter values established on all reachable non-back CFG edges. Verified distinct branch entry values, unknown parameter values and an already-false guard. Thirty-three focused Python checks and the built Chromium Program State scenario passed.
+
+### Scoped array-read preconditions
+
+- Added capacity preconditions for direct affine array reads over unchanged integer inputs, with source-linked guard coverage. Verified guarded, partially guarded and overwritten inputs. Thirty-four focused Python checks and two built Chromium Program State scenarios passed.

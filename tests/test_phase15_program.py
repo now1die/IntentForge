@@ -332,3 +332,20 @@ def test_inductive_latch_bound_uses_only_proven_non_back_edge_values():
     function, = inspect("int f(){for(int n=15;n>20;n-=2){}return 5;}").functions
     invariant, = function.loop_invariants
     assert invariant.entry_interval == (15, 15) and invariant.entry_latch_bound == 0
+
+
+def test_array_read_preconditions_require_an_unchanged_parameter_and_distinguish_guards():
+    report = inspect("""
+        int guarded(int n){int a[6]; if(n<-1||n>4)return 0; return a[n+1];}
+        int unknown(int n){int a[6]; if(n<-1)return 0; return a[n+1];}
+        int changed(int n){int a[6]; n+=2; return a[n+1];}
+    """)
+    functions = {row.name: row for row in report.functions}
+    guarded, = functions["guarded"].array_read_preconditions
+    assert guarded.interval == (-1, 4) and guarded.offset == 1
+    assert guarded.guard_status == "covered"
+    guard, = guarded.guard_blocks
+    assert next(row for row in functions["guarded"].blocks if row.id == guard).kind == "branch"
+    unknown, = functions["unknown"].array_read_preconditions
+    assert unknown.interval == (-1, 4) and unknown.guard_status == "unproved" and not unknown.guard_blocks
+    assert not functions["changed"].array_read_preconditions

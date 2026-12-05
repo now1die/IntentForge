@@ -13,7 +13,7 @@ import type { AnalysisResponse, IntentionResponse, SourceSpan } from "../types/c
 import { FlowDiagram, initialGraphView, type GraphState } from "./Graph";
 import type { Lesson } from "./Examples";
 import { editorSpan, type ExperimentProfile, type ProgramEvidence } from "../types/intelligence";
-import { ArrayInitialization, LogicalArrayRegions, ProgramDependencies } from "./ProgramDependencies";
+import { ArrayInitialization, ArrayReadPreconditions, LogicalArrayRegions, ProgramDependencies } from "./ProgramDependencies";
 import type { Cursor, RuntimeSpan } from "./ExecutionPlayback";
 const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
 const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
@@ -220,6 +220,7 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
         {active && functions.length>1 && <label>State function <select value={active.name} onChange={event=>setFn(event.target.value)}>
           {functions.map(row=><option key={row.name}>{row.name}</option>)}</select></label>}
         {activeEvidence && semanticEvidence && <>
+          <ArrayReadPreconditions evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>
           <LogicalArrayRegions evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>
           <ArrayInitialization evidence={semanticEvidence} fn={activeEvidence} onLocate={locate}/>
         </>}

@@ -59,3 +59,26 @@ test("links guarded prefix initialization and transitive callee effects",async({
   await expect(editor).toBeFocused();
   await expect(page.locator(".source-editor .line-numbers.active-line-number")).toHaveText("1");
 });
+
+test("shows guarded and unresolved preconditions for returned array reads",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText([
+    "int guarded(int n){int a[6];",
+    "  if(n<-1||n>4)return 0;",
+    "  return a[n+1];}",
+    "int unguarded(int n){int a[6];return a[n+1];}",
+  ].join("\n"));
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program State",exact:true}).click();
+  await page.getByLabel("State function").selectOption("guarded");
+  const evidence=page.getByRole("region",{name:"Array read preconditions"});
+  await expect(evidence).toContainText("requires n in [-1, 4]. Source guards establish this range.");
+  await evidence.getByRole("button",{name:"Guard on line 2"}).click();
+  await expect(editor).toBeFocused();
+  await page.getByLabel("State function").selectOption("unguarded");
+  await expect(evidence).toContainText("The analysis found no proof of the full range.");
+  await expect(evidence.getByRole("button",{name:/Guard on line/})).toHaveCount(0);
+});

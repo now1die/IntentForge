@@ -7,7 +7,7 @@ from pydantic import Field
 from ai.intention_context import build_context
 from compiler import ast_nodes as ast
 
-from .array_regions import ArrayRegion, regions
+from .array_regions import ArrayReadPrecondition, ArrayRegion, read_preconditions, regions
 from .contract import Span
 from .function_summary import analyze_program, recursive_relation
 from .identity import SourceIdentity, analysis_identity, binding_identity, block_identity, edge_identity, node_identity, source_revision
@@ -116,6 +116,7 @@ class FunctionEvidence(Record):
     complete: bool
     loop_invariants: list[LoopInvariant] = Field(default_factory=list)
     array_regions: list[ArrayRegion] = Field(default_factory=list)
+    array_read_preconditions: list[ArrayReadPrecondition] = Field(default_factory=list)
     successful_int_return: ReturnContract | None = None
 
 
@@ -282,6 +283,9 @@ def inspect(source):
                                           loop_invariants=list(invariants(item, states, index, arrays, fn)) if states is not None else [],
                                           array_regions=list(regions(item, states, index, arrays, fn, admission.deadline))
                                           if states is not None and arrays else [],
+                                          array_read_preconditions=list(
+                                              read_preconditions(item, states, index, arrays, fn, admission.deadline)
+                                          ) if states is not None and arrays and flow.complete else [],
                                           complete=flow.complete and summary["complete"] and state_complete and not truncated))
     proven_returns = return_contracts(admission, states_by_function, ordinal)
     functions = [function.model_copy(update={"successful_int_return": proven_returns[function.name]})

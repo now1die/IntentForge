@@ -130,3 +130,28 @@ export function LogicalArrayRegions({ evidence, fn, onLocate }: {
     })}</ul>
   </section>;
 }
+
+export function ArrayReadPreconditions({ evidence, fn, onLocate }: {
+  evidence: ProgramEvidence; fn: ProgramFunction; onLocate: (span:SourceSpan)=>void;
+}) {
+  if (!fn.array_read_preconditions?.length) return null;
+  const names = new Map(evidence.bindings.map(symbol=>[symbol.id,symbol.name]));
+  const blocks = new Map(fn.blocks.map(block=>[block.id,block]));
+  return <section className="relation-details" aria-label="Array read preconditions">
+    <h3>Array read preconditions</h3>
+    <ul>{fn.array_read_preconditions.map(read=>{
+      const block=blocks.get(read.block);
+      return <li key={read.block}>
+        <p>The read from <strong>{names.get(read.binding) ?? read.binding}</strong> requires {names.get(read.parameter) ?? read.parameter} in [{read.interval.join(", ")}].
+          {" "}{read.guard_status==="covered" ? "Source guards establish this range." : "The analysis found no proof of the full range."}</p>
+        {block && <button type="button" onClick={()=>onLocate(editorSpan(block.span))}>Read on line {block.span.start.line}</button>}
+        {read.guard_blocks.map(id=>{
+          const guard=blocks.get(id);
+          return guard && <button type="button" key={id} onClick={()=>onLocate(editorSpan(guard.span))}>
+            Guard on line {guard.span.start.line}</button>;
+        })}
+      </li>;
+    })}</ul>
+    <p>Each range concerns array capacity. Initialization is tracked separately.</p>
+  </section>;
+}
