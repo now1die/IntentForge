@@ -399,3 +399,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Fifth frozen V2 pair
 
 - Pinned CPython tier-up thresholds at `f441095`. The C countdown helpers and respective Mini-C variants agreed on all 114 inputs. Both semantic V2 and profile 13 abstained, leaving both at 1/5 guided top-ranked recovery with zero control alerts. Native replay, paired report, screening registry, production build and the separate dashboard case passed. [Replay](../benchmarks/reports/phase15-documented-cpython-tier-thresholds-v2.json)
+
+### Entry-specific induction bounds
+
+- Derived tighter latch bounds from the counter values established on all reachable non-back CFG edges. Verified distinct branch entry values, unknown parameter values and an already-false guard. Thirty-three focused Python checks and the built Chromium Program State scenario passed.

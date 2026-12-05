@@ -317,3 +317,18 @@ def test_call_site_distinguishes_callee_global_effects_from_argument_effects():
     assert call.callee_global_effects.reads == [keys["total"]]
     assert call.callee_global_effects.writes == [keys["total"]]
     assert set(functions["f"].global_writes) == {keys["total"], keys["side"]}
+
+
+def test_inductive_latch_bound_uses_only_proven_non_back_edge_values():
+    function, = inspect("int f(bool choose){int n;if(choose)n=1;else n=7;while(n<11)n+=3;return n;}").functions
+    invariant, = function.loop_invariants
+    assert invariant.entry_interval == (1, 7)
+    assert invariant.entry_latch_bound == 4
+
+    function, = inspect("int f(int n){while(n<3)n+=1;return n;}").functions
+    invariant, = function.loop_invariants
+    assert invariant.entry_interval is None and invariant.entry_latch_bound is None
+
+    function, = inspect("int f(){for(int n=15;n>20;n-=2){}return 5;}").functions
+    invariant, = function.loop_invariants
+    assert invariant.entry_interval == (15, 15) and invariant.entry_latch_bound == 0

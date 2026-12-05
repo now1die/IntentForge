@@ -23,3 +23,5 @@ The optional `successful_int_return` contract combines every reachable explicit 
 A guarded zero-based scan with one unconditional plain store to the indexed array sets `initializes_on_guard_exit`. This certifies the active prefix when the loop finishes through its guard. The conditional capacity, early break and compound-store cases leave the flag false.
 
 Call sites expose optional `callee_global_effects` with possible read and write bindings for admitted transitive summaries. These sets describe the callee. Caller argument writes remain in the caller summary. A missing summary is shown as unknown, and Research links reported bindings to their declarations.
+
+A loop invariant also exposes `entry_interval` and `entry_latch_bound` when every reachable non-back predecessor establishes a signed constant for the counter. The interval covers all those entry constants. The latch bound uses the farthest endpoint and includes zero when the guard is already false. Unknown entry values preserve the signed-domain bound.

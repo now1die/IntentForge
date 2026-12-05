@@ -1706,11 +1706,12 @@ test("shows source-linked inductive loop evidence without runtime claims",async(
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
   await editor.focus();
   await page.keyboard.press("Control+A");
-  await page.keyboard.insertText("int move(int n){while(n<=-2){n+=5;}return n;}");
+  await page.keyboard.insertText("int move(int n){while(n<=-2){n+=5;}\nfor(int i=0;i<8;i+=3){}return n;}");
   await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
   await page.getByRole("button",{name:"Program State",exact:true}).click();
   const evidence=page.getByRole("region",{name:"Proven loop invariants"});
   await expect(evidence).toContainText("n changes by 5. On condition exit after at least one iteration, n is between -1 and 3.");
+  await expect(evidence).toContainText("At most 3 updates from the entry range [0, 0].");
   await evidence.getByRole("button",{name:"Loop on line 1"}).click();
   await expect(editor).toBeFocused();
 });

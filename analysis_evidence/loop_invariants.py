@@ -6,7 +6,7 @@ from compiler import ast_nodes as ast
 
 from .identity import binding_identity, block_identity
 from .intelligence_contract import Record
-from .semantic_state import binding, comparison, scalar
+from .semantic_state import binding, comparison, scalar, transfer
 
 
 class LoopInvariant(Record):
@@ -17,6 +17,8 @@ class LoopInvariant(Record):
     exit_boundary: int
     ordinary_exit_interval: tuple[int, int]
     maximum_latches: int
+    entry_interval: tuple[int, int] | None = None
+    entry_latch_bound: int | None = None
 
 
 def stride_update(item, loop, key):
@@ -58,7 +60,21 @@ def signed_stride(index, update, key):
     return value if operator == "+" else -value
 
 
-def invariants(item, states, index, function_ordinal):
+def entry_interval(flow, header, key, states, index, arrays):
+    """Take the hull of known counter values on all reachable non-back edges."""
+    values = []
+    for edge in flow.graph.edges:
+        if edge.target != header or edge.kind == "back" or edge.source not in states:
+            continue
+        state = transfer(flow.graph.blocks[edge.source], states[edge.source], flow.effects[edge.source], index, arrays)
+        value = next((value for slot, kind, value in state.constants if slot == (key, None) and kind == "int"), None)
+        if value is None or not INT_MIN <= value <= INT_MAX:
+            return None
+        values.append(value)
+    return (min(values), max(values)) if values else None
+
+
+def invariants(item, states, index, arrays, function_ordinal):
     """Return intervals for exits after at least one latch, with no overflow on any latch."""
     for block in item.flow.graph.blocks:
         loop = block.syntax
@@ -92,6 +108,12 @@ def invariants(item, states, index, function_ordinal):
             relation = "<="
         else:
             continue
+        initial = entry_interval(item.flow, block.id, key, states, index, arrays)
+        entry_bound = None
+        if initial is not None:
+            from_entry = exit_boundary - initial[0] if step > 0 else initial[1] - exit_boundary
+            entry_bound = (max(0, from_entry) + stride - 1) // stride
         yield LoopInvariant(header=block_identity(function_ordinal, block.id), binding=binding_identity(key),
                             step=step, exit_relation=relation, exit_boundary=exit_boundary,
-                            ordinary_exit_interval=interval, maximum_latches=(distance + stride - 1) // stride)
+                            ordinary_exit_interval=interval, maximum_latches=(distance + stride - 1) // stride,
+                            entry_interval=initial, entry_latch_bound=entry_bound)

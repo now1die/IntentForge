@@ -279,7 +279,7 @@ def inspect(source):
                                           recursion=recursive_relation(function.name, call_graph),
                                           recursive_component=components.get(function.name, []),
                                           effects_unknown=summary["effects_unknown"],
-                                          loop_invariants=list(invariants(item, states, index, fn)) if states is not None else [],
+                                          loop_invariants=list(invariants(item, states, index, arrays, fn)) if states is not None else [],
                                           array_regions=list(regions(item, states, index, arrays, fn, admission.deadline))
                                           if states is not None and arrays else [],
                                           complete=flow.complete and summary["complete"] and state_complete and not truncated))
