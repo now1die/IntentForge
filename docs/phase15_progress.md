@@ -464,3 +464,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Same-pool independent ranking comparison
 
 - The five externally sourced pools reproduced the archived candidate identities. Both logistic variants reached 3/5 top-ranked recovery. Deterministic, tree and hybrid reached 2/5. All five reached 3/5 top-three recovery with zero control alerts. Authored-only fitting and independent selection were kept separate, and the original authored ranking report reproduced unchanged.
+
+### Backend compatibility acceptance closed
+
+- §14 closed with a typed envelope for all four opt-in historical profiles. Default API responses remained identical. The backend checks candidate and revised-source digests. Real worker comparison now checks source digests, entry point and exact test vectors before displaying a result. Forty-two focused Python checks and three built Chromium checks passed, including rejection of a response containing a different expected value.
+- A measured reaching-definition optimization preserved outcomes and reduced sampled allocations, but worsened both median and p95 time. Reverted the trial and recorded the raw timings. The next research work remains separate V2/V4 recruitment and additional independent selection labels.

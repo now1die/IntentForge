@@ -29,3 +29,7 @@ A loop invariant also exposes `entry_interval` and `entry_latch_bound` when ever
 The optional `array_read_preconditions` field describes direct returns from a local fixed-size array indexed by an unchanged integer parameter with a constant offset. It identifies the parameter interval necessary for that access to fit capacity. The analysis links source guards when they prove the range on the read path. Initialization retains its separate evidence, and the range applies only to paths that reach the read.
 
 A straight-line function can also report `global_postconditions`. Its direct calls can import established global values through two call levels. Assigning a literal to a scalar global establishes its value. An intervening may-write drops the old fact, and an unconditional later assignment can reestablish it. Call-site values describe the callee boundary. The function values describe successful return after subsequent caller statements. Unsupported control flow leaves the evidence unavailable.
+
+## Experimental response compatibility
+
+The opt-in intention response uses a typed shared profile, source revision, status and candidate envelope. The legacy arithmetic profile retains its original fields and omission rules. The backend recomputes candidate digests against the report's original revision. The workbench accepts a private comparison only when both reported revisions, the selected entry point and the supplied vector values match the request. Applying a repair still follows the existing explicit approval workflow.

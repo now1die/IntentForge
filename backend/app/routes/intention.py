@@ -18,12 +18,15 @@ from ai.intention_phase15 import PROFILE as ARITHMETIC_PROFILE, experiment
 from ai.intention_phase15_bounded import PROFILE as BOUNDED_PROFILE, experiment_bounded
 from ai.intention_phase15_contractual import PROFILE as CONTRACTUAL_PROFILE, experiment_contractual
 from ai.intention_phase15_semantic import PROFILE as SEMANTIC_PROFILE, experiment_semantic
+from analysis_evidence.contract import Span
+from analysis_evidence.identity import candidate_identity, source_revision
 from analysis_evidence.intelligence_contract import EvidenceNetwork
 from ai.specification import Domain, InvalidSpecification, PartialInputs
 
 
 router = APIRouter(tags=["intention"])
 Scalar = Annotated[StrictInt, Field(ge=-2_147_483_648, le=2_147_483_647)] | StrictBool
+Revision = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
 
 class ExampleRequest(BaseModel):
@@ -100,9 +103,62 @@ class IntentionRequest(BaseModel):
         return self
 
 
+class ExperimentEdit(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    span: Span
+    replacement: str
+    action: str
+    evidence: list[str] | None = None
+
+
+class ExperimentCandidate(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    id: Revision
+    source: str
+    revision: Revision | None = None
+    cost: int = Field(ge=0)
+    edits: list[ExperimentEdit]
+    validation: Literal[
+        "compiler_valid_and_static_agreement",
+        "compiler_valid_and_static_contract_structure",
+        "compiler_valid_and_static_contract_and_examples",
+    ]
+
+
+class ExperimentVector(BaseModel):
+    arguments: list[Scalar]
+    expected: Scalar
+
+
+class ExperimentReport(BaseModel):
+    # Fields specific to a historical profile stay in its original JSON shape.
+    model_config = ConfigDict(extra="allow")
+
+    profile: Literal[ARITHMETIC_PROFILE, SEMANTIC_PROFILE, CONTRACTUAL_PROFILE, BOUNDED_PROFILE]
+    revision: Revision
+    status: str
+    trials: int = Field(ge=0)
+    analysis: Revision | None = None
+    entry: str | None = None
+    vectors: list[ExperimentVector] | None = None
+    candidates: list[ExperimentCandidate]
+
+    @model_validator(mode="after")
+    def verify_candidate_bindings(self):
+        for candidate in self.candidates:
+            revised = source_revision(candidate.source)
+            if candidate.revision is not None and candidate.revision != revised:
+                raise ValueError("Experiment candidate revision differs from its source.")
+            if candidate.id != candidate_identity(self.revision, revised):
+                raise ValueError("Experiment candidate does not belong to the original revision.")
+        return self
+
+
 class IntentionResponse(BaseModel):
     presentation: EvidenceNetwork | None = None
-    experiment: dict[str, Any] | None = None
+    experiment: ExperimentReport | None = None
     finding: str
     decision: str
     ranking: str

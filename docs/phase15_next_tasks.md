@@ -20,7 +20,7 @@ Deterministic ranking remains in place. The v4 authored selection showed equal t
 
 ## Outstanding rows
 
-The original 111 rows currently include 96 verified, 0 awaiting verification, 14 partial and one externally blocked. The additional 12 rows include four verified, one awaiting verification and seven partial.
+The original 111 rows currently include 96 verified, 0 awaiting verification, 14 partial and one externally blocked. The additional 12 rows include five verified, one awaiting verification and six partial.
 
 | Module | Outstanding IDs |
 | --- | --- |
@@ -30,7 +30,7 @@ The original 111 rows currently include 96 verified, 0 awaiting verification, 14
 | 11 | 12B.2, 12B.3 |
 | 12 | 12C.2–12C.4 |
 | 13 | 12D.1–12D.3, 12D.5 |
-| Cross-cutting | §14–§17, §19–§21, §23 |
+| Cross-cutting | §15–§17, §19–§21, §23 |
 
 Keep the ordered engine, ML, independent evaluation, production and integration batches scheduled after Batch C. [Requirement-level closure evidence](phase15_closure_backlog.md)
 

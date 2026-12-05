@@ -104,3 +104,5 @@ An alternating serial probe measured five guided generations per source and prof
 ### Completed V3 cohort resource probe
 
 The serial probe over the 20 exposed V3 pairs captured 200 candidate-generation calls per profile. V3 median and p95 were 3.406 ms and 215.307 ms. Profile 13 recorded 6.505 ms and 17.571 ms. The 12.25× p95 ratio exceeds the 1.5× gate. Separate traced calls recorded up to 2,031,867 allocated Python bytes for V3 and 449,721 bytes for profile 13. The same command recorded 100 separate V2 calls. These exposed-input observations exclude held-out oracle execution and whole-process memory. [Raw samples](../audit/phase15/performance/frozen-v3-complete-cohort-resources.json)
+
+The reaching-definition reuse trial reproduced candidate identities and outcomes across six serial passes. Median elapsed time moved from 3.037 ms to 3.462 ms and p95 from 187.665 ms to 189.071 ms across the three pass summaries for each variant. Separate tracing showed lower allocation peaks in the two sampled cases. The latency regression disqualified the change. [Raw comparisons](../audit/phase15/performance/reaching-definition-reuse-experiment.json)

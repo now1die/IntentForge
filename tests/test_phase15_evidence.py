@@ -1,8 +1,11 @@
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
+import pytest
 
 from ai.intention_presentation import presentation
-from analysis_evidence.identity import source_revision
+from analysis_evidence.identity import candidate_identity, source_revision
 from backend.app.main import app
+from backend.app.routes.intention import ExperimentReport
 
 
 def test_evidence_routes_use_actual_admitted_profile_and_source():
@@ -52,3 +55,33 @@ def test_missing_requirement_is_linked_only_when_expected_behavior_was_not_suppl
     items = supplied.json()["presentation"]["items"]
     assert any(row["id"] == "requirement" for row in items)
     assert not any(row["id"] == "missing-requirement" for row in items)
+
+
+@pytest.mark.parametrize("profile", [
+    "phase15-bounded-arithmetic-v1", "phase15-semantic-v2", "phase15-contractual-v3", "phase15-bounded-v4",
+])
+def test_opt_in_report_types_keep_legacy_fields_and_validate_source_bound_candidates(profile):
+    client = TestClient(app)
+    path = "/v1/intention-analysis"
+    source = "int add(int a,int b){return a-b;}"
+    request = {"code": source, "engine_version": 13, "mode": "examples", "include_presentation": True,
+               "requirement": {"function": "add", "examples": [
+                   {"args": [1, 2], "expected_return": 3}, {"args": [3, 7], "expected_return": 10},
+               ]}}
+    baseline = client.post(path, json=request).json()
+    response = client.post(path, json=request | {"include_experiment": True, "experiment_profile": profile})
+    assert response.status_code == 200
+    payload = response.json()
+    experiment = payload.pop("experiment")
+    assert payload == baseline and "experiment" not in baseline
+    assert experiment["profile"] == profile and experiment["revision"] == baseline["presentation"]["source"]["revision"]
+    candidate = experiment["candidates"][0]
+    revised = source_revision(candidate["source"])
+    assert candidate["id"] == candidate_identity(experiment["revision"], revised)
+    if profile == "phase15-bounded-arithmetic-v1":
+        assert "analysis" not in experiment and "revision" not in candidate
+    else:
+        assert len(experiment["analysis"]) == 64 and candidate["revision"] == revised
+    candidate["source"] += " "
+    with pytest.raises(ValidationError):
+        ExperimentReport.model_validate(experiment)

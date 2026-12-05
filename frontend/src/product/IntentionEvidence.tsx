@@ -260,8 +260,14 @@ function ExperimentalWorkerComparison({ report, candidate, source }: {
           setResult(["Private comparison unavailable.", reply.availability.detail]);
           return;
         }
-        if (reply.program!==digest || reply.original?.entry_point!==report.entry) {
-          setResult(["Private comparison evidence did not match this source and entry point."]);
+        const executed=reply.original?.execution?.vectors;
+        if (reply.program!==digest || reply.original?.program!==digest || reply.original.entry_point!==report.entry ||
+            !executed || executed.length!==parameters.vectors.length || executed.some((vector,index)=>{
+              const supplied=parameters.vectors[index];
+              return vector.expected!==supplied.expected || vector.arguments.length!==supplied.arguments.length ||
+                vector.arguments.some((value,arg)=>value!==supplied.arguments[arg]);
+            })) {
+          setResult(["Private comparison evidence did not match this source, entry point, and test set."]);
           return;
         }
         statuses.push(reply.original.status.replaceAll("_"," ").toLowerCase());

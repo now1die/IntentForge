@@ -1471,6 +1471,7 @@ test("compares only on explicit private request and retries a rejected busy resp
   await expect(compare).toBeVisible();
   const calls:string[]=[];
   let rejected=0;
+  let mismatchedTests=false;
   await page.route("**/v1/behavioral-verification",async route=>{
     const request=route.request();
     if (request.method()!=="POST" || request.postDataJSON().compare_candidates!==false) {
@@ -1483,6 +1484,14 @@ test("compares only on explicit private request and retries a rejected busy resp
       return;
     }
     calls.push(request.postDataJSON().source);
+    if (mismatchedTests) {
+      const response=await route.fetch();
+      const body=await response.json();
+      expect(body.original.execution.vectors.length).toBeGreaterThan(0);
+      body.original.execution.vectors[0].expected+=1;
+      await route.fulfill({response,json:body});
+      return;
+    }
     await route.continue();
   });
   await expect(experiment.getByRole("status")).toHaveCount(0);
@@ -1495,6 +1504,12 @@ test("compares only on explicit private request and retries a rejected busy resp
   expect(calls[0]).toMatch(/return a - b/);
   expect(calls[1]).toMatch(/return a \+ b/);
   await expect(page.locator(".source-editor .view-lines")).toContainText("a - b");
+  await expect(experiment.getByRole("button",{name:/apply/i})).toHaveCount(0);
+
+  mismatchedTests=true;
+  await compare.click();
+  await expect(experiment.getByRole("status")).toContainText("Private comparison evidence did not match this source, entry point, and test set.");
+  expect(calls).toHaveLength(3);
   await expect(experiment.getByRole("button",{name:/apply/i})).toHaveCount(0);
 });
 
