@@ -39,6 +39,32 @@ def local_interval(value, state, index):
     return (lower, upper) if lower <= upper else None
 
 
+def checked_interval(value, state, index, resolved, callees):
+    if isinstance(value, ast.FunctionCall) and isinstance(value.callee, ast.Identifier):
+        target = value.callee.name
+        contract = resolved.get(target)
+        if contract is None:
+            return None
+        callees.add(target)
+        return contract.interval
+    if isinstance(value, ast.BinaryExpression) and value.operator in {"+", "-", "*"}:
+        left = checked_interval(value.left, state, index, resolved, callees)
+        right = checked_interval(value.right, state, index, resolved, callees)
+        if left in (None, (INT_MIN, INT_MAX)) or right in (None, (INT_MIN, INT_MAX)):
+            return None
+        if value.operator == "+":
+            low, high = left[0] + right[0], left[1] + right[1]
+        elif value.operator == "-":
+            low, high = left[0] - right[1], left[1] - right[0]
+        else:
+            products = [a * b for a in left for b in right]
+            low, high = min(products), max(products)
+        # Checked Mini-C can only return values of the admitted signed type.
+        low, high = max(low, INT_MIN), min(high, INT_MAX)
+        return (low, high) if low <= high else None
+    return local_interval(value, state, index)
+
+
 def return_contracts(program, state_by_function, ordinals):
     """Combine source-scoped facts over every reachable return in a bounded call graph."""
     resolved = {}
@@ -58,18 +84,12 @@ def return_contracts(program, state_by_function, ordinals):
             for block in graph.blocks:
                 if block.kind != "return" or block.id not in states:
                     continue
-                value = block.expression
-                if isinstance(value, ast.FunctionCall) and isinstance(value.callee, ast.Identifier):
-                    target = value.callee.name
-                    contract = resolved.get(target)
-                    if contract is None:
-                        break
-                    interval = contract.interval
-                    callees.add(target)
-                else:
-                    interval = local_interval(value, states[block.id], program.bindings)
-                    if interval is None:
-                        break
+                # Earlier subexpressions may alter a later operand's local value.
+                if item.flow.effects[block.id].writes - program.bindings.globals:
+                    break
+                interval = checked_interval(block.expression, states[block.id], program.bindings, resolved, callees)
+                if interval is None:
+                    break
                 bounds.append(interval)
                 returns.append(block_identity(ordinals[id(function)], block.id))
             else:

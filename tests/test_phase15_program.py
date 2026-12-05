@@ -226,7 +226,8 @@ def test_bounded_integer_returns_propagate_through_two_forwarding_calls():
     assert functions["entry"].successful_int_return.direct_callees == ["wrapper"]
     assert functions["wrapper"].successful_int_return.direct_callees == ["clamp"]
     assert functions["clamp"].successful_int_return.direct_callees == []
-    for name in ("too_deep", "unchecked", "recursive"):
+    assert functions["unchecked"].successful_int_return.interval == (-2, 2147483647)
+    for name in ("too_deep", "recursive"):
         assert functions[name].successful_int_return is None
 
 
@@ -262,3 +263,26 @@ def test_induction_accepts_independent_body_writes_and_rejects_counter_changes()
     decreasing, = inspect("int f(int n){while(n>2)--n;return n;}").functions
     invariant, = decreasing.loop_invariants
     assert invariant.step == -1 and invariant.ordinary_exit_interval == (2, 2)
+
+
+def test_successful_return_bounds_compose_guarded_arithmetic_and_callee_ranges():
+    report = inspect("""
+        int magnitude(int input) {
+            if (input < -4 || input > 5) return 0;
+            return (input - 2) * -3;
+        }
+        int transform(int input) { return 10 - magnitude(input); }
+        int checked(int input) {
+            if (input < 2147483646) return 2147483646;
+            return input + 1;
+        }
+        int overflow() { return 2147483647 + 1; }
+        int state_change(int n) { int x = 1; return magnitude(x = n) + x; }
+    """)
+    functions = {row.name: row.successful_int_return for row in report.functions}
+    assert functions["magnitude"].interval == (-9, 18)
+    assert functions["transform"].interval == (-8, 19)
+    assert functions["transform"].direct_callees == ["magnitude"]
+    assert functions["checked"].interval == (2147483646, 2147483647)
+    assert functions["overflow"] is None
+    assert functions["state_change"] is None

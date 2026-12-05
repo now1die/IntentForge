@@ -375,3 +375,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Dart CI verification
 
 - GitHub rejected a truncated SDK checksum in the Dart workflow step at `093673e`. The release checksum was restored to its full 64 digits. Executing the exact corrected workflow step locally verified the SDK archive and reproduced the frozen Dart report.
+
+### Guarded arithmetic return contracts
+
+- Confirmed all ten required GitHub checks passed at `5f4e012`, including both corrected Dart benchmark jobs. Extended successful-return evidence to checked arithmetic over guarded locals and bounded callees. Overflowing outcomes stay outside successful intervals, and caller-local writes make the expression ineligible. Thirty focused Python checks passed. The frozen candidate generators were untouched.
