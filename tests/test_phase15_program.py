@@ -367,3 +367,23 @@ def test_global_values_flow_through_successful_straight_line_calls_without_stale
     assert call.callee_global_effects.established_values == {keys["g"]: 7, keys["ready"]: True}
     assert functions["modified"].global_postconditions == {keys["ready"]: True}
     assert functions["conditional"].global_postconditions == {}
+
+
+
+def test_global_postconditions_join_branches_returns_and_loop_paths():
+    report = inspect("""
+        int g; int k;
+        int init(){g=7;k=1;return 0;}
+        int same(bool b){if(b)return init();g=7;k=2;return 0;}
+        int empty(){while(true){}return 0;}
+        int changing(int n){init();while(n>0){g=6;n--;}return 0;}
+        int restored(int n){init();while(n>0){g=6;n--;}g=7;return 0;}
+        int unreachable(){if(false)g=8;else g=7;return 0;}
+    """)
+    functions = {row.name: row for row in report.functions}
+    keys = {row.name: row.id for row in report.bindings}
+    assert functions["same"].global_postconditions == {keys["g"]: 7}
+    assert functions["empty"].global_postconditions == {}
+    assert functions["changing"].global_postconditions == {keys["k"]: 1}
+    assert functions["restored"].global_postconditions == {keys["g"]: 7, keys["k"]: 1}
+    assert functions["unreachable"].global_postconditions == {keys["g"]: 7}

@@ -424,3 +424,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Reusable Boolean guard repair trial
 
 - Added a development-only operator for adjacent example-guided cutoff edits, including reversed and inclusive source comparisons. The authored two-site edit passed eight separate Mini-C holdouts. Ambiguous nonadjacent examples abstained. Twelve focused checks and both frozen authored reports passed. No shipped or frozen profile changed.
+
+### Global postconditions across reachable exits
+
+- Bounded CFG dataflow intersects global constants across branches, early returns and loop paths. Verified conflicting writes, a subsequent restoring write, a conditionally unreachable assignment and a function with no reachable exit. Existing successful callee effects compose at direct call sites. Profile 13 and frozen experiments are unchanged.
