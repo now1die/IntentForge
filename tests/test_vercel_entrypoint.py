@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from fnmatch import fnmatchcase
 import json
 from pathlib import Path
 import tomllib
@@ -55,6 +56,14 @@ def test_vercel_configuration_selects_the_api_adapter_explicitly() -> None:
 
     assert configuration["tool"]["vercel"]["entrypoint"] == "api.index:app"
     assert app is not None
+
+
+def test_package_discovery_covers_the_execution_worker_and_its_vm_dependency() -> None:
+    configuration = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    patterns = configuration["tool"]["setuptools"]["packages"]["find"]["include"]
+
+    for package in ("execution_service", "vm"):
+        assert any(fnmatchcase(package, pattern) for pattern in patterns)
 
 
 def test_vercel_build_runs_the_frontend_from_the_repository_root() -> None:

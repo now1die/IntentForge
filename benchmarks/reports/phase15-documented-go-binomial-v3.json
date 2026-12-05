@@ -1,0 +1,194 @@
+{
+  "authored_freeze_sha256": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 2,
+    "changed_pairs": 52,
+    "changed_supplied": 2,
+    "held": 6,
+    "supplied": 5,
+    "tested_pairs": 247
+  },
+  "manifest_sha256": "04049a31eae87c10d317c3c7048265418e0ca3c3dd0c579d98786df653ba18ea",
+  "partition": "documented-go-binomial-v3",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "golang/go",
+  "rows": [
+    {
+      "cohort": "documented-defects",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [
+          {
+            "exact": false,
+            "held": true,
+            "id": "ff5f704bf9e61608c10bedb76d002bb75630040731d1d9279aa740d4ae9313f7",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "4465c396181036a2aebed0e9949990746b9ecb5609989137d15e2d317c8e4d07",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "1cbb9045c2ec8dd9b34621c1a239e6bfaca85965e8b21d38e27ea20e33f7ccb4",
+            "supplied": true
+          }
+        ],
+        "shipped-13": [
+          {
+            "exact": false,
+            "held": true,
+            "id": "IR-1345988fce69",
+            "supplied": true
+          }
+        ]
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "shipped-13": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        }
+      },
+      "status": {
+        "contractual-v3": "analysis_limited"
+      }
+    },
+    {
+      "cohort": "documented-defects",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "insufficient_examples"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "constraints_already_agree"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "insufficient_examples"
+      }
+    }
+  ],
+  "schema_version": 1
+}

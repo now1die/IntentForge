@@ -1,0 +1,469 @@
+[
+  {
+    "build": "Optimus",
+    "state": "/",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 24,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Optimus",
+    "state": "/compiler",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 27,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Optimus",
+    "state": "/intention",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 19
+      }
+    ]
+  },
+  {
+    "build": "Optimus",
+    "state": "/research",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 30,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 13
+      }
+    ]
+  },
+  {
+    "build": "Optimus",
+    "state": "/learn",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "targets": [
+          [
+            "article[data-lesson=\"An exclusive loop bound\"] > .lesson-preview > pre"
+          ],
+          [
+            "article[data-lesson=\"An index needs a contract\"] > .lesson-preview > pre"
+          ],
+          [
+            "article[data-lesson=\"Ambiguous interpolation repair\"] > .lesson-preview > pre"
+          ],
+          [
+            "article[data-lesson=\"An empty logical prefix\"] > .lesson-preview > pre"
+          ],
+          [
+            "article[data-lesson=\"Sentinel collision\"] > .lesson-preview > pre"
+          ]
+        ]
+      }
+    ],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 24,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/compiler",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/intention",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/research",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 31,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/learn",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "interactive exercises",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "control-flow graph",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 35,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 28
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "bounded syntax hierarchy",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 26
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "benchmark dashboard",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 33,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 27
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "mobile intention",
+    "theme": "light",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 13
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 24,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/compiler",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/intention",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/research",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 31,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "/learn",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "interactive exercises",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "control-flow graph",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 35,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 31
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "bounded syntax hierarchy",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 29
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "benchmark dashboard",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 33,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 37
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "mobile intention",
+    "theme": "dark",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 13
+      }
+    ]
+  }
+]

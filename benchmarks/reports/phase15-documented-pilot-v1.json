@@ -1,0 +1,1130 @@
+{
+  "default": "13",
+  "metrics": {
+    "correct-controls/code_only/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/code_only/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/examples/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "correct-controls/explicit/shipped-13": {
+      "abstentions": 0,
+      "any": 1,
+      "cases": 1,
+      "exact": 0,
+      "false_alerts": 1,
+      "top1": 1
+    },
+    "documented-defect/code_only/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/code_only/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/code_only/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/code_only/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/code_only/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/code_only/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/examples/existing-learned": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/examples/finite-pairs": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/examples/finite-single": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/examples/hybrid": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/examples/logistic": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/examples/shipped-13": {
+      "abstentions": 2,
+      "any": 0,
+      "cases": 2,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 0
+    },
+    "documented-defect/explicit/shipped-13": {
+      "abstentions": 0,
+      "any": 1,
+      "cases": 1,
+      "exact": 0,
+      "false_alerts": 0,
+      "top1": 1
+    }
+  },
+  "partition": "documented-pilot",
+  "promotion": {
+    "passed": false,
+    "reasons": [
+      "The pilot covers two eligible defects from two projects and two paired controls.",
+      "Pre-registered sample and diversity thresholds are unmet."
+    ]
+  },
+  "rows": [
+    {
+      "cohort": "documented-defect",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            1,
+            366
+          ],
+          "expected": 366
+        },
+        {
+          "arguments": [
+            1,
+            365
+          ],
+          "expected": 365
+        },
+        {
+          "arguments": [
+            0,
+            22
+          ],
+          "expected": 22
+        }
+      ],
+      "experimental_status": "not_evaluated",
+      "family": "calendar-boundary",
+      "fidelity": [],
+      "id": "dateutil-leap-ordinal",
+      "mode": "code_only",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59)value--; return value;}"
+    },
+    {
+      "cohort": "documented-defect",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            1,
+            366
+          ],
+          "expected": 366
+        },
+        {
+          "arguments": [
+            1,
+            365
+          ],
+          "expected": 365
+        },
+        {
+          "arguments": [
+            0,
+            22
+          ],
+          "expected": 22
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "calendar-boundary",
+      "fidelity": [
+        {
+          "args": [
+            1,
+            366
+          ],
+          "expected": 366,
+          "observed_before": 365
+        },
+        {
+          "args": [
+            1,
+            365
+          ],
+          "expected": 365,
+          "observed_before": 365
+        },
+        {
+          "args": [
+            0,
+            22
+          ],
+          "expected": 22,
+          "observed_before": 22
+        },
+        {
+          "args": [
+            1,
+            60
+          ],
+          "expected": 60,
+          "observed_before": 60
+        },
+        {
+          "args": [
+            1,
+            150
+          ],
+          "expected": 150,
+          "observed_before": 150
+        },
+        {
+          "args": [
+            0,
+            365
+          ],
+          "expected": 365,
+          "observed_before": 365
+        },
+        {
+          "args": [
+            1,
+            59
+          ],
+          "expected": 59,
+          "observed_before": 59
+        },
+        {
+          "args": [
+            1,
+            364
+          ],
+          "expected": 364,
+          "observed_before": 364
+        }
+      ],
+      "id": "dateutil-leap-ordinal",
+      "mode": "examples",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59)value--; return value;}"
+    },
+    {
+      "cohort": "documented-defect",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            1,
+            366
+          ],
+          "expected": 366
+        },
+        {
+          "arguments": [
+            1,
+            365
+          ],
+          "expected": 365
+        },
+        {
+          "arguments": [
+            0,
+            22
+          ],
+          "expected": 22
+        }
+      ],
+      "experimental_status": "not_evaluated",
+      "family": "calendar-boundary",
+      "fidelity": [],
+      "id": "dateutil-leap-ordinal",
+      "mode": "explicit",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "shipped-13": {
+          "any_held_out": true,
+          "candidate_count": 1,
+          "candidates": [
+            {
+              "compiler_valid": true,
+              "exact": false,
+              "holdout_status": "MATCHES_SUPPLIED_TESTS",
+              "id": "IR-0cde2f198991",
+              "supplied_status": "MATCHES_SUPPLIED_TESTS"
+            }
+          ],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": true
+        }
+      },
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59)value--; return value;}"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            1,
+            366
+          ],
+          "expected": 366
+        },
+        {
+          "arguments": [
+            1,
+            365
+          ],
+          "expected": 365
+        },
+        {
+          "arguments": [
+            0,
+            22
+          ],
+          "expected": 22
+        }
+      ],
+      "experimental_status": "not_evaluated",
+      "family": "calendar-boundary",
+      "fidelity": [],
+      "id": "dateutil-leap-ordinal",
+      "mode": "code_only",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59 && day<366)value--; return value;}"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            1,
+            366
+          ],
+          "expected": 366
+        },
+        {
+          "arguments": [
+            1,
+            365
+          ],
+          "expected": 365
+        },
+        {
+          "arguments": [
+            0,
+            22
+          ],
+          "expected": 22
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "calendar-boundary",
+      "fidelity": [],
+      "id": "dateutil-leap-ordinal",
+      "mode": "examples",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59 && day<366)value--; return value;}"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            1,
+            366
+          ],
+          "expected": 366
+        },
+        {
+          "arguments": [
+            1,
+            365
+          ],
+          "expected": 365
+        },
+        {
+          "arguments": [
+            0,
+            22
+          ],
+          "expected": 22
+        }
+      ],
+      "experimental_status": "not_evaluated",
+      "family": "calendar-boundary",
+      "fidelity": [],
+      "id": "dateutil-leap-ordinal",
+      "mode": "explicit",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "shipped-13": {
+          "any_held_out": true,
+          "candidate_count": 1,
+          "candidates": [
+            {
+              "compiler_valid": true,
+              "exact": false,
+              "holdout_status": "MATCHES_SUPPLIED_TESTS",
+              "id": "IR-d3ad922abb3d",
+              "supplied_status": "MATCHES_SUPPLIED_TESTS"
+            }
+          ],
+          "exact": false,
+          "false_alert": true,
+          "top1_held_out": true
+        }
+      },
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59 && day<366)value--; return value;}"
+    },
+    {
+      "cohort": "documented-defect",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            3,
+            1
+          ],
+          "expected": 321
+        },
+        {
+          "arguments": [
+            4,
+            2
+          ],
+          "expected": 42
+        },
+        {
+          "arguments": [
+            0,
+            1
+          ],
+          "expected": 0
+        }
+      ],
+      "experimental_status": "not_evaluated",
+      "family": "reverse-slice-defaults",
+      "fidelity": [],
+      "id": "more-itertools-reverse-range",
+      "mode": "code_only",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int n,int stride){int first=0;int stop=n;int result=0;for(int i=first;i>stop;i-=stride){result=result*10+i+1;}return result;}"
+    },
+    {
+      "cohort": "documented-defect",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            3,
+            1
+          ],
+          "expected": 321
+        },
+        {
+          "arguments": [
+            4,
+            2
+          ],
+          "expected": 42
+        },
+        {
+          "arguments": [
+            0,
+            1
+          ],
+          "expected": 0
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "reverse-slice-defaults",
+      "fidelity": [
+        {
+          "args": [
+            3,
+            1
+          ],
+          "expected": 321,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            4,
+            2
+          ],
+          "expected": 42,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "expected": 0,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            1,
+            3
+          ],
+          "expected": 1,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            7,
+            2
+          ],
+          "expected": 7531,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            6,
+            1
+          ],
+          "expected": 654321,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            5,
+            3
+          ],
+          "expected": 52,
+          "observed_before": 0
+        },
+        {
+          "args": [
+            4,
+            5
+          ],
+          "expected": 4,
+          "observed_before": 0
+        }
+      ],
+      "id": "more-itertools-reverse-range",
+      "mode": "examples",
+      "original": "MISMATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int n,int stride){int first=0;int stop=n;int result=0;for(int i=first;i>stop;i-=stride){result=result*10+i+1;}return result;}"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            3,
+            1
+          ],
+          "expected": 321
+        },
+        {
+          "arguments": [
+            4,
+            2
+          ],
+          "expected": 42
+        },
+        {
+          "arguments": [
+            0,
+            1
+          ],
+          "expected": 0
+        }
+      ],
+      "experimental_status": "not_evaluated",
+      "family": "reverse-slice-defaults",
+      "fidelity": [],
+      "id": "more-itertools-reverse-range",
+      "mode": "code_only",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int n,int stride){int first=n-1;int stop=-1;int result=0;for(int i=first;i>stop;i-=stride){result=result*10+i+1;}return result;}"
+    },
+    {
+      "cohort": "correct-controls",
+      "entry": "f",
+      "examples": [
+        {
+          "arguments": [
+            3,
+            1
+          ],
+          "expected": 321
+        },
+        {
+          "arguments": [
+            4,
+            2
+          ],
+          "expected": 42
+        },
+        {
+          "arguments": [
+            0,
+            1
+          ],
+          "expected": 0
+        }
+      ],
+      "experimental_status": "unsupported_domain",
+      "family": "reverse-slice-defaults",
+      "fidelity": [],
+      "id": "more-itertools-reverse-range",
+      "mode": "examples",
+      "original": "MATCHES_SUPPLIED_TESTS",
+      "profiles": {
+        "existing-learned": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-pairs": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "finite-single": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "hybrid": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "logistic": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        },
+        "shipped-13": {
+          "any_held_out": false,
+          "candidate_count": 0,
+          "candidates": [],
+          "exact": false,
+          "false_alert": false,
+          "top1_held_out": false
+        }
+      },
+      "source": "int f(int n,int stride){int first=n-1;int stop=-1;int result=0;for(int i=first;i>stop;i-=stride){result=result*10+i+1;}return result;}"
+    }
+  ],
+  "schema_version": 1
+}

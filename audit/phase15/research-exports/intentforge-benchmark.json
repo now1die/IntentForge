@@ -1,0 +1,535 @@
+{
+  "dataset": "diagnostic",
+  "mode": "examples",
+  "filters": {
+    "family": "recursive-argument-order",
+    "cohort": "",
+    "profile": ""
+  },
+  "summaries": [
+    {
+      "name": "existing-learned",
+      "cases": 2,
+      "faults": 1,
+      "behavior": 0,
+      "top": 0,
+      "exact": 0,
+      "supplied": 0,
+      "proposed": 0,
+      "controls": 1,
+      "falseAlerts": 0,
+      "abstain": 2
+    },
+    {
+      "name": "finite-pairs",
+      "cases": 2,
+      "faults": 1,
+      "behavior": 0,
+      "top": 0,
+      "exact": 0,
+      "supplied": 0,
+      "proposed": 0,
+      "controls": 1,
+      "falseAlerts": 0,
+      "abstain": 2
+    },
+    {
+      "name": "finite-single",
+      "cases": 2,
+      "faults": 1,
+      "behavior": 0,
+      "top": 0,
+      "exact": 0,
+      "supplied": 0,
+      "proposed": 0,
+      "controls": 1,
+      "falseAlerts": 0,
+      "abstain": 2
+    },
+    {
+      "name": "hybrid",
+      "cases": 2,
+      "faults": 1,
+      "behavior": 0,
+      "top": 0,
+      "exact": 0,
+      "supplied": 0,
+      "proposed": 0,
+      "controls": 1,
+      "falseAlerts": 0,
+      "abstain": 2
+    },
+    {
+      "name": "logistic",
+      "cases": 2,
+      "faults": 1,
+      "behavior": 0,
+      "top": 0,
+      "exact": 0,
+      "supplied": 0,
+      "proposed": 0,
+      "controls": 1,
+      "falseAlerts": 0,
+      "abstain": 2
+    },
+    {
+      "name": "shipped-13",
+      "cases": 2,
+      "faults": 1,
+      "behavior": 0,
+      "top": 0,
+      "exact": 0,
+      "supplied": 0,
+      "proposed": 0,
+      "controls": 1,
+      "falseAlerts": 0,
+      "abstain": 2
+    }
+  ],
+  "rows": [
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "external-injected",
+      "name": "existing-learned",
+      "actual": "EXECUTION_LIMITED",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "external-injected",
+      "name": "finite-pairs",
+      "actual": "EXECUTION_LIMITED",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "external-injected",
+      "name": "finite-single",
+      "actual": "EXECUTION_LIMITED",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "external-injected",
+      "name": "hybrid",
+      "actual": "EXECUTION_LIMITED",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "external-injected",
+      "name": "logistic",
+      "actual": "EXECUTION_LIMITED",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "external-injected",
+      "name": "shipped-13",
+      "actual": "EXECUTION_LIMITED",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "correct-controls",
+      "name": "existing-learned",
+      "actual": "MATCHES_SUPPLIED_TESTS",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "correct-controls",
+      "name": "finite-pairs",
+      "actual": "MATCHES_SUPPLIED_TESTS",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "correct-controls",
+      "name": "finite-single",
+      "actual": "MATCHES_SUPPLIED_TESTS",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "correct-controls",
+      "name": "hybrid",
+      "actual": "MATCHES_SUPPLIED_TESTS",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "correct-controls",
+      "name": "logistic",
+      "actual": "MATCHES_SUPPLIED_TESTS",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    {
+      "id": "gcd-argument-order",
+      "family": "recursive-argument-order",
+      "cohort": "correct-controls",
+      "name": "shipped-13",
+      "actual": "MATCHES_SUPPLIED_TESTS",
+      "any": false,
+      "top": false,
+      "exact": false,
+      "generated": false,
+      "supplied": false,
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "entry": "gcd",
+      "examples": [
+        {
+          "arguments": [
+            12,
+            8
+          ],
+          "expected": 4
+        },
+        {
+          "arguments": [
+            21,
+            14
+          ],
+          "expected": 7
+        },
+        {
+          "arguments": [
+            12,
+            0
+          ],
+          "expected": 12
+        }
+      ]
+    }
+  ]
+}

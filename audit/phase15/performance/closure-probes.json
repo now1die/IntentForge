@@ -1,0 +1,129 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "viewport": "1440×900",
+    "motion": "reduce"
+  },
+  "samples": {
+    "cold-home": {
+      "elapsedMilliseconds": 653,
+      "taskMilliseconds": 469,
+      "heapBytes": 9074596,
+      "heapDeltaBytes": 8461932
+    },
+    "reduced-motion-home-idle": {
+      "elapsedMilliseconds": 1502,
+      "taskMilliseconds": 2,
+      "heapBytes": 8660040,
+      "heapDeltaBytes": 0
+    },
+    "monaco-ready": {
+      "elapsedMilliseconds": 580,
+      "taskMilliseconds": 442,
+      "heapBytes": 17444504,
+      "heapDeltaBytes": 8784464
+    },
+    "repeat-navigation": {
+      "elapsedMilliseconds": 876,
+      "taskMilliseconds": 252,
+      "heapBytes": 22681888,
+      "heapDeltaBytes": 5237384
+    },
+    "50-statement-graph": {
+      "elapsedMilliseconds": 145,
+      "taskMilliseconds": 88,
+      "heapBytes": 24522376,
+      "heapDeltaBytes": 2009416
+    },
+    "graph-filter-and-find": {
+      "elapsedMilliseconds": 95,
+      "taskMilliseconds": 68,
+      "heapBytes": 17284352,
+      "heapDeltaBytes": -7484580
+    },
+    "chart-filter-and-cohort": {
+      "elapsedMilliseconds": 46,
+      "taskMilliseconds": 30,
+      "heapBytes": 20220584,
+      "heapDeltaBytes": 822448
+    },
+    "benchmark-drilldown-1440-1": {
+      "elapsedMilliseconds": 54,
+      "taskMilliseconds": 32,
+      "heapBytes": 21416440,
+      "heapDeltaBytes": 911480
+    },
+    "benchmark-drilldown-1440-2": {
+      "elapsedMilliseconds": 56,
+      "taskMilliseconds": 36,
+      "heapBytes": 22561712,
+      "heapDeltaBytes": 867316
+    },
+    "benchmark-drilldown-1440-3": {
+      "elapsedMilliseconds": 40,
+      "taskMilliseconds": 28,
+      "heapBytes": 23668768,
+      "heapDeltaBytes": 868552
+    },
+    "benchmark-drilldown-1440-4": {
+      "elapsedMilliseconds": 40,
+      "taskMilliseconds": 30,
+      "heapBytes": 18389912,
+      "heapDeltaBytes": -5514000
+    },
+    "benchmark-drilldown-1440-5": {
+      "elapsedMilliseconds": 42,
+      "taskMilliseconds": 18,
+      "heapBytes": 19509548,
+      "heapDeltaBytes": 887300
+    },
+    "benchmark-idle-30s-1440": {
+      "elapsedMilliseconds": 30010,
+      "taskMilliseconds": 99,
+      "heapBytes": 15951632,
+      "heapDeltaBytes": -3557916
+    },
+    "benchmark-drilldown-390-1": {
+      "elapsedMilliseconds": 39,
+      "taskMilliseconds": 29,
+      "heapBytes": 16375036,
+      "heapDeltaBytes": 9592
+    },
+    "benchmark-drilldown-390-2": {
+      "elapsedMilliseconds": 31,
+      "taskMilliseconds": 23,
+      "heapBytes": 16619536,
+      "heapDeltaBytes": 10948
+    },
+    "benchmark-drilldown-390-3": {
+      "elapsedMilliseconds": 45,
+      "taskMilliseconds": 46,
+      "heapBytes": 16817676,
+      "heapDeltaBytes": -50504
+    },
+    "benchmark-drilldown-390-4": {
+      "elapsedMilliseconds": 30,
+      "taskMilliseconds": 20,
+      "heapBytes": 16300832,
+      "heapDeltaBytes": -754080
+    },
+    "benchmark-drilldown-390-5": {
+      "elapsedMilliseconds": 29,
+      "taskMilliseconds": 19,
+      "heapBytes": 16535876,
+      "heapDeltaBytes": -2840
+    },
+    "benchmark-idle-30s-390": {
+      "elapsedMilliseconds": 30004,
+      "taskMilliseconds": 13,
+      "heapBytes": 16535996,
+      "heapDeltaBytes": 120
+    },
+    "ten-theme-switches": {
+      "elapsedMilliseconds": 441,
+      "taskMilliseconds": 327,
+      "heapBytes": 16923384,
+      "heapDeltaBytes": 731228
+    }
+  }
+}

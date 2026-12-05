@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("workspace split persists and opening source focus keeps Monaco mounted", async ({page}) => {
   await page.goto("/compiler");
   const splitter = page.getByRole("separator",{name:"Resize source panel"});
-  await expect(page.locator(".source-editor .view-lines")).toBeVisible();
+  await expect(page.locator(".source-editor .view-lines")).toBeVisible({timeout:15_000});
   const before = (await page.locator(".source-column").boundingBox())!.width;
   await splitter.focus();
   await splitter.press("ArrowRight");

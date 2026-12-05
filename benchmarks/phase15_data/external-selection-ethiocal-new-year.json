@@ -1,0 +1,82 @@
+{
+  "adaptation": "Fix month and day to Meskerem 1. Restrict years to 2088\u20132107, within the Gregorian branch and with the result always in September. Return only the September day. The native helper and formatter compute the same day in that domain. The buggy version counts the preceding leap day twice and computes its century adjustment from the Ethiopian year.",
+  "archive_sha256": {
+    "LICENSE": "173817752d0f11ca22c3a9f3a4ece4d9288c09eb1b830f29bcde733b4508fa48",
+    "after.gregorian.go.txt": "8b2f317c8bf2aa6e92d44cd9ebecc4e348ac4a4178476794bb238b0de198a1e5",
+    "after.helper.go.txt": "7cf88070b8d3ac636c1e4364b8022aeb9ad1315f86a6e9a9f23ed20b0583236c",
+    "before.gregorian.go.txt": "3bf957bc41d4d1bc9784fffba68ad5c13ced6d3011abd401d3f8f62f67edb2ac",
+    "before.helper.go.txt": "550b0cd7bcb0291873f7ec39b271164d7d91e8f08a7ae5c79408c34cb5b692fa"
+  },
+  "buggy_revision": "01ba311aca3212f33b110ad07a04fa54e898a6d4",
+  "eligibility": "development_and_selection_only",
+  "entry": "september_day",
+  "family": "calendar-conversion-leap-day-accounting",
+  "fix": "https://github.com/yinebebt/ethiocal/commit/e42acd150f1bee2b29edd0c0c5b883096b24b5ba",
+  "fixed_revision": "e42acd150f1bee2b29edd0c0c5b883096b24b5ba",
+  "held": [
+    [
+      2089
+    ],
+    [
+      2090
+    ],
+    [
+      2095
+    ],
+    [
+      2096
+    ],
+    [
+      2098
+    ],
+    [
+      2099
+    ],
+    [
+      2100
+    ],
+    [
+      2101
+    ],
+    [
+      2103
+    ],
+    [
+      2105
+    ],
+    [
+      2107
+    ]
+  ],
+  "issue": "https://github.com/yinebebt/ethiocal/issues/20",
+  "license": "MIT",
+  "partition": "external-selection-ethiocal-new-year",
+  "path": "dateconverter/gregorian.go",
+  "range": [
+    2088,
+    2107
+  ],
+  "reference": "int september_day(int year) {\n    int gregorian = year + 7;\n    int day = gregorian / 100 - gregorian / 400 - 4;\n    if ((year - 1) % 4 == 3) day += 1;\n    return day;\n}\n",
+  "repository": "yinebebt/ethiocal",
+  "source": "int september_day(int year) {\n    int day = year / 100 - year / 400 - 4;\n    if ((year - 1) % 4 == 3) day += 1;\n    int ordinal = day;\n    if ((year - 1) % 4 == 3) ordinal += 1;\n    return ordinal;\n}\n",
+  "supplied": [
+    [
+      2088
+    ],
+    [
+      2092
+    ],
+    [
+      2093
+    ],
+    [
+      2094
+    ],
+    [
+      2097
+    ],
+    [
+      2104
+    ]
+  ]
+}

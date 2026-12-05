@@ -1,0 +1,935 @@
+{
+  "npm_lock_packages": {
+    "node_modules/@fontsource/geist": {
+      "development": false,
+      "license": "OFL-1.1",
+      "optional": false,
+      "version": "5.3.0"
+    },
+    "node_modules/@fontsource/geist-mono": {
+      "development": false,
+      "license": "OFL-1.1",
+      "optional": false,
+      "version": "5.3.0"
+    },
+    "node_modules/@monaco-editor/loader": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "1.7.0"
+    },
+    "node_modules/@monaco-editor/react": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "4.7.0"
+    },
+    "node_modules/@oxc-project/types": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "0.148.0"
+    },
+    "node_modules/@phosphor-icons/react": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "2.1.10"
+    },
+    "node_modules/@playwright/test": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": false,
+      "version": "1.63.0"
+    },
+    "node_modules/@rolldown/binding-android-arm-eabi": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-android-arm64": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-darwin-arm64": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-darwin-x64": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-freebsd-x64": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-arm64-gnu": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-arm64-musl": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-ppc64-gnu": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-s390x-gnu": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-x64-gnu": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-linux-x64-musl": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-openharmony-arm64": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-win32-arm64-msvc": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/binding-win32-x64-msvc": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "1.2.7"
+    },
+    "node_modules/@rolldown/pluginutils": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "1.0.1"
+    },
+    "node_modules/@types/react": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "19.2.18"
+    },
+    "node_modules/@types/react-dom": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "19.2.7"
+    },
+    "node_modules/@types/trusted-types": {
+      "development": false,
+      "license": "MIT",
+      "optional": true,
+      "version": "2.0.7"
+    },
+    "node_modules/@typescript/typescript-aix-ppc64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-darwin-arm64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-darwin-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-freebsd-arm64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-freebsd-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-arm": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-arm64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-loong64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-mips64el": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-ppc64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-riscv64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-s390x": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-linux-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-netbsd-arm64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-netbsd-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-openbsd-arm64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-openbsd-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-sunos-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-win32-arm64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@typescript/typescript-win32-x64": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "version": "7.0.2"
+    },
+    "node_modules/@vitejs/plugin-react": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "6.1.1"
+    },
+    "node_modules/csstype": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "3.2.3"
+    },
+    "node_modules/detect-libc": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": false,
+      "version": "2.1.2"
+    },
+    "node_modules/dompurify": {
+      "development": false,
+      "license": "(MPL-2.0 OR Apache-2.0)",
+      "optional": false,
+      "version": "3.5.0"
+    },
+    "node_modules/fdir": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "6.5.0"
+    },
+    "node_modules/fsevents": {
+      "development": true,
+      "license": "MIT",
+      "optional": true,
+      "version": "2.3.3"
+    },
+    "node_modules/lightningcss": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": false,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-android-arm64": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-darwin-arm64": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-darwin-x64": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-freebsd-x64": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-linux-arm-gnueabihf": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-linux-arm64-gnu": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-linux-arm64-musl": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-linux-x64-gnu": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-linux-x64-musl": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-win32-arm64-msvc": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/lightningcss-win32-x64-msvc": {
+      "development": true,
+      "license": "MPL-2.0",
+      "optional": true,
+      "version": "1.33.0"
+    },
+    "node_modules/marked": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "14.0.0"
+    },
+    "node_modules/monaco-editor": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "0.56.0"
+    },
+    "node_modules/nanoid": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "3.3.18"
+    },
+    "node_modules/picocolors": {
+      "development": true,
+      "license": "ISC",
+      "optional": false,
+      "version": "1.1.1"
+    },
+    "node_modules/picomatch": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "4.0.7"
+    },
+    "node_modules/playwright": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": false,
+      "version": "1.63.0"
+    },
+    "node_modules/playwright-core": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": false,
+      "version": "1.63.0"
+    },
+    "node_modules/postcss": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "8.5.28"
+    },
+    "node_modules/react": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "19.2.8"
+    },
+    "node_modules/react-dom": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "19.2.8"
+    },
+    "node_modules/rolldown": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "1.2.7"
+    },
+    "node_modules/scheduler": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "0.27.0"
+    },
+    "node_modules/source-map-js": {
+      "development": true,
+      "license": "BSD-3-Clause",
+      "optional": false,
+      "version": "1.2.2"
+    },
+    "node_modules/state-local": {
+      "development": false,
+      "license": "MIT",
+      "optional": false,
+      "version": "1.0.7"
+    },
+    "node_modules/tinyglobby": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "0.2.17"
+    },
+    "node_modules/typescript": {
+      "development": true,
+      "license": "Apache-2.0",
+      "optional": false,
+      "version": "7.0.2"
+    },
+    "node_modules/vite": {
+      "development": true,
+      "license": "MIT",
+      "optional": false,
+      "version": "8.2.4"
+    }
+  },
+  "python": {
+    "annotated-doc": {
+      "declared_by": [
+        "fastapi"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "0.0.7"
+    },
+    "annotated-types": {
+      "declared_by": [
+        "pydantic"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "0.8.0"
+    },
+    "anyio": {
+      "declared_by": [
+        "httpx",
+        "starlette"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "4.16.0"
+    },
+    "certifi": {
+      "declared_by": [
+        "httpcore",
+        "httpx"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_expression": null,
+      "license_metadata": "MPL-2.0",
+      "notice_paths": [
+        "certifi-2026.10.23.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "2026.10.23"
+    },
+    "clang": {
+      "declared_by": [
+        "requirements-clang.txt"
+      ],
+      "status": "not installed",
+      "version": null
+    },
+    "click": {
+      "declared_by": [
+        "uvicorn"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "status": "metadata recorded",
+      "version": "8.5.1"
+    },
+    "fastapi": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "fastapi-0.135.1.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "0.135.1"
+    },
+    "h11": {
+      "declared_by": [
+        "httpcore",
+        "uvicorn"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "notice_paths": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "status": "metadata recorded",
+      "version": "0.16.0"
+    },
+    "httpcore": {
+      "declared_by": [
+        "httpx"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+      ],
+      "status": "metadata recorded",
+      "version": "1.0.9"
+    },
+    "httpx": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "license_metadata": "BSD-3-Clause",
+      "notice_paths": [
+        "httpx-0.28.1.dist-info/licenses/LICENSE.md"
+      ],
+      "status": "metadata recorded",
+      "version": "0.28.1"
+    },
+    "idna": {
+      "declared_by": [
+        "anyio",
+        "httpx"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "idna-3.20.dist-info/licenses/LICENSE.md"
+      ],
+      "status": "metadata recorded",
+      "version": "3.20"
+    },
+    "iniconfig": {
+      "declared_by": [
+        "pytest"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "2.3.1"
+    },
+    "joblib": {
+      "declared_by": [
+        "requirements.txt",
+        "scikit-learn"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "license_metadata": "BSD 3-Clause",
+      "notice_paths": [
+        "joblib-1.5.2.dist-info/licenses/LICENSE.txt"
+      ],
+      "status": "metadata recorded",
+      "version": "1.5.2"
+    },
+    "numpy": {
+      "declared_by": [
+        "scikit-learn",
+        "scipy"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_metadata": "",
+      "notice_paths": [
+        "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "numpy/_core/include/numpy/random/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md"
+      ],
+      "status": "metadata recorded",
+      "version": "2.5.5"
+    },
+    "packaging": {
+      "declared_by": [
+        "pytest"
+      ],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "packaging-26.3.dist-info/licenses/LICENSE",
+        "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.3.dist-info/licenses/LICENSE.BSD"
+      ],
+      "status": "metadata recorded",
+      "version": "26.3"
+    },
+    "pluggy": {
+      "declared_by": [
+        "pytest"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "notice_paths": [
+        "pluggy-1.7.0.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "1.7.0"
+    },
+    "ply": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_metadata": "BSD",
+      "notice_paths": [],
+      "status": "metadata recorded",
+      "version": "3.11"
+    },
+    "pydantic": {
+      "declared_by": [
+        "fastapi"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "2.14.4"
+    },
+    "pydantic-core": {
+      "declared_by": [
+        "pydantic"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "2.50.5"
+    },
+    "pytest": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "notice_paths": [
+        "pytest-8.3.5.dist-info/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "8.3.5"
+    },
+    "python-dotenv": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_metadata": "BSD-3-Clause",
+      "notice_paths": [
+        "python_dotenv-1.2.3.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "1.2.3"
+    },
+    "scikit-learn": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "scikit_learn-1.8.0.dist-info/licenses/COPYING",
+        "sklearn/externals/array_api_compat/LICENSE",
+        "sklearn/externals/array_api_extra/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "1.8.0"
+    },
+    "scipy": {
+      "declared_by": [
+        "scikit-learn"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "license_metadata": null,
+      "notice_paths": [
+        "scipy-1.18.1.dist-info/LICENSE.txt",
+        "scipy/_lib/_uarray/LICENSE",
+        "scipy/fft/_duccfft/LICENSE.md",
+        "scipy/integrate/LICENSE_DOP",
+        "scipy/spatial/qhull_src/COPYING_QHULL.txt"
+      ],
+      "status": "metadata recorded",
+      "version": "1.18.1"
+    },
+    "starlette": {
+      "declared_by": [
+        "fastapi"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+      ],
+      "status": "metadata recorded",
+      "version": "1.10.0"
+    },
+    "threadpoolctl": {
+      "declared_by": [
+        "scikit-learn"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "threadpoolctl-3.8.0.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "3.8.0"
+    },
+    "typing-extensions": {
+      "declared_by": [
+        "anyio",
+        "fastapi",
+        "pydantic",
+        "pydantic-core",
+        "starlette",
+        "typing-inspection"
+      ],
+      "license_classifiers": [],
+      "license_expression": "PSF-2.0",
+      "license_metadata": "",
+      "notice_paths": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "4.16.0"
+    },
+    "typing-inspection": {
+      "declared_by": [
+        "fastapi",
+        "pydantic"
+      ],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_metadata": "",
+      "notice_paths": [
+        "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ],
+      "status": "metadata recorded",
+      "version": "0.4.5"
+    },
+    "uvicorn": {
+      "declared_by": [
+        "requirements.txt"
+      ],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": "",
+      "notice_paths": [
+        "uvicorn-0.41.0.dist-info/licenses/LICENSE.md"
+      ],
+      "status": "metadata recorded",
+      "version": "0.41.0"
+    }
+  },
+  "root_license_present": false,
+  "upstream_archive_notices": [
+    "benchmarks/phase15_data/boltons/LICENSE",
+    "benchmarks/phase15_data/commons-lang-range/LICENSE.txt",
+    "benchmarks/phase15_data/commons-numbers-fraction/LICENSE",
+    "benchmarks/phase15_data/commons-numbers-fraction/NOTICE",
+    "benchmarks/phase15_data/cpython-tier-thresholds/LICENSE",
+    "benchmarks/phase15_data/cyberchef/LICENSE",
+    "benchmarks/phase15_data/dart-more-lcm/LICENSE",
+    "benchmarks/phase15_data/dateutil/LICENSE.txt",
+    "benchmarks/phase15_data/ethiocal-new-year/LICENSE",
+    "benchmarks/phase15_data/go-binomial/LICENSE",
+    "benchmarks/phase15_data/guava/COPYING",
+    "benchmarks/phase15_data/julia-mod1/LICENSE.md",
+    "benchmarks/phase15_data/llama-cpp-slice/LICENSE",
+    "benchmarks/phase15_data/mathjs-sparse-gcd/LICENSE",
+    "benchmarks/phase15_data/micropython/LICENSE",
+    "benchmarks/phase15_data/micropython/NOTICE",
+    "benchmarks/phase15_data/more-itertools/LICENSE.txt",
+    "benchmarks/phase15_data/openimageio-negative-floor/LICENSE",
+    "benchmarks/phase15_data/pandas-year-range/LICENSE",
+    "benchmarks/phase15_data/pandas-year-range/NP_LICENSE.txt",
+    "benchmarks/phase15_data/quixbugs/LICENSE.txt",
+    "benchmarks/phase15_data/phaser-zero-selection/LICENSE",
+    "benchmarks/phase15_data/ray-bisect-indices/LICENSE",
+    "benchmarks/phase15_data/sdl-scissor-edges/LICENSE.txt",
+    "benchmarks/phase15_data/ricci-signed-parity/LICENSE",
+    "benchmarks/phase15_data/rust-itertools-pad/LICENSE-APACHE",
+    "benchmarks/phase15_data/rust-itertools-pad/LICENSE-MIT",
+    "benchmarks/phase15_data/sympy/LICENSE"
+  ]
+}

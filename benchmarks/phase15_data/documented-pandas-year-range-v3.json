@@ -1,0 +1,90 @@
+{
+  "adaptation": "Fix resolution to the year 2005. Map three pre-sorted whole-day timestamps to small integer offsets around December 31. Return the number of selected positions. No input starts before January 1 in this slice, so the left insertion position is zero. Linear insertion scans preserve the native searchsorted endpoint policy on this bounded sorted array.",
+  "archive_sha256": {
+    "LICENSE": "a757be9296a749682fabebc7a3e9e7fd624bb05d81dc0a13bb5cb3d147d11e17",
+    "NP_LICENSE.txt": "5a91226ddfd61461d8dd6bca70ce98e1037af9db5ffa1f8357bcf71f28eb727f",
+    "after.py.txt": "fba2e3b6616ecac033bdce42f1099d13de5cef6b89a198055a897ae7149bf67a",
+    "before.py.txt": "ba5a8e339bd6c42cc63beb416158519379501f713e22e77fb0a4701fdafcb1ae"
+  },
+  "buggy_revision": "219bdcb472a8fbcc7cd218f49e3ae5e4df757f78",
+  "entry": "year_size",
+  "family": "calendar-window-inclusive-endpoint",
+  "fix": "https://github.com/pandas-dev/pandas/commit/e1552a607be435b71e16da02940118b30a25b939",
+  "fixed_revision": "e1552a607be435b71e16da02940118b30a25b939",
+  "held": [
+    [
+      -3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      -2,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      -3,
+      -3,
+      0
+    ],
+    [
+      -1,
+      0,
+      3
+    ],
+    [
+      -2,
+      -2,
+      -2
+    ]
+  ],
+  "issue": "https://github.com/pandas-dev/pandas/issues/1068",
+  "license": "BSD-3-Clause",
+  "offset_range": [
+    -3,
+    3
+  ],
+  "partition": "documented-pandas-year-range-v3",
+  "path": "pandas/core/index.py",
+  "reference": "int year_size(int a,int b,int c){\n    int days[3];\n    days[0]=a;days[1]=b;days[2]=c;\n    int count=0;\n    for(int i=0;i<3;i+=1){\n        if(days[i]>0)return count;\n        count+=1;\n    }\n    return count;\n}",
+  "repository": "pandas-dev/pandas",
+  "source": "int year_size(int a,int b,int c){\n    int days[3];\n    days[0]=a;days[1]=b;days[2]=c;\n    int count=0;\n    for(int i=0;i<3;i+=1){\n        if(days[i]>=0)return count+1;\n        count+=1;\n    }\n    return count;\n}",
+  "supplied": [
+    [
+      -2,
+      -1,
+      1
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      -3,
+      -2,
+      -1
+    ],
+    [
+      -2,
+      0,
+      1
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

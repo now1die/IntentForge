@@ -6,7 +6,21 @@
   <meta name="theme-color" content="#ffffff"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <title>IntentForge | Code Understanding &amp; Repair</title>
+  <script>
+    (() => {
+      let setting = "system";
+      try { setting = localStorage.getItem("intentforge.theme") || "system"; } catch {}
+      const theme = setting === "dark" || setting !== "light" && matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#11141b" : "#ffffff";
+    })();
+  </script>
   <style>
+    html[data-theme=dark] body:has(#initial-workbench) {
+      color:#eef2fc; background:#11141b;
+    }
+    html[data-theme=dark] #initial-workbench a {color:#8aafff;}
     body:has(#initial-workbench) {
       margin:0;
       color:#101114;
