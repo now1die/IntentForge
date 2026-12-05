@@ -391,3 +391,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Scoped array initialization and callee effects
 
 - Added guard-exit initialization proofs for admitted zero-based scans with a single unconditional store. Call sites now show callee global effects separately from argument effects and link possible reads and writes to lexical declarations. Thirty-two focused Python cases and two built Chromium relationship cases passed.
+
+### Single-binding performance experiment
+
+- Tested direct scoped-name lookup against the existing resolver. The median moved lower and the p95 moved higher across three alternating authored runs. Both frozen authored reports and Ray reproduced. Retained the existing implementation and archived the measured result. [Measurements](../audit/phase15/performance/single-binding-experiment.json)

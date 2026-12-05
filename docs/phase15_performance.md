@@ -92,3 +92,7 @@ The built analysis-only preview at `69fa4df` passed all seven route checks befor
 Two serial runs sent 60 source-bound requests each at one-second intervals. Each request verified three bounded Mini-C vectors with recording enabled. All 120 requests returned matching evidence. Median round-trip times were 322.585 ms and 316.807 ms, with p95 at 629.283 ms and 631.162 ms. The supervisor RSS moved from 39,244 to 41,776 KiB in the first window and from 41,776 to 41,808 KiB in the repeat. Its lifetime high-water mark stayed at 48,552 KiB. The reaped child processes used 20.4 and 20.1 CPU seconds respectively. Longer-run observations and child peak memory remain open. [Raw observations](../audit/phase15/performance/sustained-worker.json)
 
 Repeat against an existing authorized loopback gateway with `python -m scripts.phase15_profile_worker --port 8055 --container WORKER_CONTAINER --revision REVIEWED_COMMIT`. The profiler samples the existing container and uses the same trusted-origin API and limits as the application.
+
+### Single-binding lookup experiment
+
+Three alternating authored runs compared collecting the full visible scope with resolving only the requested binding. Median V3 elapsed time across run medians moved from 0.957 ms to 0.913 ms, while p95 moved from 25.416 ms to 27.321 ms. The frozen V2 and V3 authored reports and the Ray replay reproduced. The variant was dropped and the tail gate remains open. [Raw timings](../audit/phase15/performance/single-binding-experiment.json)
