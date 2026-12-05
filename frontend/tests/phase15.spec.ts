@@ -1397,6 +1397,19 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/sdl-scissor/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int scissor_end");
+  for (const [dataset, id, domain, recovery, signature] of [
+    ["quteTab","qutebrowser-tab-parity","42 declared tab selections","1/1","int tab_color"],
+    ["petgraphBound","petgraph-node-bound","192 declared occupancy inputs","1/1","int node_bound"],
+    ["htopUid","htop-uid-width","27 declared UID inputs","0/1","int uid_width"],
+  ]) {
+    await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption(dataset);
+    await expect(dashboard).toContainText(domain);
+    await expect(v3.getByRole("cell").nth(1)).toHaveText(recovery);
+    await dashboard.getByLabel("Benchmark evidence mode").selectOption("code_only");
+    await dashboard.getByLabel("Inspect failed case").selectOption(`contractual-v3/${id}/documented-defects`);
+    await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText(signature);
+    await dashboard.getByLabel("Benchmark evidence mode").selectOption("examples");
+  }
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("cpythonTier");
   await expect(dashboard).toContainText("114 declared input pairs");
   await expect(v3).toHaveCount(0);

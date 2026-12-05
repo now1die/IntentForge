@@ -914,6 +914,7 @@
     "benchmarks/phase15_data/ethiocal-new-year/LICENSE",
     "benchmarks/phase15_data/go-binomial/LICENSE",
     "benchmarks/phase15_data/guava/COPYING",
+    "benchmarks/phase15_data/htop-uid-width/COPYING",
     "benchmarks/phase15_data/julia-mod1/LICENSE.md",
     "benchmarks/phase15_data/llama-cpp-slice/LICENSE",
     "benchmarks/phase15_data/mathjs-sparse-gcd/LICENSE",
@@ -923,13 +924,16 @@
     "benchmarks/phase15_data/openimageio-negative-floor/LICENSE",
     "benchmarks/phase15_data/pandas-year-range/LICENSE",
     "benchmarks/phase15_data/pandas-year-range/NP_LICENSE.txt",
-    "benchmarks/phase15_data/quixbugs/LICENSE.txt",
+    "benchmarks/phase15_data/petgraph-node-bound/LICENSE-APACHE",
+    "benchmarks/phase15_data/petgraph-node-bound/LICENSE-MIT",
     "benchmarks/phase15_data/phaser-zero-selection/LICENSE",
+    "benchmarks/phase15_data/quixbugs/LICENSE.txt",
+    "benchmarks/phase15_data/qutebrowser-tab-parity/LICENSE",
     "benchmarks/phase15_data/ray-bisect-indices/LICENSE",
-    "benchmarks/phase15_data/sdl-scissor-edges/LICENSE.txt",
     "benchmarks/phase15_data/ricci-signed-parity/LICENSE",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-APACHE",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-MIT",
+    "benchmarks/phase15_data/sdl-scissor-edges/LICENSE.txt",
     "benchmarks/phase15_data/sympy/LICENSE"
   ]
 }

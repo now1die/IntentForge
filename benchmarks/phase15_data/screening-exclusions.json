@@ -11,5 +11,7 @@
   {"repository":"featrs/featrs","fixed_revision":"2b7b32ee423f816246b46132981f3f663385f37a","license":"MIT","reason":"The imputer regression requires finite f64 values whose addition yields infinity."},
   {"repository":"Comfy-Org/ComfyUI_frontend","fixed_revision":"19085e4c13451ea104f50d67238ab93e3e338d99","license":"GPL-3.0","reason":"The changed accounting result depends on IEEE-754 representation of the nonintegral conversion rate."},
   {"repository":"sunsided/sampling-planning","fixed_revision":"3afc0f6aafe67496b3baa317225ad99434e903e7","license":"Apache-2.0","reason":"The screened angle reduction and nearest-neighbor defects require floating-point rounding or NaN semantics."},
-  {"repository":"iyulab/u-numflow","fixed_revision":"c5a2b539ea009c6a106c611dd3e03c696aeb0567","license":"MIT","reason":"The supported cases differ in structured binding diagnostics, outside the scalar return and fault model."}
+  {"repository":"iyulab/u-numflow","fixed_revision":"c5a2b539ea009c6a106c611dd3e03c696aeb0567","license":"MIT","reason":"The supported cases differ in structured binding diagnostics, outside the scalar return and fault model."},
+  {"repository":"gonum/gonum","fixed_revision":"405294d322691f879dff6745c76ed25f55d5dafc","license":"Historical BSD notice unverified","reason":"The pinned source refers to a BSD-style LICENSE that is absent from the historical tree. The later repository license was insufficient to verify those excerpts."},
+  {"repository":"d3/d3-array","fixed_revision":"102c8d1f94246af5205699026bad96542bb460e1","license":"BSD-3-Clause","reason":"The patch changes the documented histogram accessor from a threshold count to a bin count. Both outputs follow their revision's documented interpretation."}
 ]

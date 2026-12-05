@@ -33,6 +33,9 @@ ARCHIVES = {
     "external-selection-commons-lang-range": "commons-lang-range",
     "external-selection-ethiocal-new-year": "ethiocal-new-year",
     "external-selection-openimageio-negative-floor": "openimageio-negative-floor",
+    "documented-qutebrowser-tab-parity-v3": "qutebrowser-tab-parity",
+    "documented-petgraph-node-bound-v3": "petgraph-node-bound",
+    "documented-htop-uid-width-v3": "htop-uid-width",
     **V4_ARCHIVES,
 }
 

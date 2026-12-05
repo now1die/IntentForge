@@ -441,3 +441,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Loop exit bounds from proven entry states
 
 - Program State now derives the guard-exit counter interval from each known incoming value, including entries that take zero updates. Verified converging residues, a descending loop with two distinct exits and unknown inputs that still omit the entry-specific evidence.
+
+### Three more frozen V3 pairs
+
+- Pinned qutebrowser and petgraph at `c7aae80` and htop at `b0214f9` before scoring. Both native models matched the respective Mini-C sources on all 261 declared inputs. Frozen V3 guided behavioral recovery is 4/14 and profile 13 is 2/14 with exact paired p=0.5 and no control alerts. V2 and V4 are unchanged. The registry preserves a historical Gonum licensing exclusion and the d3 threshold/bin semantics exclusion.
+- Exact `97af590` rerun passed 952 Python tests, 161 private Chromium scenarios, two separate analysis-only scenarios and seven-route smoke. All ten required GitHub jobs passed, with two optional Ollama jobs skipped.

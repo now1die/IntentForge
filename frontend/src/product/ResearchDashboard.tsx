@@ -18,6 +18,12 @@ import cpythonTier from "../../../benchmarks/reports/phase15-documented-cpython-
 import cpythonTierSource from "../../../benchmarks/phase15_data/documented-cpython-tier-thresholds-v2.json";
 import rayBisect from "../../../benchmarks/reports/phase15-documented-ray-bisect-indices-v3.json";
 import rayBisectSource from "../../../benchmarks/phase15_data/documented-ray-bisect-indices-v3.json";
+import quteTab from "../../../benchmarks/reports/phase15-documented-qutebrowser-tab-parity-v3.json";
+import quteTabSource from "../../../benchmarks/phase15_data/documented-qutebrowser-tab-parity-v3.json";
+import petgraphBound from "../../../benchmarks/reports/phase15-documented-petgraph-node-bound-v3.json";
+import petgraphBoundSource from "../../../benchmarks/phase15_data/documented-petgraph-node-bound-v3.json";
+import htopUid from "../../../benchmarks/reports/phase15-documented-htop-uid-width-v3.json";
+import htopUidSource from "../../../benchmarks/phase15_data/documented-htop-uid-width-v3.json";
 import sdlScissor from "../../../benchmarks/reports/phase15-documented-sdl-scissor-edges-v3.json";
 import sdlScissorSource from "../../../benchmarks/phase15_data/documented-sdl-scissor-edges-v3.json";
 import dartMoreLcm from "../../../benchmarks/reports/phase15-documented-dart-more-lcm-v3.json";
@@ -56,6 +62,9 @@ const extensions = {
   median: {report:median, source:medianSource, id:"cyberchef-median"},
   cpythonTier: {report:cpythonTier, source:cpythonTierSource, id:"cpython-tier"},
   rayBisect: {report:rayBisect, source:rayBisectSource, id:"ray-bisect"},
+  quteTab: {report:quteTab, source:quteTabSource, id:"qutebrowser-tab-parity"},
+  petgraphBound: {report:petgraphBound, source:petgraphBoundSource, id:"petgraph-node-bound"},
+  htopUid: {report:htopUid, source:htopUidSource, id:"htop-uid-width"},
   sdlScissor: {report:sdlScissor, source:sdlScissorSource, id:"sdl-scissor"},
   dartMoreLcm: {report:dartMoreLcm, source:dartMoreLcmSource, id:"dart-more-lcm"},
   mathjsSparseGcd: {report:mathjsSparseGcd, source:mathjsSparseGcdSource, id:"mathjs-sparse-gcd"},
@@ -142,6 +151,9 @@ const reportNames={
   bitWidth:"phase15-documented-bit-width-v2.json",tickDifference:"phase15-documented-tick-difference-v3.json",
   cpythonTier:"phase15-documented-cpython-tier-thresholds-v2.json",
   rayBisect:"phase15-documented-ray-bisect-indices-v3.json",
+  quteTab:"phase15-documented-qutebrowser-tab-parity-v3.json",
+  petgraphBound:"phase15-documented-petgraph-node-bound-v3.json",
+  htopUid:"phase15-documented-htop-uid-width-v3.json",
   sdlScissor:"phase15-documented-sdl-scissor-edges-v3.json",
   dartMoreLcm:"phase15-documented-dart-more-lcm-v3.json",
   mathjsSparseGcd:"phase15-documented-mathjs-sparse-gcd-v3.json",
@@ -249,6 +261,9 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="tickDifference" ? "Documented MicroPython timer difference. One fresh v3 defect and one matched control. Native and Mini-C versions agree on 324 declared input pairs."
       : dataset==="median" ? `Documented CyberChef median defect. One fresh v3 defect and one matched control. Upstream and Mini-C versions agree on ${median.fidelity.tested_triples} declared integer triples.`
       : dataset==="cpythonTier" ? `Documented CPython tier-up thresholds. One fresh v2 defect and one matched control. Native and Mini-C countdowns agree on ${cpythonTier.fidelity.tested_pairs} declared input pairs.`
+      : dataset==="quteTab" ? `Documented qutebrowser tab palette parity. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${quteTab.fidelity.tested_pairs} declared tab selections.`
+      : dataset==="petgraphBound" ? `Documented petgraph stable node bounds. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${petgraphBound.fidelity.tested_pairs} declared occupancy inputs.`
+      : dataset==="htopUid" ? `Documented htop UID column width. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${htopUid.fidelity.tested_pairs} declared UID inputs.`
       : dataset==="sdlScissor" ? `Documented SDL scissor edges. One fresh v3 defect and one matched control. Native and Mini-C edges agree on ${sdlScissor.fidelity.tested_pairs} declared rectangles.`
       : dataset==="rayBisect" ? `Documented Ray bisect index bounds. One fresh v3 defect and one matched control. Native and Mini-C schedules agree on ${rayBisect.fidelity.tested_pairs} declared input pairs.`
       : dataset==="dartMoreLcm" ? `Documented dart-more signed LCM. One fresh v3 defect and one matched control. Native and Mini-C versions agree on ${dartMoreLcm.fidelity.tested_pairs} declared integer pairs.`
@@ -284,6 +299,9 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="juliaMod1">Phase 15 documented Julia signed modulo</option>
         <option value="cpythonTier">Phase 15 documented CPython tier-up thresholds</option>
         <option value="rayBisect">Phase 15 documented Ray bisect indices</option>
+        <option value="quteTab">Phase 15 documented qutebrowser tab palette parity</option>
+        <option value="petgraphBound">Phase 15 documented petgraph stable node bounds</option>
+        <option value="htopUid">Phase 15 documented htop UID column width</option>
         <option value="sdlScissor">Phase 15 documented SDL scissor edges</option>
         <option value="dartMoreLcm">Phase 15 documented dart-more signed LCM</option>
         <option value="mathjsSparseGcd">Phase 15 documented mathjs sparse-cell GCD</option>
