@@ -11,6 +11,8 @@ EXTERNAL_SELECTION_ARCHIVES = (
     "external-selection-commons-lang-range.json",
     "external-selection-ethiocal-new-year.json",
     "external-selection-openimageio-negative-floor.json",
+    "external-selection-click-eta-rounding.json",
+    "external-selection-psychopy-earlier-trial.json",
 )
 
 V3_EXPOSURES = (

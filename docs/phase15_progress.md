@@ -456,3 +456,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - A development-only solver used checked declaration and expression sites to infer unique integral changes to one or two affine return literals without replacing the expression. Three authored defects recovered on all 12 VM holdouts. Shipped 13, frozen V3 and frozen V4 abstained on the same supplied examples. Five ambiguity, unsupported or clean checks abstained. These authored cases remain separate from external evaluation and calibration.
 - The complete V3 resource probe recorded 400 timed calls and the separate V2 sample recorded 100. V3 p95 was 215.307 ms and profile 13 p95 was 17.571 ms. The registered latency gate remains unmet.
+
+### Two more independent ML selection groups
+
+- Pinned Click and PsychoPy at `42156e5`. The first PsychoPy native harness selected the old TrialHandler class and failed before scoring. Re-pinned the changed TrialHandler2 method at `03a9e94` and retained the original examples and holdouts. Click's top candidate passed the holdout. PsychoPy's top candidate failed the holdout, while two lower-ranked candidates passed. Five archived groups now produce four top-candidate labels. The registry verifies selection label counts and candidate identity disjointness from final evaluation. No calibration claim was made.

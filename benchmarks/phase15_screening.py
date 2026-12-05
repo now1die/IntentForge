@@ -13,6 +13,8 @@ SELECTION_REPORTS = {
     "external-selection-commons-lang-range": "phase15-external-selection-v1.json",
     "external-selection-ethiocal-new-year": "phase15-external-selection-ethiocal-v1.json",
     "external-selection-openimageio-negative-floor": "phase15-external-selection-openimageio-v1.json",
+    "external-selection-click-eta-rounding": "phase15-external-selection-click-eta-rounding-v1.json",
+    "external-selection-psychopy-earlier-trial": "phase15-external-selection-psychopy-earlier-trial-v1.json",
 }
 ARCHIVES = {
     "documented-extension-v2": "guava",
@@ -42,6 +44,8 @@ ARCHIVES = {
     "documented-three-keyframe-origin-v3": "three-keyframe-origin",
     "documented-openttd-road-snow-v3": "openttd-road-snow",
     "documented-processing-stack-lines-v3": "processing-stack-lines",
+    "external-selection-click-eta-rounding": "click-eta-rounding",
+    "external-selection-psychopy-earlier-trial": "psychopy-earlier-trial",
     **V4_ARCHIVES,
 }
 
@@ -61,19 +65,28 @@ def verify():
         raise ValueError("Every registered research archive needs a named partition")
     occupied = {}
     registered_shapes = {}
+    final_candidates = set()
+    selection_candidates = set()
     authored = {shape_id(source) for case in CASES for source in (case.before, case.reference)}
     for group, stems in (("v2/v3 final", final_archives), ("v4 final", v4), ("external selection", selection)):
         for stem in sorted(stems):
             path = DATA / f"{stem}.json"
             manifest, digest = checked_manifest(path, ARCHIVES[stem], ("manifest-v1.json", "documented-v1.json"))
-            if stem in final_archives:
-                case_pair(stem)
-            elif stem in v4:
-                case_pair(stem, V4_COHORT_LABELS)
+            if stem in final_archives or stem in v4:
+                _, paired = case_pair(stem, V4_COHORT_LABELS) if stem in v4 else case_pair(stem)
+                final_candidates.update(observation["id"] for row in paired.values()
+                                        for outcomes in row["outcomes"].values() for observation in outcomes)
             else:
                 report = json.loads((DATA.parent / "reports" / SELECTION_REPORTS[stem]).read_text())
-                if report["manifest_sha256"] != digest:
+                if report["manifest_sha256"] != digest or report["repository"] != manifest["repository"]:
                     raise ValueError(f"Report provenance mismatch in {stem}")
+                observations = [row["observations"] for row in report["rows"]]
+                if report["top_candidate_labels"] != sum(map(bool, observations)):
+                    raise ValueError(f"Incorrect candidate label count in {stem}")
+                identities = [value["id"] for pool in observations for value in pool]
+                if len(set(identities)) != len(identities) or selection_candidates.intersection(identities):
+                    raise ValueError(f"Duplicate selection candidate in {stem}")
+                selection_candidates.update(identities)
             revisions = [manifest.get("buggy_revision", manifest.get("before")),
                          manifest.get("fixed_revision", manifest.get("after"))]
             supplied, held = ({json.dumps(value) for value in manifest[name]} for name in ("supplied", "held"))
@@ -91,6 +104,8 @@ def verify():
             for key in {manifest["family"], manifest["repository"].lower()}:
                 if occupied.setdefault(key, group) != group:
                     raise ValueError(f"Cross-cohort overlap in {stem}")
+    if final_candidates & selection_candidates:
+        raise ValueError("Candidate identity overlap between external selection and final evaluation")
     excluded = json.loads((DATA / "screening-exclusions.json").read_text())
     revision_keys = {(row["repository"].lower(), row["fixed_revision"]) for row in excluded}
     if len(revision_keys) != len(excluded) or any(not row["reason"].strip() or not row["license"]
