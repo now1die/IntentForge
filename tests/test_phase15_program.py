@@ -349,3 +349,21 @@ def test_array_read_preconditions_require_an_unchanged_parameter_and_distinguish
     unknown, = functions["unknown"].array_read_preconditions
     assert unknown.interval == (-1, 4) and unknown.guard_status == "unproved" and not unknown.guard_blocks
     assert not functions["changed"].array_read_preconditions
+
+
+def test_global_values_flow_through_successful_straight_line_calls_without_stale_writes():
+    report = inspect("""
+        int g; bool ready;
+        int init(){g=7;ready=true;return 0;}
+        int forward(){return init();}
+        int root(){forward();g=9;return 0;}
+        int modified(int n){init();g+=n;return 0;}
+        int conditional(bool b){if(b)init();return 0;}
+    """)
+    functions = {row.name: row for row in report.functions}
+    keys = {row.name: row.id for row in report.bindings}
+    assert functions["root"].global_postconditions == {keys["g"]: 9, keys["ready"]: True}
+    call, = functions["root"].call_sites
+    assert call.callee_global_effects.established_values == {keys["g"]: 7, keys["ready"]: True}
+    assert functions["modified"].global_postconditions == {keys["ready"]: True}
+    assert functions["conditional"].global_postconditions == {}

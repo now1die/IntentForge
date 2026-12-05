@@ -20,8 +20,9 @@ export type ProgramFunction = {
   dependencies: { definition: string; use: string; binding: string; modality: "may" }[];
   call_sites: {target: string | null; span: EvidenceSpan; arguments: {
     position: number; parameter: string | null; dependencies: string[]; span?: EvidenceSpan | null;
-  }[]; feeds_return: boolean; callee_result_inputs: number[] | null; callee_global_effects?: {reads:string[];writes:string[]} | null }[];
+  }[]; feeds_return: boolean; callee_result_inputs: number[] | null; callee_global_effects?: {reads:string[];writes:string[];established_values?:Record<string,number|boolean>} | null }[];
   return_parameter_inputs: number[]; global_reads: string[]; global_writes: string[];
+  global_postconditions?:Record<string,number|boolean>;
   loop_invariants?: {header:string; binding:string; step:number; exit_relation:">="|"<="; exit_boundary:number;
     ordinary_exit_interval:[number,number]; maximum_latches:number;
     entry_interval?:[number,number] | null; entry_latch_bound?:number | null}[];

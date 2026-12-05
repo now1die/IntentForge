@@ -10,6 +10,7 @@ from compiler import ast_nodes as ast
 from .array_regions import ArrayReadPrecondition, ArrayRegion, read_preconditions, regions
 from .contract import Span
 from .function_summary import analyze_program, recursive_relation
+from .global_postconditions import postconditions
 from .identity import SourceIdentity, analysis_identity, binding_identity, block_identity, edge_identity, node_identity, source_revision
 from .intelligence_contract import Record
 from .interprocedural import contracts
@@ -88,6 +89,7 @@ class ArgumentMapping(Record):
 class CallEffects(Record):
     reads: list[str]
     writes: list[str]
+    established_values: dict[str, bool | int] = Field(default_factory=dict)
 
 
 class CallSite(Record):
@@ -114,6 +116,7 @@ class FunctionEvidence(Record):
     recursive_component: list[str]
     effects_unknown: bool
     complete: bool
+    global_postconditions: dict[str, bool | int] = Field(default_factory=dict)
     loop_invariants: list[LoopInvariant] = Field(default_factory=list)
     array_regions: list[ArrayRegion] = Field(default_factory=list)
     array_read_preconditions: list[ArrayReadPrecondition] = Field(default_factory=list)
@@ -198,6 +201,7 @@ def inspect(source):
                                     extent=symbol.array_size, references=references.get(key, []),
                                     name_span=mapper.span(name.span) if name else None)
     summaries, summaries_complete = contracts(admission, {}, admission.deadline)
+    global_values = postconditions(admission, summaries)
     call_syntax = {row.node.span.start.offset: row.node for row in context.nodes
                    if isinstance(row.node, ast.FunctionCall)}
     call_graph = {row.function.name: row.direct_calls() for row in admission.functions}
@@ -261,6 +265,8 @@ def inspect(source):
                 known_effects = CallEffects(
                     reads=[binding_identity(key) for key in callee["possible_global_reads"]],
                     writes=[binding_identity(key) for key in callee["possible_global_writes"]],
+                    established_values={binding_identity(key): value
+                                        for key, value in global_values.get(call["target"], {}).items()},
                 )
             calls.append(CallSite(
                 target=call["target"], span=mapper.span(syntax.span),
@@ -280,6 +286,8 @@ def inspect(source):
                                           recursion=recursive_relation(function.name, call_graph),
                                           recursive_component=components.get(function.name, []),
                                           effects_unknown=summary["effects_unknown"],
+                                          global_postconditions={binding_identity(key): value
+                                                                 for key, value in global_values.get(function.name, {}).items()},
                                           loop_invariants=list(invariants(item, states, index, arrays, fn)) if states is not None else [],
                                           array_regions=list(regions(item, states, index, arrays, fn, admission.deadline))
                                           if states is not None and arrays else [],

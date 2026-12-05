@@ -82,3 +82,23 @@ test("shows guarded and unresolved preconditions for returned array reads",async
   await expect(evidence).toContainText("The analysis found no proof of the full range.");
   await expect(evidence.getByRole("button",{name:/Guard on line/})).toHaveCount(0);
 });
+
+test("distinguishes callee-established values from later caller writes",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText([
+    "int total;",
+    "int startup(){total=7;return 0;}",
+    "int forward(){return startup();}",
+    "int run(){forward();total=9;return 0;}",
+  ].join("\n"));
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program Relationships",exact:true}).click();
+  await page.getByLabel("Relationship function").selectOption("run");
+  const state=page.getByRole("region",{name:"Global values after successful return"});
+  await expect(state).toContainText("total equals 9.");
+  await page.getByText("run → forward",{exact:true}).click();
+  await expect(page.getByText("After a successful call, total equals 7.",{exact:true})).toBeVisible();
+});

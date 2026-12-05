@@ -416,3 +416,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Third independent selection group
 
 - Pinned OpenImageIO at `a0f2c0b`. Both native C++ revisions matched their Mini-C adapters on 49 exactly representable half-unit inputs. V4 abstained, so this adds a recorded generator failure and no candidate label. The selection material now has three independent groups and two top-candidate labels. Final cohorts remain separate. [Replay](../benchmarks/reports/phase15-external-selection-openimageio-v1.json)
+
+### Global values across successful calls
+
+- Added bounded global value postconditions for straight-line functions and direct forwarding. Verified propagation through two calls, unknown compound writes, conditional omissions and subsequent caller writes. Thirty-five focused Python checks and all four built Chromium relationship cases passed. Frozen generation and execution boundaries are unchanged.

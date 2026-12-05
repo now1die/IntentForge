@@ -13,6 +13,7 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
   const dependencies = fn.dependencies.filter(row=>
     (!binding || row.binding===binding) && (!returnsOnly || blocks.get(row.use)?.kind==="return"));
   const returnContract=fn.successful_int_return;
+  const globalValues=Object.entries(fn.global_postconditions ?? {});
   if (relationships) return <section className="relation-details">
     <h3>Call sites and arguments</h3><p>{fn.complete ? "Bounded call summaries" : "Partial call summaries"} · {fn.recursion.toLowerCase()}</p>
     {fn.call_sites.map((call,index)=><details key={index}><summary>{fn.name} → {call.target ?? "unknown target"}</summary>
@@ -32,6 +33,8 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
         }))}
       </ul>}
       {call.callee_global_effects===null && <p>Global effects at this call are unknown.</p>}
+      {Object.entries(call.callee_global_effects?.established_values ?? {}).map(([id,value])=>
+        <p key={id}>After a successful call, {name(id)} equals {String(value)}.</p>)}
       <p>{call.feeds_return ? "May contribute to the return value." : "No return dependency recorded."}</p>
     </details>)}
     {!fn.call_sites.length && <p>No reachable call sites in this summary.</p>}
@@ -46,6 +49,10 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
             Return on line {block.span.start.line}</button>
         </li>;
       })}</ul>
+    </section>}
+    {globalValues.length>0 && <section aria-label="Global values after successful return">
+      <h4>Global values after successful return</h4>
+      <ul>{globalValues.map(([id,value])=><li key={id}>{name(id)} equals {String(value)}.</li>)}</ul>
     </section>}
     {fn.effects_unknown && <p>Transitive effects are incomplete. The reported global sets conservatively include possible accesses.</p>}
     {Boolean(fn.recursive_component?.length) && <p>Recursive component · {fn.recursive_component?.join(", ")}</p>}
