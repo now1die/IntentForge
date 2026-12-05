@@ -1,0 +1,25 @@
+pub struct NodeIndices<'a, N: 'a, Ix: 'a = DefaultIx> {
+    iter: iter::Enumerate<slice::Iter<'a, Node<Option<N>, Ix>>>,
+}
+
+impl<'a, N, Ix: IndexType> Iterator for NodeIndices<'a, N, Ix> {
+    type Item = NodeIndex<Ix>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        self.iter.by_ref().filter_map(|(i, node)| {
+            if node.weight.is_some() {
+                Some(node_index(i))
+            } else { None }
+        }).next()
+    }
+}
+
+impl<'a, N, Ix: IndexType> DoubleEndedIterator for NodeIndices<'a, N, Ix> {
+    fn next_back(&mut self) -> Option<Self::Item> {
+        self.iter.by_ref().filter_map(|(i, node)| {
+            if node.weight.is_some() {
+                Some(node_index(i))
+            } else { None }
+        }).next_back()
+    }
+}

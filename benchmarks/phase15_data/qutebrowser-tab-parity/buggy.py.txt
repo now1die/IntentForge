@@ -1,0 +1,44 @@
+# vim: ft=python fileencoding=utf-8 sts=4 sw=4 et:
+
+# Copyright 2014-2017 Florian Bruhin (The Compiler) <mail@qutebrowser.org>
+#
+# This file is part of qutebrowser.
+#
+# qutebrowser is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# qutebrowser is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with qutebrowser.  If not, see <http://www.gnu.org/licenses/>.
+
+def paintEvent(self, _e):
+    """Override paintEvent to draw the tabs like we want to."""
+    p = QStylePainter(self)
+    selected = self.currentIndex()
+    for idx in range(self.count()):
+        tab = QStyleOptionTab()
+        self.initStyleOption(tab, idx)
+
+        # pylint: disable=bad-config-option
+        setting = config.val.colors.tabs
+        # pylint: enable=bad-config-option
+        if idx == selected:
+            setting = setting.selected
+        setting = setting.odd if idx % 2 else setting.even
+
+        tab.palette.setColor(QPalette.Window, setting.bg)
+        tab.palette.setColor(QPalette.WindowText, setting.fg)
+
+        indicator_color = self.tab_indicator_color(idx)
+        tab.palette.setColor(QPalette.Base, indicator_color)
+        if tab.rect.right() < 0 or tab.rect.left() > self.width():
+            # Don't bother drawing a tab if the entire tab is outside of
+            # the visible tab bar.
+            continue
+        p.drawControl(QStyle.CE_TabBarTab, tab)

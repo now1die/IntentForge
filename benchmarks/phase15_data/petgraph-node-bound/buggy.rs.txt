@@ -1,0 +1,3 @@
+    fn node_bound(&self) -> usize {
+        self.g.nodes.iter().rposition(|elt| elt.weight.is_some()).unwrap_or(0) + 1
+    }
