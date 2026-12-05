@@ -21,6 +21,7 @@ ARCHIVES = {
     "documented-extension-v2": "guava",
     "documented-prime-cache-v2": "sympy",
     "documented-bit-width-v2": "boltons",
+    "documented-cpython-tier-thresholds-v2": "cpython-tier-thresholds",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",

@@ -395,3 +395,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Single-binding performance experiment
 
 - Tested direct scoped-name lookup against the existing resolver. The median moved lower and the p95 moved higher across three alternating authored runs. Both frozen authored reports and Ray reproduced. Retained the existing implementation and archived the measured result. [Measurements](../audit/phase15/performance/single-binding-experiment.json)
+
+### Fifth frozen V2 pair
+
+- Pinned CPython tier-up thresholds at `f441095`. The C countdown helpers and respective Mini-C variants agreed on all 114 inputs. Both semantic V2 and profile 13 abstained, leaving both at 1/5 guided top-ranked recovery with zero control alerts. Native replay, paired report, screening registry, production build and the separate dashboard case passed. [Replay](../benchmarks/reports/phase15-documented-cpython-tier-thresholds-v2.json)

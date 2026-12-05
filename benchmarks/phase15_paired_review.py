@@ -16,8 +16,9 @@ PANDAS = "documented-pandas-year-range-v3"
 MATHJS = "documented-mathjs-sparse-gcd-v3"
 DART_LCM = "documented-dart-more-lcm-v3"
 RAY = "documented-ray-bisect-indices-v3"
+CPYTHON = "documented-cpython-tier-thresholds-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY),
 }
 DEFAULT = "shipped-13"

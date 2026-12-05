@@ -1392,6 +1392,12 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(v3.getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("contractual-v3/ray-bisect/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int first_schedule");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("cpythonTier");
+  await expect(dashboard).toContainText("114 declared input pairs");
+  await expect(v3).toHaveCount(0);
+  await expect(table.getByRole("row",{name:"semantic v2",exact:false}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("semantic-v2/cpython-tier/documented-defects");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int first_trigger");
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("itertoolsPad");
   await expect(dashboard).toContainText("64 declared integer pairs");
   await expect(v3).toHaveCount(0);

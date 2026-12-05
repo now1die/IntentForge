@@ -92,6 +92,7 @@ jobs:
       - run: python -m benchmarks.phase15_extension --check
       - run: python -m benchmarks.phase15_prime_cache --check
       - run: python -m benchmarks.phase15_bit_width --check
+      - run: python -m benchmarks.phase15_cpython_tier_thresholds --check
       - run: python -m benchmarks.phase15_contractual_evaluate --check
       - run: python -m benchmarks.phase15_tick_difference --check
       - run: python -m benchmarks.phase15_cyberchef_median --check
