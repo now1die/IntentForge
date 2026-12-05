@@ -12,6 +12,7 @@ from .phase15_semantic_evaluate import shape_id
 SELECTION_REPORTS = {
     "external-selection-commons-lang-range": "phase15-external-selection-v1.json",
     "external-selection-ethiocal-new-year": "phase15-external-selection-ethiocal-v1.json",
+    "external-selection-openimageio-negative-floor": "phase15-external-selection-openimageio-v1.json",
 }
 ARCHIVES = {
     "documented-extension-v2": "guava",
@@ -30,6 +31,7 @@ ARCHIVES = {
     "documented-ray-bisect-indices-v3": "ray-bisect-indices",
     "external-selection-commons-lang-range": "commons-lang-range",
     "external-selection-ethiocal-new-year": "ethiocal-new-year",
+    "external-selection-openimageio-negative-floor": "openimageio-negative-floor",
     **V4_ARCHIVES,
 }
 

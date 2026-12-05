@@ -120,6 +120,7 @@ jobs:
       - run: python -m benchmarks.phase15_ray_bisect --check
       - run: python -m benchmarks.phase15_external_selection --check
       - run: python -m benchmarks.phase15_ethiocal_selection --check
+      - run: python -m benchmarks.phase15_openimageio_selection --check
       - run: python -m benchmarks.phase15_v4_independent --check
       - run: python -m benchmarks.phase15_ricci_parity --check
       - run: python -m benchmarks.phase15_paired_review --check

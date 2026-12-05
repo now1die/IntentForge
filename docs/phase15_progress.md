@@ -412,3 +412,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - A clean built regression at `e18a85f` passed 159 private Chromium checks and skipped two analysis-only cases. Both passed separately, and full Python passed 946 tests with 161 warnings. The next engine additions passed targeted Python and Chromium checks.
 - Added a distinct paired V4 report without modifying individual replays or combining cohorts. V2/V3 and V4 aggregate checks reproduced. The expanded local probe recorded 340 guided calls. All three experimental p95 ratios exceeded the registered gate. [Raw sample](../audit/phase15/performance/current-exposed-cohort-resources.json)
+
+### Third independent selection group
+
+- Pinned OpenImageIO at `a0f2c0b`. Both native C++ revisions matched their Mini-C adapters on 49 exactly representable half-unit inputs. V4 abstained, so this adds a recorded generator failure and no candidate label. The selection material now has three independent groups and two top-candidate labels. Final cohorts remain separate. [Replay](../benchmarks/reports/phase15-external-selection-openimageio-v1.json)

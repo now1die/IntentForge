@@ -10,6 +10,7 @@ from .phase15_semantic_evaluate import metrics, outcomes
 EXTERNAL_SELECTION_ARCHIVES = (
     "external-selection-commons-lang-range.json",
     "external-selection-ethiocal-new-year.json",
+    "external-selection-openimageio-negative-floor.json",
 )
 
 V3_EXPOSURES = (
