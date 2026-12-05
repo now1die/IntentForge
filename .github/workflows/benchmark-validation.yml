@@ -118,6 +118,7 @@ jobs:
           unzip -q "$dart_archive" -d "$RUNNER_TEMP/dart-3.8.1"
           INTENTFORGE_DART="$RUNNER_TEMP/dart-3.8.1/dart-sdk/bin/dart" python -m benchmarks.phase15_dart_more_lcm --check
       - run: python -m benchmarks.phase15_ray_bisect --check
+      - run: python -m benchmarks.phase15_sdl_scissor --check
       - run: python -m benchmarks.phase15_external_selection --check
       - run: python -m benchmarks.phase15_ethiocal_selection --check
       - run: python -m benchmarks.phase15_openimageio_selection --check

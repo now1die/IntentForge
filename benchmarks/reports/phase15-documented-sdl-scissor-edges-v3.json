@@ -1,0 +1,168 @@
+{
+  "authored_freeze_sha256": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 8,
+    "changed_pairs": 144,
+    "changed_supplied": 6,
+    "held": 8,
+    "supplied": 6,
+    "tested_pairs": 144
+  },
+  "manifest_sha256": "9be243baf97c36d91c6e1f3c0106e14bd6a707af5019e076e2b7211222e190bf",
+  "partition": "documented-sdl-scissor-edges-v3",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "libsdl-org/SDL",
+  "rows": [
+    {
+      "cohort": "documented-defects",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "unsupported_signature"
+      }
+    },
+    {
+      "cohort": "documented-defects",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "unsupported_signature"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "unsupported_signature"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "unsupported_signature"
+      }
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,13 +1,13 @@
 {
   "contractual-v3": {
-    "additional_defect_pairs_needed": 10,
+    "additional_defect_pairs_needed": 9,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 10,
+        "experimental": 11,
         "experimental_only": 0,
-        "pairs": 10,
-        "shipped": 10,
+        "pairs": 11,
+        "shipped": 11,
         "shipped_only": 0
       },
       "experimental_outcomes": [
@@ -20,13 +20,14 @@
         "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples",
-        "insufficient_examples"
+        "insufficient_examples",
+        "unsupported_signature"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -175,6 +176,24 @@
             "shipped_only": 0
           }
         },
+        "rectangle-inclusive-hardware-scissor-edges": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "signed-rational-comparison": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -216,7 +235,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -224,7 +243,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -232,7 +251,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -240,28 +259,28 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
-          0,
-          0.27754
+          0.0,
+          0.25884
         ],
         "shipped": [
-          0,
-          0.27754
+          0.0,
+          0.25884
         ]
       }
     },
     "examples": {
       "abstained": {
         "exact_paired_p": 0.5,
-        "experimental": 7,
+        "experimental": 8,
         "experimental_only": 0,
-        "pairs": 10,
-        "shipped": 9,
+        "pairs": 11,
+        "shipped": 10,
         "shipped_only": 2
       },
       "experimental_outcomes": [
@@ -274,13 +293,14 @@
         "analysis_limited",
         "analysis_limited",
         "analysis_limited",
-        "analysis_limited"
+        "analysis_limited",
+        "unsupported_signature"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -429,6 +449,24 @@
             "shipped_only": 0
           }
         },
+        "rectangle-inclusive-hardware-scissor-edges": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "signed-rational-comparison": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -470,7 +508,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -478,7 +516,7 @@
         "exact_paired_p": 1.0,
         "experimental": 2,
         "experimental_only": 1,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 1,
         "shipped_only": 0
       },
@@ -486,7 +524,7 @@
         "exact_paired_p": 1.0,
         "experimental": 2,
         "experimental_only": 1,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 1,
         "shipped_only": 0
       },
@@ -494,23 +532,23 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 10,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
-          0.056681,
-          0.509843
+          0.051367,
+          0.476986
         ],
         "shipped": [
-          0.017876,
-          0.404156
+          0.016232,
+          0.377365
         ]
       }
     },
-    "families": 10,
-    "projects": 10,
+    "families": 11,
+    "projects": 11,
     "reports": [
       "phase15-documented-tick-difference-v3.json",
       "phase15-documented-cyberchef-median-v3.json",
@@ -521,7 +559,8 @@
       "phase15-documented-pandas-year-range-v3.json",
       "phase15-documented-mathjs-sparse-gcd-v3.json",
       "phase15-documented-dart-more-lcm-v3.json",
-      "phase15-documented-ray-bisect-indices-v3.json"
+      "phase15-documented-ray-bisect-indices-v3.json",
+      "phase15-documented-sdl-scissor-edges-v3.json"
     ],
     "target_defect_pairs": 20
   },

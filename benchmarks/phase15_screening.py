@@ -29,6 +29,7 @@ ARCHIVES = {
     "documented-mathjs-sparse-gcd-v3": "mathjs-sparse-gcd",
     "documented-dart-more-lcm-v3": "dart-more-lcm",
     "documented-ray-bisect-indices-v3": "ray-bisect-indices",
+    "documented-sdl-scissor-edges-v3": "sdl-scissor-edges",
     "external-selection-commons-lang-range": "commons-lang-range",
     "external-selection-ethiocal-new-year": "ethiocal-new-year",
     "external-selection-openimageio-negative-floor": "openimageio-negative-floor",

@@ -925,6 +925,7 @@
     "benchmarks/phase15_data/pandas-year-range/NP_LICENSE.txt",
     "benchmarks/phase15_data/quixbugs/LICENSE.txt",
     "benchmarks/phase15_data/ray-bisect-indices/LICENSE",
+    "benchmarks/phase15_data/sdl-scissor-edges/LICENSE.txt",
     "benchmarks/phase15_data/ricci-signed-parity/LICENSE",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-APACHE",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-MIT",

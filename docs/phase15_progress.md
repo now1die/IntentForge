@@ -428,3 +428,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Global postconditions across reachable exits
 
 - Bounded CFG dataflow intersects global constants across branches, early returns and loop paths. Verified conflicting writes, a subsequent restoring write, a conditionally unreachable assignment and a function with no reachable exit. Existing successful callee effects compose at direct call sites. Profile 13 and frozen experiments are unchanged.
+
+### Eleventh frozen V3 pair
+
+- Pinned SDL viewport scissor arithmetic at `41b1ef5` before scoring. The two native functions matched Mini-C on all 144 rectangles. Both profiles abstained and neither raised a control alert. Guided recovery is 2/11 for V3 and 1/11 for profile 13. Frozen V2 and V4 results were preserved. The registry and both paired summary checks reproduced.
