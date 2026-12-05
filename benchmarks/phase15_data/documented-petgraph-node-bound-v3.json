@@ -1,0 +1,94 @@
+{
+  "adaptation": "Run the pinned Rust node_bound methods and fixed revision NodeIndices iterator with a minimal graph storage shim. Inputs describe zero to five allocated slots and a five-bit occupancy mask. Bits outside the allocated slots are ignored. The Mini-C adapter scans the same occupied slots. Edge storage and node mutation are outside the experiment.",
+  "archive_sha256": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545",
+    "buggy.rs.txt": "a622a11d9458e6efbbf2b522310e71a4b25703490768b45b989fcb39d0186ada",
+    "fixed.rs.txt": "b19d914015e04e64beefe38bfaae6debc26cdabeca924418c781705ce0e01a53",
+    "indices.rs.txt": "16ae4795a5e5559e8505ec20b04704798dd6f3bf9de4edc6252f410b1c1ceaf4",
+    "iterator.rs.txt": "33276a0796ab4d6b5cb817204e179079bb8c24b801bed8cb18ace6c792e146e2"
+  },
+  "buggy_revision": "8794b00b65662b42761a70a8114a69ea2fa913f9",
+  "entry": "node_bound",
+  "family": "stable-graph-empty-live-node-bound",
+  "fix": "https://github.com/petgraph/petgraph/commit/b87cf17dd5690f8de408015fa014b51c25fbf1d6",
+  "fixed_revision": "b87cf17dd5690f8de408015fa014b51c25fbf1d6",
+  "held": [
+    [
+      0,
+      15
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      24
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      16
+    ]
+  ],
+  "issue": "https://github.com/petgraph/petgraph/commit/b87cf17dd5690f8de408015fa014b51c25fbf1d6",
+  "license": "MIT OR Apache-2.0",
+  "partition": "documented-petgraph-node-bound-v3",
+  "path": "src/stable_graph.rs",
+  "ranges": [
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      31
+    ]
+  ],
+  "reference": "int node_bound(int slots, int bits) {\n    int bound = 0;\n    for (int i = 0; i < slots; i++) {\n        if (bits % 2 == 1) bound = i + 1;\n        bits /= 2;\n    }\n    return bound;\n}\n",
+  "repository": "petgraph/petgraph",
+  "source": "int node_bound(int slots, int bits) {\n    int bound = 0;\n    for (int i = 0; i < slots; i++) {\n        if (bits % 2 == 1) bound = i + 1;\n        bits /= 2;\n    }\n    if (bound == 0) return 1;\n    return bound;\n}\n",
+  "supplied": [
+    [
+      0,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      21
+    ],
+    [
+      5,
+      31
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

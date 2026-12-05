@@ -1,0 +1,109 @@
+{
+  "adaptation": "Use the archived getRandomItem method with three small integers, a start offset and explicit length two. A deterministic Math.random spy supplies 0.25 or 0.75 to select the first or second offset. Mini-C takes that offset directly. Encode native null as 99 outside the entire array value range. JavaScript values other than small integers, implicit arguments and non-array objects are outside this experiment.",
+  "archive_sha256": {
+    "LICENSE": "669542f265e8346a7fbbc1531928a63aa9559881877a4b9fd9954b652ef3f47f",
+    "after.js.txt": "f3475ed1e3a37d7d6cc3d8548ce7b85d3bf28483d3a5b098b78ca588a0a58a00",
+    "before.js.txt": "d9c38f3a94c9bc6d00b30a723e3e1a6e631c49aeecb0010d799e4a6b4486a917"
+  },
+  "buggy_revision": "152b26a668a98bfe8be9df63cccd5ff67172e42d",
+  "entry": "selected_item",
+  "family": "collection-selection-falsy-value-preservation",
+  "fix": "https://github.com/phaserjs/phaser/commit/bdacef8170d9d5ab592dd3ba281ccc8015ba2f7c",
+  "fixed_revision": "bdacef8170d9d5ab592dd3ba281ccc8015ba2f7c",
+  "held": [
+    [
+      -2,
+      0,
+      1
+    ],
+    [
+      -1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      -1,
+      3,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ]
+  ],
+  "issue": "https://github.com/phaserjs/phaser/commit/bdacef8170d9d5ab592dd3ba281ccc8015ba2f7c",
+  "license": "MIT",
+  "partition": "documented-phaser-zero-selection-v4",
+  "path": "src/utils/ArrayUtils.js",
+  "ranges": [
+    [
+      -2,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int selected_item(int base, int start, int draw) {\n    int values[3];\n    values[0] = base;\n    values[1] = base + 1;\n    values[2] = base - 1;\n    int index = start + draw;\n    if (index >= 3) return 99;\n    return values[index];\n}\n",
+  "repository": "phaserjs/phaser",
+  "source": "int selected_item(int base, int start, int draw) {\n    int values[3];\n    values[0] = base;\n    values[1] = base + 1;\n    values[2] = base - 1;\n    int index = start + draw;\n    if (index >= 3) return 99;\n    if (values[index] == 0) return 99;\n    return values[index];\n}\n",
+  "supplied": [
+    [
+      -2,
+      1,
+      0
+    ],
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      1
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

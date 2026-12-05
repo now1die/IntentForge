@@ -1,0 +1,254 @@
+[
+  {
+    "build": "Phase 15",
+    "state": "SymPy benchmark failure",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Collapsed call argument",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 13
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "SymPy benchmark failure",
+    "theme": "light",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 21
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Collapsed call argument",
+    "theme": "light",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 10
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "SymPy benchmark failure",
+    "theme": "light",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Collapsed call argument",
+    "theme": "light",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 12
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "SymPy benchmark failure",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Collapsed call argument",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 13
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "SymPy benchmark failure",
+    "theme": "dark",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 21
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Collapsed call argument",
+    "theme": "dark",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 10
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "SymPy benchmark failure",
+    "theme": "dark",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Collapsed call argument",
+    "theme": "dark",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 12
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "count": 1
+      }
+    ]
+  }
+]

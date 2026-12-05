@@ -1,0 +1,39 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "viewport": "1440×900",
+    "motion": "reduce"
+  },
+  "samples": {
+    "cold-home": {
+      "elapsedMilliseconds": 1593,
+      "taskMilliseconds": 1444,
+      "heapBytes": 8243484,
+      "heapDeltaBytes": 7631940
+    },
+    "reduced-motion-home-idle": {
+      "elapsedMilliseconds": 1502,
+      "taskMilliseconds": 48,
+      "heapBytes": 7709472,
+      "heapDeltaBytes": -201800
+    },
+    "monaco-ready": {
+      "elapsedMilliseconds": 2493,
+      "taskMilliseconds": 2071,
+      "heapBytes": 18931336,
+      "heapDeltaBytes": 11221864
+    },
+    "repeat-navigation": {
+      "elapsedMilliseconds": 1790,
+      "taskMilliseconds": 1275,
+      "heapBytes": 19037108,
+      "heapDeltaBytes": 105772
+    },
+    "50-statement-graph": {
+      "elapsedMilliseconds": 417,
+      "taskMilliseconds": 305,
+      "heapBytes": 25783660,
+      "heapDeltaBytes": 2006944
+    }
+  }
+}

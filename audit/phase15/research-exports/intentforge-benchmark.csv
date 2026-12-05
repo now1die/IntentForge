@@ -1,0 +1,7 @@
+Profile,Rows,Observed faults,Any held-out pass,Top held-out pass,Exact,Positive suggestions,Clean controls,False alerts,Abstentions
+existing-learned,2,1,0,0,0,0,1,0,2
+finite-pairs,2,1,0,0,0,0,1,0,2
+finite-single,2,1,0,0,0,0,1,0,2
+hybrid,2,1,0,0,0,0,1,0,2
+logistic,2,1,0,0,0,0,1,0,2
+shipped-13,2,1,0,0,0,0,1,0,2

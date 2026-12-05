@@ -1,0 +1,5 @@
+    fn node_bound(&self) -> usize {
+        self.node_indices()
+            .next_back()
+            .map_or(0, |i| i.index() + 1)
+    }

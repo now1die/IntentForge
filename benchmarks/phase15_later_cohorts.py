@@ -1,0 +1,200 @@
+"""Replay separately frozen V2 and V4 cohorts with pinned native scopes."""
+import argparse
+from ctypes import CDLL, c_char_p, c_int, c_ssize_t, c_void_p, string_at
+from ctypes.util import find_library
+from hashlib import sha256
+from itertools import product
+import json
+import re
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+from ai.behavior_oracle import Vector
+from vm.behavioral_executor import MiniCOracle
+
+from .phase15_extension import DATA, checked_manifest, compare
+from .phase15_fresh_case import verify_adaptation
+from .phase15_screening import ARCHIVES
+from .phase15_semantic_data import Case
+from .phase15_v4_independent import score
+
+
+def googletest(archive, side, domain):
+    prelude = """
+#include <cstdio>
+#include <string>
+using Int32 = int;
+constexpr int COLOR_YELLOW = 0, kTestTotalShards = 0, kTestShardIndex = 1;
+int shard_index_input, shard_count_input;
+namespace internal {
+bool ShouldShard(int, int, bool) { return shard_count_input > 1; }
+namespace posix {
+const char* GetEnv(int key) {
+    static std::string values[2];
+    values[key] = std::to_string(key == kTestShardIndex ? shard_index_input : shard_count_input);
+    return values[key].c_str();
+}
+}
+}
+Int32 Int32FromEnvOrDie(int key, int) { return std::stoi(internal::posix::GetEnv(key)); }
+template<class... Args>
+void ColoredPrintf(int, const char* format, Args... args) { std::printf(format, args...); }
+void report_shard() {
+"""
+    driver = """
+}
+int main() {
+    while (std::scanf("%d%d", &shard_index_input, &shard_count_input) == 2) {
+        report_shard();
+        if (shard_count_input == 1) std::puts("Unsharded");
+    }
+}
+"""
+    fragment = (archive / f"{side}.cc.txt").read_text()
+    points = "".join(f"{index} {total}\n" for index, total in domain)
+    with TemporaryDirectory(prefix="intentforge-shard-replay-") as directory:
+        root = Path(directory)
+        source, executable = root / "shard.cc", root / "shard"
+        source.write_text(prelude + fragment + driver)
+        run(["c++", "-std=c++17", str(source), "-o", str(executable)], cwd=root, check=True, timeout=30)
+        process = run([str(executable)], input=points, capture_output=True, text=True, check=True, timeout=5)
+    for line in process.stdout.splitlines():
+        if line == "Unsharded":
+            yield -1
+        else:
+            match = re.fullmatch(r"Note: This is test shard (\d+) of (\d+)\.", line)
+            if match is None:
+                raise ValueError(f"Unexpected native shard output {line!r}")
+            ordinal, total = map(int, match.groups())
+            yield ordinal * 16 + total
+
+
+def lua_string(program):
+    """Run the pinned pure Lua function and return its output string."""
+    location = find_library("lua5.4") or find_library("lua5.3")
+    if location is None:
+        raise RuntimeError("The native split replay needs liblua5.4 or liblua5.3")
+    lua = CDLL(location)
+    signatures = {
+        "luaL_newstate": ([], c_void_p),
+        "luaL_openlibs": ([c_void_p], None),
+        "luaL_loadstring": ([c_void_p, c_char_p], c_int),
+        "lua_pcallk": ([c_void_p, c_int, c_int, c_int, c_ssize_t, c_void_p], c_int),
+        "lua_tolstring": ([c_void_p, c_int, c_void_p], c_void_p),
+        "lua_close": ([c_void_p], None),
+    }
+    for name, (args, result) in signatures.items():
+        method = getattr(lua, name)
+        method.argtypes, method.restype = args, result
+    state = lua.luaL_newstate()
+    if not state:
+        raise RuntimeError("Lua failed to allocate a native state")
+    try:
+        lua.luaL_openlibs(state)
+        if lua.luaL_loadstring(state, program.encode()) or lua.lua_pcallk(state, 0, 1, 0, 0, None):
+            message = lua.lua_tolstring(state, -1, None)
+            raise ValueError(string_at(message).decode() if message else "Lua replay failed")
+        answer = lua.lua_tolstring(state, -1, None)
+        if not answer:
+            raise ValueError("Lua did not return the expected serialized replay")
+        return string_at(answer).decode()
+    finally:
+        lua.lua_close(state)
+
+
+def luanti(archive, side, domain):
+    rows = []
+    for width, mask, include_empty in domain:
+        value = "".join("," if mask & (1 << offset) else "x" for offset in range(width))
+        rows.append(f"#string.split({json.dumps(value)}, ',', {str(include_empty).lower()}, 6)")
+    source = (archive / f"{side}.lua.txt").read_text()
+    return map(int, lua_string(source + "\nreturn table.concat({" + ",".join(rows) + "}, ',')").split(","))
+
+
+def shard_expected(args):
+    index, total = args
+    return 16 * (index + 1) + total if total > 1 else -1
+
+
+def split_expected(args):
+    width, mask, include_empty = args
+    contents = "".join("," if (mask >> offset) % 2 else "x" for offset in range(width))
+    fields = contents.split(",")
+    return len(fields) if include_empty else sum(map(bool, fields))
+
+
+def grid(fixture):
+    return product(*(range(low, high + 1) for low, high in fixture["ranges"]))
+
+
+def shard_domain(fixture):
+    return (args for args in grid(fixture) if args[0] < args[1])
+
+
+def split_domain(fixture):
+    return ((width, mask, bool(empty)) for width, mask, empty in grid(fixture))
+
+
+def score_v2(oracle, case, expected):
+    supplied, held = (tuple(Vector(arguments=args, expected=expected(args)) for args in partition)
+                      for partition in (case.supplied, case.held))
+    return compare(oracle, case, supplied, held)
+
+
+CASES = {
+    "googletest-shard-display": ("v2", googletest, shard_expected, shard_domain, score_v2),
+    "luanti-trailing-split": ("v4", luanti, split_expected, split_domain, score),
+}
+
+
+def replay(archive):
+    profile, native, expected, build_domain, scorer = CASES[archive]
+    stem = f"documented-{archive}-{profile}"
+    fixture, digest = checked_manifest(DATA / f"{stem}.json", archive,
+                                       sorted(f"{peer}.json" for peer in ARCHIVES if peer != stem))
+    freeze_path = (DATA / "bounded-v4-freeze.json" if profile == "v4"
+                   else DATA.parent / "reports" / "phase15-semantic-development-v2.json")
+    freeze = freeze_path.read_bytes()
+    if sha256(freeze).hexdigest() != fixture[f"{profile}_freeze"]:
+        raise ValueError(f"The pinned {profile} freeze differs")
+    domain = tuple(build_domain(fixture))
+    supplied, held = (tuple(map(tuple, fixture[key])) for key in ("supplied", "held"))
+    if set(supplied) & set(held) or not set(supplied + held) <= set(domain):
+        raise ValueError("Invalid evidence partitions")
+    before, after = (tuple(native(DATA / archive, side, domain)) for side in ("buggy", "fixed"))
+    if after != tuple(map(expected, domain)):
+        raise ValueError("The fixed native behavior disagrees with the independent reference")
+    oracle = MiniCOracle()
+    changed = verify_adaptation(oracle, fixture, domain, (before, after))
+    if not (changed.intersection(supplied) and changed.intersection(held)):
+        raise ValueError("Both partitions need an upstream mismatch")
+    case = Case(fixture["family"], fixture["partition"], fixture["source"], fixture["reference"],
+                supplied, held, fixture["entry"])
+    freeze_fields = ({"configuration_revision": json.loads(freeze)["configuration_revision"]} if profile == "v4"
+                     else {"authored_freeze_sha256": sha256(freeze).hexdigest()})
+    return {"schema_version": 1, "repository": fixture["repository"], "partition": fixture["partition"],
+            "manifest_sha256": digest, **freeze_fields,
+            "denominators": {"documented_defects": 1, "clean_controls": 1, "projects": 1, "families": 1},
+            "fidelity": {"tested_pairs": len(domain), "changed_pairs": len(changed),
+                         "changed_supplied": len(changed.intersection(supplied)),
+                         "changed_held": len(changed.intersection(held)), "supplied": len(supplied), "held": len(held)},
+            "promotion": "sample_below_preregistered_threshold", "rows": scorer(oracle, case, expected)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", choices=sorted(CASES), nargs="?")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.archive is None and not args.check:
+        parser.error("Choose a specific archive when printing a report")
+    for archive in (args.archive,) if args.archive else CASES:
+        report = replay(archive)
+        if args.check:
+            path = DATA.parent / "reports" / f"phase15-{report['partition']}.json"
+            if report != json.loads(path.read_text()):
+                raise SystemExit(f"The frozen {archive} replay differs.")
+            print(f"Frozen {archive} replay reproduced.")
+        else:
+            print(json.dumps(report, indent=2, sort_keys=True))

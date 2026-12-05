@@ -1,0 +1,91 @@
+{
+  "adaptation": "Dedent only the archived Qt paint method. Host stubs capture its selected background palette for six visible tabs, using distinct odd/even and selected/unselected tokens. Observe one tab at a time and model the resulting token in Mini-C; hide, geometry, foreground and indicator presentation are outside the experiment.",
+  "archive_sha256": {
+    "LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "buggy.py.txt": "5b103d519e53470ace62d639a89406433e997f0a5c9132f83e493deb8cef05bc",
+    "fixed.py.txt": "2f6630f0aaa68a98d1bb0700e382bb75a17a32762807a5f374dfd51bc8c2e8fb"
+  },
+  "buggy_revision": "8e2b2d113be572eef44bf30a2567a97d3a7c0442",
+  "entry": "tab_color",
+  "family": "display-style-one-based-position-parity",
+  "fix": "https://github.com/qutebrowser/qutebrowser/commit/ee4d92364e6dfb7dbe5931fd9a2dcfd50f7d4990",
+  "fixed_revision": "ee4d92364e6dfb7dbe5931fd9a2dcfd50f7d4990",
+  "held": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      0,
+      5
+    ]
+  ],
+  "issue": "https://github.com/qutebrowser/qutebrowser/commit/ee4d92364e6dfb7dbe5931fd9a2dcfd50f7d4990",
+  "license": "GPL-3.0-or-later",
+  "partition": "documented-qutebrowser-tab-parity-v3",
+  "path": "qutebrowser/mainwindow/tabwidget.py",
+  "ranges": [
+    [
+      0,
+      5
+    ],
+    [
+      -1,
+      5
+    ]
+  ],
+  "reference": "int tab_color(int index, int selected) {\n    int group = 0;\n    if (index == selected) group = 10;\n    int parity = (index + 1) % 2;\n    if (parity != 0) return group + 1;\n    return group + 2;\n}\n",
+  "repository": "qutebrowser/qutebrowser",
+  "source": "int tab_color(int index, int selected) {\n    int group = 0;\n    if (index == selected) group = 10;\n    int parity = index % 2;\n    if (parity != 0) return group + 1;\n    return group + 2;\n}\n",
+  "supplied": [
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      0
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

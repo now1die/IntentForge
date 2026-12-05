@@ -1,0 +1,25 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "changed_held": 4,
+  "changed_pairs": 12,
+  "changed_supplied": 2,
+  "cohort": "external-selection-openimageio-negative-floor",
+  "family": "fixed-point-floor-integral-endpoint",
+  "manifest_sha256": "02c38b75cfbc1144e207242170570a0ba285facb38257e3492989cbb0cde358d",
+  "native_fidelity_pairs": 49,
+  "repository": "AcademySoftwareFoundation/OpenImageIO",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [],
+      "status": "no_compatible_edit"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 1,
+  "top_candidate_labels": 0
+}

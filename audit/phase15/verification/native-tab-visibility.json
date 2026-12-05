@@ -1,0 +1,98 @@
+{
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "display": "Xvfb 1440 x 1000",
+  "hidden_interval_ms": 1000,
+  "instrumentation": "Read browser-reported visibility and application frame data. No visibility overrides.",
+  "interaction": "Native X11 Ctrl+Tab between Home and Compiler in a headed browser.",
+  "paused_frame": 119,
+  "revision": "074f1272b5dc2bb796a18d85e17a71e755fa4f47",
+  "samples": [
+    {
+      "focus": false,
+      "frame": null,
+      "source": "sample",
+      "time": 2114,
+      "visibility": "hidden"
+    },
+    {
+      "focus": false,
+      "frame": null,
+      "running": "false",
+      "source": "sample",
+      "time": 2316,
+      "visibility": "visible"
+    },
+    {
+      "focus": true,
+      "frame": 2,
+      "running": "true",
+      "source": "visibilitychange",
+      "time": 2417,
+      "visibility": "visible"
+    },
+    {
+      "focus": true,
+      "frame": 16,
+      "running": "true",
+      "source": "sample",
+      "time": 2651,
+      "visibility": "visible"
+    },
+    {
+      "focus": true,
+      "frame": 37,
+      "running": "true",
+      "source": "sample",
+      "time": 3000,
+      "visibility": "visible"
+    },
+    {
+      "focus": true,
+      "frame": 58,
+      "running": "true",
+      "source": "sample",
+      "time": 3350,
+      "visibility": "visible"
+    },
+    {
+      "focus": true,
+      "frame": 79,
+      "running": "true",
+      "source": "sample",
+      "time": 3700,
+      "visibility": "visible"
+    },
+    {
+      "focus": true,
+      "frame": 100,
+      "running": "true",
+      "source": "sample",
+      "time": 4051,
+      "visibility": "visible"
+    },
+    {
+      "focus": false,
+      "frame": 119,
+      "running": "false",
+      "source": "sample",
+      "time": 5114,
+      "visibility": "hidden"
+    },
+    {
+      "focus": false,
+      "frame": 119,
+      "running": "false",
+      "source": "visibilitychange",
+      "time": 5115,
+      "visibility": "hidden"
+    },
+    {
+      "focus": false,
+      "frame": 119,
+      "running": "false",
+      "source": "sample",
+      "time": 6114,
+      "visibility": "hidden"
+    }
+  ]
+}

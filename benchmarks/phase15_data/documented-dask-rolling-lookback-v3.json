@@ -1,0 +1,109 @@
+{
+  "adaptation": "Run the pinned native rolling_chunk function on a partition containing integers 1 through previous and a one-element next partition. Local stand-ins implement the used Pandas concat and positional slice operations and an exact full-window integer sum. Encode the explicit unsupported-domain exception as 99, outside the supported result range. The Mini-C adapter observes the same last rolling result. No scheduler or file is used.",
+  "archive_sha256": {
+    "LICENSE": "b63034335657c654c2ed99f399ad7b0ed71f4a055398e07a91c048ffea2d1edd",
+    "buggy.py.txt": "f5ffbe28f9b57720f6bde5b56f9918473004908b45dbd21442568cc5ab677d75",
+    "fixed.py.txt": "0679d27891232f9f9f07d01ebf1c5358bf3fcc3549b3dc3bb3e275fdd4259390"
+  },
+  "buggy_revision": "35c14bbad27be0925cdc7b85da317d1c2c60b1bb",
+  "entry": "partition_sum",
+  "family": "distributed-rolling-previous-partition-lookback",
+  "fix": "https://github.com/dask/dask/commit/2c07378afc4bba6733ec2782dd9e133afe039f0e",
+  "fixed_revision": "2c07378afc4bba6733ec2782dd9e133afe039f0e",
+  "held": [
+    [
+      1,
+      1,
+      -2
+    ],
+    [
+      1,
+      3,
+      1
+    ],
+    [
+      2,
+      3,
+      1
+    ],
+    [
+      3,
+      4,
+      1
+    ],
+    [
+      4,
+      5,
+      0
+    ],
+    [
+      5,
+      6,
+      -1
+    ],
+    [
+      4,
+      2,
+      1
+    ],
+    [
+      5,
+      1,
+      2
+    ]
+  ],
+  "issue": "https://github.com/dask/dask/commit/2c07378afc4bba6733ec2782dd9e133afe039f0e",
+  "license": "BSD-3-Clause",
+  "partition": "documented-dask-rolling-lookback-v3",
+  "path": "dask/dataframe/rolling.py",
+  "ranges": [
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      -2,
+      2
+    ]
+  ],
+  "reference": "int partition_sum(int previous, int window, int next) {\n    if (previous < window - 1) return 99;\n    int result = next;\n    for (int i = previous - window + 2; i <= previous; i++) result += i;\n    return result;\n}\n",
+  "repository": "dask/dask",
+  "source": "int partition_sum(int previous, int window, int next) {\n    if (previous < window) return 99;\n    int result = next;\n    for (int i = previous - window + 2; i <= previous; i++) result += i;\n    return result;\n}\n",
+  "supplied": [
+    [
+      1,
+      2,
+      -1
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      4,
+      1
+    ],
+    [
+      3,
+      4,
+      0
+    ],
+    [
+      4,
+      3,
+      2
+    ],
+    [
+      5,
+      2,
+      -2
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

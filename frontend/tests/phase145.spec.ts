@@ -153,6 +153,29 @@ test("startup pending and route loading keep meaningful status and navigation",a
   await expect(page.getByRole("region",{name:"Example library"})).toBeVisible();
 });
 
+test("shows only the destination analysis skeleton while the user switches workspaces",async({page})=>{
+  await page.goto("/learn");
+  await page.getByRole("button",{name:"Try Example: Addition or subtraction?",exact:true}).click();
+  let releaseAnalysis=()=>{};
+  const waiting=new Promise<void>(resolve=>{releaseAnalysis=resolve;});
+  await page.route(/\/(?:analyze|v1\/intention-analysis)$/,async route=>{await waiting;await route.continue();});
+  try {
+    await page.getByRole("button",{name:"Analyze Intention",exact:true}).click();
+    await expect(page.getByRole("status",{name:"Analyzing intention…"})).toBeVisible();
+    await expect(page.locator("[data-destination=intention].route-loading i")).toHaveCount(3);
+    await nav(page).getByRole("link",{name:"Research Lab",exact:true}).click();
+    await expect(page.getByRole("status",{name:"Analyzing intention…"})).not.toBeVisible();
+    await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+    await expect(page.locator(".research-center").getByText("Collecting evidence…",{exact:true})).toBeVisible();
+    await expect(nav(page)).toBeVisible();
+    releaseAnalysis();
+    await expect(page.getByRole("group",{name:"Control-flow graph",exact:true})).toBeVisible();
+    await expect(page.locator(".research-center").getByText("Collecting evidence…",{exact:true})).not.toBeVisible();
+  } finally {
+    releaseAnalysis();
+  }
+});
+
 test("history paths and shared draft survive route changes",async({page})=>{
   await page.goto("/workbench");
   const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
@@ -182,6 +205,100 @@ test("history paths and shared draft survive route changes",async({page})=>{
   await expect(page.getByRole("heading",{name:"Compiler",exact:true})).toBeVisible();
   await page.goto("/missing-workspace");
   await expect(page.getByRole("link",{name:"Return to IntentForge"})).toBeVisible();
+});
+
+test("rapid navigation preserves the toolbar, draft and destination focus",async({page})=>{
+  await page.goto("/compiler");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int retained(){return 7;}");
+  const primary=nav(page);
+  const workbench=page.getByRole("main");
+  await primary.evaluate(navigation=>navigation.setAttribute("data-original-navigation","true"));
+  for (const name of ["Intention","Research Lab","Learn"]) {
+    await primary.getByRole("link",{name,exact:true}).evaluate(link=>(link as HTMLAnchorElement).click());
+  }
+  await page.getByRole("link",{name:"IntentForge home"}).evaluate(link=>(link as HTMLAnchorElement).click());
+  await expect(workbench).toHaveAttribute("data-destination","home");
+  await expect(workbench).toBeFocused();
+  await primary.getByRole("link",{name:"Compiler",exact:true}).press("Enter");
+  await expect(workbench).toHaveAttribute("data-destination","compiler");
+  await expect(workbench).toBeFocused();
+  await expect(primary).toHaveAttribute("data-original-navigation","true");
+  await expect(page.locator(".source-editor .view-lines")).toContainText("retained");
+  await page.goBack();
+  await expect(workbench).toHaveAttribute("data-destination","home");
+  await expect(workbench).toBeFocused();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await primary.getByRole("link",{name:"Research Lab",exact:true}).press("Enter");
+  await expect(workbench).toHaveAttribute("data-destination","research");
+  await expect(workbench.locator(".product-intro")).toHaveCSS("animation-name","none");
+  await expect(workbench).toBeFocused();
+});
+
+test("hands a homepage preview to its workspace caption without delaying navigation",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/");
+  const preview=page.getByRole("link",{name:"Open Research Lab",exact:true});
+  await preview.scrollIntoViewIfNeeded();
+  // Pause the actual handoff at creation so browser scheduling cannot consume
+  // its short duration before the test observes the transform and cancels it.
+  await page.evaluate(()=>{
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(keyframes,options){
+      const animation=animate.call(this,keyframes,options);
+      if (this.classList.contains("workspace-key")) {
+        animation.pause();
+        animation.currentTime=0;
+      }
+      return animation;
+    };
+  });
+  await preview.click();
+  const main=page.getByRole("main");
+  await expect(main).toHaveAttribute("data-destination","research");
+  await expect(main).toBeFocused();
+  const moving=await main.locator(".workspace-key").evaluate(node=>node.getAnimations().some(animation=>{
+    const effect=animation.effect;
+    if (!(effect instanceof KeyframeEffect)) return false;
+    const [first,last]=effect.getKeyframes();
+    return first.transform!==last.transform && animation.playState==="paused";
+  }));
+  expect(moving).toBe(true);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect.poll(()=>main.locator(".workspace-key").evaluate(node=>node.getAnimations().length)).toBe(0);
+});
+
+test("Classic shares Light, Dark and System preferences without losing compiler state",async({page})=>{
+  await page.emulateMedia({colorScheme:"light"});
+  await page.goto("/classic");
+  const appearance=page.getByLabel("Appearance");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText("int appearance_test(){return 5;}");
+  await page.getByRole("button",{name:"Analyze",exact:true}).click();
+  await page.getByRole("tab",{name:"Tokens",exact:true}).click();
+  const tokens=page.getByRole("table",{name:"Compiler token stream"});
+  await expect(tokens).toContainText("appearance_test");
+  const surface=page.locator(".inspector-tabs-wrap").first();
+  await appearance.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await expect(surface).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await appearance.selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(surface).toHaveCSS("background-color","rgb(25, 29, 30)");
+  await expect(tokens).toContainText("appearance_test");
+  await appearance.selectOption("system");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(tokens).toContainText("appearance_test");
+  await page.goto("/compiler");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await expect(page.getByLabel("Appearance")).toHaveValue("system");
 });
 
 test("research tabs use live graph structure and preserve selection and view",async({page})=>{
@@ -289,9 +406,11 @@ test("compiler pending and failed requests keep truthful states",async({page})=>
   await expect(page.getByRole("alert").filter({hasText:"The backend could not complete"})).toBeVisible();
   await capture(page,"states","request-error");
   await page.route("**/api/**",route=>route.abort());
+  const failedHealth=page.waitForEvent("requestfailed",{predicate:request=>new URL(request.url()).pathname==="/api/health"});
   await page.reload();
-  await expect(page.getByText("Backend offline",{exact:true})).toBeVisible();
-  await expect(page.locator(".source-editor .monaco-editor")).toBeVisible();
+  await failedHealth;
+  await expect(page.getByText("Backend offline",{exact:true})).toBeVisible({timeout:15000});
+  await expect(page.locator(".source-editor .monaco-editor")).toBeVisible({timeout:15000});
   await capture(page,"states","backend-offline");
 });
 

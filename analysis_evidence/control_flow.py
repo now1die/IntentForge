@@ -61,12 +61,12 @@ class Graph:
             rows[edge.source].append(edge)
         return rows
 
-    def reachable(self):
+    def reachable(self, *, excluding=None):
         outgoing = self.outgoing()
         pending, seen = [self.entry], set()
         while pending:
             visit = pending.pop()
-            if visit not in seen:
+            if visit != excluding and visit not in seen:
                 seen.add(visit)
                 pending.extend(edge.target for edge in outgoing[visit])
         return seen

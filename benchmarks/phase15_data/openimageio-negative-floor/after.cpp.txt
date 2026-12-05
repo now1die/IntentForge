@@ -1,0 +1,5 @@
+inline int
+ifloor (float x)
+{
+    return (int)floorf(x);
+}

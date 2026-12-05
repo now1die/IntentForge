@@ -1,0 +1,76 @@
+{
+  "adaptation": "Three nonempty bounded integer values. The sorting network replaces general array sorting but preserves both guards and the selected middle value. The even-length and empty branches lie outside the declared domain.",
+  "archive_sha256": {
+    "LICENSE": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "after.mjs.txt": "1b5f5e590a1471f7ce8ac27e22727fb6ece18c71c0f4d965bd799e09a2073a55",
+    "before.mjs.txt": "766c1993ec1b61d66a25a8374c16cc8fd7cb1ea19a6629333d746de138e90fd2"
+  },
+  "buggy_revision": "ddbe9141322baf88b575ac1615b8e68d3c53b412",
+  "domain_values": [
+    -4,
+    -1,
+    0,
+    2,
+    7
+  ],
+  "entry": "middle",
+  "family": "median-sorting-guard",
+  "fixed_revision": "f0468d391d974b046e4b2757f09d2c9a79667107",
+  "held": [
+    [
+      0,
+      -4,
+      -1
+    ],
+    [
+      7,
+      7,
+      2
+    ],
+    [
+      7,
+      2,
+      -1
+    ],
+    [
+      -4,
+      7,
+      -1
+    ],
+    [
+      -4,
+      2,
+      7
+    ],
+    [
+      2,
+      -1,
+      7
+    ]
+  ],
+  "issue": "https://github.com/gchq/CyberChef/pull/2284",
+  "license": "Apache-2.0",
+  "partition": "documented-cyberchef-median-v3",
+  "path": "src/core/lib/Arithmetic.mjs",
+  "reference": "int middle(int a,int b,int c){\n    int length=3;\n    if(length>0){\n        if(a>b){int saved=a;a=b;b=saved;}\n        if(b>c){int saved=b;b=c;c=saved;}\n        if(a>b){int saved=a;a=b;b=saved;}\n    }\n    return b;\n}",
+  "repository": "gchq/CyberChef",
+  "source": "int middle(int a,int b,int c){\n    int length=3;\n    if(length%2==0 && length>0){\n        if(a>b){int saved=a;a=b;b=saved;}\n        if(b>c){int saved=b;b=c;c=saved;}\n        if(a>b){int saved=a;a=b;b=saved;}\n    }\n    return b;\n}",
+  "supplied": [
+    [
+      7,
+      -4,
+      2
+    ],
+    [
+      -1,
+      0,
+      7
+    ],
+    [
+      2,
+      7,
+      0
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

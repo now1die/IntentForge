@@ -1,0 +1,1288 @@
+{
+  "contractual-v3": {
+    "additional_defect_pairs_needed": 0,
+    "code_only": {
+      "abstained": {
+        "exact_paired_p": 1.0,
+        "experimental": 20,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 20,
+        "shipped_only": 0
+      },
+      "experimental_outcomes": [
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "unsupported_signature",
+        "insufficient_examples",
+        "insufficient_examples",
+        "unsupported_domain",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples"
+      ],
+      "false_alert": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "families": {
+        "animation-affine-keyframe-origin-transform": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "binomial-invalid-selection-count": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "calendar-window-inclusive-endpoint": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "decimal-display-column-width-at-power-of-ten": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "display-style-one-based-position-parity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "distributed-rolling-previous-partition-lookback": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "fiscal-quarter-relative-anchor": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "font-width-table-last-glyph-inclusion": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "lcm-signed-product-normalization": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "median-sorting-guard": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "modular-clock-difference": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "negative-slice-explicit-bounds": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "one-based-signed-modulo": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "parallel-partition-known-endpoint-avoidance": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "rectangle-inclusive-hardware-scissor-edges": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "signed-rational-comparison": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "sparse-missing-cell-signed-identity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "stable-graph-empty-live-node-bound": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "stack-diagnostic-editor-line-coordinate-conversion": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "terrain-foundation-snowline-reference-height": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        }
+      },
+      "pool_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "pool_recall": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "top1": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "top1_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "top1_wilson_95": {
+        "experimental": [
+          0,
+          0.16113
+        ],
+        "shipped": [
+          0,
+          0.16113
+        ]
+      }
+    },
+    "examples": {
+      "abstained": {
+        "exact_paired_p": 0.625,
+        "experimental": 14,
+        "experimental_only": 1,
+        "pairs": 20,
+        "shipped": 16,
+        "shipped_only": 3
+      },
+      "experimental_outcomes": [
+        "no_compatible_edit",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "unsupported_signature",
+        "analysis_limited",
+        "analysis_limited",
+        "unsupported_domain",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited"
+      ],
+      "false_alert": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "families": {
+        "animation-affine-keyframe-origin-transform": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "binomial-invalid-selection-count": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 1,
+            "shipped_only": 0
+          }
+        },
+        "calendar-window-inclusive-endpoint": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "decimal-display-column-width-at-power-of-ten": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "display-style-one-based-position-parity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 1,
+            "shipped_only": 0
+          }
+        },
+        "distributed-rolling-previous-partition-lookback": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "fiscal-quarter-relative-anchor": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "font-width-table-last-glyph-inclusion": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 1,
+            "shipped_only": 0
+          }
+        },
+        "lcm-signed-product-normalization": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "median-sorting-guard": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 1,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "modular-clock-difference": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "negative-slice-explicit-bounds": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "one-based-signed-modulo": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "parallel-partition-known-endpoint-avoidance": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "rectangle-inclusive-hardware-scissor-edges": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "signed-rational-comparison": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "sparse-missing-cell-signed-identity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "stable-graph-empty-live-node-bound": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 1,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "stack-diagnostic-editor-line-coordinate-conversion": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "terrain-foundation-snowline-reference-height": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        }
+      },
+      "pool_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 1,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 1,
+        "shipped_only": 0
+      },
+      "pool_recall": {
+        "exact_paired_p": 0.5,
+        "experimental": 5,
+        "experimental_only": 2,
+        "pairs": 20,
+        "shipped": 3,
+        "shipped_only": 0
+      },
+      "top1": {
+        "exact_paired_p": 0.5,
+        "experimental": 5,
+        "experimental_only": 2,
+        "pairs": 20,
+        "shipped": 3,
+        "shipped_only": 0
+      },
+      "top1_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 1,
+        "experimental_only": 0,
+        "pairs": 20,
+        "shipped": 1,
+        "shipped_only": 0
+      },
+      "top1_wilson_95": {
+        "experimental": [
+          0.11186,
+          0.468705
+        ],
+        "shipped": [
+          0.052368,
+          0.360423
+        ]
+      }
+    },
+    "families": 20,
+    "projects": 20,
+    "reports": [
+      "phase15-documented-tick-difference-v3.json",
+      "phase15-documented-cyberchef-median-v3.json",
+      "phase15-documented-llama-cpp-slice-v3.json",
+      "phase15-documented-commons-numbers-fraction-v3.json",
+      "phase15-documented-go-binomial-v3.json",
+      "phase15-documented-julia-mod1-v3.json",
+      "phase15-documented-pandas-year-range-v3.json",
+      "phase15-documented-mathjs-sparse-gcd-v3.json",
+      "phase15-documented-dart-more-lcm-v3.json",
+      "phase15-documented-ray-bisect-indices-v3.json",
+      "phase15-documented-sdl-scissor-edges-v3.json",
+      "phase15-documented-qutebrowser-tab-parity-v3.json",
+      "phase15-documented-petgraph-node-bound-v3.json",
+      "phase15-documented-htop-uid-width-v3.json",
+      "phase15-documented-matplotlib-terminal-glyph-v3.json",
+      "phase15-documented-gnucash-fiscal-quarter-v3.json",
+      "phase15-documented-dask-rolling-lookback-v3.json",
+      "phase15-documented-three-keyframe-origin-v3.json",
+      "phase15-documented-openttd-road-snow-v3.json",
+      "phase15-documented-processing-stack-lines-v3.json"
+    ],
+    "target_defect_pairs": 20
+  },
+  "semantic-v2": {
+    "additional_defect_pairs_needed": 14,
+    "code_only": {
+      "abstained": {
+        "exact_paired_p": 1.0,
+        "experimental": 6,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 6,
+        "shipped_only": 0
+      },
+      "experimental_outcomes": [
+        "insufficient_examples",
+        "unsupported_domain",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples"
+      ],
+      "false_alert": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "families": {
+        "adaptive-initial-countdown-threshold": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "bit-width-representability": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "lookup-table-initialization-boundary": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "modular-clock-difference": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "prime-cache-growth": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "test-shard-message-one-based-index": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        }
+      },
+      "pool_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "pool_recall": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "top1": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "top1_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "top1_wilson_95": {
+        "experimental": [
+          0,
+          0.390343
+        ],
+        "shipped": [
+          0,
+          0.390343
+        ]
+      }
+    },
+    "examples": {
+      "abstained": {
+        "exact_paired_p": 1.0,
+        "experimental": 5,
+        "experimental_only": 1,
+        "pairs": 6,
+        "shipped": 4,
+        "shipped_only": 0
+      },
+      "experimental_outcomes": [
+        "multiple",
+        "unsupported_domain",
+        "no_compatible_edit",
+        "no_compatible_edit",
+        "analysis_limited",
+        "no_compatible_edit"
+      ],
+      "false_alert": {
+        "exact_paired_p": 1.0,
+        "experimental": 0,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 0,
+        "shipped_only": 0
+      },
+      "families": {
+        "adaptive-initial-countdown-threshold": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "bit-width-representability": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "lookup-table-initialization-boundary": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 1,
+            "shipped_only": 0
+          }
+        },
+        "modular-clock-difference": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "prime-cache-growth": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "test-shard-message-one-based-index": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 1,
+            "shipped_only": 1
+          }
+        }
+      },
+      "pool_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 1,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 2,
+        "shipped_only": 1
+      },
+      "pool_recall": {
+        "exact_paired_p": 1.0,
+        "experimental": 1,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 2,
+        "shipped_only": 1
+      },
+      "top1": {
+        "exact_paired_p": 1.0,
+        "experimental": 1,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 2,
+        "shipped_only": 1
+      },
+      "top1_exact": {
+        "exact_paired_p": 1.0,
+        "experimental": 1,
+        "experimental_only": 0,
+        "pairs": 6,
+        "shipped": 2,
+        "shipped_only": 1
+      },
+      "top1_wilson_95": {
+        "experimental": [
+          0.030053,
+          0.563509
+        ],
+        "shipped": [
+          0.096769,
+          0.700012
+        ]
+      }
+    },
+    "families": 6,
+    "projects": 6,
+    "reports": [
+      "phase15-documented-extension-v2.json",
+      "phase15-documented-prime-cache-v2.json",
+      "phase15-documented-bit-width-v2.json",
+      "phase15-documented-tick-difference-v3.json",
+      "phase15-documented-cpython-tier-thresholds-v2.json",
+      "phase15-documented-googletest-shard-display-v2.json"
+    ],
+    "target_defect_pairs": 20
+  }
+}
