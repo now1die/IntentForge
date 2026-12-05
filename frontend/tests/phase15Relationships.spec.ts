@@ -33,3 +33,29 @@ test("follows reported argument bindings and return dependencies across calls",a
   await page.getByText("f → constant",{exact:true}).click();
   await expect(page.getByText("The bounded summary found no argument dependencies for the callee return.",{exact:true})).toBeVisible();
 });
+
+test("links guarded prefix initialization and transitive callee effects",async({page})=>{
+  await page.goto("/research");
+  const editor=page.getByRole("textbox",{name:"Mini-C source editor",exact:true});
+  await editor.focus();
+  await page.keyboard.press("Control+A");
+  await page.keyboard.insertText([
+    "int total;",
+    "int bump(int value){total+=value;return total;}",
+    "int forward(int value){return bump(value);}",
+    "int run(int n){int a[8];if(n<0||n>8)return 0;",
+    "  for(int i=0;i<n;i++){a[i]=i;}",
+    "  return forward(n);}",
+  ].join("\n"));
+  await page.getByRole("button",{name:"Run Research Analysis",exact:true}).click();
+  await page.getByRole("button",{name:"Program State",exact:true}).click();
+  await page.getByLabel("State function").selectOption("run");
+  const region=page.getByRole("region",{name:"Logical array scan regions"});
+  await expect(region).toContainText("Every cell in this prefix is initialized when the loop exits through its guard.");
+  await page.getByRole("button",{name:"Program Relationships",exact:true}).click();
+  await page.getByText("run → forward",{exact:true}).click();
+  await expect(page.getByRole("button",{name:"Callee may read total"})).toBeVisible();
+  await page.getByRole("button",{name:"Callee may write total"}).click();
+  await expect(editor).toBeFocused();
+  await expect(page.locator(".source-editor .line-numbers.active-line-number")).toHaveText("1");
+});

@@ -20,12 +20,12 @@ export type ProgramFunction = {
   dependencies: { definition: string; use: string; binding: string; modality: "may" }[];
   call_sites: {target: string | null; span: EvidenceSpan; arguments: {
     position: number; parameter: string | null; dependencies: string[]; span?: EvidenceSpan | null;
-  }[]; feeds_return: boolean; callee_result_inputs: number[] | null }[];
+  }[]; feeds_return: boolean; callee_result_inputs: number[] | null; callee_global_effects?: {reads:string[];writes:string[]} | null }[];
   return_parameter_inputs: number[]; global_reads: string[]; global_writes: string[];
   loop_invariants?: {header:string; binding:string; step:number; exit_relation:">="|"<="; exit_boundary:number;
     ordinary_exit_interval:[number,number]; maximum_latches:number}[];
   array_regions?: {header:string; binding:string; length_binding:string; first_index:number; capacity:number;
-    bound_status:"proven"|"conditional"; guard_blocks:string[]}[];
+    bound_status:"proven"|"conditional"; guard_blocks:string[]; initializes_on_guard_exit?:boolean}[];
   successful_int_return?: {interval:[number,number]; return_blocks:string[]; direct_callees:string[]} | null;
   recursion: string; recursive_component?: string[]; effects_unknown?: boolean; complete: boolean;
 };

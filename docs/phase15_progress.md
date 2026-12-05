@@ -387,3 +387,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Tenth frozen V3 pair
 
 - Pinned Ray bisect scheduling at `8db001a` before scoring. Both native variants matched the respective Mini-C exact index sets on 63 pairs, and the fixed variant agreed with the independent sampling-interval calculation. Both profiles abstained. V3 and profile 13 now show 2/10 and 1/10 guided top-ranked recoveries, paired p=1 and zero guided control alerts. The repeat replay, screening registry, paired statistics, production build and two targeted Chromium scenarios passed. [Frozen replay](../benchmarks/reports/phase15-documented-ray-bisect-indices-v3.json)
+
+### Scoped array initialization and callee effects
+
+- Added guard-exit initialization proofs for admitted zero-based scans with a single unconditional store. Call sites now show callee global effects separately from argument effects and link possible reads and writes to lexical declarations. Thirty-two focused Python cases and two built Chromium relationship cases passed.

@@ -19,3 +19,7 @@ The additive `array_regions` field identifies scoped fixed-array accesses indexe
 ## Successful integer return bounds
 
 The optional `successful_int_return` contract combines every reachable explicit integer return. It uses checked literals, local constants, retained integer guards and known intervals from direct forwarded returns. Three rounds allow up to two call levels. Checked addition, subtraction and multiplication compose narrower bounds. Expressions that change caller-local state during evaluation are omitted. A missing bound means the analysis established no narrower interval. The contract includes returns and direct callees for source navigation. The bound concerns successful return values and leaves termination and runtime faults unverified.
+
+A guarded zero-based scan with one unconditional plain store to the indexed array sets `initializes_on_guard_exit`. This certifies the active prefix when the loop finishes through its guard. The conditional capacity, early break and compound-store cases leave the flag false.
+
+Call sites expose optional `callee_global_effects` with possible read and write bindings for admitted transitive summaries. These sets describe the callee. Caller argument writes remain in the caller summary. A missing summary is shown as unknown, and Research links reported bindings to their declarations.

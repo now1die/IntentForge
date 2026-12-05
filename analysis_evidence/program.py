@@ -85,12 +85,18 @@ class ArgumentMapping(Record):
     span: Span | None = None
 
 
+class CallEffects(Record):
+    reads: list[str]
+    writes: list[str]
+
+
 class CallSite(Record):
     target: str | None
     span: Span
     arguments: list[ArgumentMapping]
     feeds_return: bool
     callee_result_inputs: list[int] | None
+    callee_global_effects: CallEffects | None = None
 
 
 class FunctionEvidence(Record):
@@ -248,6 +254,13 @@ def inspect(source):
         calls = []
         for call in summary["call_sites"]:
             syntax = call_syntax[call["span"]["start"]["offset"]]
+            callee = summaries.get(call["target"])
+            known_effects = None
+            if callee and not callee["effects_unknown"]:
+                known_effects = CallEffects(
+                    reads=[binding_identity(key) for key in callee["possible_global_reads"]],
+                    writes=[binding_identity(key) for key in callee["possible_global_writes"]],
+                )
             calls.append(CallSite(
                 target=call["target"], span=mapper.span(syntax.span),
                 arguments=[ArgumentMapping(
@@ -256,6 +269,7 @@ def inspect(source):
                     span=mapper.span(syntax.arguments[row["position"]].span),
                 ) for row in call["arguments"]],
                 feeds_return=call["feeds_return"], callee_result_inputs=call["callee_result_inputs"],
+                callee_global_effects=known_effects,
             ))
         functions.append(FunctionEvidence(id=node_identity(fn), name=function.name, span=mapper.span(function.span),
                                           blocks=blocks, edges=edges, dependencies=dependencies, call_sites=calls,

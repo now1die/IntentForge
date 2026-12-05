@@ -286,3 +286,34 @@ def test_successful_return_bounds_compose_guarded_arithmetic_and_callee_ranges()
     assert functions["checked"].interval == (2147483646, 2147483647)
     assert functions["overflow"] is None
     assert functions["state_change"] is None
+
+
+def test_guarded_prefix_certifies_initialization_only_on_normal_exit():
+    source = "int f(int n){int a[8];if(n<0||n>8)return 0;for(int i=0;i<n;i++){a[i]=i;}return 1;}"
+    function, = inspect(source).functions
+    region, = function.array_regions
+    assert region.initializes_on_guard_exit
+    for modified in (
+        source.replace("||n>8", ""),
+        source.replace("a[i]=i;", "if(i==2)break;a[i]=i;"),
+        source.replace("a[i]=i;", "a[i]+=i;"),
+        source.replace("int i=0", "int i=1"),
+    ):
+        function, = inspect(modified).functions
+        region, = function.array_regions
+        assert not region.initializes_on_guard_exit
+
+
+def test_call_site_distinguishes_callee_global_effects_from_argument_effects():
+    report = inspect("""
+        int total; int side;
+        int update(int value) {total += value; return total;}
+        int forward(int value) {return update(value);}
+        int f(int n) {return forward(side = n);}
+    """)
+    functions = {row.name: row for row in report.functions}
+    keys = {row.name: row.id for row in report.bindings}
+    call, = functions["f"].call_sites
+    assert call.callee_global_effects.reads == [keys["total"]]
+    assert call.callee_global_effects.writes == [keys["total"]]
+    assert set(functions["f"].global_writes) == {keys["total"], keys["side"]}

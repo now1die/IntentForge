@@ -23,6 +23,15 @@ export function ProgramDependencies({ evidence, fn, onLocate, relationships = fa
       <p>{call.callee_result_inputs===null ? "Argument dependencies for the callee return are unavailable."
         : call.callee_result_inputs.length ? `Callee return may depend on argument positions ${call.callee_result_inputs.map(position=>position+1).join(", ")}.`
         : "The bounded summary found no argument dependencies for the callee return."}</p>
+      {call.callee_global_effects && <ul>
+        {(["reads","writes"] as const).flatMap(mode=>call.callee_global_effects![mode].map(id=>{
+          const global=symbols.get(id);
+          return global && <li key={`${mode}/${id}`}><button type="button" onClick={()=>onLocate(editorSpan(global.declaration))}>
+            Callee may {mode==="reads" ? "read" : "write"} {global.name}
+          </button></li>;
+        }))}
+      </ul>}
+      {call.callee_global_effects===null && <p>Global effects at this call are unknown.</p>}
       <p>{call.feeds_return ? "May contribute to the return value." : "No return dependency recorded."}</p>
     </details>)}
     {!fn.call_sites.length && <p>No reachable call sites in this summary.</p>}
@@ -110,6 +119,7 @@ export function LogicalArrayRegions({ evidence, fn, onLocate }: {
       return <li key={`${region.header}/${region.binding}`}>
         <p><strong>{names.get(region.binding) ?? region.binding}</strong> scans [{region.first_index}, {length}).
           {" "}{region.bound_status==="proven" ? "Source guards prove the capacity bound." : `Requires 0 ≤ ${length} ≤ ${region.capacity}.`}</p>
+        {region.initializes_on_guard_exit && <p>Every cell in this prefix is initialized when the loop exits through its guard.</p>}
         {header && <button type="button" onClick={()=>onLocate(editorSpan(header.span))}>Scan on line {header.span.start.line}</button>}
         {region.guard_blocks.map(id=>{
           const guard=blocks.get(id);
