@@ -1,13 +1,13 @@
 {
   "contractual-v3": {
-    "additional_defect_pairs_needed": 6,
+    "additional_defect_pairs_needed": 0,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 14,
+        "experimental": 20,
         "experimental_only": 0,
-        "pairs": 14,
-        "shipped": 14,
+        "pairs": 20,
+        "shipped": 20,
         "shipped_only": 0
       },
       "experimental_outcomes": [
@@ -24,17 +24,41 @@
         "unsupported_signature",
         "insufficient_examples",
         "insufficient_examples",
-        "unsupported_domain"
+        "unsupported_domain",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples",
+        "insufficient_examples"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 14,
+        "pairs": 20,
         "shipped": 0,
         "shipped_only": 0
       },
       "families": {
+        "animation-affine-keyframe-origin-transform": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "binomial-invalid-selection-count": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -90,6 +114,60 @@
           }
         },
         "display-style-one-based-position-parity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "distributed-rolling-previous-partition-lookback": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "fiscal-quarter-relative-anchor": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "font-width-table-last-glyph-inclusion": {
           "false_alert": {
             "exact_paired_p": 1.0,
             "experimental": 0,
@@ -286,13 +364,49 @@
             "shipped": 0,
             "shipped_only": 0
           }
+        },
+        "stack-diagnostic-editor-line-coordinate-conversion": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "terrain-foundation-snowline-reference-height": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
         }
       },
       "pool_exact": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 14,
+        "pairs": 20,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -300,7 +414,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 14,
+        "pairs": 20,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -308,7 +422,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 14,
+        "pairs": 20,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -316,28 +430,28 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 14,
+        "pairs": 20,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
           0,
-          0.215317
+          0.16113
         ],
         "shipped": [
           0,
-          0.215317
+          0.16113
         ]
       }
     },
     "examples": {
       "abstained": {
-        "exact_paired_p": 0.25,
-        "experimental": 9,
-        "experimental_only": 0,
-        "pairs": 14,
-        "shipped": 12,
+        "exact_paired_p": 0.625,
+        "experimental": 14,
+        "experimental_only": 1,
+        "pairs": 20,
+        "shipped": 16,
         "shipped_only": 3
       },
       "experimental_outcomes": [
@@ -354,17 +468,41 @@
         "unsupported_signature",
         "analysis_limited",
         "analysis_limited",
-        "unsupported_domain"
+        "unsupported_domain",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited",
+        "analysis_limited"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 14,
+        "pairs": 20,
         "shipped": 0,
         "shipped_only": 0
       },
       "families": {
+        "animation-affine-keyframe-origin-transform": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "binomial-invalid-selection-count": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -420,6 +558,60 @@
           }
         },
         "display-style-one-based-position-parity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 1,
+            "shipped_only": 0
+          }
+        },
+        "distributed-rolling-previous-partition-lookback": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "fiscal-quarter-relative-anchor": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "font-width-table-last-glyph-inclusion": {
           "false_alert": {
             "exact_paired_p": 1.0,
             "experimental": 0,
@@ -616,53 +808,89 @@
             "shipped": 0,
             "shipped_only": 0
           }
+        },
+        "stack-diagnostic-editor-line-coordinate-conversion": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "terrain-foundation-snowline-reference-height": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
         }
       },
       "pool_exact": {
         "exact_paired_p": 1.0,
-        "experimental": 0,
+        "experimental": 1,
         "experimental_only": 0,
-        "pairs": 14,
-        "shipped": 0,
+        "pairs": 20,
+        "shipped": 1,
         "shipped_only": 0
       },
       "pool_recall": {
         "exact_paired_p": 0.5,
-        "experimental": 4,
+        "experimental": 5,
         "experimental_only": 2,
-        "pairs": 14,
-        "shipped": 2,
+        "pairs": 20,
+        "shipped": 3,
         "shipped_only": 0
       },
       "top1": {
         "exact_paired_p": 0.5,
-        "experimental": 4,
+        "experimental": 5,
         "experimental_only": 2,
-        "pairs": 14,
-        "shipped": 2,
+        "pairs": 20,
+        "shipped": 3,
         "shipped_only": 0
       },
       "top1_exact": {
         "exact_paired_p": 1.0,
-        "experimental": 0,
+        "experimental": 1,
         "experimental_only": 0,
-        "pairs": 14,
-        "shipped": 0,
+        "pairs": 20,
+        "shipped": 1,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
-          0.117212,
-          0.546495
+          0.11186,
+          0.468705
         ],
         "shipped": [
-          0.040093,
-          0.399419
+          0.052368,
+          0.360423
         ]
       }
     },
-    "families": 14,
-    "projects": 14,
+    "families": 20,
+    "projects": 20,
     "reports": [
       "phase15-documented-tick-difference-v3.json",
       "phase15-documented-cyberchef-median-v3.json",
@@ -677,7 +905,13 @@
       "phase15-documented-sdl-scissor-edges-v3.json",
       "phase15-documented-qutebrowser-tab-parity-v3.json",
       "phase15-documented-petgraph-node-bound-v3.json",
-      "phase15-documented-htop-uid-width-v3.json"
+      "phase15-documented-htop-uid-width-v3.json",
+      "phase15-documented-matplotlib-terminal-glyph-v3.json",
+      "phase15-documented-gnucash-fiscal-quarter-v3.json",
+      "phase15-documented-dask-rolling-lookback-v3.json",
+      "phase15-documented-three-keyframe-origin-v3.json",
+      "phase15-documented-openttd-road-snow-v3.json",
+      "phase15-documented-processing-stack-lines-v3.json"
     ],
     "target_defect_pairs": 20
   },

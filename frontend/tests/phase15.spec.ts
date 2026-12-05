@@ -1401,6 +1401,12 @@ test("presents fresh frozen defects without combining cohort denominators",async
     ["quteTab","qutebrowser-tab-parity","42 declared tab selections","1/1","int tab_color"],
     ["petgraphBound","petgraph-node-bound","192 declared occupancy inputs","1/1","int node_bound"],
     ["htopUid","htop-uid-width","27 declared UID inputs","0/1","int uid_width"],
+    ["mplGlyph","matplotlib-terminal-glyph","81 declared glyph maps","1/1","int glyph_widths"],
+    ["gncQuarter","gnucash-fiscal-quarter","288 declared month inputs","0/1","int fiscal_quarter"],
+    ["daskLookback","dask-rolling-lookback","150 declared partition inputs","0/1","int partition_sum"],
+    ["threeKeyframe","three-keyframe-origin","60 declared track inputs","0/1","int transform_track"],
+    ["ttdSnow","openttd-road-snow","120 declared terrain inputs","0/1","bool road_snow"],
+    ["processingLines","processing-stack-lines","144 declared frame inputs","0/1","int last_sketch_line"],
   ]) {
     await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption(dataset);
     await expect(dashboard).toContainText(domain);

@@ -124,14 +124,251 @@ int main(void) {
     header = (archive / f"{side}.h.txt").read_text()
     function = (archive / f"{side}.c.txt").read_text()
     includes = "#include <assert.h>\n#include <math.h>\n#include <stdio.h>\n#include <sys/types.h>\n"
-    points = "".join(f"{scale} {offset}\n" for scale, offset in domain)
-    with TemporaryDirectory(prefix="intentforge-uid-width-") as directory:
+    return compiled_output(includes + header + driver + function, domain, "cc", "c11", "c", ("-lm",))
+
+
+def compiled_output(program, domain, compiler, standard, extension, options=()):
+    points = "".join(" ".join(map(str, args)) + "\n" for args in domain)
+    with TemporaryDirectory(prefix="intentforge-native-replay-") as directory:
         root = Path(directory)
-        source, executable = root / "uid.c", root / "uid"
-        source.write_text(includes + header + driver + function)
-        run(["cc", "-std=c11", str(source), "-lm", "-o", str(executable)], cwd=root, check=True, timeout=30)
+        source, executable = root / f"replay.{extension}", root / "replay"
+        source.write_text(program)
+        run([compiler, f"-std={standard}", str(source), *options, "-o", str(executable)],
+            cwd=root, check=True, timeout=30)
         result = run([str(executable)], input=points, capture_output=True, text=True, check=True, timeout=5)
     return map(int, result.stdout.splitlines())
+
+
+def matplotlib(archive, side, domain):
+    """Observe an archived font constructor given exact in-memory metrics."""
+    class WidthMap(dict):
+        def iterkeys(self):
+            return iter(self)
+
+    path = archive / f"{side}.py.txt"
+    environment = {}
+    exec(compile(path.read_text(), str(path), "exec"), environment)
+    for keys in domain:
+        widths = WidthMap({code: (code + 1) * (1 << 20) for code in keys if code >= 0})
+        font = SimpleNamespace()
+        environment["__init__"](font, 1 << 16, SimpleNamespace(width=widths), "test", None)
+        yield 16 * len(font.widths) + (font.widths[-1] // 1000 if font.widths else 0)
+
+
+def gnucash(archive, side, domain):
+    """Observe the quarter and fall-through month offsets before normalization."""
+    prelude = """
+#include <cstdio>
+#include <ctime>
+enum class RelativeDateOffset { QUARTER, THREE };
+bool reldate_is_prev(int) { return false; }
+bool reldate_is_next(int) { return false; }
+bool gnc_relative_date_is_ending(int period) { return period == 1; }
+int quarter(int month, int fiscal, int period) {
+    std::tm now{}, acct_per{};
+    now.tm_mon = month;
+    acct_per.tm_mon = fiscal;
+    switch (RelativeDateOffset::QUARTER) {
+"""
+    driver = r"""
+    }
+    return now.tm_mon;
+}
+int main() {
+    int month, fiscal, ending;
+    while (std::scanf("%d%d%d", &month, &fiscal, &ending) == 3)
+        std::printf("%d\n", quarter(month, fiscal, ending));
+}
+"""
+    fragment = (archive / f"{side}.cc.txt").read_text()
+    return compiled_output(prelude + fragment + driver, domain, "c++", "c++17", "cc")
+
+
+class RollingPartition:
+    """The positional operations used by the archived rolling orchestration."""
+
+    def __init__(self, values):
+        self.values = tuple(values)
+        self.shape = (len(self.values),)
+        self.iloc = self
+
+    def __getitem__(self, index):
+        return RollingPartition(self.values[index])
+
+
+def dask(archive, side, domain):
+    def concat(partitions):
+        return RollingPartition(value for part in partitions for value in part.values)
+
+    def rolling_sum(partition, window):
+        values = partition.values
+        return RollingPartition(
+            sum(values[end - window:end]) if end >= window else None for end in range(1, len(values) + 1)
+        )
+
+    path = archive / f"{side}.py.txt"
+    environment = {"pd": SimpleNamespace(concat=concat)}
+    exec(compile(path.read_text(), str(path), "exec"), environment)
+    for previous, window, value in domain:
+        left = RollingPartition(range(1, previous + 1))
+        right = RollingPartition((value,))
+        try:
+            result = environment["rolling_chunk"](rolling_sum, left, right, window)
+        except NotImplementedError as error:
+            if str(error) != "Window larger than partition size":
+                raise
+            yield 99
+        else:
+            result, = result.values
+            yield result
+
+
+def three(archive, side, domain):
+    methods = (archive / f"{side}.js.txt").read_text()
+    driver = """
+for (const [base, offset, scale] of domain) {
+    const track = {keys: [base, base + 2, base + 5].map(time => ({time}))};
+    methods.shift.call(track, offset);
+    methods.scale.call(track, scale);
+    console.log(128 * track.keys[0].time + track.keys[2].time);
+}
+"""
+    program = f"const methods = {{{methods}}}; const domain = {json.dumps(domain)};" + driver
+    result = run(["node"], input=program, capture_output=True, text=True, check=True, timeout=5)
+    return map(int, result.stdout.splitlines())
+
+
+def openttd(archive, side, domain):
+    prelude = """
+#include <cstdio>
+#include <tuple>
+enum class LandscapeType { Arctic };
+enum Slope { SLOPE_FLAT, SLOPE_PITCHED, SLOPE_ELEVATED };
+struct Tile { int base, shape, snowline; bool snow; };
+using TileIndex = Tile*;
+std::tuple<Slope, int> GetFoundationSlope(TileIndex tile) {
+    return {static_cast<Slope>(tile->shape), tile->base};
+}
+int GetTileMaxZ(TileIndex tile) { return tile->base + tile->shape; }
+int GetTileZ(TileIndex tile) { return tile->base; }
+bool IsOnSnowOrDesert(TileIndex tile) { return tile->snow; }
+void ToggleSnowOrDesert(TileIndex tile) { tile->snow = !tile->snow; }
+void MarkTileDirtyByTile(TileIndex) {}
+int snowline;
+int GetSnowLine() { return snowline; }
+void update(TileIndex tile) {
+    switch (LandscapeType::Arctic) {
+"""
+    driver = r"""
+    }
+}
+int main() {
+    Tile tile{};
+    while (std::scanf("%d%d%d", &tile.base, &tile.shape, &tile.snowline) == 3) {
+        snowline = tile.snowline;
+        tile.snow = tile.base % 2 != 0;
+        update(&tile);
+        std::printf("%d\n", tile.snow);
+    }
+}
+"""
+    fragment = (archive / f"{side}.cc.txt").read_text()
+    return map(bool, compiled_output(prelude + fragment + driver, domain, "c++", "c++17", "cc"))
+
+
+def processing(archive, side, domain):
+    prelude = """
+import java.util.Iterator;
+import java.util.List;
+import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+class TestDriver {
+    static class RunnerException {
+        RunnerException(String message, boolean flag) {}
+    }
+    static class Sketch {
+        int last = -1;
+        RunnerException placeException(String message, String file, int line) {
+            last = line;
+            return new RunnerException(message, false);
+        }
+    }
+    static class Editor {
+        final Sketch sketch = new Sketch();
+        Sketch getSketch() { return sketch; }
+        void statusError(RunnerException result) {}
+        void statusError(String message) { throw new IllegalArgumentException(message); }
+    }
+    static class Runner {
+        static boolean handleCommonErrors(String type, String message, Editor editor) { return false; }
+    }
+    final Editor editor = new Editor();
+"""
+    driver = """
+    static String frame(boolean sketch, int line) {
+        return (sketch ? "at processing.android.Sketch.draw" : "at testing.Runner.draw") +
+            "(Sketch.java:" + line + ")";
+    }
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        while (input.hasNextInt()) {
+            int first = input.nextInt(), second = input.nextInt(), mask = input.nextInt();
+            TestDriver driver = new TestDriver();
+            driver.stacktrace(List.of("java.lang.IllegalStateException: fixture",
+                frame((mask & 1) != 0, first), frame((mask & 2) != 0, second)));
+            System.out.println(driver.editor.sketch.last);
+        }
+    }
+}
+"""
+    points = "".join(f"{first} {second} {mask}\n" for first, second, mask in domain)
+    fragment = (archive / f"{side}.java.txt").read_text()
+    with TemporaryDirectory(prefix="intentforge-stack-lines-") as directory:
+        root = Path(directory)
+        source = root / "TestDriver.java"
+        source.write_text(prelude + fragment + driver)
+        run(["javac", str(source)], cwd=root, check=True, timeout=30)
+        result = run(["java", "-cp", str(root), "TestDriver"], cwd=root, input=points,
+                     capture_output=True, text=True, check=True, timeout=10)
+    return map(int, result.stdout.splitlines())
+
+
+def snow_expected(args):
+    base, shape, snowline = args
+    effective_heights = (base, base, base + 1)
+    return effective_heights[shape] > snowline
+
+
+def line_expected(args):
+    first, second, mask = args
+    fixtures = {0: -1, 1: first - 1, 2: second - 1, 3: second - 1}
+    return fixtures[mask]
+
+
+def rolling_expected(args):
+    previous, window, value = args
+    lookback = window - 1
+    if lookback > previous:
+        return 99
+    return value + lookback * (2 * previous - lookback + 1) // 2
+
+
+def track_expected(args):
+    base, offset, scale = args
+    first = (base + offset) * scale
+    return 129 * first + 5 * scale
+
+
+def glyph_expected(args):
+    table_length = max(args) + 1
+    return 17 * table_length
+
+
+def quarter_expected(args):
+    month, fiscal, ending = args
+    starts = range(fiscal - 12, fiscal + 12, 3)
+    return max(start for start in starts if start <= month) + 2 * ending
 
 
 def width_expected(args):
@@ -156,6 +393,12 @@ CASES = {
     "qutebrowser-tab-parity": (qutebrowser, tab_expected),
     "petgraph-node-bound": (petgraph, bound_expected),
     "htop-uid-width": (htop, width_expected),
+    "matplotlib-terminal-glyph": (matplotlib, glyph_expected),
+    "gnucash-fiscal-quarter": (gnucash, quarter_expected),
+    "dask-rolling-lookback": (dask, rolling_expected),
+    "three-keyframe-origin": (three, track_expected),
+    "openttd-road-snow": (openttd, snow_expected),
+    "processing-stack-lines": (processing, line_expected),
 }
 
 

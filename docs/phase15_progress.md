@@ -446,3 +446,8 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Pinned qutebrowser and petgraph at `c7aae80` and htop at `b0214f9` before scoring. Both native models matched the respective Mini-C sources on all 261 declared inputs. Frozen V3 guided behavioral recovery is 4/14 and profile 13 is 2/14 with exact paired p=0.5 and no control alerts. V2 and V4 are unchanged. The registry preserves a historical Gonum licensing exclusion and the d3 threshold/bin semantics exclusion.
 - Exact `97af590` rerun passed 952 Python tests, 161 private Chromium scenarios, two separate analysis-only scenarios and seven-route smoke. All ten required GitHub jobs passed, with two optional Ollama jobs skipped.
+
+### Frozen V3 cohort reached 20 pairs
+
+- Pinned the final six archived cases before scoring at `3befde2`, `93d19a4` and `6e212be`. The complete nine-case shared native replay passed and the screening registry verified 30 registrations and 15 exclusions. Both frozen paired summaries reproduced. The final dashboard drilldown passed against built assets.
+- V3 guided behavioral recovery finished at 5/20 and profile 13 at 3/20. Both recovered one exact reference. Neither recorded a code-only success or control alert. The exact paired p-value was 0.5. Profile 13 remains default. V2, V4, independent human review and final application acceptance remain open.

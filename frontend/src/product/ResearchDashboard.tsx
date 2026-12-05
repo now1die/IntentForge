@@ -24,6 +24,18 @@ import petgraphBound from "../../../benchmarks/reports/phase15-documented-petgra
 import petgraphBoundSource from "../../../benchmarks/phase15_data/documented-petgraph-node-bound-v3.json";
 import htopUid from "../../../benchmarks/reports/phase15-documented-htop-uid-width-v3.json";
 import htopUidSource from "../../../benchmarks/phase15_data/documented-htop-uid-width-v3.json";
+import mplGlyph from "../../../benchmarks/reports/phase15-documented-matplotlib-terminal-glyph-v3.json";
+import mplGlyphSource from "../../../benchmarks/phase15_data/documented-matplotlib-terminal-glyph-v3.json";
+import gncQuarter from "../../../benchmarks/reports/phase15-documented-gnucash-fiscal-quarter-v3.json";
+import gncQuarterSource from "../../../benchmarks/phase15_data/documented-gnucash-fiscal-quarter-v3.json";
+import daskLookback from "../../../benchmarks/reports/phase15-documented-dask-rolling-lookback-v3.json";
+import daskLookbackSource from "../../../benchmarks/phase15_data/documented-dask-rolling-lookback-v3.json";
+import threeKeyframe from "../../../benchmarks/reports/phase15-documented-three-keyframe-origin-v3.json";
+import threeKeyframeSource from "../../../benchmarks/phase15_data/documented-three-keyframe-origin-v3.json";
+import ttdSnow from "../../../benchmarks/reports/phase15-documented-openttd-road-snow-v3.json";
+import ttdSnowSource from "../../../benchmarks/phase15_data/documented-openttd-road-snow-v3.json";
+import processingLines from "../../../benchmarks/reports/phase15-documented-processing-stack-lines-v3.json";
+import processingLinesSource from "../../../benchmarks/phase15_data/documented-processing-stack-lines-v3.json";
 import sdlScissor from "../../../benchmarks/reports/phase15-documented-sdl-scissor-edges-v3.json";
 import sdlScissorSource from "../../../benchmarks/phase15_data/documented-sdl-scissor-edges-v3.json";
 import dartMoreLcm from "../../../benchmarks/reports/phase15-documented-dart-more-lcm-v3.json";
@@ -65,6 +77,12 @@ const extensions = {
   quteTab: {report:quteTab, source:quteTabSource, id:"qutebrowser-tab-parity"},
   petgraphBound: {report:petgraphBound, source:petgraphBoundSource, id:"petgraph-node-bound"},
   htopUid: {report:htopUid, source:htopUidSource, id:"htop-uid-width"},
+  mplGlyph: {report:mplGlyph, source:mplGlyphSource, id:"matplotlib-terminal-glyph"},
+  gncQuarter: {report:gncQuarter, source:gncQuarterSource, id:"gnucash-fiscal-quarter"},
+  daskLookback: {report:daskLookback, source:daskLookbackSource, id:"dask-rolling-lookback"},
+  threeKeyframe: {report:threeKeyframe, source:threeKeyframeSource, id:"three-keyframe-origin"},
+  ttdSnow: {report:ttdSnow, source:ttdSnowSource, id:"openttd-road-snow"},
+  processingLines: {report:processingLines, source:processingLinesSource, id:"processing-stack-lines"},
   sdlScissor: {report:sdlScissor, source:sdlScissorSource, id:"sdl-scissor"},
   dartMoreLcm: {report:dartMoreLcm, source:dartMoreLcmSource, id:"dart-more-lcm"},
   mathjsSparseGcd: {report:mathjsSparseGcd, source:mathjsSparseGcdSource, id:"mathjs-sparse-gcd"},
@@ -154,6 +172,12 @@ const reportNames={
   quteTab:"phase15-documented-qutebrowser-tab-parity-v3.json",
   petgraphBound:"phase15-documented-petgraph-node-bound-v3.json",
   htopUid:"phase15-documented-htop-uid-width-v3.json",
+  mplGlyph:"phase15-documented-matplotlib-terminal-glyph-v3.json",
+  gncQuarter:"phase15-documented-gnucash-fiscal-quarter-v3.json",
+  daskLookback:"phase15-documented-dask-rolling-lookback-v3.json",
+  threeKeyframe:"phase15-documented-three-keyframe-origin-v3.json",
+  ttdSnow:"phase15-documented-openttd-road-snow-v3.json",
+  processingLines:"phase15-documented-processing-stack-lines-v3.json",
   sdlScissor:"phase15-documented-sdl-scissor-edges-v3.json",
   dartMoreLcm:"phase15-documented-dart-more-lcm-v3.json",
   mathjsSparseGcd:"phase15-documented-mathjs-sparse-gcd-v3.json",
@@ -264,6 +288,12 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="quteTab" ? `Documented qutebrowser tab palette parity. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${quteTab.fidelity.tested_pairs} declared tab selections.`
       : dataset==="petgraphBound" ? `Documented petgraph stable node bounds. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${petgraphBound.fidelity.tested_pairs} declared occupancy inputs.`
       : dataset==="htopUid" ? `Documented htop UID column width. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${htopUid.fidelity.tested_pairs} declared UID inputs.`
+      : dataset==="mplGlyph" ? `Documented Matplotlib terminal glyph widths. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${mplGlyph.fidelity.tested_pairs} declared glyph maps.`
+      : dataset==="gncQuarter" ? `Documented GnuCash fiscal quarters. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${gncQuarter.fidelity.tested_pairs} declared month inputs.`
+      : dataset==="daskLookback" ? `Documented Dask rolling lookback. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${daskLookback.fidelity.tested_pairs} declared partition inputs.`
+      : dataset==="threeKeyframe" ? `Documented Three.js first keyframe. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${threeKeyframe.fidelity.tested_pairs} declared track inputs.`
+      : dataset==="ttdSnow" ? `Documented OpenTTD road snow. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${ttdSnow.fidelity.tested_pairs} declared terrain inputs.`
+      : dataset==="processingLines" ? `Documented Processing diagnostic lines. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${processingLines.fidelity.tested_pairs} declared frame inputs.`
       : dataset==="sdlScissor" ? `Documented SDL scissor edges. One fresh v3 defect and one matched control. Native and Mini-C edges agree on ${sdlScissor.fidelity.tested_pairs} declared rectangles.`
       : dataset==="rayBisect" ? `Documented Ray bisect index bounds. One fresh v3 defect and one matched control. Native and Mini-C schedules agree on ${rayBisect.fidelity.tested_pairs} declared input pairs.`
       : dataset==="dartMoreLcm" ? `Documented dart-more signed LCM. One fresh v3 defect and one matched control. Native and Mini-C versions agree on ${dartMoreLcm.fidelity.tested_pairs} declared integer pairs.`
@@ -302,6 +332,12 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="quteTab">Phase 15 documented qutebrowser tab palette parity</option>
         <option value="petgraphBound">Phase 15 documented petgraph stable node bounds</option>
         <option value="htopUid">Phase 15 documented htop UID column width</option>
+        <option value="mplGlyph">Phase 15 documented Matplotlib terminal glyph widths</option>
+        <option value="gncQuarter">Phase 15 documented GnuCash fiscal quarters</option>
+        <option value="daskLookback">Phase 15 documented Dask rolling lookback</option>
+        <option value="threeKeyframe">Phase 15 documented Three.js first keyframe</option>
+        <option value="ttdSnow">Phase 15 documented OpenTTD road snow</option>
+        <option value="processingLines">Phase 15 documented Processing diagnostic lines</option>
         <option value="sdlScissor">Phase 15 documented SDL scissor edges</option>
         <option value="dartMoreLcm">Phase 15 documented dart-more signed LCM</option>
         <option value="mathjsSparseGcd">Phase 15 documented mathjs sparse-cell GCD</option>

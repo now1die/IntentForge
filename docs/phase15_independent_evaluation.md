@@ -70,9 +70,9 @@ For frozen v2, the same case adds a fourth distinct project, family, defect and 
 
 ## Reproducible paired summary
 
-Run `python -m benchmarks.phase15_paired_review --check`. The command authenticates the tracked manifest hashes, rejects incomplete pairings and computes exact paired comparisons for candidate recall, top-ranked and exact recovery, abstention and control alerts. It preserves five fresh v2 pairs and fourteen fresh v3 pairs as separate cohorts.
+Run `python -m benchmarks.phase15_paired_review --check`. The command authenticates the tracked manifest hashes, rejects incomplete pairings and computes exact paired comparisons for candidate recall, top-ranked and exact recovery, abstention and control alerts. It preserves five fresh v2 pairs and the complete 20-pair v3 cohort as separate cohorts.
 
-For guided top-ranked recovery, v2 and shipped both recovered 1/5. In the separate v3 cohort, v3 recovered 4/14 and shipped recovered 2/14, with two discordant pairs in favor of v3. The exact paired p-value is 0.5 for v3 and 1 for v2. Neither experiment produced additional guided control alerts. The guided v3 Wilson 95% intervals are 11.7–54.6% for 4/14 and 4.0–39.9% for shipped 2/14. The derived report also records guided and code-only family counts for recovery and false alerts. These counts leave 15 further eligible pairs for v2 and six for v3. Bounded v4 has its own separately frozen cohort. [Paired counts](../benchmarks/reports/phase15-paired-review.json)
+For guided top-ranked recovery, v2 and shipped both recovered 1/5. In the separate v3 cohort, v3 recovered 5/20 and shipped recovered 3/20, with two discordant pairs in favor of v3. The exact paired p-value is 0.5 for v3 and 1 for v2. Neither experiment produced additional guided control alerts. The guided v3 Wilson 95% intervals are 11.2–46.9% for 5/20 and 5.2–36.0% for shipped 3/20. The derived report also records guided and code-only family counts for recovery and false alerts. V3 has reached the registered pair, project and family thresholds. Its guided gain is 10 percentage points and its exact paired p-value of 0.5 misses the promotion gate. Both profiles recovered one exact reference and neither recovered a code-only defect. V2 needs 15 more eligible pairs. Bounded v4 has its own separately frozen cohort. [Paired counts](../benchmarks/reports/phase15-paired-review.json)
 
 The four native/adapted replays for Guava, SymPy, Boltons and MicroPython reproduced their frozen reports after the compiler optimizations. The local resource probe used five guided generations for each profile/case pair, for 220 timed calls before the mathjs extension, and measured peak traced Python allocations in separate calls. Run `python -m benchmarks.phase15_paired_review --resources`. The timings cover candidate generation with already exposed supplied inputs. They do not measure held-out oracle execution, complete process memory, or the independent promotion gate. [Resource observations](../audit/phase15/performance/exposed-paired-resources.json)
 
@@ -169,3 +169,16 @@ Pinned the MIT-licensed selection method at `8d1f065`. On a bounded integer arra
 ### qutebrowser tab palette, petgraph node bound and htop UID width
 
 The native and Mini-C outputs matched on 42 tab selections, 192 graph occupancy inputs and 27 UID inputs. Both profiles recovered qutebrowser behavior. Only V3 recovered petgraph behavior. Both abstained on htop. None produced an exact top-ranked edit or an extra clean-control alert. The shared replay command checks every registered report. [qutebrowser replay](../benchmarks/reports/phase15-documented-qutebrowser-tab-parity-v3.json) · [petgraph replay](../benchmarks/reports/phase15-documented-petgraph-node-bound-v3.json) · [htop replay](../benchmarks/reports/phase15-documented-htop-uid-width-v3.json)
+
+### Frozen V3 recruitment complete
+
+The final six paired replays matched both native and Mini-C revisions on all 843 declared inputs. Both profiles recovered the exact Matplotlib terminal-glyph repair. Both abstained on GnuCash, Dask, Three.js and Processing. For OpenTTD, profile 13 emitted a supplied-compatible candidate that failed the holdout. V3 abstained. No clean control in the full cohort was flagged. The cohorts remain externally sourced and pending independent human adaptation review. [Paired report](../benchmarks/reports/phase15-paired-review.json)
+
+| Upstream case | Declared inputs | Upstream changes | Archived result |
+| --- | ---: | ---: | --- |
+| matplotlib terminal glyph | 81 | 80 | [Replay](../benchmarks/reports/phase15-documented-matplotlib-terminal-glyph-v3.json) |
+| gnucash fiscal quarter | 288 | 116 | [Replay](../benchmarks/reports/phase15-documented-gnucash-fiscal-quarter-v3.json) |
+| dask rolling lookback | 150 | 25 | [Replay](../benchmarks/reports/phase15-documented-dask-rolling-lookback-v3.json) |
+| three keyframe origin | 60 | 53 | [Replay](../benchmarks/reports/phase15-documented-three-keyframe-origin-v3.json) |
+| openttd road snow | 120 | 5 | [Replay](../benchmarks/reports/phase15-documented-openttd-road-snow-v3.json) |
+| processing stack lines | 144 | 108 | [Replay](../benchmarks/reports/phase15-documented-processing-stack-lines-v3.json) |

@@ -36,6 +36,12 @@ ARCHIVES = {
     "documented-qutebrowser-tab-parity-v3": "qutebrowser-tab-parity",
     "documented-petgraph-node-bound-v3": "petgraph-node-bound",
     "documented-htop-uid-width-v3": "htop-uid-width",
+    "documented-matplotlib-terminal-glyph-v3": "matplotlib-terminal-glyph",
+    "documented-gnucash-fiscal-quarter-v3": "gnucash-fiscal-quarter",
+    "documented-dask-rolling-lookback-v3": "dask-rolling-lookback",
+    "documented-three-keyframe-origin-v3": "three-keyframe-origin",
+    "documented-openttd-road-snow-v3": "openttd-road-snow",
+    "documented-processing-stack-lines-v3": "processing-stack-lines",
     **V4_ARCHIVES,
 }
 
