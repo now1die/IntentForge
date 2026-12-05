@@ -1,5 +1,5 @@
 {
-  "adaptation": "Observe the number of fields from the native string.split helper on short literal comma/x strings. Set include_empty from the boolean input. Use an unlimited literal delimiter, with one generated character per low-order input bit. Mini-C counts mirrored delimiter boundaries without native strings. The case excludes separator patterns and finite max_splits.",
+  "adaptation": "Observe the number of fields from the native string.split helper on short literal comma/x strings. Set include_empty from the boolean input. Pass max_splits=6, which exceeds every possible split count at lengths one through four. Use one generated character per low-order input bit. Mini-C counts mirrored delimiter boundaries without native strings. Separator patterns and binding limits are outside the declared domain. The first native attempt used the default limit, which stops on some leading empty fields in both upstream revisions. This scope was corrected before scoring either profile.",
   "archive_sha256": {
     "LICENSE": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
     "NOTICE": "b544e666a24e8b6865ea5caace236f9807f1bf7fe462dfd38e5890d54a9514cc",
