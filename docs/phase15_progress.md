@@ -420,3 +420,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Global values across successful calls
 
 - Added bounded global value postconditions for straight-line functions and direct forwarding. Verified propagation through two calls, unknown compound writes, conditional omissions and subsequent caller writes. Thirty-five focused Python checks and all four built Chromium relationship cases passed. Frozen generation and execution boundaries are unchanged.
+
+### Reusable Boolean guard repair trial
+
+- Added a development-only operator for adjacent example-guided cutoff edits, including reversed and inclusive source comparisons. The authored two-site edit passed eight separate Mini-C holdouts. Ambiguous nonadjacent examples abstained. Twelve focused checks and both frozen authored reports passed. No shipped or frozen profile changed.
