@@ -469,3 +469,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - §14 closed with a typed envelope for all four opt-in historical profiles. Default API responses remained identical. The backend checks candidate and revised-source digests. Real worker comparison now checks source digests, entry point and exact test vectors before displaying a result. Forty-two focused Python checks and three built Chromium checks passed, including rejection of a response containing a different expected value.
 - A measured reaching-definition optimization preserved outcomes and reduced sampled allocations, but worsened both median and p95 time. Reverted the trial and recorded the raw timings. The next research work remains separate V2/V4 recruitment and additional independent selection labels.
+
+### Frozen V2 and V4 recruitment continued
+
+- Pinned GoogleTest and Luanti at `4324cfb`. Documented and corrected the Luanti native split-limit mismatch at `c71410f` before scoring. Native comparisons matched all 28 GoogleTest and 128 Luanti inputs. GoogleTest adds a profile 13 recovery with frozen V2 abstention. Luanti adds supplied-only candidates and no held-out recovery for either profile. Registry validation, both paired comparisons and the built dashboard filter passed. V2 has six pairs and V4 has four. V3 remains frozen at 20.

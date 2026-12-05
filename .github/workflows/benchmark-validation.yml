@@ -120,6 +120,11 @@ jobs:
       - run: python -m benchmarks.phase15_ray_bisect --check
       - run: python -m benchmarks.phase15_sdl_scissor --check
       - run: python -m benchmarks.phase15_v3_batch --check
+      - name: Replay pinned GoogleTest and Luanti cases
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y liblua5.4-0
+          python -m benchmarks.phase15_later_cohorts --check
       - run: python -m benchmarks.phase15_phaser_selection --check
       - run: python -m benchmarks.phase15_external_selection --check
       - run: python -m benchmarks.phase15_ethiocal_selection --check

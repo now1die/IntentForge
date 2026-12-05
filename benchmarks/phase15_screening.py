@@ -21,6 +21,7 @@ ARCHIVES = {
     "documented-prime-cache-v2": "sympy",
     "documented-bit-width-v2": "boltons",
     "documented-cpython-tier-thresholds-v2": "cpython-tier-thresholds",
+    "documented-googletest-shard-display-v2": "googletest-shard-display",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",

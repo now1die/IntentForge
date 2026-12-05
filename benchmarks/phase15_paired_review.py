@@ -27,8 +27,9 @@ THREE = "documented-three-keyframe-origin-v3"
 OPENTTD = "documented-openttd-road-snow-v3"
 PROCESSING = "documented-processing-stack-lines-v3"
 CPYTHON = "documented-cpython-tier-thresholds-v2"
+GOOGLETEST = "documented-googletest-shard-display-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -36,6 +37,7 @@ V4_ARCHIVES = {
     "documented-itertools-pad-v4": "rust-itertools-pad",
     "documented-ricci-signed-parity-v4": "ricci-signed-parity",
     "documented-phaser-zero-selection-v4": "phaser-zero-selection",
+    "documented-luanti-trailing-split-v4": "luanti-trailing-split",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

@@ -1422,6 +1422,16 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(table.getByRole("row",{name:"semantic v2",exact:false}).getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("semantic-v2/cpython-tier/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int first_trigger");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("gtestShard");
+  await expect(dashboard).toContainText("28 declared shard inputs");
+  await expect(table.getByRole("row",{name:/shipped 13/}).getByRole("cell").nth(1)).toHaveText("1/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("semantic-v2/googletest-shard-display/documented-defects");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int display_shard");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("luantiSplit");
+  await expect(dashboard).toContainText("128 declared split inputs");
+  await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("bounded-v4/luanti-trailing-split/documented-defect");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int split_count");
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("itertoolsPad");
   await expect(dashboard).toContainText("64 declared integer pairs");
   await expect(v3).toHaveCount(0);

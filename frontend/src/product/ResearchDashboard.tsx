@@ -36,6 +36,10 @@ import ttdSnow from "../../../benchmarks/reports/phase15-documented-openttd-road
 import ttdSnowSource from "../../../benchmarks/phase15_data/documented-openttd-road-snow-v3.json";
 import processingLines from "../../../benchmarks/reports/phase15-documented-processing-stack-lines-v3.json";
 import processingLinesSource from "../../../benchmarks/phase15_data/documented-processing-stack-lines-v3.json";
+import gtestShard from "../../../benchmarks/reports/phase15-documented-googletest-shard-display-v2.json";
+import gtestShardSource from "../../../benchmarks/phase15_data/documented-googletest-shard-display-v2.json";
+import luantiSplit from "../../../benchmarks/reports/phase15-documented-luanti-trailing-split-v4.json";
+import luantiSplitSource from "../../../benchmarks/phase15_data/documented-luanti-trailing-split-v4.json";
 import sdlScissor from "../../../benchmarks/reports/phase15-documented-sdl-scissor-edges-v3.json";
 import sdlScissorSource from "../../../benchmarks/phase15_data/documented-sdl-scissor-edges-v3.json";
 import dartMoreLcm from "../../../benchmarks/reports/phase15-documented-dart-more-lcm-v3.json";
@@ -83,6 +87,8 @@ const extensions = {
   threeKeyframe: {report:threeKeyframe, source:threeKeyframeSource, id:"three-keyframe-origin"},
   ttdSnow: {report:ttdSnow, source:ttdSnowSource, id:"openttd-road-snow"},
   processingLines: {report:processingLines, source:processingLinesSource, id:"processing-stack-lines"},
+  gtestShard: {report:gtestShard, source:gtestShardSource, id:"googletest-shard-display"},
+  luantiSplit: {report:luantiSplit, source:luantiSplitSource, id:"luanti-trailing-split"},
   sdlScissor: {report:sdlScissor, source:sdlScissorSource, id:"sdl-scissor"},
   dartMoreLcm: {report:dartMoreLcm, source:dartMoreLcmSource, id:"dart-more-lcm"},
   mathjsSparseGcd: {report:mathjsSparseGcd, source:mathjsSparseGcdSource, id:"mathjs-sparse-gcd"},
@@ -178,6 +184,8 @@ const reportNames={
   threeKeyframe:"phase15-documented-three-keyframe-origin-v3.json",
   ttdSnow:"phase15-documented-openttd-road-snow-v3.json",
   processingLines:"phase15-documented-processing-stack-lines-v3.json",
+  gtestShard:"phase15-documented-googletest-shard-display-v2.json",
+  luantiSplit:"phase15-documented-luanti-trailing-split-v4.json",
   sdlScissor:"phase15-documented-sdl-scissor-edges-v3.json",
   dartMoreLcm:"phase15-documented-dart-more-lcm-v3.json",
   mathjsSparseGcd:"phase15-documented-mathjs-sparse-gcd-v3.json",
@@ -294,6 +302,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="threeKeyframe" ? `Documented Three.js first keyframe. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${threeKeyframe.fidelity.tested_pairs} declared track inputs.`
       : dataset==="ttdSnow" ? `Documented OpenTTD road snow. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${ttdSnow.fidelity.tested_pairs} declared terrain inputs.`
       : dataset==="processingLines" ? `Documented Processing diagnostic lines. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${processingLines.fidelity.tested_pairs} declared frame inputs.`
+      : dataset==="gtestShard" ? `Documented GoogleTest shard numbering. One separately frozen defect and one matched control. Native and Mini-C outputs agree on ${gtestShard.fidelity.tested_pairs} declared shard inputs.`
+      : dataset==="luantiSplit" ? `Documented Luanti trailing field. One separately frozen defect and one matched control. Native and Mini-C outputs agree on ${luantiSplit.fidelity.tested_pairs} declared split inputs.`
       : dataset==="sdlScissor" ? `Documented SDL scissor edges. One fresh v3 defect and one matched control. Native and Mini-C edges agree on ${sdlScissor.fidelity.tested_pairs} declared rectangles.`
       : dataset==="rayBisect" ? `Documented Ray bisect index bounds. One fresh v3 defect and one matched control. Native and Mini-C schedules agree on ${rayBisect.fidelity.tested_pairs} declared input pairs.`
       : dataset==="dartMoreLcm" ? `Documented dart-more signed LCM. One fresh v3 defect and one matched control. Native and Mini-C versions agree on ${dartMoreLcm.fidelity.tested_pairs} declared integer pairs.`
@@ -338,6 +348,8 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="threeKeyframe">Phase 15 documented Three.js first keyframe</option>
         <option value="ttdSnow">Phase 15 documented OpenTTD road snow</option>
         <option value="processingLines">Phase 15 documented Processing diagnostic lines</option>
+        <option value="gtestShard">Phase 15 documented GoogleTest shard numbering</option>
+        <option value="luantiSplit">Phase 15 documented Luanti trailing field</option>
         <option value="sdlScissor">Phase 15 documented SDL scissor edges</option>
         <option value="dartMoreLcm">Phase 15 documented dart-more signed LCM</option>
         <option value="mathjsSparseGcd">Phase 15 documented mathjs sparse-cell GCD</option>
