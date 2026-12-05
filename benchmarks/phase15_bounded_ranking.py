@@ -31,43 +31,65 @@ def lexical_features(candidate, facts):
     return result
 
 
+def candidate_design(pool, source):
+    facts = context_features(source)
+    return [(features(candidate, facts, True), lexical_features(candidate, facts)) for candidate in pool]
+
+
+def candidate_pools(oracle, case):
+    supplied = vectors(oracle, case, case.supplied)
+    held = vectors(oracle, case, case.held)
+    requirement = Requirement(examples=tuple(Example(row.arguments, row.expected) for row in supplied))
+    for cohort, source in (("mutation", case.before), ("control", case.reference)):
+        pool = experiment_bounded(source, case.entry, requirement)["candidates"]
+        observed = outcomes(oracle, pool, case, supplied, held)
+        correct = matches(oracle, source, case.entry, supplied + held)
+        yield cohort, pool, candidate_design(pool, source), observed, correct
+
+
+def training_rows(oracle):
+    training, labels, candidate_ids = [], [], set()
+    for case in CASES:
+        if case.partition != DEV:
+            continue
+        _, pool, design, observed, _ = next(candidate_pools(oracle, case))
+        training.extend(design)
+        labels.extend(int(row["supplied"] and row["held"]) for row in observed)
+        candidate_ids.update(row["id"] for row in pool)
+    return training, labels, candidate_ids
+
+
+def rank_orders(pool, design, fitted):
+    baseline, logistic, tree = fitted
+    orders = {"deterministic": list(range(len(pool)))}
+    for name, (vectorizer, model, enriched) in (
+        ("logistic_cfg", baseline), ("logistic_lexical", logistic), ("tree_lexical", tree),
+    ):
+        ranking = []
+        if design:
+            matrix = vectorizer.transform([row[int(enriched)] for row in design])
+            scores = model.predict_proba(matrix)[:, 1]
+            ranking = sorted(range(len(pool)), key=lambda index: -scores[index])
+        orders[name] = ranking
+        if name == "logistic_lexical":
+            orders["hybrid_lexical"] = sorted(ranking, key=lambda index: pool[index]["cost"])
+    return orders
+
+
 def run():
     partitions()
     oracle = MiniCOracle()
-    training, labels, samples = [], [], []
-    for case in CASES:
-        supplied = vectors(oracle, case, case.supplied)
-        held = vectors(oracle, case, case.held)
-        requirement = Requirement(examples=tuple(Example(row.arguments, row.expected) for row in supplied))
-        for cohort, source in (("mutation", case.before), ("control", case.reference)):
-            pool = experiment_bounded(source, case.entry, requirement)["candidates"]
-            facts = context_features(source)
-            design = [(features(candidate, facts, True), lexical_features(candidate, facts)) for candidate in pool]
-            observed = outcomes(oracle, pool, case, supplied, held)
-            correct = matches(oracle, source, case.entry, supplied + held)
-            if case.partition == DEV and cohort == "mutation":
-                training.extend(design)
-                labels.extend(int(row["supplied"] and row["held"]) for row in observed)
-            elif case.partition != DEV:
-                samples.append((case.family, cohort, pool, design, observed, correct))
-
-    baseline, logistic, tree = models(training, labels)
+    training, labels, _ = training_rows(oracle)
+    fitted = models(training, labels)
     samples_out = []
-    for family, cohort, pool, design, observed, correct in samples:
-        comparisons = {"deterministic": metrics(observed, correct, guided=True)}
-        for name, (vectorizer, model, enriched) in (("logistic_cfg", baseline), ("logistic_lexical", logistic), ("tree_lexical", tree)):
-            if design:
-                matrix = vectorizer.transform([row[int(enriched)] for row in design])
-                scores = model.predict_proba(matrix)[:, 1]
-                ranking = sorted(range(len(pool)), key=lambda index: -scores[index])
-            else:
-                ranking = []
-            comparisons[name] = metrics([observed[index] for index in ranking], correct, guided=True)
-            if name == "logistic_lexical":
-                hybrid = sorted(ranking, key=lambda index: pool[index]["cost"])
-                comparisons["hybrid_lexical"] = metrics([observed[index] for index in hybrid], correct, guided=True)
-        samples_out.append({"family": family, "cohort": cohort, "matches_reference": correct,
-                            "candidates": len(pool), "comparisons": comparisons})
+    for case in CASES:
+        if case.partition == DEV:
+            continue
+        for cohort, pool, design, observed, correct in candidate_pools(oracle, case):
+            comparisons = {name: metrics([observed[index] for index in order], correct, guided=True)
+                           for name, order in rank_orders(pool, design, fitted).items()}
+            samples_out.append({"family": case.family, "cohort": cohort, "matches_reference": correct,
+                                "candidates": len(pool), "comparisons": comparisons})
 
     return {
         "profile": PROFILE,

@@ -112,8 +112,9 @@ def verify():
                                                  or not re.fullmatch("[a-f0-9]{40}", row["fixed_revision"])
                                                  for row in excluded):
         raise ValueError("Screening exclusions need unique revisions, licenses and reasons")
-    print(f"Verified {len(ARCHIVES)} pinned registrations and {len(excluded)} documented exclusions.")
+    return len(ARCHIVES), len(excluded)
 
 
 if __name__ == "__main__":
-    verify()
+    registrations, exclusions = verify()
+    print(f"Verified {registrations} pinned registrations and {exclusions} documented exclusions.")

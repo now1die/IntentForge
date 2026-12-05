@@ -460,3 +460,7 @@ Report the same Chromium measurements before and after. The initial production e
 ### Two more independent ML selection groups
 
 - Pinned Click and PsychoPy at `42156e5`. The first PsychoPy native harness selected the old TrialHandler class and failed before scoring. Re-pinned the changed TrialHandler2 method at `03a9e94` and retained the original examples and holdouts. Click's top candidate passed the holdout. PsychoPy's top candidate failed the holdout, while two lower-ranked candidates passed. Five archived groups now produce four top-candidate labels. The registry verifies selection label counts and candidate identity disjointness from final evaluation. No calibration claim was made.
+
+### Same-pool independent ranking comparison
+
+- The five externally sourced pools reproduced the archived candidate identities. Both logistic variants reached 3/5 top-ranked recovery. Deterministic, tree and hybrid reached 2/5. All five reached 3/5 top-three recovery with zero control alerts. Authored-only fitting and independent selection were kept separate, and the original authored ranking report reproduced unchanged.

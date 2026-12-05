@@ -1,0 +1,834 @@
+{
+  "authored_training_candidates": 30,
+  "calibration": "insufficient_independent_labels",
+  "candidate_labels": 4,
+  "defect_groups": 5,
+  "matched_controls": 5,
+  "observations": [
+    {
+      "cohort": "defect",
+      "generated": 1,
+      "generator_status": "compatible",
+      "group": "external-selection-commons-lang-range",
+      "rankers": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "40069a68538dbd6b970d1f2a659e066a2c0fc63d018903f7e2937d673c59bfc7"
+          ],
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "40069a68538dbd6b970d1f2a659e066a2c0fc63d018903f7e2937d673c59bfc7"
+          ],
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "40069a68538dbd6b970d1f2a659e066a2c0fc63d018903f7e2937d673c59bfc7"
+          ],
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "40069a68538dbd6b970d1f2a659e066a2c0fc63d018903f7e2937d673c59bfc7"
+          ],
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "40069a68538dbd6b970d1f2a659e066a2c0fc63d018903f7e2937d673c59bfc7"
+          ],
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      },
+      "source_report_sha256": "bd6f030dfb92d2be32a8de513aa525e4a4b1a3447b6936618fa6549eda956f13"
+    },
+    {
+      "cohort": "control",
+      "generated": 0,
+      "generator_status": "constraints_already_agree",
+      "group": "external-selection-commons-lang-range",
+      "rankers": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "bd6f030dfb92d2be32a8de513aa525e4a4b1a3447b6936618fa6549eda956f13"
+    },
+    {
+      "cohort": "defect",
+      "generated": 8,
+      "generator_status": "analysis_limited",
+      "group": "external-selection-ethiocal-new-year",
+      "rankers": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "fe8b04549b1fa7dd50e938d33982ee69d17dbd1c547138515d9987c0748b07dd",
+            "ab8659b26a562724745e93268a749cec3fb944523c9bb499ef1540c7ac1a6ee2",
+            "78e1cd1cbb9388e98b6966b4b816ca9baa91589fcf5ef505e36b79670ffc1afb",
+            "0058844cf3d63cfba10ba564fb732bcde226ea8c19288c07bf6d1152945737b3",
+            "3d2d12303d7d8725b43d34c951bbc36cad6028fd5bc212bddacf8e026f214b49",
+            "bb1fa2af66e4e723cb6f1d5d75a460f9138d8e67b2c557a3fd927065ae1ac394",
+            "23b2d1c99374352def85ff7cd946ebb6caf4d7c0b3438efcfd7bca69e2f183f3",
+            "cef83e31d2bfcc73d27cc857ebcc77d68b3be4a5829cc0b2db67088c79fa7835"
+          ],
+          "emitted": 8,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "fe8b04549b1fa7dd50e938d33982ee69d17dbd1c547138515d9987c0748b07dd",
+            "78e1cd1cbb9388e98b6966b4b816ca9baa91589fcf5ef505e36b79670ffc1afb",
+            "ab8659b26a562724745e93268a749cec3fb944523c9bb499ef1540c7ac1a6ee2",
+            "0058844cf3d63cfba10ba564fb732bcde226ea8c19288c07bf6d1152945737b3",
+            "bb1fa2af66e4e723cb6f1d5d75a460f9138d8e67b2c557a3fd927065ae1ac394",
+            "3d2d12303d7d8725b43d34c951bbc36cad6028fd5bc212bddacf8e026f214b49",
+            "cef83e31d2bfcc73d27cc857ebcc77d68b3be4a5829cc0b2db67088c79fa7835",
+            "23b2d1c99374352def85ff7cd946ebb6caf4d7c0b3438efcfd7bca69e2f183f3"
+          ],
+          "emitted": 8,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "fe8b04549b1fa7dd50e938d33982ee69d17dbd1c547138515d9987c0748b07dd",
+            "78e1cd1cbb9388e98b6966b4b816ca9baa91589fcf5ef505e36b79670ffc1afb",
+            "ab8659b26a562724745e93268a749cec3fb944523c9bb499ef1540c7ac1a6ee2",
+            "0058844cf3d63cfba10ba564fb732bcde226ea8c19288c07bf6d1152945737b3",
+            "bb1fa2af66e4e723cb6f1d5d75a460f9138d8e67b2c557a3fd927065ae1ac394",
+            "3d2d12303d7d8725b43d34c951bbc36cad6028fd5bc212bddacf8e026f214b49",
+            "cef83e31d2bfcc73d27cc857ebcc77d68b3be4a5829cc0b2db67088c79fa7835",
+            "23b2d1c99374352def85ff7cd946ebb6caf4d7c0b3438efcfd7bca69e2f183f3"
+          ],
+          "emitted": 8,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "fe8b04549b1fa7dd50e938d33982ee69d17dbd1c547138515d9987c0748b07dd",
+            "78e1cd1cbb9388e98b6966b4b816ca9baa91589fcf5ef505e36b79670ffc1afb",
+            "bb1fa2af66e4e723cb6f1d5d75a460f9138d8e67b2c557a3fd927065ae1ac394",
+            "ab8659b26a562724745e93268a749cec3fb944523c9bb499ef1540c7ac1a6ee2",
+            "0058844cf3d63cfba10ba564fb732bcde226ea8c19288c07bf6d1152945737b3",
+            "3d2d12303d7d8725b43d34c951bbc36cad6028fd5bc212bddacf8e026f214b49",
+            "cef83e31d2bfcc73d27cc857ebcc77d68b3be4a5829cc0b2db67088c79fa7835",
+            "23b2d1c99374352def85ff7cd946ebb6caf4d7c0b3438efcfd7bca69e2f183f3"
+          ],
+          "emitted": 8,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "fe8b04549b1fa7dd50e938d33982ee69d17dbd1c547138515d9987c0748b07dd",
+            "78e1cd1cbb9388e98b6966b4b816ca9baa91589fcf5ef505e36b79670ffc1afb",
+            "ab8659b26a562724745e93268a749cec3fb944523c9bb499ef1540c7ac1a6ee2",
+            "0058844cf3d63cfba10ba564fb732bcde226ea8c19288c07bf6d1152945737b3",
+            "3d2d12303d7d8725b43d34c951bbc36cad6028fd5bc212bddacf8e026f214b49",
+            "bb1fa2af66e4e723cb6f1d5d75a460f9138d8e67b2c557a3fd927065ae1ac394",
+            "23b2d1c99374352def85ff7cd946ebb6caf4d7c0b3438efcfd7bca69e2f183f3",
+            "cef83e31d2bfcc73d27cc857ebcc77d68b3be4a5829cc0b2db67088c79fa7835"
+          ],
+          "emitted": 8,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "25a39fe7d61724472dfd59c0fedd15045f52236e2511dda6c465d1c7b427f1c6"
+    },
+    {
+      "cohort": "control",
+      "generated": 0,
+      "generator_status": "constraints_already_agree",
+      "group": "external-selection-ethiocal-new-year",
+      "rankers": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "25a39fe7d61724472dfd59c0fedd15045f52236e2511dda6c465d1c7b427f1c6"
+    },
+    {
+      "cohort": "defect",
+      "generated": 0,
+      "generator_status": "no_compatible_edit",
+      "group": "external-selection-openimageio-negative-floor",
+      "rankers": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "4ab0e94adc61ab06c6a4c2d4ec92a13c4e71ee4277c31cb3d1ee450cff53d663"
+    },
+    {
+      "cohort": "control",
+      "generated": 0,
+      "generator_status": "constraints_already_agree",
+      "group": "external-selection-openimageio-negative-floor",
+      "rankers": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "4ab0e94adc61ab06c6a4c2d4ec92a13c4e71ee4277c31cb3d1ee450cff53d663"
+    },
+    {
+      "cohort": "defect",
+      "generated": 3,
+      "generator_status": "multiple",
+      "group": "external-selection-click-eta-rounding",
+      "rankers": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "a49e40837322ea6f9892f69b9565bf3cf7b2df17b9c05a54bddf8114f01ecfad",
+            "17781799956094b7844fd1fb8fd00fab5d4d37feb5da610458abda00be3ddc10",
+            "f77fd335d3f36c1ef78e99b7f9015185b3c82d7d7a683acbe583fa456765e16f"
+          ],
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "a49e40837322ea6f9892f69b9565bf3cf7b2df17b9c05a54bddf8114f01ecfad",
+            "17781799956094b7844fd1fb8fd00fab5d4d37feb5da610458abda00be3ddc10",
+            "f77fd335d3f36c1ef78e99b7f9015185b3c82d7d7a683acbe583fa456765e16f"
+          ],
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "17781799956094b7844fd1fb8fd00fab5d4d37feb5da610458abda00be3ddc10",
+            "a49e40837322ea6f9892f69b9565bf3cf7b2df17b9c05a54bddf8114f01ecfad",
+            "f77fd335d3f36c1ef78e99b7f9015185b3c82d7d7a683acbe583fa456765e16f"
+          ],
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "17781799956094b7844fd1fb8fd00fab5d4d37feb5da610458abda00be3ddc10",
+            "a49e40837322ea6f9892f69b9565bf3cf7b2df17b9c05a54bddf8114f01ecfad",
+            "f77fd335d3f36c1ef78e99b7f9015185b3c82d7d7a683acbe583fa456765e16f"
+          ],
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "a49e40837322ea6f9892f69b9565bf3cf7b2df17b9c05a54bddf8114f01ecfad",
+            "17781799956094b7844fd1fb8fd00fab5d4d37feb5da610458abda00be3ddc10",
+            "f77fd335d3f36c1ef78e99b7f9015185b3c82d7d7a683acbe583fa456765e16f"
+          ],
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        }
+      },
+      "source_report_sha256": "21924c60cc2f03383f4e1aec60884af0c87ce7db29bab3ebdb1bdc2c72ae8a52"
+    },
+    {
+      "cohort": "control",
+      "generated": 0,
+      "generator_status": "constraints_already_agree",
+      "group": "external-selection-click-eta-rounding",
+      "rankers": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "21924c60cc2f03383f4e1aec60884af0c87ce7db29bab3ebdb1bdc2c72ae8a52"
+    },
+    {
+      "cohort": "defect",
+      "generated": 4,
+      "generator_status": "analysis_limited",
+      "group": "external-selection-psychopy-earlier-trial",
+      "rankers": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "dc6054c22b37cacf408521ed81b930beb90956aa8f1fdb099735ed0bc3c53d12",
+            "87394b7a3c136ac9f00e0f8a040920920d589064fdd52b38409c8e40f120de32",
+            "e8a4604d72adf29dda2ae0ac9cce42a842b0b2c2e81a6ee7fde5af85b0ae85b2",
+            "cf620129dd9d52c6d4c04b6c61839af4b53412e54fe93b333a439fe2b2253abd"
+          ],
+          "emitted": 4,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "dc6054c22b37cacf408521ed81b930beb90956aa8f1fdb099735ed0bc3c53d12",
+            "e8a4604d72adf29dda2ae0ac9cce42a842b0b2c2e81a6ee7fde5af85b0ae85b2",
+            "cf620129dd9d52c6d4c04b6c61839af4b53412e54fe93b333a439fe2b2253abd",
+            "87394b7a3c136ac9f00e0f8a040920920d589064fdd52b38409c8e40f120de32"
+          ],
+          "emitted": 4,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "e8a4604d72adf29dda2ae0ac9cce42a842b0b2c2e81a6ee7fde5af85b0ae85b2",
+            "cf620129dd9d52c6d4c04b6c61839af4b53412e54fe93b333a439fe2b2253abd",
+            "dc6054c22b37cacf408521ed81b930beb90956aa8f1fdb099735ed0bc3c53d12",
+            "87394b7a3c136ac9f00e0f8a040920920d589064fdd52b38409c8e40f120de32"
+          ],
+          "emitted": 4,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "e8a4604d72adf29dda2ae0ac9cce42a842b0b2c2e81a6ee7fde5af85b0ae85b2",
+            "cf620129dd9d52c6d4c04b6c61839af4b53412e54fe93b333a439fe2b2253abd",
+            "dc6054c22b37cacf408521ed81b930beb90956aa8f1fdb099735ed0bc3c53d12",
+            "87394b7a3c136ac9f00e0f8a040920920d589064fdd52b38409c8e40f120de32"
+          ],
+          "emitted": 4,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "candidate_ids": [
+            "dc6054c22b37cacf408521ed81b930beb90956aa8f1fdb099735ed0bc3c53d12",
+            "87394b7a3c136ac9f00e0f8a040920920d589064fdd52b38409c8e40f120de32",
+            "e8a4604d72adf29dda2ae0ac9cce42a842b0b2c2e81a6ee7fde5af85b0ae85b2",
+            "cf620129dd9d52c6d4c04b6c61839af4b53412e54fe93b333a439fe2b2253abd"
+          ],
+          "emitted": 4,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        }
+      },
+      "source_report_sha256": "2d2985240305744be3e494257e81fd6f1438646e4b12a300bfb399b650232422"
+    },
+    {
+      "cohort": "control",
+      "generated": 0,
+      "generator_status": "constraints_already_agree",
+      "group": "external-selection-psychopy-earlier-trial",
+      "rankers": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "candidate_ids": [],
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "source_report_sha256": "2d2985240305744be3e494257e81fd6f1438646e4b12a300bfb399b650232422"
+    }
+  ],
+  "rankers": {
+    "deterministic": {
+      "false_alerts": 0,
+      "recall": 3,
+      "top1": 2,
+      "top3": 3
+    },
+    "hybrid_lexical": {
+      "false_alerts": 0,
+      "recall": 3,
+      "top1": 2,
+      "top3": 3
+    },
+    "logistic_cfg": {
+      "false_alerts": 0,
+      "recall": 3,
+      "top1": 3,
+      "top3": 3
+    },
+    "logistic_lexical": {
+      "false_alerts": 0,
+      "recall": 3,
+      "top1": 3,
+      "top3": 3
+    },
+    "tree_lexical": {
+      "false_alerts": 0,
+      "recall": 3,
+      "top1": 2,
+      "top3": 3
+    }
+  },
+  "schema_version": 1,
+  "scikit_learn": "1.8.0",
+  "scope": "Authored development training with independent selection only"
+}
