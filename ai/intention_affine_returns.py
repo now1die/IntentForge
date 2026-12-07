@@ -1,4 +1,4 @@
-"""Development repair for affine return expressions over checked parameter bindings."""
+"""Development repair for affine returns over scoped locals and one direct helper."""
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
@@ -14,6 +14,7 @@ from .specification import INT_MAX, INT_MIN
 OPERATOR = "affine_return_literal"
 MAX_LITERALS = 6
 MAX_TERMS = 12
+MAX_LOCAL_DECLARATIONS = 8
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,9 +23,6 @@ class Term:
     literal: ast.ASTNode | None
     value: int
     sign: int
-
-    def basis(self, inputs):
-        return self.sign * (inputs[self.parameter] if self.parameter is not None else 1)
 
 
 def terms(node, index, parameters, sign=1):
@@ -75,73 +73,136 @@ def solve(rows):
     return None
 
 
-def return_site(item, index):
-    statements = item.function.body.statements
-    if not statements or not isinstance(statements[-1], ast.ReturnStatement):
-        return None
-    statement = statements[-1]
-    if len(statements) == 1:
-        expression = statement.value
-    elif len(statements) == 2 and isinstance(statements[0], ast.VariableDeclaration):
-        declaration = statements[0]
-        key = index.declaration(declaration)
-        graph = item.flow.graph
-        site = next(block.id for block in graph.blocks if block.syntax is statement)
-        origins = item.flow.for_binding(site, key)
-        if (key is None or binding(index, statement.value) != key or len(origins) != 1
-                or graph.blocks[origins[0].site].syntax is not declaration):
-            return None
-        statement, expression = declaration, declaration.initializer
-    else:
-        return None
-    block = next(row for row in item.flow.graph.blocks if row.syntax is statement)
-    return block, expression
+@dataclass(frozen=True, slots=True)
+class LinearValue:
+    value: int
+    weights: dict[int, int]
+
+    def combine(self, other, sign):
+        weights = self.weights.copy()
+        for key, weight in other.weights.items():
+            weights[key] = weights.get(key, 0) + sign * weight
+        return LinearValue(self.value + sign * other.value, weights)
+
+    def scale(self, factor):
+        return LinearValue(self.value * factor, {key: factor * weight for key, weight in self.weights.items()})
+
+
+class UnsupportedAffine(ValueError):
+    """Outside the bounded straight-line repair model."""
+
+
+class AffineTrace:
+    def __init__(self, context, program):
+        self.index = program.bindings
+        self.functions = {item.function.name: item for item in program.functions}
+        self.ordinals = {id(row.node): row.node_id for row in context.nodes}
+        self.literals = {}
+        self.bindings = set()
+        self.called = False
+
+    def expression(self, node, values, function, evidence):
+        key = binding(self.index, node)
+        if key in values:
+            self.bindings.add(key)
+            return values[key]
+        literal = scalar(node)
+        if type(literal) is int and INT_MIN <= literal <= INT_MAX:
+            key = node.span.start.offset
+            self.literals[key] = (Term(None, node, literal, 1), function, evidence)
+            return LinearValue(literal, {key: 1})
+        if isinstance(node, ast.BinaryExpression) and node.operator in {"+", "-", "*"}:
+            left = self.expression(node.left, values, function, evidence)
+            right = self.expression(node.right, values, function, evidence)
+            if node.operator in {"+", "-"}:
+                return left.combine(right, 1 if node.operator == "+" else -1)
+            # Two editable factors would introduce a product of unknowns.
+            if left.weights and right.weights:
+                raise UnsupportedAffine
+            if type(scalar(node.left)) is int:
+                return left.scale(right.value)
+            if type(scalar(node.right)) is int:
+                return right.scale(left.value)
+        if isinstance(node, ast.FunctionCall) and isinstance(node.callee, ast.Identifier) and not self.called:
+            target = node.callee.name
+            if target != function:
+                self.called = True
+                args = [self.expression(arg, values, function, evidence) for arg in node.arguments]
+                return self.evaluate(target, args)
+        raise UnsupportedAffine
+
+
+    def evaluate(self, name, args):
+        item = self.functions.get(name)
+        if item is None or not item.flow.complete:
+            raise UnsupportedAffine
+        function = item.function
+        statements = function.body.statements
+        if (function.return_type != "int" or len(args) != len(function.parameters)
+                or any(param.type_name != "int" for param in function.parameters)
+                or not 1 <= len(statements) <= MAX_LOCAL_DECLARATIONS + 1
+                or not isinstance(statements[-1], ast.ReturnStatement)):
+            raise UnsupportedAffine
+        ordinal = self.ordinals[id(function)]
+        blocks = {id(row.syntax): row.id for row in item.flow.graph.blocks if row.id in item.reachable
+                  and row.kind in {"statement", "return"}}
+        values = {self.index.declaration(param): value for param, value in zip(function.parameters, args, strict=True)}
+        for declaration in statements[:-1]:
+            if not isinstance(declaration, ast.VariableDeclaration) or declaration.type_name != "int":
+                raise UnsupportedAffine
+            key = self.index.declaration(declaration)
+            if key is None or id(declaration) not in blocks:
+                raise UnsupportedAffine
+            evidence = block_identity(ordinal, blocks[id(declaration)])
+            values[key] = self.expression(declaration.initializer, values, name, evidence)
+        result = statements[-1]
+        if id(result) not in blocks:
+            raise UnsupportedAffine
+        return self.expression(result.value, values, name, block_identity(ordinal, blocks[id(result)]))
 
 
 def affine_sites(context, program, entry, examples):
-    item = next((row for row in program.functions if row.function.name == entry), None)
-    if item is None or not item.flow.complete or not examples:
-        return []
-    fn, index = item.function, program.bindings
-    if fn.return_type != "int" or not 1 <= len(fn.parameters) <= 2 or any(p.type_name != "int" for p in fn.parameters):
-        return []
-    selected = return_site(item, index)
-    if selected is None:
-        return []
-    block, expression = selected
-    ordered_parameters = [index.declaration(param) for param in fn.parameters]
-    values = terms(expression, index, set(ordered_parameters))
-    editable = [term for term in values if term.literal is not None]
     labels = {row.args: row.expected_return for row in examples}
-    if not 1 <= len(editable) <= MAX_LITERALS or not 3 <= len(labels) <= 16:
+    if not 3 <= len(labels) <= 16 or program.bindings is None or any(type(value) is not int for value in labels.values()):
         return []
-    sample_inputs = [(dict(zip(ordered_parameters, inputs, strict=True)), result) for inputs, result in labels.items()]
-    residuals = [(inputs, result - sum(term.basis(inputs) * term.value for term in values))
-                 for inputs, result in sample_inputs]
-    ordinal = next(row.node_id for row in context.nodes if row.node is fn)
-    evidence = block_identity(ordinal, block.id)
-    referenced = tuple(binding_identity(key) for key in ordered_parameters
-                       if any(term.parameter == key for term in values))
-    columns = [(term, lambda inputs, term=term: term.basis(inputs), evidence) for term in editable]
-    return repair_sites(columns, residuals, entry, referenced, OPERATOR)
+    trace = AffineTrace(context, program)
+    residuals = []
+    try:
+        for args, expected in labels.items():
+            if not 1 <= len(args) <= 2 or any(type(value) is not int for value in args):
+                return []
+            trace.called = False
+            actual = trace.evaluate(entry, [LinearValue(value, {}) for value in args])
+            residuals.append((actual.weights, expected - actual.value))
+    except UnsupportedAffine:
+        return []
+    editable = set().union(*(weights for weights, _ in residuals))
+    if not 1 <= len(editable) <= MAX_LITERALS:
+        return []
+    columns = []
+    for key in sorted(editable):
+        term, function, evidence = trace.literals[key]
+        columns.append((term, lambda weights, key=key: weights.get(key, 0), function, evidence))
+    referenced = tuple(map(binding_identity, sorted(trace.bindings)))
+    return repair_sites(columns, residuals, referenced, OPERATOR)
 
 
-def repair_sites(columns, residuals, entry, referenced, operator):
+def repair_sites(columns, residuals, referenced, operator):
     """Emit a uniquely identified minimum-size edit bundle for the supplied rows."""
     for count in (1, 2):
         if len(residuals) < count + 2:
             break
         candidates = []
         for subset in combinations(columns, count):
-            matrix = [(tuple(weight(inputs) for _, weight, _ in subset), target) for inputs, target in residuals]
+            matrix = [(tuple(weight(inputs) for _, weight, _, _ in subset), target) for inputs, target in residuals]
             deltas = solve(matrix)
             if deltas is None:
                 continue
-            solved = tuple(term.value + delta for (term, _, _), delta in zip(subset, deltas, strict=True))
+            solved = tuple(term.value + delta for (term, _, _, _), delta in zip(subset, deltas, strict=True))
             if any(not INT_MIN <= value <= INT_MAX for value in solved):
                 continue
-            candidates.append(tuple(Site(operator, Edit(term.literal.span, f"({value})"), entry, evidence, referenced)
-                                    for (term, _, evidence), value in zip(subset, solved, strict=True)))
+            candidates.append(tuple(Site(operator, Edit(term.literal.span, f"({value})"), function, evidence, referenced)
+                                    for (term, _, function, evidence), value in zip(subset, solved, strict=True)))
             if len(candidates) > 1:
                 return []
         if candidates:

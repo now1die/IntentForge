@@ -478,3 +478,9 @@ Report the same Chromium measurements before and after. The initial production e
 
 - The development-only accumulator trial solved seed and recurrence literals together for ascending and descending loops. Both candidates passed eight separate Mini-C holdouts in total. Ambiguous, unstructured and over-budget cases abstained. Forty-eight focused tests passed. The shipped and frozen generators are unchanged.
 - Exact `5e609d0` passed 964 Python tests, 161 private Chromium scenarios, two separate analysis-only scenarios, seven-route smoke and all ten required GitHub checks. The production npm audit reported zero findings.
+
+### Relational mathematical repairs through locals and a direct helper
+
+- Extended the development-only affine solver to carry literal sensitivities through scoped integer initializers, repeated uses of a local, and one direct helper with reordered arguments. A coordinated repair preserved the source locations of both caller and helper edits. Examples that fit more than one minimum-size edit, require two editable factors in a product, or overflow an intermediate value produced no candidate. Candidate source still passes the existing compiler and checked projection.
+- Verified four accumulator forms, including opposite directions, unit and non-unit strides, reversed guards and zero iterations. Compared the closed-form count and sum against 1,156 direct-loop calculations. Across the affine and accumulator tests, nine authored repairs passed 36 disjoint VM holdouts. The isolated worker independently confirmed mismatches before repair and matches after repair for three fixtures on 12 holdout inputs.
+- All 93 focused tests passed. Frozen authored V2/V3, authored V4 ranking, the screening registry, and both paired reports reproduced. No cohort or acceptance status advanced. Profile 13 and the explicit approval path are unchanged.

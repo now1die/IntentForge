@@ -80,7 +80,7 @@ def accumulator_sites(context, program, entry, examples):
     declaration, seed, body, body_terms, start, step, operator, bindings = shape
     ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
     sites = {id(row.syntax): block_identity(ordinal, row.id) for row in item.flow.graph.blocks}
-    columns = [(Term(None, declaration.initializer, seed, 1), lambda _: 1, sites[id(declaration)])]
+    columns = [(Term(None, declaration.initializer, seed, 1), lambda _: 1, entry, sites[id(declaration)])]
     residuals = []
     for (limit,), expected in distinct.items():
         moments = iteration_shape(start, step, operator, limit)
@@ -91,9 +91,9 @@ def accumulator_sites(context, program, entry, examples):
         residuals.append((moments, expected - original))
     for term in body_terms:
         if term.literal is not None:
-            columns.append((term, lambda pair, term=term: term.sign * pair[int(term.parameter is not None)], sites[id(body)]))
+            columns.append((term, lambda pair, term=term: term.sign * pair[int(term.parameter is not None)], entry, sites[id(body)]))
     referenced = tuple(map(binding_identity, bindings))
-    return repair_sites(columns, residuals, entry, referenced, OPERATOR)
+    return repair_sites(columns, residuals, referenced, OPERATOR)
 
 
 def experiment_accumulator(source, entry, examples):
