@@ -186,3 +186,19 @@ The final six paired replays matched both native and Mini-C revisions on all 843
 ### Separate GoogleTest V2 and Luanti V4 pairs
 
 The GoogleTest shard display replay agreed with Mini-C on 28 valid inputs. Profile 13 recovered the held-out behavior and all frozen V2 variants abstained. Luanti's default split limit behaved differently from the independent reference on leading empty fields. The harness pinned a nonbinding explicit limit before scoring, and both native Lua versions then matched their Mini-C sources on all 128 inputs. Three V4 candidates and one profile 13 candidate passed supplied examples and failed held-out checks. Neither cohort added clean-control alerts. [GoogleTest replay](../benchmarks/reports/phase15-documented-googletest-shard-display-v2.json) · [Luanti replay](../benchmarks/reports/phase15-documented-luanti-trailing-split-v4.json)
+
+## Relational mathematics development
+
+Two upstream defect/control pairs were pinned before scoring. The weather-display excerpt uses MIT and the Fortio counter excerpt uses Apache 2.0. Both historical revisions agreed with their Mini-C projections across 38 and 135 inputs, respectively. The pinned native JavaScript and Go replays, the isolated Mini-C worker and separate formula checks covered the declared mathematical outputs. The scopes are the current-temperature binding and the sum of squares for small integer samples and positive repetition counts. [Weather manifest](../benchmarks/phase15_data/development-dank-weather-display.json) · [Fortio manifest](../benchmarks/phase15_data/development-fortio-recordn.json)
+
+Each engine received the same supplied examples and was scored against disjoint holdouts. Pool recall and top-ranked held-out recovery coincided in these runs.
+
+| Development cohort | Engine | Pool recall and top-ranked recovery | Defect abstentions | Control alerts |
+| --- | --- | ---: | ---: | ---: |
+| Authored | Relational solver | 3/4 | 1/4 | 0/4 |
+| Authored | Profile 13 | 2/4 | 2/4 | 0/4 |
+| Authored | Frozen V2, V3, V4 | 1/4 each | 3/4 each | 0/4 each |
+| Independently sourced | Relational solver and frozen V2 | 0/2 each | 2/2 each | 0/2 each |
+| Independently sourced | Profile 13, frozen V3 and frozen V4 | 1/2 each | 1/2 each | 0/2 each |
+
+The independent gains came from the existing engines on the weather case. Every engine abstained on Fortio, where the upstream fix changes an operand. The independent development partition is excluded from selection, calibration, final scoring and promotion. Reproduce with `python -m benchmarks.phase15_relational_math --check`. [Development report](../benchmarks/reports/phase15-relational-math-development-v1.json)

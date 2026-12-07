@@ -4,7 +4,7 @@ from analysis_evidence.loop_invariants import signed_stride
 from analysis_evidence.semantic_state import REVERSE, binding, scalar
 from compiler import ast_nodes as ast
 
-from .intention_affine_returns import Term, repair_sites, terms
+from .intention_affine_returns import Term, affine_sites, repair_sites, terms
 from .intention_phase15_bounded import bounded_models, bounded_values
 from .intention_phase15_semantic import search
 from .specification import INT_MAX, INT_MIN
@@ -76,6 +76,8 @@ def accumulator_sites(context, program, entry, examples):
     if item is None or not item.flow.complete or not 3 <= len(distinct) <= 16:
         return []
     if not (shape := accumulation_shape(item.function, program.bindings)):
+        if any(block.kind == "loop_header" for block in item.flow.graph.blocks):
+            return affine_sites(context, program, entry, examples, loops=True, operator=OPERATOR)
         return []
     declaration, seed, body, body_terms, start, step, operator, bindings = shape
     ordinal = next(row.node_id for row in context.nodes if row.node is item.function)

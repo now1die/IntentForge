@@ -905,6 +905,7 @@
   "upstream_archive_notices": [
     "benchmarks/phase15_data/boltons/LICENSE",
     "benchmarks/phase15_data/click-eta-rounding/LICENSE",
+    "benchmarks/phase15_data/dank-weather-display/LICENSE",
     "benchmarks/phase15_data/commons-lang-range/LICENSE.txt",
     "benchmarks/phase15_data/commons-numbers-fraction/LICENSE",
     "benchmarks/phase15_data/commons-numbers-fraction/NOTICE",
@@ -914,6 +915,7 @@
     "benchmarks/phase15_data/dask-rolling-lookback/LICENSE",
     "benchmarks/phase15_data/dateutil/LICENSE.txt",
     "benchmarks/phase15_data/ethiocal-new-year/LICENSE",
+    "benchmarks/phase15_data/fortio-recordn/LICENSE",
     "benchmarks/phase15_data/gnucash-fiscal-quarter/LICENSE",
     "benchmarks/phase15_data/go-binomial/LICENSE",
     "benchmarks/phase15_data/googletest-shard-display/COPYING",

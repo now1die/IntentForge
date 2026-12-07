@@ -51,6 +51,12 @@ ARCHIVES = {
 }
 
 
+DEVELOPMENT_ARCHIVES = {
+    "development-dank-weather-display": "dank-weather-display",
+    "development-fortio-recordn": "fortio-recordn",
+}
+
+
 def fingerprint(fixture):
     for name in ("source", "reference"):
         source = fixture[name]
@@ -69,15 +75,18 @@ def verify():
     final_candidates = set()
     selection_candidates = set()
     authored = {shape_id(source) for case in CASES for source in (case.before, case.reference)}
-    for group, stems in (("v2/v3 final", final_archives), ("v4 final", v4), ("external selection", selection)):
+    archives = ARCHIVES | DEVELOPMENT_ARCHIVES
+    partitions = (("v2/v3 final", final_archives), ("v4 final", v4), ("external selection", selection),
+                  ("independent-development", set(DEVELOPMENT_ARCHIVES)))
+    for group, stems in partitions:
         for stem in sorted(stems):
             path = DATA / f"{stem}.json"
-            manifest, digest = checked_manifest(path, ARCHIVES[stem], ("manifest-v1.json", "documented-v1.json"))
+            manifest, digest = checked_manifest(path, archives[stem], ("manifest-v1.json", "documented-v1.json"))
             if stem in final_archives or stem in v4:
                 _, paired = case_pair(stem, V4_COHORT_LABELS) if stem in v4 else case_pair(stem)
                 final_candidates.update(observation["id"] for row in paired.values()
                                         for outcomes in row["outcomes"].values() for observation in outcomes)
-            else:
+            elif stem in selection:
                 report = json.loads((DATA.parent / "reports" / SELECTION_REPORTS[stem]).read_text())
                 if report["manifest_sha256"] != digest or report["repository"] != manifest["repository"]:
                     raise ValueError(f"Report provenance mismatch in {stem}")
@@ -88,6 +97,8 @@ def verify():
                 if len(set(identities)) != len(identities) or selection_candidates.intersection(identities):
                     raise ValueError(f"Duplicate selection candidate in {stem}")
                 selection_candidates.update(identities)
+            elif manifest["partition"] != group:
+                raise ValueError(f"Incorrect development partition in {stem}")
             revisions = [manifest.get("buggy_revision", manifest.get("before")),
                          manifest.get("fixed_revision", manifest.get("after"))]
             supplied, held = ({json.dumps(value) for value in manifest[name]} for name in ("supplied", "held"))
@@ -118,4 +129,5 @@ def verify():
 
 if __name__ == "__main__":
     registrations, exclusions = verify()
-    print(f"Verified {registrations} pinned registrations and {exclusions} documented exclusions.")
+    print(f"Verified {registrations} research registrations, {len(DEVELOPMENT_ARCHIVES)} development registrations"
+          f" and {exclusions} documented exclusions.")
