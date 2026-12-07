@@ -1,0 +1,89 @@
+{
+  "archive_sha256": {
+    "LICENSE": "caecf797f2b6457cc594ac3b182b1839bff16bafb3c128326d5e6820f2b5d38e",
+    "after.go.txt": "9616ee5ff351d18d1516936754ab4a2a85c4876ef17e18ef97a636c4fe842a34",
+    "before.go.txt": "b0da43e05efdc377b7774df6e0a4ef7c56ccca493e92a420f6d47fb3e7d2b89a"
+  },
+  "buggy_revision": "a7f3c549b280914db84ea0892beaeb39894c22a9",
+  "entry": "record",
+  "family": "repeated-sample-second-moment",
+  "fix": "https://github.com/fortio/fortio/commit/4c93ddf5b6f7b7a93f5143e131f91321c7e146f4",
+  "fixed_revision": "4c93ddf5b6f7b7a93f5143e131f91321c7e146f4",
+  "held": [
+    [
+      -6,
+      9
+    ],
+    [
+      -3,
+      2
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "license": "Apache-2.0",
+  "partition": "independent-development",
+  "path": "stats/stats.go",
+  "ranges": [
+    [
+      -7,
+      7
+    ],
+    [
+      1,
+      9
+    ]
+  ],
+  "reference": "int record(int value,int count){int subtotal=value*count;return value*subtotal;}\n",
+  "repository": "fortio/fortio",
+  "scope": "Replay the pinned Counter and RecordN with a fresh counter, small exact integer-valued samples and positive repetition counts. The Mini-C projection observes the second-moment sum only. Floating-point rounding, downstream variance and accumulated counter state are outside scope.",
+  "source": "int record(int value,int count){int subtotal=value*count;return subtotal*subtotal;}\n",
+  "supplied": [
+    [
+      -4,
+      7
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}
