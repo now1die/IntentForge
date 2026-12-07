@@ -473,3 +473,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Frozen V2 and V4 recruitment continued
 
 - Pinned GoogleTest and Luanti at `4324cfb`. Documented and corrected the Luanti native split-limit mismatch at `c71410f` before scoring. Native comparisons matched all 28 GoogleTest and 128 Luanti inputs. GoogleTest adds a profile 13 recovery with frozen V2 abstention. Luanti adds supplied-only candidates and no held-out recovery for either profile. Registry validation, both paired comparisons and the built dashboard filter passed. V2 has six pairs and V4 has four. V3 remains frozen at 20.
+
+### Checked accumulator synthesis and integrated baseline
+
+- The development-only accumulator trial solved seed and recurrence literals together for ascending and descending loops. Both candidates passed eight separate Mini-C holdouts in total. Ambiguous, unstructured and over-budget cases abstained. Forty-eight focused tests passed. The shipped and frozen generators are unchanged.
+- Exact `5e609d0` passed 964 Python tests, 161 private Chromium scenarios, two separate analysis-only scenarios, seven-route smoke and all ten required GitHub checks. The production npm audit reported zero findings.

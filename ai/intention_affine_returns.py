@@ -122,20 +122,26 @@ def affine_sites(context, program, entry, examples):
     evidence = block_identity(ordinal, block.id)
     referenced = tuple(binding_identity(key) for key in ordered_parameters
                        if any(term.parameter == key for term in values))
+    columns = [(term, lambda inputs, term=term: term.basis(inputs), evidence) for term in editable]
+    return repair_sites(columns, residuals, entry, referenced, OPERATOR)
+
+
+def repair_sites(columns, residuals, entry, referenced, operator):
+    """Emit a uniquely identified minimum-size edit bundle for the supplied rows."""
     for count in (1, 2):
-        if len(labels) < count + 2:
+        if len(residuals) < count + 2:
             break
         candidates = []
-        for subset in combinations(editable, count):
-            matrix = [(tuple(term.basis(inputs) for term in subset), target) for inputs, target in residuals]
+        for subset in combinations(columns, count):
+            matrix = [(tuple(weight(inputs) for _, weight, _ in subset), target) for inputs, target in residuals]
             deltas = solve(matrix)
             if deltas is None:
                 continue
-            solved = tuple(term.value + delta for term, delta in zip(subset, deltas, strict=True))
+            solved = tuple(term.value + delta for (term, _, _), delta in zip(subset, deltas, strict=True))
             if any(not INT_MIN <= value <= INT_MAX for value in solved):
                 continue
-            candidates.append(tuple(Site(OPERATOR, Edit(term.literal.span, f"({value})"), entry, evidence, referenced)
-                                    for term, value in zip(subset, solved, strict=True)))
+            candidates.append(tuple(Site(operator, Edit(term.literal.span, f"({value})"), entry, evidence, referenced)
+                                    for (term, _, evidence), value in zip(subset, solved, strict=True)))
             if len(candidates) > 1:
                 return []
         if candidates:
