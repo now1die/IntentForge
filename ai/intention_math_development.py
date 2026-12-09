@@ -92,6 +92,19 @@ def alternatives(context, program, model):
     return found
 
 
+def checked_candidate_values(model, entry, vectors, *, strict):
+    """Stop projecting a candidate after a typed result already rejects it."""
+    if not strict or not isinstance(vectors, dict):
+        return bounded_values(model, entry, vectors, strict=strict)
+    values = []
+    for args, expected in vectors.items():
+        value, = bounded_values(model, entry, (args,), strict=True)
+        values.append(value)
+        if type(value) is not type(expected) or value != expected:
+            break
+    return values
+
+
 def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None):
     def run(code, target, labels, *, specification_id=None, **constraints):
         def discover(context, program, model):
@@ -108,7 +121,7 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
 
         operators = {affine.OPERATOR, accumulator.OPERATOR, guard.OPERATOR, OPERAND, RETURN}
         return search(code, target, labels, allowed=operators, augment=discover, model_for=bounded_models,
-                      values_for=bounded_values,
+                      values_for=checked_candidate_values,
                       specification_id=["mathematical-development", specification_id], **constraints)
 
     if bounds is not None or precondition is not None or return_expression is not None:

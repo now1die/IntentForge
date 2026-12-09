@@ -1,0 +1,73 @@
+{
+  "scope": "Development-only, 6 defect/control pairs, 60 calls per alternating pass",
+  "runs": {
+    "full": [
+      {
+        "median_ms": 2.05,
+        "p95_ms": 90.797,
+        "median_cpu_ms": 2.053
+      },
+      {
+        "median_ms": 2.031,
+        "p95_ms": 78.233,
+        "median_cpu_ms": 2.035
+      },
+      {
+        "median_ms": 1.887,
+        "p95_ms": 62.606,
+        "median_cpu_ms": 1.89
+      },
+      {
+        "median_ms": 1.918,
+        "p95_ms": 75.805,
+        "median_cpu_ms": 1.921
+      },
+      {
+        "median_ms": 2.088,
+        "p95_ms": 50.528,
+        "median_cpu_ms": 2.092
+      },
+      {
+        "median_ms": 2.566,
+        "p95_ms": 63.957,
+        "median_cpu_ms": 2.532
+      }
+    ],
+    "early_rejection": [
+      {
+        "median_ms": 2.055,
+        "p95_ms": 52.568,
+        "median_cpu_ms": 2.058
+      },
+      {
+        "median_ms": 2.141,
+        "p95_ms": 49.544,
+        "median_cpu_ms": 2.144
+      },
+      {
+        "median_ms": 1.967,
+        "p95_ms": 71.313,
+        "median_cpu_ms": 1.97
+      },
+      {
+        "median_ms": 1.804,
+        "p95_ms": 49.876,
+        "median_cpu_ms": 1.807
+      },
+      {
+        "median_ms": 2.458,
+        "p95_ms": 82.97,
+        "median_cpu_ms": 2.321
+      },
+      {
+        "median_ms": 2.615,
+        "p95_ms": 51.451,
+        "median_cpu_ms": 2.619
+      }
+    ]
+  },
+  "peak_traced_python_bytes": {
+    "full": 711815,
+    "early_rejection": 517815
+  }
+}

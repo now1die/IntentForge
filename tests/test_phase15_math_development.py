@@ -64,3 +64,21 @@ def test_shared_repair_can_use_finite_contract_and_adjacent_boolean_guards():
     predicate = "bool g(int n){if(n<0)return false;return true;}"
     values = tuple(Example((n,), n>=2) for n in (-2,0,1,2,3))
     assert experiment_mathematical(predicate, None, values)["candidates"][0]["edits"][0]["replacement"] == "2"
+
+
+def test_rejected_candidate_stops_after_first_typed_disagreement(monkeypatch):
+    from ai import intention_math_development as development
+
+    calls = []
+
+    def projection(model, entry, vectors, *, strict):
+        calls.extend(vectors)
+        return [True if args == (2,) else value for args in vectors for value in args]
+
+    monkeypatch.setattr(development, "bounded_values", projection)
+    observed = development.checked_candidate_values(None, "f", {(1,): 1, (2,): 1, (3,): 3}, strict=True)
+    assert observed == [1, True]
+    assert calls == [(1,), (2,)]
+    calls.clear()
+    assert development.checked_candidate_values(None, "f", {(1,): 1, (3,): 3}, strict=True) == [1, 3]
+    assert calls == [(1,), (3,)]

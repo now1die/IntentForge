@@ -511,3 +511,8 @@ Report the same Chromium measurements before and after. The initial production e
 ### Sustained private playback and maintainer handoff
 
 - The built app performed 208 keyboard scrubs across 13 playback and theme-switch rounds. The paused position survived each theme change and the app reused the initial source-bound trace with zero new executions. Recorded renderer samples cover 63.9 seconds. The maintainer handoff lists the independent reviewer, device, screen-reader, licensing, hosting, rollback and release decisions still required. [Playback samples](../audit/phase15/performance/sustained-playback.json) · [Handoff](phase15_release_readiness.md)
+
+### Development candidate validation cost
+
+- On the two exposed upstream fixtures, 30 profiled requests invoked the compiler context builder 435 times. Compilation and checked projection accounted for most measured work. The development entry point now ends strict projection at the first typed disagreement. Every retained candidate still passes the same compiler and all supplied constraints. Probe evaluation remains unchanged.
+- The six alternating passes per implementation matched the complete reports across 720 calls over six development pairs. The median of pass p95s fell from 69.88 ms to 52.01 ms and separately traced peak Python allocation fell from 711,815 to 517,815 bytes. The median of pass medians rose from 2.04 ms to 2.10 ms under concurrent build activity. The measurements describe the development search. Frozen promotion gates are unchanged. [Timing samples](../audit/phase15/performance/math-early-rejection.json)
