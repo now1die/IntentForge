@@ -150,9 +150,62 @@ async function profileWorkspaces() {
     });
   }
 }
+async function profilePlayback() {
+  let executions = 0;
+  page.on("request", request => {
+    if (request.method() === "POST" && request.url().endsWith("/v1/behavioral-verification")) executions++;
+  });
+  await page.goto(base+"/learn");
+  await button("Try Example: An exclusive loop bound").click();
+  await page.getByText("Advanced Settings",{exact:true}).click();
+  await page.getByRole("checkbox",{name:"Record runtime trace when available"}).check();
+  const pending = page.waitForResponse(response => response.request().method() === "POST"
+    && response.url().endsWith("/v1/behavioral-verification"));
+  await button("Analyze Intention").click();
+  const recorded = await (await pending).json();
+  assert.equal(recorded.availability.status, "available");
+  await page.getByRole("link",{name:"Research Lab",exact:true}).click();
+
+  const playback = page.getByRole("region",{name:"Execution trace playback"});
+  const position = playback.getByLabel("Trace position");
+  const maximum = Number(await position.getAttribute("max"));
+  assert(maximum > 1, "A real recorded trace is required");
+  const baseline = executions;
+  assert(baseline > 0, "A private worker request is required");
+  const started = performance.now();
+  let rounds = 0;
+  do {
+    const sample = rounds + 1;
+    await measure(`playback-scrub-${sample}`,async()=>{
+      for (let step=0;step<16;step++) {
+        await position.press(step%2 ? "End" : "Home");
+        assert.equal(Number(await position.inputValue()), step%2 ? maximum : 0);
+      }
+      await position.press("Home");
+      await playback.getByLabel("Speed").selectOption("0.25");
+      await button("Play trace").click();
+      await page.waitForFunction(() => document.querySelector('.execution-player input[type="range"]')?.value !== "0");
+      await button("Pause trace").click();
+    });
+    await measure(`playback-theme-switch-${sample}`,async()=>{
+      await button("Settings").click();
+      const theme = sample%2 ? "dark" : "light";
+      const paused = await position.inputValue();
+      await page.getByRole("combobox",{name:"Appearance"}).selectOption(theme);
+      await button("Close").click();
+      await page.waitForFunction(value=>document.documentElement.dataset.theme===value, theme);
+      assert.equal(await position.inputValue(), paused);
+    });
+    rounds++;
+  } while (performance.now() - started < 60_000);
+  assert.equal(executions, baseline, "Playback must reuse the recorded trace");
+  report.playback = {rounds, keyboardScrubs:rounds*16, analyzedRequests:baseline, additionalRequests:executions-baseline,
+    elapsedMilliseconds:Math.round(performance.now()-started)};
+}
 try {
   await client.send("Performance.enable");
   if (process.argv.includes("--dashboard-family")) await profileDashboard();
+  else if (process.argv.includes("--sustained-playback")) await profilePlayback();
   else await profileWorkspaces();
   await mkdir(path.dirname(output),{recursive:true});
   await writeFile(output,JSON.stringify(report,null,2)+"\n");

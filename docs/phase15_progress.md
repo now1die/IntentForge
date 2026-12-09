@@ -507,3 +507,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - DuckDB reproduced elapsed durations losing whole hours in the pinned historical method. The fixed method agreed with Python timedelta, and both Mini-C revisions matched the native outputs across 72 inputs per revision in the isolated worker. The fixture was pinned before scoring. Frozen V2, its comparison profiles and shipped 13 abstained on the defect and matched control in both evidence modes.
 - Frozen V2 now has seven eligible pairs. The V3 paired summary remained identical. The Research Lab exposes the new matched pair using the existing dashboard. [V2 pair](../benchmarks/reports/phase15-documented-narwhals-duration-seconds-v2.json) · [Local timing and resource samples](../audit/phase15/performance/narwhals-v2-resources.json)
+
+### Sustained private playback and maintainer handoff
+
+- The built app performed 208 keyboard scrubs across 13 playback and theme-switch rounds. The paused position survived each theme change and the app reused the initial source-bound trace with zero new executions. Recorded renderer samples cover 63.9 seconds. The maintainer handoff lists the independent reviewer, device, screen-reader, licensing, hosting, rollback and release decisions still required. [Playback samples](../audit/phase15/performance/sustained-playback.json) · [Handoff](phase15_release_readiness.md)

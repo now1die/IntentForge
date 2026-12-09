@@ -26,6 +26,15 @@ Recruit consenting first-time developers. Ask each to open a code example, find 
 
 The maintainer needs to arrange independent adaptation and developer sessions, give each reviewer the pinned revision and record their actual outcomes. The packet provides reproducible commands, task wording and a minimal observation format. [Independent review packet](phase15_independent_review_packet.md)
 
+## Maintainer handoff
+
+- Select independent adaptation reviewers and consenting first-time developers. Record the exact commit, any prior fixture exposure, and observed results in the existing packet. [Independent review packet](phase15_independent_review_packet.md)
+- On physical touch hardware, check graph pan and pinch, candidate switching, playback scrubbing, rotation, and returning from the background in both themes. Record the device, browser, viewport, observed focus or animation behavior and any failures.
+- With an actual screen reader, complete the keyboard flow from a compiler diagnostic to Research evidence and from repair review to the explicit approval prompt. Record the announcements, focus transitions, and any control without a usable name.
+- Approve the root distribution license and review third-party notices for the exact release candidate. [Dependency inventory](../audit/phase15/verification/dependency-licenses.json)
+- Authorize the provider and analysis-only target. Verify Codespaces setup if used, check the provider limits and built routes, confirm the public boundary, and exercise the documented rollback with separate authorization. [Deployment and rollback](phase15_deployment_and_rollback.md)
+- Review the original acceptance matrix and research decisions before approving the proposed `1.0.0-rc.1`. Release publication requires separate approval.
+
 ## Accessibility evidence
 
 Run the automated check with axe-core 4.14.1 and local production previews of the merged baseline and the candidate.

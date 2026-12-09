@@ -1,0 +1,172 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "viewport": "1440×900",
+    "motion": "reduce"
+  },
+  "samples": {
+    "playback-scrub-1": {
+      "elapsedMilliseconds": 4777,
+      "taskMilliseconds": 2175,
+      "heapBytes": 19210384,
+      "heapDeltaBytes": 1227780
+    },
+    "playback-theme-switch-1": {
+      "elapsedMilliseconds": 1168,
+      "taskMilliseconds": 1029,
+      "heapBytes": 15924716,
+      "heapDeltaBytes": -3285668
+    },
+    "playback-scrub-2": {
+      "elapsedMilliseconds": 4236,
+      "taskMilliseconds": 1704,
+      "heapBytes": 15934476,
+      "heapDeltaBytes": 9760
+    },
+    "playback-theme-switch-2": {
+      "elapsedMilliseconds": 948,
+      "taskMilliseconds": 684,
+      "heapBytes": 17223976,
+      "heapDeltaBytes": 1289500
+    },
+    "playback-scrub-3": {
+      "elapsedMilliseconds": 5026,
+      "taskMilliseconds": 2267,
+      "heapBytes": 21170380,
+      "heapDeltaBytes": 3946404
+    },
+    "playback-theme-switch-3": {
+      "elapsedMilliseconds": 867,
+      "taskMilliseconds": 650,
+      "heapBytes": 22440896,
+      "heapDeltaBytes": 1270516
+    },
+    "playback-scrub-4": {
+      "elapsedMilliseconds": 5078,
+      "taskMilliseconds": 2399,
+      "heapBytes": 20645236,
+      "heapDeltaBytes": -1795660
+    },
+    "playback-theme-switch-4": {
+      "elapsedMilliseconds": 907,
+      "taskMilliseconds": 584,
+      "heapBytes": 21873200,
+      "heapDeltaBytes": 1227964
+    },
+    "playback-scrub-5": {
+      "elapsedMilliseconds": 4842,
+      "taskMilliseconds": 1667,
+      "heapBytes": 19928088,
+      "heapDeltaBytes": -1945112
+    },
+    "playback-theme-switch-5": {
+      "elapsedMilliseconds": 1012,
+      "taskMilliseconds": 399,
+      "heapBytes": 21100132,
+      "heapDeltaBytes": 1172044
+    },
+    "playback-scrub-6": {
+      "elapsedMilliseconds": 3670,
+      "taskMilliseconds": 1016,
+      "heapBytes": 18809488,
+      "heapDeltaBytes": -2290644
+    },
+    "playback-theme-switch-6": {
+      "elapsedMilliseconds": 600,
+      "taskMilliseconds": 288,
+      "heapBytes": 19972384,
+      "heapDeltaBytes": 1162896
+    },
+    "playback-scrub-7": {
+      "elapsedMilliseconds": 3899,
+      "taskMilliseconds": 1171,
+      "heapBytes": 17932288,
+      "heapDeltaBytes": -2040096
+    },
+    "playback-theme-switch-7": {
+      "elapsedMilliseconds": 512,
+      "taskMilliseconds": 287,
+      "heapBytes": 19096748,
+      "heapDeltaBytes": 1164460
+    },
+    "playback-scrub-8": {
+      "elapsedMilliseconds": 3576,
+      "taskMilliseconds": 1001,
+      "heapBytes": 17882780,
+      "heapDeltaBytes": -1213968
+    },
+    "playback-theme-switch-8": {
+      "elapsedMilliseconds": 524,
+      "taskMilliseconds": 352,
+      "heapBytes": 19055560,
+      "heapDeltaBytes": 1172780
+    },
+    "playback-scrub-9": {
+      "elapsedMilliseconds": 3853,
+      "taskMilliseconds": 1471,
+      "heapBytes": 18647864,
+      "heapDeltaBytes": -407696
+    },
+    "playback-theme-switch-9": {
+      "elapsedMilliseconds": 544,
+      "taskMilliseconds": 327,
+      "heapBytes": 19812088,
+      "heapDeltaBytes": 1164224
+    },
+    "playback-scrub-10": {
+      "elapsedMilliseconds": 3466,
+      "taskMilliseconds": 832,
+      "heapBytes": 17296996,
+      "heapDeltaBytes": -2515092
+    },
+    "playback-theme-switch-10": {
+      "elapsedMilliseconds": 568,
+      "taskMilliseconds": 375,
+      "heapBytes": 18457380,
+      "heapDeltaBytes": 1160384
+    },
+    "playback-scrub-11": {
+      "elapsedMilliseconds": 3586,
+      "taskMilliseconds": 1258,
+      "heapBytes": 29025976,
+      "heapDeltaBytes": 10568596
+    },
+    "playback-theme-switch-11": {
+      "elapsedMilliseconds": 490,
+      "taskMilliseconds": 334,
+      "heapBytes": 30184020,
+      "heapDeltaBytes": 1158044
+    },
+    "playback-scrub-12": {
+      "elapsedMilliseconds": 4105,
+      "taskMilliseconds": 1397,
+      "heapBytes": 24624592,
+      "heapDeltaBytes": -5559428
+    },
+    "playback-theme-switch-12": {
+      "elapsedMilliseconds": 494,
+      "taskMilliseconds": 336,
+      "heapBytes": 25783424,
+      "heapDeltaBytes": 1158796
+    },
+    "playback-scrub-13": {
+      "elapsedMilliseconds": 4011,
+      "taskMilliseconds": 1220,
+      "heapBytes": 23025720,
+      "heapDeltaBytes": -2757704
+    },
+    "playback-theme-switch-13": {
+      "elapsedMilliseconds": 892,
+      "taskMilliseconds": 816,
+      "heapBytes": 16553804,
+      "heapDeltaBytes": -6471916
+    }
+  },
+  "playback": {
+    "rounds": 13,
+    "keyboardScrubs": 208,
+    "analyzedRequests": 1,
+    "additionalRequests": 0,
+    "elapsedMilliseconds": 63889
+  }
+}

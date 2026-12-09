@@ -110,3 +110,7 @@ The reaching-definition reuse trial reproduced candidate identities and outcomes
 ## Relational solver microbenchmark
 
 Exact integer division and cached candidate columns reduced median time per batch from 5.044 ms to 2.660 ms across three alternating passes per implementation. Each pass timed 20 batches of 20 authored six-site, 14-row systems. The paired edit results matched throughout. Profiling the baseline found 720 Fraction constructions in one such batch. These timings cover the development solver kernel. The registered end-to-end latency gate still applies. [Raw measurements](../audit/phase15/performance/relational-math-solver.json)
+
+## Sustained private trace playback
+
+A built Chromium run recorded the exclusive-loop example through the isolated worker and then ran 13 playback and theme rounds over 63.9 seconds. It checked 208 keyboard scrubs, playback and pause at quarter speed, and preservation of the paused position on every Light or Dark switch. Only the initial trace made a worker request. The sampled renderer heap ranged from 15.9 to 30.2 MB and ended at 16.6 MB. The run used reduced motion at 1440 × 900 while a separate native build was active. It supplies local functional and resource observations. Physical-device results and a controlled performance comparison remain open. [Raw samples](../audit/phase15/performance/sustained-playback.json)
