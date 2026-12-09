@@ -1,0 +1,56 @@
+[
+  {
+    "viewport": 1440,
+    "scroll": 1440,
+    "theme": "light",
+    "violations": [],
+    "needsManualReview": [
+      "color-contrast"
+    ]
+  },
+  {
+    "viewport": 768,
+    "scroll": 768,
+    "theme": "light",
+    "violations": [],
+    "needsManualReview": [
+      "color-contrast"
+    ]
+  },
+  {
+    "viewport": 390,
+    "scroll": 390,
+    "theme": "light",
+    "violations": [],
+    "needsManualReview": [
+      "color-contrast"
+    ]
+  },
+  {
+    "viewport": 1440,
+    "scroll": 1440,
+    "theme": "dark",
+    "violations": [],
+    "needsManualReview": [
+      "color-contrast"
+    ]
+  },
+  {
+    "viewport": 768,
+    "scroll": 768,
+    "theme": "dark",
+    "violations": [],
+    "needsManualReview": [
+      "color-contrast"
+    ]
+  },
+  {
+    "viewport": 390,
+    "scroll": 390,
+    "theme": "dark",
+    "violations": [],
+    "needsManualReview": [
+      "color-contrast"
+    ]
+  }
+]

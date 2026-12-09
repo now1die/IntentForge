@@ -40,6 +40,8 @@ import narwhalsDuration from "../../../benchmarks/reports/phase15-documented-nar
 import narwhalsDurationSource from "../../../benchmarks/phase15_data/documented-narwhals-duration-seconds-v2.json";
 import gtestShard from "../../../benchmarks/reports/phase15-documented-googletest-shard-display-v2.json";
 import gtestShardSource from "../../../benchmarks/phase15_data/documented-googletest-shard-display-v2.json";
+import tennisRound from "../../../benchmarks/reports/phase15-documented-tennis-round-robin-v4.json";
+import tennisRoundSource from "../../../benchmarks/phase15_data/documented-tennis-round-robin-v4.json";
 import luantiSplit from "../../../benchmarks/reports/phase15-documented-luanti-trailing-split-v4.json";
 import luantiSplitSource from "../../../benchmarks/phase15_data/documented-luanti-trailing-split-v4.json";
 import sdlScissor from "../../../benchmarks/reports/phase15-documented-sdl-scissor-edges-v3.json";
@@ -91,6 +93,7 @@ const extensions = {
   processingLines: {report:processingLines, source:processingLinesSource, id:"processing-stack-lines"},
   narwhalsDuration: {report:narwhalsDuration, source:narwhalsDurationSource, id:"narwhals-duration-seconds"},
   gtestShard: {report:gtestShard, source:gtestShardSource, id:"googletest-shard-display"},
+  tennisRound: {report:tennisRound, source:tennisRoundSource, id:"tennis-round-robin"},
   luantiSplit: {report:luantiSplit, source:luantiSplitSource, id:"luanti-trailing-split"},
   sdlScissor: {report:sdlScissor, source:sdlScissorSource, id:"sdl-scissor"},
   dartMoreLcm: {report:dartMoreLcm, source:dartMoreLcmSource, id:"dart-more-lcm"},
@@ -189,6 +192,7 @@ const reportNames={
   processingLines:"phase15-documented-processing-stack-lines-v3.json",
   narwhalsDuration:"phase15-documented-narwhals-duration-seconds-v2.json",
   gtestShard:"phase15-documented-googletest-shard-display-v2.json",
+  tennisRound:"phase15-documented-tennis-round-robin-v4.json",
   luantiSplit:"phase15-documented-luanti-trailing-split-v4.json",
   sdlScissor:"phase15-documented-sdl-scissor-edges-v3.json",
   dartMoreLcm:"phase15-documented-dart-more-lcm-v3.json",
@@ -308,6 +312,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="processingLines" ? `Documented Processing diagnostic lines. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${processingLines.fidelity.tested_pairs} declared frame inputs.`
       : dataset==="narwhalsDuration" ? `Documented Narwhals elapsed seconds. Frozen V2 defect and matched control. DuckDB and Mini-C agree on ${narwhalsDuration.fidelity.tested_pairs} declared durations.`
       : dataset==="gtestShard" ? `Documented GoogleTest shard numbering. One separately frozen defect and one matched control. Native and Mini-C outputs agree on ${gtestShard.fidelity.tested_pairs} declared shard inputs.`
+      : dataset==="tennisRound" ? `Documented tennis round-robin pairing. Frozen V4 defect and matched control. Native and Mini-C outputs agree on ${tennisRound.fidelity.tested_pairs} declared pairings.`
       : dataset==="luantiSplit" ? `Documented Luanti trailing field. One separately frozen defect and one matched control. Native and Mini-C outputs agree on ${luantiSplit.fidelity.tested_pairs} declared split inputs.`
       : dataset==="sdlScissor" ? `Documented SDL scissor edges. One fresh v3 defect and one matched control. Native and Mini-C edges agree on ${sdlScissor.fidelity.tested_pairs} declared rectangles.`
       : dataset==="rayBisect" ? `Documented Ray bisect index bounds. One fresh v3 defect and one matched control. Native and Mini-C schedules agree on ${rayBisect.fidelity.tested_pairs} declared input pairs.`
@@ -355,6 +360,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="processingLines">Phase 15 documented Processing diagnostic lines</option>
         <option value="narwhalsDuration">Phase 15 documented Narwhals elapsed seconds</option>
         <option value="gtestShard">Phase 15 documented GoogleTest shard numbering</option>
+        <option value="tennisRound">Phase 15 documented tennis round-robin pairing</option>
         <option value="luantiSplit">Phase 15 documented Luanti trailing field</option>
         <option value="sdlScissor">Phase 15 documented SDL scissor edges</option>
         <option value="dartMoreLcm">Phase 15 documented dart-more signed LCM</option>

@@ -949,6 +949,7 @@
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-MIT",
     "benchmarks/phase15_data/sdl-scissor-edges/LICENSE.txt",
     "benchmarks/phase15_data/sympy/LICENSE",
+    "benchmarks/phase15_data/tennis-round-robin/LICENSE",
     "benchmarks/phase15_data/three-keyframe-origin/LICENSE"
   ]
 }

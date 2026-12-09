@@ -1432,6 +1432,12 @@ test("presents fresh frozen defects without combining cohort denominators",async
   await expect(table.getByRole("row",{name:/semantic v2/}).getByRole("cell").nth(1)).toHaveText("0/1");
   await dashboard.getByLabel("Inspect failed case").selectOption("semantic-v2/narwhals-duration-seconds/documented-defects");
   await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int duration_seconds");
+  await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("tennisRound");
+  await expect(dashboard).toContainText("94 declared pairings");
+  await expect(table.getByRole("row",{name:/shipped 13/}).getByRole("cell").nth(1)).toHaveText("1/1");
+  await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");
+  await dashboard.getByLabel("Inspect failed case").selectOption("bounded-v4/tennis-round-robin/documented-defect");
+  await expect(dashboard.getByRole("region",{name:"Benchmark case source"})).toContainText("int pairing");
   await dashboard.getByRole("combobox",{name:"Benchmark dataset",exact:true}).selectOption("luantiSplit");
   await expect(dashboard).toContainText("128 declared split inputs");
   await expect(table.getByRole("row",{name:/bounded v4/}).getByRole("cell").nth(1)).toHaveText("0/1");

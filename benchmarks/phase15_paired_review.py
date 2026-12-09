@@ -39,6 +39,7 @@ V4_ARCHIVES = {
     "documented-ricci-signed-parity-v4": "ricci-signed-parity",
     "documented-phaser-zero-selection-v4": "phaser-zero-selection",
     "documented-luanti-trailing-split-v4": "luanti-trailing-split",
+    "documented-tennis-round-robin-v4": "tennis-round-robin",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

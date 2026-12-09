@@ -202,3 +202,9 @@ Each engine received the same supplied examples and was scored against disjoint 
 | Independently sourced | Profile 13, frozen V3 and frozen V4 | 1/2 each | 1/2 each | 0/2 each |
 
 The independent gains came from the existing engines on the weather case. Every engine abstained on Fortio, where the upstream fix changes an operand. The independent development partition is excluded from selection, calibration, final scoring and promotion. Reproduce with `python -m benchmarks.phase15_relational_math --check`. [Development report](../benchmarks/reports/phase15-relational-math-development-v1.json)
+
+## Follow-up recruitment for V2 and V4
+
+In the pinned Narwhals V2 pair, DuckDB and Mini-C agreed on 72 whole-second duration inputs per revision. Frozen V2 and profile 13 abstained in both evidence modes. Across seven guided pairs, V2 recovered one and profile 13 recovered two. The exact paired p-value was 1.0. [Narwhals pair](../benchmarks/reports/phase15-documented-narwhals-duration-seconds-v2.json) · [V2 and V3 paired results](../benchmarks/reports/phase15-paired-review.json)
+
+In the pinned tennis scheduler V4 pair, Python and Mini-C agreed on 94 ordered pairings per revision. The fixed program scheduled every unordered pair exactly once. Profile 13 recovered held-out behavior on the defect, and V4 abstained. Across five guided pairs, V4 recovered zero and profile 13 recovered one. The exact paired p-value was 1.0. [Tennis pair](../benchmarks/reports/phase15-documented-tennis-round-robin-v4.json) · [V4 paired results](../benchmarks/reports/phase15-paired-v4-review.json)
