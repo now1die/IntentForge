@@ -3,7 +3,7 @@ import argparse
 from ctypes import CDLL, c_char_p, c_int, c_ssize_t, c_void_p, string_at
 from ctypes.util import find_library
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, product
 import json
 import re
 from pathlib import Path
@@ -15,7 +15,7 @@ from vm.behavioral_executor import MiniCOracle
 
 from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_fresh_case import verify_adaptation
-from .phase15_screening import ARCHIVES
+from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
 from .phase15_semantic_data import Case
 from .phase15_v4_independent import score
 
@@ -136,6 +136,39 @@ def split_domain(fixture):
     return ((width, mask, bool(empty)) for width, mask, empty in grid(fixture))
 
 
+def tennis_rounds(archive, side, domain):
+    path = archive / f"{side}.py.txt"
+    namespace = {}
+    exec(compile(path.read_text(), str(path), "exec"), namespace)
+    schedule = namespace["_round_robin_rounds"]
+    tournaments = {n: schedule(range(n)) for n in sorted({n for n, _, _ in domain})}
+    if side == "fixed":
+        for n, rows in tournaments.items():
+            pairs = sorted(tuple(sorted(pair)) for row in rows for pair in row)
+            if pairs != list(combinations(range(n), 2)):
+                raise ValueError("The fixed schedule does not meet the complete-pairing invariant")
+    for n, round_index, slot in domain:
+        a, b = tournaments[n][round_index][slot]
+        yield 16 * a + b
+
+
+def tennis_expected(args):
+    n, round_index, slot = args
+    # The fixed player is at the top of the circle. Rotating back identifies
+    # the positions of each diametrical pair before the round.
+    ring = tuple(range(1, n))
+    offset = (len(ring) - round_index) % len(ring)
+    rotated = ring[offset:] + ring[:offset]
+    if slot == 0:
+        return rotated[0]
+    return 16 * rotated[slot] + rotated[-slot]
+
+
+def tennis_domain(fixture):
+    return ((n, round_index, slot) for n in fixture["player_counts"]
+            for round_index in range(n - 1) for slot in range(n // 2))
+
+
 def score_v2(oracle, case, expected):
     supplied, held = (tuple(Vector(arguments=args, expected=expected(args)) for args in partition)
                       for partition in (case.supplied, case.held))
@@ -145,14 +178,15 @@ def score_v2(oracle, case, expected):
 CASES = {
     "googletest-shard-display": ("v2", googletest, shard_expected, shard_domain, score_v2),
     "luanti-trailing-split": ("v4", luanti, split_expected, split_domain, score),
+    "tennis-round-robin": ("v4", tennis_rounds, tennis_expected, tennis_domain, score),
 }
 
 
-def replay(archive):
+def verify(archive):
     profile, native, expected, build_domain, scorer = CASES[archive]
     stem = f"documented-{archive}-{profile}"
     fixture, digest = checked_manifest(DATA / f"{stem}.json", archive,
-                                       sorted(f"{peer}.json" for peer in ARCHIVES if peer != stem))
+                                       sorted(f"{peer}.json" for peer in (ARCHIVES.keys() | DEVELOPMENT_ARCHIVES.keys()) - {stem}))
     freeze_path = (DATA / "bounded-v4-freeze.json" if profile == "v4"
                    else DATA.parent / "reports" / "phase15-semantic-development-v2.json")
     freeze = freeze_path.read_bytes()
@@ -173,24 +207,32 @@ def replay(archive):
                 supplied, held, fixture["entry"])
     freeze_fields = ({"configuration_revision": json.loads(freeze)["configuration_revision"]} if profile == "v4"
                      else {"authored_freeze_sha256": sha256(freeze).hexdigest()})
-    return {"schema_version": 1, "repository": fixture["repository"], "partition": fixture["partition"],
+    report = {"schema_version": 1, "repository": fixture["repository"], "partition": fixture["partition"],
             "manifest_sha256": digest, **freeze_fields,
             "denominators": {"documented_defects": 1, "clean_controls": 1, "projects": 1, "families": 1},
             "fidelity": {"tested_pairs": len(domain), "changed_pairs": len(changed),
                          "changed_supplied": len(changed.intersection(supplied)),
                          "changed_held": len(changed.intersection(held)), "supplied": len(supplied), "held": len(held)},
-            "promotion": "sample_below_preregistered_threshold", "rows": scorer(oracle, case, expected)}
+            "promotion": "sample_below_preregistered_threshold"}
+    return oracle, case, expected, scorer, report
+
+
+def replay(archive):
+    oracle, case, expected, scorer, report = verify(archive)
+    return report | {"rows": scorer(oracle, case, expected)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", choices=sorted(CASES), nargs="?")
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--parity", action="store_true")
     args = parser.parse_args()
     if args.archive is None and not args.check:
         parser.error("Choose a specific archive when printing a report")
     for archive in (args.archive,) if args.archive else CASES:
-        report = replay(archive)
+        report = verify(archive)[-1] if args.parity else replay(archive)
         if args.check:
             path = DATA.parent / "reports" / f"phase15-{report['partition']}.json"
             if report != json.loads(path.read_text()):
