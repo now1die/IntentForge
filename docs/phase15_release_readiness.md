@@ -32,7 +32,7 @@ The maintainer needs to arrange independent adaptation and developer sessions, g
 - On physical touch hardware, check graph pan and pinch, candidate switching, playback scrubbing, rotation, and returning from the background in both themes. Record the device, browser, viewport, observed focus or animation behavior and any failures.
 - With an actual screen reader, complete the keyboard flow from a compiler diagnostic to Research evidence and from repair review to the explicit approval prompt. Record the announcements, focus transitions, and any control without a usable name.
 - Approve the root distribution license and review third-party notices for the exact release candidate. [Dependency inventory](../audit/phase15/verification/dependency-licenses.json)
-- Authorize the provider and analysis-only target. Verify Codespaces setup if used, check the provider limits and built routes, confirm the public boundary, and exercise the documented rollback with separate authorization. [Deployment and rollback](phase15_deployment_and_rollback.md)
+- Verify the privately forwarded Codespaces preview if used. Authorize the provider and analysis-only target, then check provider limits, the built routes and the public execution boundary. Exercise the rollback after separate authorization. [Codespaces setup](phase11_5_codespaces_setup.md) · [Deployment and rollback](phase15_deployment_and_rollback.md)
 - Review the original acceptance matrix and research decisions before approving the proposed `1.0.0-rc.1`. Release publication requires separate approval.
 
 ## Accessibility evidence

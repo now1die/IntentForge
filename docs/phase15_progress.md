@@ -529,3 +529,7 @@ Report the same Chromium measurements before and after. The initial production e
 
 - Pinned XRayVision's exact-multiple pagination defect separately from final and selection cohorts. Both revisions matched their Mini-C projection on 297 synthetic count and page-size inputs in the isolated worker. There were 59 changed inputs, with affected cases in both partitions. The fixed result agreed with the independent quotient-and-remainder oracle.
 - The unchanged development operator and all four compared profiles abstained on the fresh probe. There was no alert on the correct control. The fix requires distinguishing zero and partial pages from exact multiples. The source contains no alternate branch to transfer. The result keeps the observed development improvement limited to the two exposed cases. [Fresh probe](../benchmarks/reports/phase15-development-xrayvision-page-count.json)
+
+### Partition and review handoff checks
+
+- The screening registry now rejects duplicate repositories and families inside each frozen profile, external selection and development partition. Both paired summaries reproduced and the registry checked 37 research registrations, three independent development registrations and 16 exclusions. The packet links reproducible local replays and the Codespaces handoff points to the existing private-forwarding guide.

@@ -18,6 +18,16 @@ python -m benchmarks.phase15_tick_difference --check
 
 The Guava runner needs a JDK with Java source-file mode. The MicroPython runner needs a C17 compiler under `cc`. Run these pinned fixture replays in the local research environment. [Research methods and frozen cohorts](phase15_independent_evaluation.md)
 
+For the follow-up cases, use Go for etxt and DuckDB 1.4.3 in the local research environment for Narwhals. The tennis and pagination replays use Python. Review the unchanged outcomes alongside the new groups.
+
+```sh
+python -m benchmarks.phase15_etxt_selection --check
+python -m benchmarks.phase15_narwhals_v2 --check
+python -m benchmarks.phase15_later_cohorts tennis-round-robin --check
+python -m benchmarks.phase15_fresh_math_development --check
+python -m benchmarks.phase15_screening
+```
+
 ## Developer usability
 
 Give the participant the tasks without demonstrating their solution. Record completed, completed with help or blocked. Ask what the interface establishes before providing hints.

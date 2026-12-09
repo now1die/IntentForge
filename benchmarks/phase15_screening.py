@@ -78,6 +78,7 @@ def verify():
     if set(ARCHIVES) != final_archives | v4 | selection or set(all_selection) != selection:
         raise ValueError("Every registered research archive needs a named partition")
     occupied = {}
+    registered = {}
     registered_shapes = {}
     final_candidates = set()
     selection_candidates = set()
@@ -89,6 +90,7 @@ def verify():
         for stem in sorted(stems):
             path = DATA / f"{stem}.json"
             manifest, digest = checked_manifest(path, archives[stem], ("manifest-v1.json", "documented-v1.json"))
+            registered[stem] = manifest
             if stem in final_archives or stem in v4:
                 _, paired = case_pair(stem, V4_COHORT_LABELS) if stem in v4 else case_pair(stem)
                 final_candidates.update(observation["id"] for row in paired.values()
@@ -120,9 +122,16 @@ def verify():
                 previous = registered_shapes.setdefault(key, stem)
                 if previous != stem:
                     raise ValueError(f"Duplicated program or AST shape in {previous} and {stem}")
-            for key in {manifest["family"], manifest["repository"].lower()}:
+            for key in {manifest["family"].casefold(), manifest["repository"].casefold()}:
                 if occupied.setdefault(key, group) != group:
                     raise ValueError(f"Cross-cohort overlap in {stem}")
+    for group, stems in (*COHORTS.items(), ("bounded-v4", v4), ("external selection", selection),
+                         ("independent development", DEVELOPMENT_ARCHIVES)):
+        for field in ("repository", "family"):
+            keys = {registered[stem][field].casefold() for stem in stems}
+            if len(keys) != len(stems):
+                raise ValueError(f"Repeated {field} in {group}")
+
     if final_candidates & selection_candidates:
         raise ValueError("Candidate identity overlap between external selection and final evaluation")
     excluded = json.loads((DATA / "screening-exclusions.json").read_text())
