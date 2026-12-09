@@ -28,8 +28,9 @@ OPENTTD = "documented-openttd-road-snow-v3"
 PROCESSING = "documented-processing-stack-lines-v3"
 CPYTHON = "documented-cpython-tier-thresholds-v2"
 GOOGLETEST = "documented-googletest-shard-display-v2"
+NARWHALS = "documented-narwhals-duration-seconds-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }

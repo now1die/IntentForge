@@ -36,6 +36,8 @@ import ttdSnow from "../../../benchmarks/reports/phase15-documented-openttd-road
 import ttdSnowSource from "../../../benchmarks/phase15_data/documented-openttd-road-snow-v3.json";
 import processingLines from "../../../benchmarks/reports/phase15-documented-processing-stack-lines-v3.json";
 import processingLinesSource from "../../../benchmarks/phase15_data/documented-processing-stack-lines-v3.json";
+import narwhalsDuration from "../../../benchmarks/reports/phase15-documented-narwhals-duration-seconds-v2.json";
+import narwhalsDurationSource from "../../../benchmarks/phase15_data/documented-narwhals-duration-seconds-v2.json";
 import gtestShard from "../../../benchmarks/reports/phase15-documented-googletest-shard-display-v2.json";
 import gtestShardSource from "../../../benchmarks/phase15_data/documented-googletest-shard-display-v2.json";
 import luantiSplit from "../../../benchmarks/reports/phase15-documented-luanti-trailing-split-v4.json";
@@ -87,6 +89,7 @@ const extensions = {
   threeKeyframe: {report:threeKeyframe, source:threeKeyframeSource, id:"three-keyframe-origin"},
   ttdSnow: {report:ttdSnow, source:ttdSnowSource, id:"openttd-road-snow"},
   processingLines: {report:processingLines, source:processingLinesSource, id:"processing-stack-lines"},
+  narwhalsDuration: {report:narwhalsDuration, source:narwhalsDurationSource, id:"narwhals-duration-seconds"},
   gtestShard: {report:gtestShard, source:gtestShardSource, id:"googletest-shard-display"},
   luantiSplit: {report:luantiSplit, source:luantiSplitSource, id:"luanti-trailing-split"},
   sdlScissor: {report:sdlScissor, source:sdlScissorSource, id:"sdl-scissor"},
@@ -184,6 +187,7 @@ const reportNames={
   threeKeyframe:"phase15-documented-three-keyframe-origin-v3.json",
   ttdSnow:"phase15-documented-openttd-road-snow-v3.json",
   processingLines:"phase15-documented-processing-stack-lines-v3.json",
+  narwhalsDuration:"phase15-documented-narwhals-duration-seconds-v2.json",
   gtestShard:"phase15-documented-googletest-shard-display-v2.json",
   luantiSplit:"phase15-documented-luanti-trailing-split-v4.json",
   sdlScissor:"phase15-documented-sdl-scissor-edges-v3.json",
@@ -302,6 +306,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       : dataset==="threeKeyframe" ? `Documented Three.js first keyframe. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${threeKeyframe.fidelity.tested_pairs} declared track inputs.`
       : dataset==="ttdSnow" ? `Documented OpenTTD road snow. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${ttdSnow.fidelity.tested_pairs} declared terrain inputs.`
       : dataset==="processingLines" ? `Documented Processing diagnostic lines. One fresh v3 defect and one matched control. Native and Mini-C behavior agrees on ${processingLines.fidelity.tested_pairs} declared frame inputs.`
+      : dataset==="narwhalsDuration" ? `Documented Narwhals elapsed seconds. Frozen V2 defect and matched control. DuckDB and Mini-C agree on ${narwhalsDuration.fidelity.tested_pairs} declared durations.`
       : dataset==="gtestShard" ? `Documented GoogleTest shard numbering. One separately frozen defect and one matched control. Native and Mini-C outputs agree on ${gtestShard.fidelity.tested_pairs} declared shard inputs.`
       : dataset==="luantiSplit" ? `Documented Luanti trailing field. One separately frozen defect and one matched control. Native and Mini-C outputs agree on ${luantiSplit.fidelity.tested_pairs} declared split inputs.`
       : dataset==="sdlScissor" ? `Documented SDL scissor edges. One fresh v3 defect and one matched control. Native and Mini-C edges agree on ${sdlScissor.fidelity.tested_pairs} declared rectangles.`
@@ -348,6 +353,7 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
         <option value="threeKeyframe">Phase 15 documented Three.js first keyframe</option>
         <option value="ttdSnow">Phase 15 documented OpenTTD road snow</option>
         <option value="processingLines">Phase 15 documented Processing diagnostic lines</option>
+        <option value="narwhalsDuration">Phase 15 documented Narwhals elapsed seconds</option>
         <option value="gtestShard">Phase 15 documented GoogleTest shard numbering</option>
         <option value="luantiSplit">Phase 15 documented Luanti trailing field</option>
         <option value="sdlScissor">Phase 15 documented SDL scissor edges</option>

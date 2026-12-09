@@ -931,6 +931,7 @@
     "benchmarks/phase15_data/micropython/LICENSE",
     "benchmarks/phase15_data/micropython/NOTICE",
     "benchmarks/phase15_data/more-itertools/LICENSE.txt",
+    "benchmarks/phase15_data/narwhals-duration-seconds/LICENSE",
     "benchmarks/phase15_data/openimageio-negative-floor/LICENSE",
     "benchmarks/phase15_data/openttd-road-snow/COPYING.md",
     "benchmarks/phase15_data/pandas-year-range/LICENSE",
