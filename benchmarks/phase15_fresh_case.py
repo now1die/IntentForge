@@ -13,6 +13,7 @@ EXTERNAL_SELECTION_ARCHIVES = (
     "external-selection-openimageio-negative-floor.json",
     "external-selection-click-eta-rounding.json",
     "external-selection-psychopy-earlier-trial.json",
+    "external-selection-etxt-alignment.json",
 )
 
 V3_EXPOSURES = (

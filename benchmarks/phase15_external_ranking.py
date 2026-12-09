@@ -13,14 +13,14 @@ from vm.behavioral_executor import MiniCOracle
 from .phase15_bounded_ranking import candidate_design, rank_orders, training_rows
 from .phase15_contractual_evaluate import models, partitions
 from .phase15_extension import DATA
-from .phase15_screening import SELECTION_REPORTS, verify
+from .phase15_screening import ADDITIONAL_SELECTION_REPORTS, SELECTION_REPORTS, verify
 from .phase15_semantic_data import Case
 from .phase15_semantic_evaluate import metrics, vectors
 
 REPORT = DATA.parent / "reports" / "phase15-external-selection-ranking-v1.json"
 
 
-def run():
+def run(*, extended=False):
     verify()
     partitions()
     oracle = MiniCOracle()
@@ -28,7 +28,8 @@ def run():
     fitted = models(matrix, labels)
     totals = defaultdict(lambda: {"top1": 0, "top3": 0, "recall": 0, "false_alerts": 0})
     results = []
-    for stem, filename in SELECTION_REPORTS.items():
+    reports = SELECTION_REPORTS | ADDITIONAL_SELECTION_REPORTS if extended else SELECTION_REPORTS
+    for stem, filename in reports.items():
         path = DATA.parent / "reports" / filename
         archive = path.read_bytes()
         report = json.loads(archive)
@@ -59,7 +60,7 @@ def run():
     return {
         "schema_version": 1, "scope": "Authored development training with independent selection only",
         "scikit_learn": sklearn.__version__, "authored_training_candidates": len(labels),
-        "defect_groups": len(SELECTION_REPORTS), "matched_controls": len(SELECTION_REPORTS),
+        "defect_groups": len(reports), "matched_controls": len(reports),
         "candidate_labels": sum(bool(row["generated"]) for row in results),
         "calibration": "insufficient_independent_labels", "rankers": dict(totals), "observations": results,
     }
@@ -68,9 +69,12 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    data = run()
-    if parser.parse_args().check:
-        if data != json.loads(REPORT.read_text()):
+    parser.add_argument("--extended", action="store_true")
+    args = parser.parse_args()
+    data = run(extended=args.extended)
+    report = REPORT.with_name("phase15-external-selection-ranking-etxt.json") if args.extended else REPORT
+    if args.check:
+        if data != json.loads(report.read_text()):
             raise SystemExit("Independent selection ranking results differ.")
         print("Independent selection ranking report reproduced.")
     else:

@@ -16,12 +16,16 @@ SELECTION_REPORTS = {
     "external-selection-click-eta-rounding": "phase15-external-selection-click-eta-rounding-v1.json",
     "external-selection-psychopy-earlier-trial": "phase15-external-selection-psychopy-earlier-trial-v1.json",
 }
+ADDITIONAL_SELECTION_REPORTS = {
+    "external-selection-etxt-alignment": "phase15-external-selection-etxt-alignment-v1.json",
+}
 ARCHIVES = {
     "documented-extension-v2": "guava",
     "documented-prime-cache-v2": "sympy",
     "documented-bit-width-v2": "boltons",
     "documented-cpython-tier-thresholds-v2": "cpython-tier-thresholds",
     "documented-googletest-shard-display-v2": "googletest-shard-display",
+    "documented-narwhals-duration-seconds-v2": "narwhals-duration-seconds",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",
@@ -47,6 +51,7 @@ ARCHIVES = {
     "documented-processing-stack-lines-v3": "processing-stack-lines",
     "external-selection-click-eta-rounding": "click-eta-rounding",
     "external-selection-psychopy-earlier-trial": "psychopy-earlier-trial",
+    "external-selection-etxt-alignment": "etxt-alignment",
     **V4_ARCHIVES,
 }
 
@@ -68,7 +73,8 @@ def verify():
     final_archives = set().union(*COHORTS.values())
     v4 = set(V4_ARCHIVES)
     selection = {name.removesuffix(".json") for name in EXTERNAL_SELECTION_ARCHIVES}
-    if set(ARCHIVES) != final_archives | v4 | selection or set(SELECTION_REPORTS) != selection:
+    all_selection = SELECTION_REPORTS | ADDITIONAL_SELECTION_REPORTS
+    if set(ARCHIVES) != final_archives | v4 | selection or set(all_selection) != selection:
         raise ValueError("Every registered research archive needs a named partition")
     occupied = {}
     registered_shapes = {}
@@ -87,7 +93,7 @@ def verify():
                 final_candidates.update(observation["id"] for row in paired.values()
                                         for outcomes in row["outcomes"].values() for observation in outcomes)
             elif stem in selection:
-                report = json.loads((DATA.parent / "reports" / SELECTION_REPORTS[stem]).read_text())
+                report = json.loads((DATA.parent / "reports" / all_selection[stem]).read_text())
                 if report["manifest_sha256"] != digest or report["repository"] != manifest["repository"]:
                     raise ValueError(f"Report provenance mismatch in {stem}")
                 observations = [row["observations"] for row in report["rows"]]

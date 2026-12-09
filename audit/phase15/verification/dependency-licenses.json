@@ -915,6 +915,7 @@
     "benchmarks/phase15_data/dask-rolling-lookback/LICENSE",
     "benchmarks/phase15_data/dateutil/LICENSE.txt",
     "benchmarks/phase15_data/ethiocal-new-year/LICENSE",
+    "benchmarks/phase15_data/etxt-alignment/LICENSE",
     "benchmarks/phase15_data/fortio-recordn/LICENSE",
     "benchmarks/phase15_data/gnucash-fiscal-quarter/LICENSE",
     "benchmarks/phase15_data/go-binomial/LICENSE",

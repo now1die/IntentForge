@@ -91,7 +91,8 @@ def verify():
             vector = Vector(arguments=args, expected=expected(args))
             result = oracle.verify(fixture[key], fixture["entry"], (vector,), ExecutionLimits())
             if value == "ARRAY_BOUNDS":
-                if result.issue is None or result.issue.code != value or result.observations:
+                issue = result.execution.issue if result.execution else None
+                if result.status != Status.BEHAVIOR_UNKNOWN or issue is None or issue.code != value or result.observations:
                     raise ValueError("Mini-C bounds observation differs from native")
             elif result.status != Status.MATCHES_SUPPLIED_TESTS or result.observations[0].actual != value:
                 raise ValueError("Mini-C alignment differs from native")
