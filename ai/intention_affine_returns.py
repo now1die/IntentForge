@@ -323,7 +323,7 @@ def contract_values(parameters, expression, kind, inputs, deadline):
     return values
 
 
-def experiment_affine_contract(source, entry, bounds, return_expression, *, precondition=None, examples=()):
+def experiment_affine_contract(source, entry, bounds, return_expression, *, precondition=None, examples=(), runner=None):
     """Solve against every admitted input of a small explicit integer contract."""
     configuration = "bounded-affine-contract-development"
     empty = {"decision": "ABSTAIN", "candidates": [], "configuration": configuration}
@@ -354,8 +354,11 @@ def experiment_affine_contract(source, entry, bounds, return_expression, *, prec
     except (ContextLimit, ProjectionLimit, RecursionError):
         return empty | {"status": "analysis_limited"}
     labels = tuple(Example(args, result) for args, result in expected.items())
-    report = search(source, entry, labels, allowed={OPERATOR}, prepared=context,
-                    valid_input=expected.__contains__,
-                    specification_id=[spec.summary()["input_domain"], precondition, return_expression],
-                    augment=lambda context, program, _: affine_sites(context, program, entry, labels))
+    constraints = dict(prepared=context, valid_input=expected.__contains__,
+                       specification_id=[spec.summary()["input_domain"], precondition, return_expression])
+    if runner is None:
+        report = search(source, entry, labels, allowed={OPERATOR}, **constraints,
+                        augment=lambda context, program, _: affine_sites(context, program, entry, labels))
+    else:
+        report = runner(source, entry, labels, **constraints)
     return report | {"configuration": configuration, "contract_inputs": len(inputs)}
