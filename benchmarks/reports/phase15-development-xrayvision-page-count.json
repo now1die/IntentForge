@@ -1,0 +1,149 @@
+{
+  "control": {
+    "development": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "profile-13": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "v2": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "v3": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "v4": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    }
+  },
+  "defect": {
+    "development": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "profile-13": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "v2": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "v3": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    },
+    "v4": {
+      "metrics": {
+        "abstained": true,
+        "any_supplied": false,
+        "emitted": 0,
+        "false_alert": false,
+        "pool_exact": false,
+        "pool_recall": false,
+        "top1": false,
+        "top1_exact": false,
+        "top3": false
+      },
+      "outcomes": []
+    }
+  },
+  "differing_inputs": 59,
+  "manifest_sha256": "a7d9a461ba5ac1e335e59f72388a2423ac95553a6161e5ff5132a50450d83715",
+  "native_inputs": 297
+}

@@ -59,6 +59,7 @@ ARCHIVES = {
 DEVELOPMENT_ARCHIVES = {
     "development-dank-weather-display": "dank-weather-display",
     "development-fortio-recordn": "fortio-recordn",
+    "development-xrayvision-page-count": "xrayvision-page-count",
 }
 
 

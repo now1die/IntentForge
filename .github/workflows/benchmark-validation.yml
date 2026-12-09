@@ -144,4 +144,5 @@ jobs:
       - run: python -m benchmarks.phase15_screening
       - run: python -m benchmarks.phase15_relational_math --check
       - run: python -m benchmarks.phase15_math_development --check
+      - run: python -m benchmarks.phase15_fresh_math_development --check
       - run: python -m benchmarks.phase15_bounded_ranking --check
