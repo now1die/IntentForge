@@ -1,0 +1,74 @@
+{
+  "archive_sha256": {
+    "LICENSE": "44f7244a95ee0468827621aa87e273858bc99a9865261bf6934ce63b9ca066b7",
+    "buggy-align.go.txt": "e30eb4354307de52a57277cbb893c6e9367172cb9b79bd8bd8d93db94e856a18",
+    "buggy-aligns.go.txt": "318bca00237785675941f6c7fd5db1daec0e14622193f014f64acb4d6a5b0dcc",
+    "buggy-color_markup.go.txt": "318bca00237785675941f6c7fd5db1daec0e14622193f014f64acb4d6a5b0dcc",
+    "fixed-align.go.txt": "e30eb4354307de52a57277cbb893c6e9367172cb9b79bd8bd8d93db94e856a18",
+    "fixed-aligns.go.txt": "9e28feb626c6d89d69968f3e2ed22402f9bc8ffc80456ad8cea470dfc2082ca0",
+    "fixed-color_markup.go.txt": "9e28feb626c6d89d69968f3e2ed22402f9bc8ffc80456ad8cea470dfc2082ca0"
+  },
+  "buggy_revision": "422e13040a534c08d03b079fb571033fafa8ac12",
+  "eligibility": "development_and_selection_only",
+  "eligible_trigger": "One first-entry trigger per historical alignment sequence. The two example implementations share one family and one selection group.",
+  "entry": "previous_alignment",
+  "family": "cyclic-alignment-predecessor",
+  "fix": "https://github.com/tinne26/etxt/commit/eff60544b14cc01be8be51d02becfd64fa7badb7",
+  "fixed_revision": "eff60544b14cc01be8be51d02becfd64fa7badb7",
+  "held": [
+    [
+      0,
+      128
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      12
+    ]
+  ],
+  "license": "MIT",
+  "partition": "external-selection",
+  "paths": [
+    "renderer.go",
+    "examples/ebiten/aligns/main.go",
+    "examples/ebiten/color_markup/main.go"
+  ],
+  "reference": "int previous_alignment(int axis, int target) {\n    int aligns[7];\n    int size = 3;\n    if (axis == 0) {\n        aligns[0] = 32; aligns[1] = 64; aligns[2] = 128;\n    } else {\n        size = 7;\n        aligns[0] = 1; aligns[1] = 3; aligns[2] = 2; aligns[3] = 9;\n        aligns[4] = 4; aligns[5] = 8; aligns[6] = 12;\n    }\n    for (int i = 0; i < size; i++) {\n        if (aligns[i] == target) return aligns[(i + size - 1) % size];\n    }\n    return -1;\n}\n",
+  "repository": "tinne26/etxt",
+  "scope": "The two front-end examples call the same cyclic predecessor operation on reachable alignment values. Compile their pinned helpers with the pinned renderer type, enum and arrays. Observe a Go runtime bounds panic as the distinct Mini-C ARRAY_BOUNDS outcome. Compare only reachable axis and alignment pairs.",
+  "source": "int previous_alignment(int axis, int target) {\n    int aligns[7];\n    int size = 3;\n    if (axis == 0) {\n        aligns[0] = 32; aligns[1] = 64; aligns[2] = 128;\n    } else {\n        size = 7;\n        aligns[0] = 1; aligns[1] = 3; aligns[2] = 2; aligns[3] = 9;\n        aligns[4] = 4; aligns[5] = 8; aligns[6] = 12;\n    }\n    for (int i = 0; i < size; i++) {\n        if (aligns[i] == target) return aligns[i - 1 % size];\n    }\n    return -1;\n}\n",
+  "supplied": [
+    [
+      0,
+      32
+    ],
+    [
+      0,
+      64
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      8
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

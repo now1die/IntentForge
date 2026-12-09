@@ -1,0 +1,15 @@
+var horzAligns = []etxt.Align{etxt.Left, etxt.HorzCenter, etxt.Right}
+var vertAligns = []etxt.Align{
+	etxt.Top, etxt.CapLine, etxt.Midline, etxt.VertCenter, etxt.Baseline,
+	etxt.Bottom, etxt.LastBaseline,
+}
+
+func prevAlign(aligns []etxt.Align, align etxt.Align) etxt.Align {
+	for n, nthAlign := range aligns {
+		if nthAlign != align {
+			continue
+		}
+		return aligns[(n+len(aligns)-1)%len(aligns)]
+	}
+	panic("failed to find previous align")
+}
