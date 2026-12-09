@@ -13,3 +13,7 @@ The advanced interruption recording adds actual graph fit and zoom interruption,
 The graph fit animation cancels when the document becomes hidden. The Chromium regression starts an actual fit, checks that it is active, dispatches a simulated visibility change, and verifies cancellation.
 
 A manual visual sample of the existing interruption recording checked the startup-to-workspace presentation, the retained navigation shell, the Intention diff and Learning layout. This review used the recorded browser session. A separate headed Chromium check used native X11 keyboard input to switch tabs. Home entered the foreground and its particle frames advanced, then Chromium hid the tab and the application held frame 119 for the one-second observation window. Physical touch and broader live timing remain open. [Native tab evidence](../audit/phase15/verification/native-tab-visibility.json)
+
+### Interrupted candidate selection
+
+Built Chromium exercised six rapid switches between genuine competing Intention candidates, then confirmed the selected evidence and the absence of a repair approval dialog. The same run passed rapid route switching and interruption of a pending benchmark cohort. It used the analysis-only preview and exercised emulated layout widths. Physical touch and additional actual background-tab interactions remain open.

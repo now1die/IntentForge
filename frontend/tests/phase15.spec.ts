@@ -1266,6 +1266,11 @@ test("compares genuine ambiguous candidates without treating rank as verificatio
   await expect(candidateNodes.first()).not.toHaveAttribute("aria-label",first!);
   await candidate.selectOption({index:1});
   await expect(candidateNodes.first()).toHaveAttribute("aria-label",first!);
+  // Change selection again without waiting for the intermediate graph to settle.
+  for (const index of [2,1,2,1,2,1]) await candidate.selectOption({index});
+  await expect(candidateNodes).toHaveCount(1);
+  await expect(candidateNodes.first()).toHaveAttribute("aria-label",first!);
+  await expect(page.getByRole("dialog",{name:"Review source change"})).toHaveCount(0);
   await page.setViewportSize({width:390,height:844});
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });
