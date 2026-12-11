@@ -31,8 +31,10 @@ GOOGLETEST = "documented-googletest-shard-display-v2"
 NARWHALS = "documented-narwhals-duration-seconds-v2"
 UNDERSCORE = "documented-underscore-last-count-v2"
 DATE_FNS = "documented-date-fns-weekend-endpoint-v2"
+MOMENT = "documented-moment-offset-range-v2"
+RAMDA = "documented-ramda-zero-drop-transducer-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -44,6 +46,8 @@ V4_ARCHIVES = {
     "documented-tennis-round-robin-v4": "tennis-round-robin",
     "documented-hpx-empty-any-of-v4": "hpx-empty-any-of",
     "documented-simple-statistics-quartile-v4": "simple-statistics-quartile",
+    "documented-es-toolkit-pull-at-v4": "es-toolkit-pull-at",
+    "documented-humanize-whole-year-rounding-v4": "humanize-whole-year-rounding",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

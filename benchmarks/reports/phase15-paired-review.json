@@ -916,19 +916,21 @@
     "target_defect_pairs": 20
   },
   "semantic-v2": {
-    "additional_defect_pairs_needed": 11,
+    "additional_defect_pairs_needed": 9,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 9,
+        "experimental": 11,
         "experimental_only": 0,
-        "pairs": 9,
-        "shipped": 9,
+        "pairs": 11,
+        "shipped": 11,
         "shipped_only": 0
       },
       "experimental_outcomes": [
         "insufficient_examples",
         "unsupported_domain",
+        "insufficient_examples",
+        "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples",
@@ -941,7 +943,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1072,6 +1074,24 @@
             "shipped_only": 0
           }
         },
+        "signed-timezone-offset-field-bounds": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "tail-count-negative-slice-origin": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -1107,13 +1127,31 @@
             "shipped": 0,
             "shipped_only": 0
           }
+        },
+        "zero-capacity-tail-drop-transducer-identity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
         }
       },
       "pool_exact": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1121,7 +1159,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1129,7 +1167,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1137,28 +1175,28 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
-          0,
-          0.299153
+          0.0,
+          0.25884
         ],
         "shipped": [
-          0,
-          0.299153
+          0.0,
+          0.25884
         ]
       }
     },
     "examples": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 7,
-        "experimental_only": 1,
-        "pairs": 9,
-        "shipped": 7,
+        "experimental": 9,
+        "experimental_only": 2,
+        "pairs": 11,
+        "shipped": 8,
         "shipped_only": 1
       },
       "experimental_outcomes": [
@@ -1170,13 +1208,15 @@
         "no_compatible_edit",
         "no_compatible_edit",
         "no_compatible_edit",
-        "compatible"
+        "compatible",
+        "no_compatible_edit",
+        "no_compatible_edit"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1307,6 +1347,24 @@
             "shipped_only": 0
           }
         },
+        "signed-timezone-offset-field-bounds": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "tail-count-negative-slice-origin": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -1342,13 +1400,31 @@
             "shipped": 1,
             "shipped_only": 1
           }
+        },
+        "zero-capacity-tail-drop-transducer-identity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
         }
       },
       "pool_exact": {
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 2,
         "shipped_only": 1
       },
@@ -1356,15 +1432,15 @@
         "exact_paired_p": 1.0,
         "experimental": 2,
         "experimental_only": 1,
-        "pairs": 9,
-        "shipped": 2,
-        "shipped_only": 1
+        "pairs": 11,
+        "shipped": 3,
+        "shipped_only": 2
       },
       "top1": {
         "exact_paired_p": 1.0,
         "experimental": 2,
         "experimental_only": 1,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 2,
         "shipped_only": 1
       },
@@ -1372,23 +1448,23 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 0,
-        "pairs": 9,
+        "pairs": 11,
         "shipped": 2,
         "shipped_only": 1
       },
       "top1_wilson_95": {
         "experimental": [
-          0.063224,
-          0.547417
+          0.051367,
+          0.476986
         ],
         "shipped": [
-          0.063224,
-          0.547417
+          0.051367,
+          0.476986
         ]
       }
     },
-    "families": 9,
-    "projects": 9,
+    "families": 11,
+    "projects": 11,
     "reports": [
       "phase15-documented-extension-v2.json",
       "phase15-documented-prime-cache-v2.json",
@@ -1398,7 +1474,9 @@
       "phase15-documented-googletest-shard-display-v2.json",
       "phase15-documented-narwhals-duration-seconds-v2.json",
       "phase15-documented-underscore-last-count-v2.json",
-      "phase15-documented-date-fns-weekend-endpoint-v2.json"
+      "phase15-documented-date-fns-weekend-endpoint-v2.json",
+      "phase15-documented-moment-offset-range-v2.json",
+      "phase15-documented-ramda-zero-drop-transducer-v2.json"
     ],
     "target_defect_pairs": 20
   }
