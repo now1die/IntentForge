@@ -2,12 +2,15 @@
 import argparse
 from ctypes import CDLL, c_char_p, c_int, c_ssize_t, c_void_p, string_at
 from ctypes.util import find_library
+from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations, product
 import json
 import re
 from pathlib import Path
+from shutil import copytree
 from subprocess import run
+import sys
 from tempfile import TemporaryDirectory
 
 from ai.behavior_oracle import Vector
@@ -176,7 +179,45 @@ def score_v2(oracle, case, expected):
     return compare(oracle, case, supplied, held)
 
 
+def humanize_years(archive, side, domain):
+    driver = r"""
+from datetime import timedelta
+import json
+import re
+from humanize.time import naturaldelta
+
+for (days,) in json.loads(input()):
+    value = naturaldelta(timedelta(days=days), months=False)
+    if value == "a year":
+        print(1000)
+    else:
+        match = re.fullmatch(r"(\d+) years?(?:, (\d+) days?)?", value)
+        if match is None:
+            raise ValueError(value)
+        print(1000 * int(match[1]) + int(match[2] or 0))
+"""
+    with TemporaryDirectory(prefix="intentforge-humanize-") as directory:
+        root = Path(directory)
+        copytree(archive / side / "src" / "humanize", root / "humanize")
+        result = run([sys.executable, "-c", driver], input=json.dumps(domain), cwd=root, check=True,
+                     capture_output=True, text=True, timeout=20)
+    return tuple(map(int, result.stdout.splitlines()))
+
+
+def years_expected(args):
+    days, = args
+    years, remainder = divmod(days, 365)
+    return 1000 + remainder if years == 1 else 1000 * round(Fraction(days, 365))
+
+
+def years_domain(fixture):
+    return ((day,) for low, high in fixture["day_intervals"] for day in range(low, high + 1))
+
+
 JS_CASES = {
+    "es-toolkit-pull-at": ("v4", js_pairs.pull_at, js_pairs.remaining_expected, js_pairs.grid, score),
+    "moment-offset-range": ("v2", js_pairs.parse_offset, js_pairs.offset_expected, js_pairs.grid, score_v2),
+    "ramda-zero-drop-transducer": ("v2", js_pairs.drop_transducer, js_pairs.retained_expected, js_pairs.grid, score_v2),
     "underscore-last-count": ("v2", js_pairs.underscore, js_pairs.tail_expected, js_pairs.grid, score_v2),
     "simple-statistics-quartile": ("v4", js_pairs.statistics, js_pairs.quartile_expected, js_pairs.grid, score),
     "date-fns-weekend-endpoint": ("v2", js_pairs.business_days, js_pairs.weekday_expected, js_pairs.grid, score_v2),
@@ -184,6 +225,7 @@ JS_CASES = {
 
 CASES = {
     **JS_CASES,
+    "humanize-whole-year-rounding": ("v4", humanize_years, years_expected, years_domain, score),
     "googletest-shard-display": ("v2", googletest, shard_expected, shard_domain, score_v2),
     "luanti-trailing-split": ("v4", luanti, split_expected, split_domain, score),
     "tennis-round-robin": ("v4", tennis_rounds, tennis_expected, tennis_domain, score),
@@ -209,6 +251,9 @@ def verify(archive):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
     if archive in JS_CASES:
         js_pairs.verify_expected(archive, domain, after)
+    if archive == "humanize-whole-year-rounding" and after != tuple(
+            1000 + days - 365 if days < 730 else 1000 * ((days + 182) // 365) for (days,) in domain):
+        raise ValueError("Independent year rounding references disagree")
     oracle = MiniCOracle()
     changed = verify_adaptation(oracle, fixture, domain, (before, after))
     if not (changed.intersection(supplied) and changed.intersection(held)):
