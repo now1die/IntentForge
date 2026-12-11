@@ -29,8 +29,10 @@ PROCESSING = "documented-processing-stack-lines-v3"
 CPYTHON = "documented-cpython-tier-thresholds-v2"
 GOOGLETEST = "documented-googletest-shard-display-v2"
 NARWHALS = "documented-narwhals-duration-seconds-v2"
+UNDERSCORE = "documented-underscore-last-count-v2"
+DATE_FNS = "documented-date-fns-weekend-endpoint-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -40,6 +42,8 @@ V4_ARCHIVES = {
     "documented-phaser-zero-selection-v4": "phaser-zero-selection",
     "documented-luanti-trailing-split-v4": "luanti-trailing-split",
     "documented-tennis-round-robin-v4": "tennis-round-robin",
+    "documented-hpx-empty-any-of-v4": "hpx-empty-any-of",
+    "documented-simple-statistics-quartile-v4": "simple-statistics-quartile",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

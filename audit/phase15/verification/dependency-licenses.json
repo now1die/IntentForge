@@ -916,12 +916,14 @@
     "benchmarks/phase15_data/dateutil/LICENSE.txt",
     "benchmarks/phase15_data/ethiocal-new-year/LICENSE",
     "benchmarks/phase15_data/etxt-alignment/LICENSE",
+    "benchmarks/phase15_data/date-fns-weekend-endpoint/LICENSE",
     "benchmarks/phase15_data/fortio-recordn/LICENSE",
     "benchmarks/phase15_data/gnucash-fiscal-quarter/LICENSE",
     "benchmarks/phase15_data/go-binomial/LICENSE",
     "benchmarks/phase15_data/googletest-shard-display/COPYING",
     "benchmarks/phase15_data/guava/COPYING",
     "benchmarks/phase15_data/htop-uid-width/COPYING",
+    "benchmarks/phase15_data/hpx-empty-any-of/LICENSE",
     "benchmarks/phase15_data/julia-mod1/LICENSE.md",
     "benchmarks/phase15_data/llama-cpp-slice/LICENSE",
     "benchmarks/phase15_data/luanti-trailing-split/LICENSE",
@@ -948,9 +950,11 @@
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-APACHE",
     "benchmarks/phase15_data/rust-itertools-pad/LICENSE-MIT",
     "benchmarks/phase15_data/sdl-scissor-edges/LICENSE.txt",
+    "benchmarks/phase15_data/simple-statistics-quartile/LICENSE",
     "benchmarks/phase15_data/sympy/LICENSE",
     "benchmarks/phase15_data/tennis-round-robin/LICENSE",
     "benchmarks/phase15_data/three-keyframe-origin/LICENSE",
+    "benchmarks/phase15_data/underscore-last-count/LICENSE",
     "benchmarks/phase15_data/xrayvision-page-count/LICENSE"
   ]
 }

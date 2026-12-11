@@ -1,0 +1,167 @@
+{
+  "configuration_revision": "d218019bec8603b9cdb33de5dd41a61f6ddb7bf8",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 4,
+    "changed_pairs": 84,
+    "changed_supplied": 4,
+    "held": 5,
+    "supplied": 4,
+    "tested_pairs": 126
+  },
+  "manifest_sha256": "94a1f3fb63d767ed2db6d0f8933777d002fa8b74d15220308cc4f8c1452ae8be",
+  "partition": "documented-simple-statistics-quartile-v4",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "simple-statistics/simple-statistics",
+  "rows": [
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "analysis_limited",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": [
+          {
+            "exact": true,
+            "held": true,
+            "id": "IR-f6a94bb7aa8d",
+            "supplied": true
+          }
+        ]
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      }
+    },
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "insufficient_examples",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "constraints_already_agree",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "insufficient_examples",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    }
+  ],
+  "schema_version": 1
+}

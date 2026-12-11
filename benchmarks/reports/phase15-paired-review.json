@@ -916,19 +916,21 @@
     "target_defect_pairs": 20
   },
   "semantic-v2": {
-    "additional_defect_pairs_needed": 13,
+    "additional_defect_pairs_needed": 11,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 7,
+        "experimental": 9,
         "experimental_only": 0,
-        "pairs": 7,
-        "shipped": 7,
+        "pairs": 9,
+        "shipped": 9,
         "shipped_only": 0
       },
       "experimental_outcomes": [
         "insufficient_examples",
         "unsupported_domain",
+        "insufficient_examples",
+        "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples",
         "insufficient_examples",
@@ -939,7 +941,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -963,6 +965,24 @@
           }
         },
         "bit-width-representability": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "business-day-exclusive-weekend-endpoint": {
           "false_alert": {
             "exact_paired_p": 1.0,
             "experimental": 0,
@@ -1052,6 +1072,24 @@
             "shipped_only": 0
           }
         },
+        "tail-count-negative-slice-origin": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "test-shard-message-one-based-index": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -1075,7 +1113,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1083,7 +1121,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1091,7 +1129,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1099,29 +1137,29 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
           0,
-          0.354339
+          0.299153
         ],
         "shipped": [
           0,
-          0.354339
+          0.299153
         ]
       }
     },
     "examples": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 6,
+        "experimental": 7,
         "experimental_only": 1,
-        "pairs": 7,
-        "shipped": 5,
-        "shipped_only": 0
+        "pairs": 9,
+        "shipped": 7,
+        "shipped_only": 1
       },
       "experimental_outcomes": [
         "multiple",
@@ -1130,13 +1168,15 @@
         "no_compatible_edit",
         "analysis_limited",
         "no_compatible_edit",
-        "no_compatible_edit"
+        "no_compatible_edit",
+        "no_compatible_edit",
+        "compatible"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -1172,6 +1212,24 @@
             "exact_paired_p": 1.0,
             "experimental": 0,
             "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "business-day-exclusive-weekend-endpoint": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 1,
+            "experimental_only": 1,
             "pairs": 1,
             "shipped": 0,
             "shipped_only": 0
@@ -1249,6 +1307,24 @@
             "shipped_only": 0
           }
         },
+        "tail-count-negative-slice-origin": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "test-shard-message-one-based-index": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -1272,23 +1348,23 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 2,
         "shipped_only": 1
       },
       "pool_recall": {
         "exact_paired_p": 1.0,
-        "experimental": 1,
-        "experimental_only": 0,
-        "pairs": 7,
+        "experimental": 2,
+        "experimental_only": 1,
+        "pairs": 9,
         "shipped": 2,
         "shipped_only": 1
       },
       "top1": {
         "exact_paired_p": 1.0,
-        "experimental": 1,
-        "experimental_only": 0,
-        "pairs": 7,
+        "experimental": 2,
+        "experimental_only": 1,
+        "pairs": 9,
         "shipped": 2,
         "shipped_only": 1
       },
@@ -1296,23 +1372,23 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 0,
-        "pairs": 7,
+        "pairs": 9,
         "shipped": 2,
         "shipped_only": 1
       },
       "top1_wilson_95": {
         "experimental": [
-          0.025679,
-          0.513135
+          0.063224,
+          0.547417
         ],
         "shipped": [
-          0.082217,
-          0.641071
+          0.063224,
+          0.547417
         ]
       }
     },
-    "families": 7,
-    "projects": 7,
+    "families": 9,
+    "projects": 9,
     "reports": [
       "phase15-documented-extension-v2.json",
       "phase15-documented-prime-cache-v2.json",
@@ -1320,7 +1396,9 @@
       "phase15-documented-tick-difference-v3.json",
       "phase15-documented-cpython-tier-thresholds-v2.json",
       "phase15-documented-googletest-shard-display-v2.json",
-      "phase15-documented-narwhals-duration-seconds-v2.json"
+      "phase15-documented-narwhals-duration-seconds-v2.json",
+      "phase15-documented-underscore-last-count-v2.json",
+      "phase15-documented-date-fns-weekend-endpoint-v2.json"
     ],
     "target_defect_pairs": 20
   }

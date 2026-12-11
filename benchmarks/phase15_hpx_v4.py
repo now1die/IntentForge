@@ -34,6 +34,10 @@ def parity():
                    in product(seeds, combinations_with_replacement(positions, 2), cutoffs))
     outputs = []
     expected_native = tuple(expected((first, last, cutoff - seed)) for seed, first, last, cutoff in domain)
+    endpoint_oracle = tuple(int(first != last and seed + last - 1 > cutoff)
+                            for seed, first, last, cutoff in domain)
+    if expected_native != endpoint_oracle:
+        raise ValueError("Independent HPX interval references disagree")
     for side in ("buggy", "fixed"):
         rows = json.loads((DATA / ARCHIVE / f"{side}-native.json").read_text())
         if tuple(tuple(row[:4]) for row in rows) != domain:

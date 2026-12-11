@@ -533,3 +533,9 @@ Report the same Chromium measurements before and after. The initial production e
 ### Partition and review handoff checks
 
 - The screening registry now rejects duplicate repositories and families inside each frozen profile, external selection and development partition. Both paired summaries reproduced and the registry checked 37 research registrations, three independent development registrations and 16 exclusions. The packet links reproducible local replays and the Codespaces handoff points to the existing private-forwarding guide.
+
+### Four additional frozen evaluation pairs
+
+- Added Underscore tail counts and date-fns weekend endpoints to V2. Added HPX empty-range quantification and simple-statistics quartiles to V4. Both historical revisions matched the isolated Mini-C worker on 180, 169, 150 and 126 inputs per pair, respectively. The HPX native run covered 750 inputs per revision. Each fixture was pinned before scoring.
+- V2 recovered the date-fns behavior and profile 13 abstained. Profile 13 recovered the simple-statistics behavior with an exact edit and V4 abstained. Both comparators abstained on HPX and Underscore. The paired summaries show nine V2 and seven V4 pairs. The complete V3 result reproduced. [V2 and V3 paired report](../benchmarks/reports/phase15-paired-review.json) · [V4 paired report](../benchmarks/reports/phase15-paired-v4-review.json)
+- Twenty guided timing samples per comparator on each new profile subset showed p95 above the registered ratio for both experiments. These are local samples on the new cases. [Timing and allocation samples](../audit/phase15/performance/phase15-four-pair-resources.json)

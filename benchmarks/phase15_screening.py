@@ -26,6 +26,8 @@ ARCHIVES = {
     "documented-cpython-tier-thresholds-v2": "cpython-tier-thresholds",
     "documented-googletest-shard-display-v2": "googletest-shard-display",
     "documented-narwhals-duration-seconds-v2": "narwhals-duration-seconds",
+    "documented-underscore-last-count-v2": "underscore-last-count",
+    "documented-date-fns-weekend-endpoint-v2": "date-fns-weekend-endpoint",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",
