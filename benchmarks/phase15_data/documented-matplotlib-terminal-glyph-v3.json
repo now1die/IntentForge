@@ -1,0 +1,91 @@
+{
+  "adaptation": "Replay the pinned DviFont constructor with an in-memory TFM width map of up to two small glyph codes. A dict subclass provides Python 2 iterkeys, and widths are exact multiples of the native shift unit. Encode the native width table count and final entry as count times 16 plus the last glyph width in units of 1000. The Mini-C model uses the same integer encoding. No font file parsing or TeX process is involved.",
+  "archive_sha256": {
+    "LICENSE": "45b459a675246c9d7ba3f8f8d104931d34b70a54ba14dcde6cad7bbb1d087787",
+    "buggy.py.txt": "9b7281c9a1c98409e39899757bf8750690c726a4d153996a41447a13d4523f84",
+    "fixed.py.txt": "8e3733d2f2c0e7875d80d9f6e8bd7d80b5fe93ec027187557d9fa0b05012edb5"
+  },
+  "buggy_revision": "737acdf3efee2960e106dcab778287a29a282495",
+  "entry": "glyph_widths",
+  "family": "font-width-table-last-glyph-inclusion",
+  "fix": "https://github.com/matplotlib/matplotlib/commit/ab6cba9bb4e0ecf755ea4cf28031e77c62ae2976",
+  "fixed_revision": "ab6cba9bb4e0ecf755ea4cf28031e77c62ae2976",
+  "held": [
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      -1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      6,
+      4
+    ]
+  ],
+  "issue": "https://github.com/matplotlib/matplotlib/commit/ab6cba9bb4e0ecf755ea4cf28031e77c62ae2976",
+  "license": "Matplotlib",
+  "partition": "documented-matplotlib-terminal-glyph-v3",
+  "path": "lib/matplotlib/dviread.py",
+  "ranges": [
+    [
+      -1,
+      7
+    ],
+    [
+      -1,
+      7
+    ]
+  ],
+  "reference": "int glyph_widths(int first, int second) {\n    int largest = first;\n    if (second > largest) largest = second;\n    if (largest < 0) return 0;\n    int count = 0;\n    int width = 0;\n    for (int g = 0; g <= largest; g++) {\n        width = 0;\n        if (g == first || g == second) width = g + 1;\n        count++;\n    }\n    return count * 16 + width;\n}\n",
+  "repository": "matplotlib/matplotlib",
+  "source": "int glyph_widths(int first, int second) {\n    int largest = first;\n    if (second > largest) largest = second;\n    if (largest < 0) return 0;\n    int count = 0;\n    int width = 0;\n    for (int g = 0; g < largest; g++) {\n        width = 0;\n        if (g == first || g == second) width = g + 1;\n        count++;\n    }\n    return count * 16 + width;\n}\n",
+  "supplied": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      7,
+      2
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

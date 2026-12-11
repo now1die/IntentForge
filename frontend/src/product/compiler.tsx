@@ -53,7 +53,7 @@ export function CompileResult({ analysis, diagnostics, busy, focus, onFix, onIns
     {analysis?.success ? <div className="compile-next"><button type="button" onClick={()=>onInspect("Tokens")}>Inspect tokens <ArrowUpRight size={14}/></button>
       <button type="button" onClick={()=>onInspect("AST")}>Inspect AST <ArrowUpRight size={14}/></button></div>
       : !analysis && !busy && <Link to="examples">Browse source examples</Link>}
-    {!!diagnostics.length && <><ul className="compile-issues">{diagnostics.map(d => <li key={d.diagnostic_id}>
+    {!!diagnostics.length && <><ul className="compile-issues">{diagnostics.map((d,index) => <li key={d.diagnostic_id ?? index}>
       <button type="button" onClick={() => focus(d)}><WarningCircle size={16} /><span>{d.message}</span><small>Line {d.line}</small></button>
     </li>)}</ul>
     {analysis && !analysis.syntax.success && <button type="button" disabled={!!busy} onClick={onFix}>Find compiler fixes</button>}</>}

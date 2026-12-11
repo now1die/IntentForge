@@ -1,11 +1,17 @@
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 import { Link } from "./routes";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Flask, CaretLeft, CaretRight, Check, GitBranch, ListChecks, Plus, Stack, Target, Trash, WarningCircle } from "@phosphor-icons/react";
 import { analyzeIntention, verifyBehavior } from "../services/api";
-import { CopyControl, FocusRegion } from "./WorkspaceControls";
+import { RepairDiff } from "./RepairDiff";
+import type { HistoryRecorder } from "./RepairTimeline";
+import type { InlinePreview } from "../components/editorEvidence";
 import type { SourceSpan, IntentionCandidate, IntentionMode, IntentionRequirement, IntentionResponse, Phase8Inputs } from "../types/compiler";
 import type { ExecutionCapability, VerificationResponse } from "../components/InteractiveBehavior";
 import { Evidence } from "../components/BehaviorDemo";
+import type { ExperimentProfile } from "../types/intelligence";
+import { ExperimentProfileSelect } from "./WorkspaceControls";
+import type { AuthoredIntention } from "./workspaceDraft";
 import type { getFunctions } from "./compiler";
 
 export const INTENTFORGE_ENGINE = 13;
@@ -27,15 +33,23 @@ function readScalar(text: string, type?: string): Scalar {
     "Enter a signed 32-bit integer." : "Enter a Mini-C scalar value (integer or Boolean).");
 }
 
-const parseCases = (rows: Draft[], signature?: ReturnType<typeof getFunctions>[number]): ExampleCase[] =>
-  rows.map((row, index) => {
+function parseCases(rows: Draft[], signature?: ReturnType<typeof getFunctions>[number]): ExampleCase[] {
+  const expectations = new Map<string,{expected:Scalar; index:number}>();
+  return rows.map((row, index) => {
     try {
       if (signature && row.args.length !== signature.parameters.length) throw new Error("Argument count does not match the function.");
-      return { args: row.args.map((v,i) => readScalar(v, signature?.parameters[i]?.type)), expected_return: readScalar(row.expected, signature?.result) };
+      const args = row.args.map((value,position) => readScalar(value, signature?.parameters[position]?.type));
+      const expected = readScalar(row.expected, signature?.result);
+      const key = JSON.stringify(args);
+      const previous = expectations.get(key);
+      if (previous && previous.expected !== expected) throw new Error(`The same input has a different expected output in case ${previous.index + 1}.`);
+      if (!previous) expectations.set(key,{expected,index});
+      return { args, expected_return: expected };
     } catch (error) {
       throw new Error(`Test case ${index + 1}: ${(error as Error).message}`);
     }
   });
+}
 
 const candidateName = (text: string) => text.toLowerCase().replaceAll("_", " ");
 const statusText: Record<string,string> = {
@@ -54,54 +68,6 @@ const modeDescription: Record<IntentionMode,string> = {
   explicit:"Give a return expression or condition the function should satisfy.",
   natural_language:"Describe a supported operation or comparison in words.",
 };
-
-function RepairDiff({ candidate, source, review = false }: { candidate: IntentionCandidate; source: string; review?: boolean }) {
-  const [unified,setUnified] = useState(false);
-  const [expanded,setExpanded] = useState(false);
-  const lines = source.split("\n");
-  const contextSize = expanded ? 4 : 1;
-  const diff = (focus?: React.ReactNode) => <div className="repair-diff enter" aria-label="Source changes">
-    <div className="diff-toolbar">
-      <div role="group" aria-label="Comparison view">
-        <button type="button" aria-pressed={!unified} onClick={()=>setUnified(false)}>Side by side</button>
-        <button type="button" aria-pressed={unified} onClick={()=>setUnified(true)}>Unified</button>
-      </div>
-      <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Less context":"More context"}</button>
-      <CopyControl text={candidate.proposed_code} label="Copy proposed source"/>{focus}
-    </div>
-    {candidate.edits.map((edit,index) => {
-      const {start,end} = edit.span;
-      const before = lines.slice(Math.max(0,start.line-1-contextSize),start.line-1);
-      const after = lines.slice(end.line,end.line+contextSize);
-      const prefix = (lines[start.line-1] ?? "").slice(0,start.column-1);
-      const suffix = (lines[end.line-1] ?? "").slice(end.column-1);
-      const context = (text:string[],number:number,key:string) => text.map((line,i)=>
-        <span key={key+i}><span className="diff-line-number">{number+i}</span><span className="diff-sign"> </span>{line}</span>);
-      function changed(text:string,sign:string) {
-        const parts = text.split("\n");
-        return parts.map((part,i)=><span key={i} data-changed="true" data-sign={sign}>
-          <span className="diff-line-number">{start.line+i}</span><span className="diff-sign">{sign}</span>
-          {i===0 && prefix}<mark>{part}</mark>{i===parts.length-1 && suffix}
-        </span>);
-      }
-      const above = context(before,start.line-before.length,"above");
-      return <div key={index} className="repair-location">
-        <p>Line {start.line}, column {start.column}{end.line !== start.line && ` to line ${end.line}`}</p>
-        {unified ? <div className="repair-pair diff-unified"><div><strong>Before and after</strong>
-          <pre tabIndex={0}><code>{above}{changed(edit.original,"−")}{changed(edit.proposed,"+")}
-            {context(after,start.line+edit.proposed.split("\n").length,"below")}</code></pre></div></div> :
-          <div className="repair-pair">
-            {([["Before",edit.original,"−"],["After",edit.proposed,"+"]] as const).map(([label,text,sign])=>
-              <div key={label} className={label === "Before" ? "removed" : "added"}>
-                <strong>{label}</strong><pre tabIndex={0}><code>{above}{changed(text,sign)}
-                  {context(after,start.line+text.split("\n").length,"below")}</code></pre>
-              </div>)}
-          </div>}
-      </div>;
-    })}
-  </div>;
-  return review ? diff() : <FocusRegion label="Repair comparison">{diff}</FocusRegion>;
-}
 
 function CandidateEvidence({ candidate, observed, locate }: {
   candidate:IntentionCandidate; observed:string | undefined; locate:(span:SourceSpan)=>void;
@@ -126,7 +92,13 @@ function CandidateEvidence({ candidate, observed, locate }: {
   </details>;
 }
 
-export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate }: {
+const IntentionEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.IntentionEvidence})));
+const ExperimentEvidence = lazy(()=>import("./IntentionEvidence").then(module=>({default:module.ExperimentEvidence})));
+
+export function IntentionWorkspace({ visible, code, fullC, functions, expected, execution, waitForExecution, onApply, onEvidence, onVerification, onTests, onLocate, restored, onDraft, onPreview, onHistory }: {
+  onHistory: HistoryRecorder;
+  restored:{key:number; value:AuthoredIntention}|null; onDraft:(draft:AuthoredIntention)=>void;
+  onPreview:(value:InlinePreview|undefined)=>void;
   onLocate:(span:SourceSpan)=>void; visible: boolean; code: string; fullC: boolean; functions: ReturnType<typeof getFunctions>; expected: Expected;
   execution: ExecutionCapability | null; waitForExecution: () => Promise<ExecutionCapability | null>;
   onApply: (code: string, replacement: string, changedLines: number[]) => void;
@@ -135,14 +107,17 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
   const [entry, setEntry] = useState(expected.entry);
   const [rows, setRows] = useState(() => draft(expected.examples));
   const [mode, setMode] = useState<IntentionMode>("examples");
-  const [result, setResult] = useState<{ source:string; staticResult: IntentionResponse; live: VerificationResponse | null } | null>(null);
+  const [result, setResult] = useState<{ source:string; staticResult: IntentionResponse; live: VerificationResponse | null;
+    sourceSnapshot?:number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [approval, setApproval] = useState(false);
   const [kept, setKept] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [evidenceOpen,setEvidenceOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const [raw, setRaw] = useState("[]");
+  const [experimentProfile,setExperimentProfile] = useState<ExperimentProfile>("phase15-contractual-v3");
   const [fields, setFields] = useState<Record<string,string>>({});
   const setField = (name:string, value:string) => setFields(old => ({...old,[name]:value}));
   const fieldProps = (name:string) => ({name, value:fields[name] ?? "",
@@ -179,6 +154,16 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
     setRaw("[]");
   }, [expected]);
 
+  useEffect(()=>{
+    if (!restored) return;
+    setEntry(restored.value.entry);setRows(restored.value.rows);setMode(restored.value.mode);
+    setFields(restored.value.fields);setRaw("[]");invalidate();
+  },[restored]);
+  useEffect(()=>onDraft({entry,rows,mode,fields}),[entry,rows,mode,fields,onDraft]);
+  useEffect(()=>{
+    onPreview(visible && choice && !kept ? {source:code,id:choice.id,edits:choice.edits,evidence:choice.evidence} : undefined);
+  },[choice,code,kept,visible,onPreview]);
+
   function changeRow(index: number, column: number | "expected", text: string) {
     setRows((old) => old.map((row,i) => {
       if (i !== index) return row;
@@ -210,6 +195,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
     const field = (name: string) => String(data.get(name) ?? "").trim() || undefined;
     const controller = new AbortController();
     request.current = controller;
+    const authored = {entry:selectedEntry,mode,rows,fields};
     setBusy(true);
     try {
       const cases = mode === "code_only" ? [] : parseCases(rows, signature);
@@ -230,11 +216,29 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         if (field("conditionLocation")) requirement.condition_ordinal = Number(field("conditionLocation"));
       }
       if (requirement && mode === "natural_language") requirement.description = field("description");
-      const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true);
+      const sourceSnapshot=onHistory("Original snapshot",code,"Source submitted for intention analysis.",authored);
+      onHistory("Requirements",code,`${mode.replaceAll("_"," ")} · ${cases.length} supplied cases`,authored,undefined,{sourceSnapshot});
+      const staticResult = await analyzeIntention(code, requirement, mode, controller.signal, INTENTFORGE_ENGINE, advanced, true, fields.experiment === "true" && experimentProfile);
       if (controller.signal.aborted) return;
-      setResult({ source:code, staticResult, live:null });
+      setResult({ source:code, staticResult, live:null,sourceSnapshot });
       setSelected(staticResult.candidates[0]?.id ?? null);
       onEvidence(staticResult);
+      const identity = {
+        analysis: staticResult.presentation?.analysis,
+        revision: staticResult.presentation?.source.revision ?? staticResult.source_fingerprint,
+        sourceSnapshot,
+        evidence: staticResult.presentation?.items.slice(0,16).map(item=>item.id),
+      };
+      onHistory("Intention analysis",code,staticResult.finding.replaceAll("_"," "),authored,undefined,identity);
+      if (staticResult.candidates.length) {
+        onHistory("Candidate generation",code,`${staticResult.candidates.length} candidate repairs recorded.`,authored,staticResult.candidates,identity);
+        onHistory("Compiler validation",code,
+          `${staticResult.candidates.filter(row=>row.compiler_valid).length} of ${staticResult.candidates.length} candidates passed compiler validation.`,
+          authored,staticResult.candidates,identity);
+      }
+      if (staticResult.recommendation === "ABSTAIN") {
+        onHistory("Abstention",code,"Analysis recommended abstaining on this source and supplied evidence.",authored,undefined,identity);
+      }
       onTests(cases, selectedEntry);
       if (staticResult.compiler_valid && cases.length && selectedEntry) {
         const capability = await waitForExecution();
@@ -247,8 +251,18 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           ...(requirement?.condition ? {condition:requirement.condition} : {}),
         }, controller.signal);
         if (controller.signal.aborted) return;
-        setResult({source:code, staticResult, live:verification});
+        setResult({source:code, staticResult, live:verification,sourceSnapshot});
         onVerification(verification);
+        const originalStatus=verification.original?.status ?? verification.availability.status;
+        onHistory("Behavioral verification",code,originalStatus.replaceAll("_"," ").toLowerCase(),authored,
+          staticResult.candidates,{...identity,worker:{
+            original:originalStatus,
+            observations:verification.original?.observations.length ?? 0,
+            diagnostic:verification.original?.execution?.issue?.code ?? verification.runtime_observation?.issue.code,
+            candidates:verification.candidates.slice(0,8).map(row=>({
+              id:row.id,status:row.behavior.status,observations:row.behavior.observations.length,
+            })),
+          }});
         const recommended = verification.candidates.find(row => row.id === verification.guided_evidence?.recommended_candidate);
         if (recommended) setSelected(staticResult.candidates.find(row => row.proposed_code === recommended.source)?.id ?? staticResult.candidates[0]?.id ?? null);
       }
@@ -305,7 +319,7 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           {rows.length ? <div className="table-scroll"><table className="case-table">
             <thead><tr><th scope="col">#</th>{Array.from({length:argumentCount},(_,i) =>
               <th key={i} scope="col">{signature?.parameters[i]?.name ?? `Input ${i+1}`}</th>)}
-              <th scope="col">Expected output</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
+              <th scope="col">Expected output</th><th scope="col" aria-label="Remove test case"/></tr></thead>
             <tbody>{rows.map((row,index) => <tr key={index}><th scope="row">{index+1}</th>
               {Array.from({length:argumentCount},(_,i) => <td key={i}><input
                 aria-label={`Case ${index+1} ${signature?.parameters[i]?.name ?? `input ${i+1}`}`}
@@ -324,6 +338,13 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
               }} /></label>}
             <label className="trace-option"><input type="checkbox" checked={fields.trace === "true"}
               onChange={event=>setField("trace",String(event.target.checked))} /> Record runtime trace when available</label>
+          <label><input type="checkbox" checked={fields.experiment==="true"} onChange={event=>{
+            invalidate(true);setField("experiment",String(event.target.checked));
+          }}/> Include experimental semantic evidence</label>
+            {fields.experiment==="true" && <ExperimentProfileSelect value={experimentProfile} onChange={profile=>{
+              invalidate(true);
+              setExperimentProfile(profile);
+            }}/>}
             <small>Verification accepts integer and Boolean arguments. Use scalar parameters to fill local arrays.</small>
             <label>Input domain (JSON)<textarea {...fieldProps("domain")} maxLength={2000} placeholder='[{"minimum":0,"maximum":20},null]' /></label>
             <label>Partial inputs (JSON)<textarea {...fieldProps("partial")} maxLength={2000} placeholder="[[2,3]]" /></label>
@@ -344,7 +365,17 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
         {choice && <span className={`p14-badge ${verified ? "success" : contradicts ? "error" : "unverified"}`}>
           {verified ? "Verified on supplied tests" : contradicts ? "Contradicted" : "Unverified"}</span>}</div>
       {error && <p className="p14-error" role="alert">{error}</p>}
-      {busy && <p role="status">{current ? "Testing behavior in the private worker…" : "Analyzing intention…"}</p>}
+      {busy && (current ? <p role="status">Testing behavior in the private worker…</p>
+        : <WorkspaceSkeleton layout="intention" label="Analyzing intention…"/>)}
+      {current?.staticResult.presentation && <details className="intention-evidence-panel" open={evidenceOpen} onToggle={event=>setEvidenceOpen(event.currentTarget.open)}>
+        <summary>Intention evidence</summary>
+        {evidenceOpen && <Suspense fallback={<WorkspaceSkeleton layout="intention" label="Loading evidence…"/>}>
+          <IntentionEvidence key={current.staticResult.presentation.analysis} report={current.staticResult} source={current.source} verification={live}
+            onLocate={onLocate} onCandidate={selectCandidate}/>
+          {current.staticResult.experiment && <ExperimentEvidence report={current.staticResult.experiment} onLocate={onLocate}
+            workerSource={visible && execution?.status==="available" ? current.source : undefined}/>}
+        </Suspense>}
+      </details>}
       {!current && !busy && <p>{stale ? "Source changed since analysis. Analyze again to review a repair." :
         "Analyze your source and expectations to see whether a repair is supported."}</p>}
       {current && <>
@@ -366,13 +397,18 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
           </div>
         </div>}
         {choice && !kept && <>
-          <RepairDiff key={choice.id} candidate={choice} source={current.source} />
+          <div id="active-repair-diff" tabIndex={-1}>
+            <RepairDiff key={choice.id} candidate={choice} source={current.source} />
+          </div>
           <h3>Why this repair?</h3>
           <p>{choice.compiler_valid ? "Compiler-valid candidate." : "Compiler diagnostics remain."} {choice.evidence_basis === "supplied_examples" && "Static analysis used your supplied examples."}</p>
           <ul className="repair-evidence">{choice.evidence.slice(0,3).map((point,i) => <li key={i}>{point.detail}</li>)}</ul>
           <div className="action-row"><button type="button" className="primary" disabled={busy} onClick={() => setApproval(true)}>
             <Check /> Review Repair</button>
-            <button type="button" onClick={() => {setApproval(false);setKept(true);}}>Keep Original</button></div>
+            <button type="button" onClick={() => {setApproval(false);setKept(true);
+              onHistory("Original retained",code,`Declined candidate ${choice.id}`,{entry:selectedEntry,mode,rows,fields},[choice],
+                {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision,
+                  sourceSnapshot:current.sourceSnapshot});}}>Keep Original</button></div>
           <CandidateEvidence candidate={choice} observed={behavior} locate={onLocate}/>
           {approval && <dialog className="product-dialog repair-dialog" ref={(node) => {if (node && !node.open) node.showModal();}}
             onClose={() => setApproval(false)} aria-label="Review source change">
@@ -384,7 +420,11 @@ export function IntentionWorkspace({ visible, code, fullC, functions, expected, 
             <details><summary>Complete proposed source</summary><pre>{choice.proposed_code}</pre></details>
             <form className="action-row" method="dialog"><button type="submit" autoFocus>Cancel</button>
               <button type="button" className="primary" disabled={!canApply || current.source !== code}
-                onClick={() => {setApproval(false);onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
+                onClick={() => {setApproval(false);
+                  onHistory("Repair approved",current.source,choice.id,{entry:selectedEntry,mode,rows,fields},[choice],
+                    {analysis:current.staticResult.presentation?.analysis,revision:current.staticResult.presentation?.source.revision,
+                      sourceSnapshot:current.sourceSnapshot});
+                  onApply(current.source,choice.proposed_code,choice.edits.map(edit=>edit.span.start.line));}}>Apply Reviewed Repair</button></form>
           </dialog>}
         </>}
         {kept && <p role="status">Original source retained. <button type="button" onClick={() => setKept(false)}>Show suggestion</button></p>}

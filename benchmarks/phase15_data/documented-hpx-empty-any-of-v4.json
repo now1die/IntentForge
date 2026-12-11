@@ -1,0 +1,100 @@
+{
+  "archive_sha256": {
+    "LICENSE": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+    "buggy-native.json": "0af4b33c27ea24817f23098f6c6026f1c6385022eabc38ca544b885631be7371",
+    "fixed-native.json": "b4ffe63117890eff0b377c3973e5536db25fca3b1064f35d38b3c8f801b5b6c9"
+  },
+  "buggy_revision": "fce10534ffdadb3ff5572edb895e00bb288bf690",
+  "entry": "any_match",
+  "family": "empty-interval-existential-identity",
+  "fix": "https://github.com/TheHPXProject/hpx/commit/165e38eedbf8d045ec2acc20774745af3565b4ae",
+  "fixed_revision": "165e38eedbf8d045ec2acc20774745af3565b4ae",
+  "held": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      3,
+      3,
+      2
+    ],
+    [
+      4,
+      4,
+      6
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      3,
+      4,
+      3
+    ],
+    [
+      1,
+      4,
+      2
+    ]
+  ],
+  "license": "BSL-1.0",
+  "native_domains": {
+    "cutoff": [
+      -3,
+      6
+    ],
+    "position": [
+      0,
+      4
+    ],
+    "seed": [
+      -2,
+      2
+    ]
+  },
+  "native_toolchain": {
+    "cmake": "4.2.3",
+    "execution": "parallel policy, two HPX threads, system allocator, networking disabled",
+    "gcc": "14.2.0",
+    "hpx": "2.1.0",
+    "hwloc": "2.12.2"
+  },
+  "partition": "documented-hpx-empty-any-of-v4",
+  "path": "libs/core/algorithms/include/hpx/parallel/algorithms/all_any_none.hpp",
+  "reference": "int any_match(int first, int last, int cutoff) {\n    int values[4];\n    int i = 0;\n    while (i < 4) { values[i] = i; i = i + 1; }\n    if (first == last) return 0;\n    for (int j = first; j < last; j = j + 1) {\n        if (values[j] > cutoff) return 1;\n    }\n    return 0;\n}\n",
+  "repository": "TheHPXProject/hpx",
+  "scope": "Parallel any_of over valid half-open subranges of four consecutive integers. Native comparison covers seeding from -2 to 2. The Mini-C adapter fixes seed to zero to fit the three-argument comparison interface. The runtime and library dependencies were built from the buggy first parent. Only the algorithm header and tests differ at the fixed revision, and both algorithm headers were each compiled into the driver.",
+  "source": "int any_match(int first, int last, int cutoff) {\n    int values[4];\n    int i = 0;\n    while (i < 4) { values[i] = i; i = i + 1; }\n    if (first == last) return 1;\n    for (int j = first; j < last; j = j + 1) {\n        if (values[j] > cutoff) return 1;\n    }\n    return 0;\n}\n",
+  "supplied": [
+    [
+      0,
+      0,
+      -3
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      2,
+      4,
+      2
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

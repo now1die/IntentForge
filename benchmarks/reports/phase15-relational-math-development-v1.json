@@ -1,0 +1,1014 @@
+{
+  "authored": {
+    "ambiguous-helper-offset": {
+      "control": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "defect": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "IR-41c3b2132145",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "IR-531bf5b5b03b",
+              "supplied": true
+            }
+          ]
+        },
+        "v2": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "adcd3adef6241d240e0665baec6305c6da25e4cbf2b29fb8a4dd9d8b211797e9",
+              "supplied": true
+            }
+          ]
+        },
+        "v3": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "adcd3adef6241d240e0665baec6305c6da25e4cbf2b29fb8a4dd9d8b211797e9",
+              "supplied": true
+            }
+          ]
+        },
+        "v4": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "adcd3adef6241d240e0665baec6305c6da25e4cbf2b29fb8a4dd9d8b211797e9",
+              "supplied": true
+            }
+          ]
+        }
+      }
+    },
+    "branch-reassignment": {
+      "control": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "defect": {
+        "development": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "f43d3d6b940fb109c9325509aed39564c20d71946187fe254bd1db8cd910217c",
+              "supplied": true
+            }
+          ]
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      }
+    },
+    "coupled-quadratic-accumulator": {
+      "control": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "defect": {
+        "development": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "99ec504b91fa95f0b90c83f08268552082902b83951eb8168dc5e1d4955f64bb",
+              "supplied": true
+            }
+          ]
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "IR-1c48e6099d6c",
+              "supplied": true
+            }
+          ]
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      }
+    },
+    "two-call-return": {
+      "control": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "defect": {
+        "development": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "b5b19fee4355d684371676625477c2f63eabdd86412a8cf751be1ab03b5efc0a",
+              "supplied": true
+            }
+          ]
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      }
+    }
+  },
+  "independently_sourced_development": {
+    "development-dank-weather-display": {
+      "control": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "defect": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "IR-4af88bc2a243",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "IR-e8ef83ed7a9f",
+              "supplied": true
+            }
+          ]
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 4,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "802a6bfc7c99b0926e2de10cd4fb18fe48171399c3b0be88b8dd0913f89cc419",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "6cac6346eda7f98ae80f3a37135ba032b85a908a003dac9c9faf29988560f048",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "8ee759ffa7964c8d7891225e0fc311f284eee5a8053d0300d35068a98f7d8b01",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "fe949adcb927a343d72543d14a5a372467d254ff0b45f54a4d06e45f6b985394",
+              "supplied": true
+            }
+          ]
+        },
+        "v4": {
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 4,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "802a6bfc7c99b0926e2de10cd4fb18fe48171399c3b0be88b8dd0913f89cc419",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "6cac6346eda7f98ae80f3a37135ba032b85a908a003dac9c9faf29988560f048",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "8ee759ffa7964c8d7891225e0fc311f284eee5a8053d0300d35068a98f7d8b01",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "fe949adcb927a343d72543d14a5a372467d254ff0b45f54a4d06e45f6b985394",
+              "supplied": true
+            }
+          ]
+        }
+      },
+      "differing_inputs": 18,
+      "manifest_sha256": "97f5507881ad32069070f347c7e9a8745f3b27f6abcb0071e95adba7a1019495",
+      "native_inputs": 38
+    },
+    "development-fortio-recordn": {
+      "control": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "defect": {
+        "development": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "profile-13": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v2": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v3": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        },
+        "v4": {
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": []
+        }
+      },
+      "differing_inputs": 112,
+      "manifest_sha256": "43f6fd493c81c547d2d41486ebce9de0512de108c60a55447d975587fa1d6c28",
+      "native_inputs": 135
+    }
+  },
+  "schema_version": 1
+}

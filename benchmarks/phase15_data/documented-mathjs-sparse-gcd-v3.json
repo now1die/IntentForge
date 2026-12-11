@@ -1,0 +1,89 @@
+{
+  "adaptation": "Restrict the documented sparse-sparse gcd regression to one-cell matrices with integer operands between -6 and 6. Encode the only output cell as the integer return. Missing entries represent zero. Before the fix, sparse traversal copies an unmatched entry with its sign intact. The fixed traversal takes the scalar gcd even for unmatched entries. The Mini-C Euclidean loop preserves the native integer gcd on this bounded domain. The atan2 and mixed storage cases remain out of scope.",
+  "archive_sha256": {
+    "LICENSE": "3b0f65a9308588e12b619b2f05c788b4a5f41220006ce563b826b0feb489fd26",
+    "after.gcd.js.txt": "fbf27d97826e4e2982135428a4888bdfac2e9987788a9254ed18fbf310d31501",
+    "after.lock.sha256": "a0c029dea291fe4264079200d0a85b47998028f37f75369376c9183acdb0dc6d",
+    "after.matAlgo05xSfSf.js.txt": "0b3e8d9d797a04b243f2f447456a21a8be2e7df117d1b4e0106a46bd02c0e0c9",
+    "before.gcd.js.txt": "82696e6a031087e6c1f7614f60d5bb18b911527698652ff511a3dac0441df39d",
+    "before.lock.sha256": "a0c029dea291fe4264079200d0a85b47998028f37f75369376c9183acdb0dc6d",
+    "before.matAlgo04xSidSid.js.txt": "c2bf223b0eea5c8ddfb67fcc28eb064e368bc30e00740bf7d0583f05cb112f22"
+  },
+  "buggy_revision": "7107a4458b2012205f08d61d1f1c76fa903a3531",
+  "entry": "sparse_cell_gcd",
+  "family": "sparse-missing-cell-signed-identity",
+  "fix": "https://github.com/josdejong/mathjs/commit/2f97b8c4cc51c6d16ab64929373266e150d65d70",
+  "fixed_revision": "2f97b8c4cc51c6d16ab64929373266e150d65d70",
+  "held": [
+    [
+      0,
+      -6
+    ],
+    [
+      -5,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      6,
+      -3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      -1,
+      6
+    ],
+    [
+      -3,
+      0
+    ],
+    [
+      -2,
+      -6
+    ]
+  ],
+  "issue": "https://github.com/josdejong/mathjs/issues/3758",
+  "license": "Apache-2.0",
+  "operand_range": [
+    -6,
+    6
+  ],
+  "partition": "documented-mathjs-sparse-gcd-v3",
+  "path": "src/function/arithmetic/gcd.js",
+  "reference": "int sparse_cell_gcd(int x, int y) {\n    while (y != 0) {\n        int residue = x % y;\n        x = y;\n        y = residue;\n    }\n    if (x < 0) return -x;\n    return x;\n}\n",
+  "repository": "josdejong/mathjs",
+  "source": "int sparse_cell_gcd(int x, int y) {\n    if (x == 0) return y;\n    if (y == 0) return x;\n    while (y != 0) {\n        int residue = x % y;\n        x = y;\n        y = residue;\n    }\n    if (x < 0) return -x;\n    return x;\n}\n",
+  "supplied": [
+    [
+      -6,
+      0
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      -6,
+      -4
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

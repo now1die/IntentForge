@@ -1,0 +1,168 @@
+{
+  "authored_freeze_sha256": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 5,
+    "changed_supplied": 3,
+    "changed_triples": 195,
+    "held": 6,
+    "supplied": 4,
+    "tested_triples": 216
+  },
+  "manifest_sha256": "8329ea678357bc1f434aa44be0a24ae31a0ce4b3651ebe74adbf399201186fd2",
+  "partition": "documented-llama-cpp-slice-v3",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "ggml-org/llama.cpp",
+  "rows": [
+    {
+      "cohort": "documented-defects",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "analysis_limited"
+      }
+    },
+    {
+      "cohort": "documented-defects",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "insufficient_examples"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "constraints_already_agree"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "insufficient_examples"
+      }
+    }
+  ],
+  "schema_version": 1
+}

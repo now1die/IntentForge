@@ -1,0 +1,88 @@
+{
+  "archive_sha256": {
+    "LICENSE": "811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0",
+    "buggy.py.txt": "a9f06bc8b028f4064dfafa4eb863b8126196b7058c1df1a4abd37f58517f0190",
+    "fixed.py.txt": "e20ce86388bd6763ee6c6dbc82ba410bd4cae67870bd1b530fa5508c600cca56"
+  },
+  "buggy_revision": "a09c2e31c3de6272286abaa9a1b8dc808dcef638",
+  "domain_hours": [
+    0,
+    1,
+    2,
+    5,
+    23,
+    24,
+    25,
+    48,
+    49
+  ],
+  "domain_seconds": [
+    0,
+    1,
+    27,
+    59,
+    60,
+    61,
+    1711,
+    3599
+  ],
+  "entry": "duration_seconds",
+  "family": "duration-seconds-lost-whole-hours",
+  "fix": "https://github.com/narwhals-dev/narwhals/commit/a5c368e0f946f2068489605e1afd4ffe7766d036",
+  "fixed_revision": "a5c368e0f946f2068489605e1afd4ffe7766d036",
+  "held": [
+    [
+      59
+    ],
+    [
+      3599
+    ],
+    [
+      3627
+    ],
+    [
+      18001
+    ],
+    [
+      86399
+    ],
+    [
+      86460
+    ],
+    [
+      172827
+    ],
+    [
+      179999
+    ]
+  ],
+  "license": "MIT",
+  "native_dependency": "duckdb==1.4.3",
+  "partition": "documented-narwhals-duration-seconds-v2",
+  "path": "src/narwhals/_duckdb/expr_dt.py",
+  "reference": "int duration_seconds(int n) { return n; }\n",
+  "repository": "narwhals-dev/narwhals",
+  "scope": "Nonnegative whole-second DuckDB intervals formed from elapsed seconds. The original datepart expression loses completed hours. The fixed epoch expression retains them. The projection covers the scalar seconds result with no calendar-month intervals, nulls or fractional values.",
+  "source": "int duration_seconds(int n) { int minutes = (n / 60) % 60; int seconds = n % 60; return 60 * minutes + seconds; }\n",
+  "supplied": [
+    [
+      0
+    ],
+    [
+      1711
+    ],
+    [
+      3600
+    ],
+    [
+      7261
+    ],
+    [
+      19711
+    ],
+    [
+      90061
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

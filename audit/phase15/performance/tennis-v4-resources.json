@@ -1,0 +1,116 @@
+{
+  "comparisons": {
+    "bounded-v4": {
+      "bounded-v4": {
+        "median_ms": 85.015,
+        "n": 10,
+        "p95_ms": 340.71
+      },
+      "shipped-13": {
+        "median_ms": 28.33,
+        "n": 10,
+        "p95_ms": 243.596
+      }
+    }
+  },
+  "memory": "New Python allocations in a separate traced call",
+  "samples": [
+    {
+      "cohort": "documented-defect",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        165.469,
+        252.783,
+        291.657,
+        294.891,
+        340.71
+      ],
+      "manifest": "documented-tennis-round-robin-v4",
+      "median_elapsed_ms": 291.657,
+      "median_process_cpu_ms": 115.672,
+      "peak_traced_python_bytes": 539160,
+      "process_cpu_ms": [
+        99.285,
+        147.614,
+        113.082,
+        140.754,
+        115.672
+      ],
+      "profile": "bounded-v4",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defect",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        28.34,
+        31.299,
+        28.32,
+        62.647,
+        243.596
+      ],
+      "manifest": "documented-tennis-round-robin-v4",
+      "median_elapsed_ms": 31.299,
+      "median_process_cpu_ms": 28.345,
+      "peak_traced_python_bytes": 474084,
+      "process_cpu_ms": [
+        28.345,
+        30.945,
+        24.323,
+        25.247,
+        64.021
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "matched-control",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        4.561,
+        2.712,
+        3.145,
+        2.945,
+        4.114
+      ],
+      "manifest": "documented-tennis-round-robin-v4",
+      "median_elapsed_ms": 3.145,
+      "median_process_cpu_ms": 3.148,
+      "peak_traced_python_bytes": 154482,
+      "process_cpu_ms": [
+        4.56,
+        2.715,
+        3.148,
+        2.948,
+        4.117
+      ],
+      "profile": "bounded-v4",
+      "runs": 5
+    },
+    {
+      "cohort": "matched-control",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        9.212,
+        9.696,
+        7.808,
+        52.954,
+        11.206
+      ],
+      "manifest": "documented-tennis-round-robin-v4",
+      "median_elapsed_ms": 9.696,
+      "median_process_cpu_ms": 9.215,
+      "peak_traced_python_bytes": 264706,
+      "process_cpu_ms": [
+        9.215,
+        8.555,
+        7.811,
+        13.673,
+        11.189
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    }
+  ],
+  "scope": "Local guided candidate generation on exposed cohorts"
+}

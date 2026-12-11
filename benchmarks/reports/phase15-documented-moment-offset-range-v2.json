@@ -1,0 +1,352 @@
+{
+  "authored_freeze_sha256": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 4,
+    "changed_pairs": 32,
+    "changed_supplied": 3,
+    "held": 5,
+    "supplied": 4,
+    "tested_pairs": 40
+  },
+  "manifest_sha256": "0429bfa6e07ae9833fa23b420baf7b7102ef00734978b8b8437d4b338056e84b",
+  "partition": "documented-moment-offset-range-v2",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "moment/moment",
+  "rows": [
+    {
+      "cohort": "documented-defects",
+      "hypotheses": 1,
+      "mode": "examples",
+      "outcomes": {
+        "arithmetic-v1": [],
+        "hybrid-v2": [],
+        "logistic-v2": [],
+        "semantic-single": [],
+        "semantic-v2": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "arithmetic-v1": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-single": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "semantic_status": "no_compatible_edit"
+    },
+    {
+      "cohort": "documented-defects",
+      "hypotheses": 1,
+      "mode": "code_only",
+      "outcomes": {
+        "arithmetic-v1": [],
+        "hybrid-v2": [],
+        "logistic-v2": [],
+        "semantic-single": [],
+        "semantic-v2": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "arithmetic-v1": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-single": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "semantic_status": "insufficient_examples"
+    },
+    {
+      "cohort": "correct-controls",
+      "hypotheses": 0,
+      "mode": "examples",
+      "outcomes": {
+        "arithmetic-v1": [],
+        "hybrid-v2": [],
+        "logistic-v2": [],
+        "semantic-single": [],
+        "semantic-v2": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "arithmetic-v1": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-single": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "semantic_status": "constraints_already_agree"
+    },
+    {
+      "cohort": "correct-controls",
+      "hypotheses": 4,
+      "mode": "code_only",
+      "outcomes": {
+        "arithmetic-v1": [],
+        "hybrid-v2": [],
+        "logistic-v2": [],
+        "semantic-single": [],
+        "semantic-v2": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "arithmetic-v1": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-single": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "semantic-v2": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "semantic_status": "insufficient_examples"
+    }
+  ],
+  "schema_version": 1
+}

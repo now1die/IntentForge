@@ -1,6 +1,6 @@
 import { SemanticStateEvidence } from "./SemanticStateEvidence";
 import { useEffect, useRef, useState } from "react";
-import { getExecutionCapability, verifyBehavior } from "../services/api";
+import { getExecutionCapability, verifyBehaviorWithCapacityRetry } from "../services/api";
 import { FiniteRepairEvidence, CoordinatedLocations } from "./FiniteRepairEvidence";
 import { ReliabilityEvidence } from "./ReliabilityEvidence";
 import { RelationalRepairEvidence } from "./RelationalRepairEvidence";
@@ -165,11 +165,7 @@ export function InteractiveBehavior({ code, functions, onNavigate, onApply }: Pr
         limits: { steps: Number(steps), call_depth: Number(depth), memory_cells: Number(cells) },
         ...(compare && expression.trim() ? { return_expression: expression.trim() } : {}),
       };
-      let result = await verifyBehavior(payload, controller.signal);
-      if (result.availability.status === "capacity_reached" && !controller.signal.aborted) {
-        await new Promise((resolve) => setTimeout(resolve, 650));
-        if (!controller.signal.aborted) result = await verifyBehavior(payload, controller.signal);
-      }
+      const result = await verifyBehaviorWithCapacityRetry(payload, controller.signal);
       if (!controller.signal.aborted) setReply({ snapshot, result });
     } catch (failure) {
       if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : "Could not verify behavior.");

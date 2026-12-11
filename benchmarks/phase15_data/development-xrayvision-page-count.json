@@ -1,0 +1,93 @@
+{
+  "archive_sha256": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "after.py.txt": "c205555020a276bca73f25d8fa881c590ed1b68d720124a995758992a74235e8",
+    "before.py.txt": "913e218e7422dda70b572ec0f30332da13331a3ad0e0f83f18fa4db68b5c55ae"
+  },
+  "buggy_revision": "c5d209b5dffc27ab51b6eb6747532dd2264d8d32",
+  "entry": "pages",
+  "family": "partial-page-exact-multiple-overcount",
+  "fix": "https://github.com/cstroie/XRayVision/commit/f144c9d5c937606b9ad31c243d3d5e9ee2fdca53",
+  "fixed_revision": "f144c9d5c937606b9ad31c243d3d5e9ee2fdca53",
+  "held": [
+    [
+      0,
+      5
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      31,
+      7
+    ],
+    [
+      32,
+      8
+    ],
+    [
+      31,
+      10
+    ]
+  ],
+  "license": "GPL-3.0",
+  "partition": "independent-development",
+  "path": "xrayvision.py",
+  "ranges": [
+    [
+      0,
+      32
+    ],
+    [
+      2,
+      10
+    ]
+  ],
+  "reference": "int pages(int total,int size){if(total==0)return 1;return (total-1)/size+1;}\n",
+  "repository": "cstroie/XRayVision",
+  "scope": "Evaluate the identical pages expression extracted from both pinned handlers using synthetic counts. Inputs are nonnegative row counts and positive integer sizes supported by the configured PAGE_SIZE. The replay observes only the arithmetic expression.",
+  "source": "int pages(int total,int size){return total/size+1;}\n",
+  "supplied": [
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      18,
+      6
+    ],
+    [
+      27,
+      8
+    ],
+    [
+      30,
+      10
+    ]
+  ]
+}

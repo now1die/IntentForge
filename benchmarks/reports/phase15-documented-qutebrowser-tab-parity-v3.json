@@ -1,0 +1,194 @@
+{
+  "authored_freeze_sha256": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 8,
+    "changed_pairs": 42,
+    "changed_supplied": 6,
+    "held": 8,
+    "supplied": 6,
+    "tested_pairs": 42
+  },
+  "manifest_sha256": "99dbcf1e512fdb25d0ed4a6a80fb553346cd5a176101497806b3e4bdc4369124",
+  "partition": "documented-qutebrowser-tab-parity-v3",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "qutebrowser/qutebrowser",
+  "rows": [
+    {
+      "cohort": "documented-defects",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [
+          {
+            "exact": false,
+            "held": true,
+            "id": "61e238bc71c569e851911263a8a230227f67b8e2fba55d253d013a5ec4d09816",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "a8fd3267060605fb107e1aed3ebb8b74c138a2cbd6fd93e9f5004bd83d99da95",
+            "supplied": true
+          }
+        ],
+        "shipped-13": [
+          {
+            "exact": false,
+            "held": true,
+            "id": "IR-aaf1d8e666f2",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "IR-c4c31340ef27",
+            "supplied": true
+          }
+        ]
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "shipped-13": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        }
+      },
+      "status": {
+        "contractual-v3": "analysis_limited"
+      }
+    },
+    {
+      "cohort": "documented-defects",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "insufficient_examples"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "constraints_already_agree"
+      }
+    },
+    {
+      "cohort": "correct-controls",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "contractual-v3": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "contractual-v3": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "status": {
+        "contractual-v3": "insufficient_examples"
+      }
+    }
+  ],
+  "schema_version": 1
+}

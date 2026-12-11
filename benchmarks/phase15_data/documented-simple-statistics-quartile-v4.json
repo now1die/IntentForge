@@ -1,0 +1,91 @@
+{
+  "archive_sha256": {
+    "LICENSE": "63b5b6a85bc21476ebee13febd48d0a52056a695754a73aaed1ed7eafb059f29",
+    "buggy/quantile.js": "dc0eb065c2a93fca2ce8c4b35eed8c466be6f2c7f663426ce4a2d4b11d97cce0",
+    "buggy/quantile_sorted.js": "e6c59774fd4ea205ef10f521fb62df18d7f19d297af92da50efdfda276d79fca",
+    "buggy/quickselect.js": "f1a8cb958cbc3c94a98b43e1007d74f9144f2d6f60e804fbe81e7184289c39fd",
+    "fixed/quantile.js": "6eaeb21833d59b268713ac6ff46ad28eb2217f0eae80f28479c6bbac1fef5c53",
+    "fixed/quantile_sorted.js": "c4650a46a2c1a721e70d799bb2907969a1479579b51c0e18d3630cb65707f10d",
+    "fixed/quickselect.js": "f1a8cb958cbc3c94a98b43e1007d74f9144f2d6f60e804fbe81e7184289c39fd"
+  },
+  "buggy_revision": "5a4dc9dfe2237eaa763443070c0a6775cfdcedd0",
+  "entry": "quartile",
+  "family": "nonmedian-linear-order-statistic-interpolation",
+  "fix": "https://github.com/simple-statistics/simple-statistics/commit/8bb4ae7b8f2659359d440c7531c442c689541513",
+  "fixed_revision": "8bb4ae7b8f2659359d440c7531c442c689541513",
+  "held": [
+    [
+      1,
+      6,
+      3
+    ],
+    [
+      2,
+      7,
+      1
+    ],
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      6,
+      6,
+      1
+    ],
+    [
+      4,
+      5,
+      2
+    ]
+  ],
+  "license": "ISC",
+  "native_toolchain": {
+    "node": "v24.22.1",
+    "timezone": "UTC"
+  },
+  "partition": "documented-simple-statistics-quartile-v4",
+  "path": "src/quantile.js",
+  "ranges": [
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "reference": "int quartile(int gap,int middle,int q){if(q==1)return 3*gap;if(q==2)return 4*gap+2*middle;return 5*gap+4*middle;}\n",
+  "repository": "simple-statistics/simple-statistics",
+  "scope": "Observe single quartiles on four distinct unsorted integers. Return four times the quantile so quarter-step interpolation is exact. Array-valued quantile requests are outside scope.",
+  "source": "int quartile(int gap,int middle,int q){if(q==1)return 2*gap;if(q==2)return 4*gap+2*middle;return 6*gap+4*middle;}\n",
+  "supplied": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      3,
+      3
+    ],
+    [
+      4,
+      2,
+      1
+    ],
+    [
+      5,
+      5,
+      3
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

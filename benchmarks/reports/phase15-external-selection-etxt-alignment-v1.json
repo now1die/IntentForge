@@ -1,0 +1,25 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "changed_held": 1,
+  "changed_pairs": 2,
+  "changed_supplied": 1,
+  "cohort": "external-selection",
+  "family": "cyclic-alignment-predecessor",
+  "manifest_sha256": "99a41b25fddb56f63296228385b46da275b1a5f25f76a9aeffc82e2f2c86f2aa",
+  "native_fidelity_pairs": 10,
+  "repository": "tinne26/etxt",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [],
+      "status": "analysis_limited"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 1,
+  "top_candidate_labels": 0
+}

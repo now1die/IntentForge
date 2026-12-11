@@ -86,3 +86,64 @@ jobs:
           python -m benchmarks.phase13_upstream > "$RUNNER_TEMP/phase13-upstream.json"
           diff benchmarks/reports/phase13-upstream-v1.json "$RUNNER_TEMP/phase13-upstream.json"
           python -m benchmarks.phase13_evaluate --check
+      - run: python -m benchmarks.phase15_evaluate --check
+      - run: python -m benchmarks.phase15_documented --check
+      - run: python -m benchmarks.phase15_semantic_evaluate --check
+      - run: python -m benchmarks.phase15_extension --check
+      - run: python -m benchmarks.phase15_prime_cache --check
+      - run: python -m benchmarks.phase15_bit_width --check
+      - run: python -m benchmarks.phase15_cpython_tier_thresholds --check
+      - run: python -m benchmarks.phase15_contractual_evaluate --check
+      - run: python -m benchmarks.phase15_tick_difference --check
+      - run: python -m benchmarks.phase15_cyberchef_median --check
+      - run: python -m benchmarks.phase15_negative_slice --check
+      - run: python -m benchmarks.phase15_signed_fraction --check
+      - run: python -m benchmarks.phase15_go_binomial --check
+      - name: Replay the documented Julia modulo case
+        run: |
+          julia_archive="$RUNNER_TEMP/julia-1.10.10-linux-x86_64.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 \
+            https://julialang-s3.julialang.org/bin/linux/x64/1.10/julia-1.10.10-linux-x86_64.tar.gz -o "$julia_archive"
+          printf '%s  %s\n' '6a78a03a71c7ab792e8673dc5cedb918e037f081ceb58b50971dfb7c64c5bf81' "$julia_archive" | sha256sum -c -
+          tar -xzf "$julia_archive" -C "$RUNNER_TEMP"
+          INTENTFORGE_JULIA="$RUNNER_TEMP/julia-1.10.10/bin/julia" python -m benchmarks.phase15_julia_mod1 --check
+      - run: python -m benchmarks.phase15_pandas_year_range --check
+      - run: python -m benchmarks.phase15_mathjs_sparse_gcd --check
+      - name: Replay the documented dart-more signed LCM case
+        run: |
+          dart_archive="$RUNNER_TEMP/dart-3.8.1.zip"
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 \
+            https://storage.googleapis.com/dart-archive/channels/stable/release/3.8.1/sdk/dartsdk-linux-x64-release.zip -o "$dart_archive"
+          printf '%s  %s\n' '0d58c010a361f3f1588b1c2f57942f7ccaf7b7abbe03404fef7a102eb638f09d' "$dart_archive" | sha256sum -c -
+          unzip -q "$dart_archive" -d "$RUNNER_TEMP/dart-3.8.1"
+          INTENTFORGE_DART="$RUNNER_TEMP/dart-3.8.1/dart-sdk/bin/dart" python -m benchmarks.phase15_dart_more_lcm --check
+      - run: python -m benchmarks.phase15_ray_bisect --check
+      - run: python -m benchmarks.phase15_sdl_scissor --check
+      - run: python -m benchmarks.phase15_v3_batch --check
+      - name: Replay pinned native V2 and V4 cases
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y liblua5.4-0
+          python -m benchmarks.phase15_later_cohorts --check
+      - run: python -m benchmarks.phase15_hpx_v4 --check
+      - run: python -m benchmarks.phase15_phaser_selection --check
+      - run: python -m benchmarks.phase15_external_selection --check
+      - run: python -m benchmarks.phase15_ethiocal_selection --check
+      - run: python -m benchmarks.phase15_openimageio_selection --check
+      - run: python -m benchmarks.phase15_selection_batch --check
+      - run: python -m benchmarks.phase15_external_ranking --check
+      - run: python -m benchmarks.phase15_etxt_selection --check
+      - name: Replay pinned Narwhals V2 duration case
+        run: |
+          python -m pip install duckdb==1.4.3
+          python -m benchmarks.phase15_narwhals_v2 --check
+      - run: python -m benchmarks.phase15_external_ranking --extended --check
+      - run: python -m benchmarks.phase15_v4_independent --check
+      - run: python -m benchmarks.phase15_ricci_parity --check
+      - run: python -m benchmarks.phase15_paired_review --check
+      - run: python -m benchmarks.phase15_paired_review --v4 --check
+      - run: python -m benchmarks.phase15_screening
+      - run: python -m benchmarks.phase15_relational_math --check
+      - run: python -m benchmarks.phase15_math_development --check
+      - run: python -m benchmarks.phase15_fresh_math_development --check
+      - run: python -m benchmarks.phase15_bounded_ranking --check

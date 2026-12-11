@@ -1,0 +1,127 @@
+{
+  "adaptation": "Observe the inclusive right and bottom coordinates passed by the exact PS2_QueueSetViewport function to the scissor register macro over nonempty, nonnegative small rectangles. Local native stubs capture the four macro operands and validate unchanged starts; no device, rendering, or driver initialization is performed. In Mini-C, the two upper bounds are encoded as right * 16 + bottom, which is injective on the declared domain.",
+  "archive_sha256": {
+    "LICENSE.txt": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+    "after.c.txt": "e82e6f8542493d6d18f81a070b248c2e6860f274f5e35a5cbc96bee76715ebb2",
+    "before.c.txt": "3f0dc8ec6df399ee4327655429e37cc9029a44420b5768602b94544f88d48250"
+  },
+  "buggy_revision": "659ec63b2eb9f36221a76f28c14453867d9b3409",
+  "entry": "scissor_end",
+  "family": "rectangle-inclusive-hardware-scissor-edges",
+  "fix": "https://github.com/libsdl-org/SDL/commit/6dc2b2c866ee926bed6cfda891dcdee62dd81bc4",
+  "fixed_revision": "6dc2b2c866ee926bed6cfda891dcdee62dd81bc4",
+  "held": [
+    [
+      0,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      3
+    ],
+    [
+      1,
+      3,
+      3,
+      1
+    ],
+    [
+      2,
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      1,
+      3
+    ],
+    [
+      3,
+      1,
+      3,
+      3
+    ],
+    [
+      3,
+      2,
+      2,
+      1
+    ]
+  ],
+  "issue": "https://github.com/libsdl-org/SDL/commit/6dc2b2c866ee926bed6cfda891dcdee62dd81bc4",
+  "license": "Zlib",
+  "partition": "documented-sdl-scissor-edges-v3",
+  "path": "src/render/ps2/SDL_render_ps2.c",
+  "ranges": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "reference": "int scissor_end(int x, int y, int width, int height) {\n    int right = x + width - 1;\n    int bottom = y + height - 1;\n    return right * 16 + bottom;\n}\n",
+  "repository": "libsdl-org/SDL",
+  "source": "int scissor_end(int x, int y, int width, int height) {\n    int right = x + width;\n    int bottom = y + height;\n    return right * 16 + bottom;\n}\n",
+  "supplied": [
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      2,
+      3
+    ],
+    [
+      1,
+      0,
+      3,
+      2
+    ],
+    [
+      2,
+      1,
+      1,
+      2
+    ],
+    [
+      3,
+      0,
+      2,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      3
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

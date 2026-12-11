@@ -1,0 +1,186 @@
+{
+  "configuration_revision": "d218019bec8603b9cdb33de5dd41a61f6ddb7bf8",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 5,
+    "changed_pairs": 32,
+    "changed_supplied": 3,
+    "held": 8,
+    "supplied": 6,
+    "tested_pairs": 128
+  },
+  "manifest_sha256": "39de0d5aceca96966e2121374bf928aa50dfb88fb7b7d37fc910ceeae532d04a",
+  "partition": "documented-luanti-trailing-split-v4",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "luanti-org/luanti",
+  "rows": [
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "analysis_limited",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [
+          {
+            "exact": false,
+            "held": false,
+            "id": "3f2640c6ad90522d8badb48ba101c8eec88185e2ed2481ff7363136f174bc0e8",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": false,
+            "id": "5e10eba6c2b2ad98b15f7c4ebfd6a5ef6102c928e62a2f6121a5ae33884fe3e5",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": false,
+            "id": "42399e8585d4fcddd9c2015968a1493e4533b2ece98a801785c9b985ac568f90",
+            "supplied": true
+          }
+        ],
+        "shipped-13": [
+          {
+            "exact": false,
+            "held": false,
+            "id": "IR-c7fc665b12d3",
+            "supplied": true
+          }
+        ]
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 3,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "insufficient_examples",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "constraints_already_agree",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "insufficient_examples",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    }
+  ],
+  "schema_version": 1
+}

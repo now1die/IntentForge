@@ -142,3 +142,7 @@ Development CORS permits only:
 
 Allowed methods are `GET`, `POST`, and `OPTIONS`. Add exact HTTP(S) origins
 using the API process variable `CORS_ALLOWED_ORIGINS` for a split deployment.
+
+## Phase 15 additive evidence
+
+Use `POST /api/v1/program-evidence` for source-bound Mini-C structure and dependency evidence. Intention accepts optional `include_presentation` and `include_experiment` flags. Private verification may return `execution.playback` on recorded original runs. See the schema and supported-domain descriptions. [Program evidence](phase15_semantic_representation.md) · [Intention evidence](phase15_intention_evidence.md) · [Playback evidence](phase15_execution_visualization.md)

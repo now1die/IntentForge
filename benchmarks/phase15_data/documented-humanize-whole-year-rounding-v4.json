@@ -1,0 +1,75 @@
+{
+  "archive_sha256": {
+    "LICENSE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+    "buggy/src/humanize/i18n.py": "6de81719bcb5c30df5474607ca124262cbcc1ff2fea25293f31fcc5b8e0ec08c",
+    "buggy/src/humanize/number.py": "8faa9b6f4aceb7a75717579712995fcaba46873a2fb5dfd8c987b5c9b938f3cf",
+    "buggy/src/humanize/time.py": "b36713b8f25d310cbaf081ba9b7530e91de27ebab0569c977eccd33b31cab1eb",
+    "fixed/src/humanize/i18n.py": "6de81719bcb5c30df5474607ca124262cbcc1ff2fea25293f31fcc5b8e0ec08c",
+    "fixed/src/humanize/number.py": "8faa9b6f4aceb7a75717579712995fcaba46873a2fb5dfd8c987b5c9b938f3cf",
+    "fixed/src/humanize/time.py": "4144e8173116bd55ed318c854ce68581270e1c8055093fa5de2334c9cc8c4710"
+  },
+  "buggy_revision": "ca892b368a535a79cc5e2181d052245b94fd6652",
+  "day_intervals": [
+    [
+      365,
+      370
+    ],
+    [
+      888,
+      931
+    ]
+  ],
+  "entry": "whole_years",
+  "family": "whole-year-display-nearest-rounding",
+  "fix": "https://github.com/python-humanize/humanize/commit/392aef707c0e74341ab4a51420984e9ea6b566c5",
+  "fixed_revision": "392aef707c0e74341ab4a51420984e9ea6b566c5",
+  "held": [
+    [
+      899
+    ],
+    [
+      909
+    ],
+    [
+      912
+    ],
+    [
+      914
+    ],
+    [
+      925
+    ],
+    [
+      931
+    ],
+    [
+      368
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-humanize-whole-year-rounding-v4",
+  "path": "src/humanize/time.py",
+  "reference": "int whole_years(int days) {\n    if (days < 730) return 1000 + days % 365;\n    return 1000 * ((days + 182) / 365);\n}\n",
+  "repository": "python-humanize/humanize",
+  "scope": "Observe English year and day fields with months disabled. Include the native singular-year branch and whole-year-only rounding. Encode the pair as years times 1000 plus the emitted days field. Integral days have no half-year tie.",
+  "source": "int whole_years(int days) {\n    if (days < 730) return 1000 + days % 365;\n    return 1000 * (days / 365);\n}\n",
+  "supplied": [
+    [
+      888
+    ],
+    [
+      901
+    ],
+    [
+      913
+    ],
+    [
+      920
+    ],
+    [
+      365
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

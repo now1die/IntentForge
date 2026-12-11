@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowClockwise, ArrowUpRight, BookOpen, BracketsCurly, Code, Flask, GearSix, GithubLogo, List, Target, X } from "@phosphor-icons/react";
-import { Link, type Destination } from "./routes";
+import { Link, takePreviewOrigin, type Destination } from "./routes";
 import { StartupDeparture } from "../components/StartupBoundary";
 import { Commands } from "./Commands";
 import { WorkspaceHeader } from "./WorkspaceHeader";
-import { watchFrame } from "./motion";
+import { useAppearance, type Theme } from "./theme";
+import { motionQuery, watchFrame } from "./motion";
 
 const destinations = {
   compiler: { Icon: Code, section: "Compiler", label: "Compiler", heading: "Compiler", description: "Check Mini-C source and inspect the evidence behind every diagnostic." },
@@ -15,19 +16,50 @@ const destinations = {
 const navItems = ["compiler", "intention", "research", "examples"] as const;
 export const repository = "https://github.com/now1die/IntentForge";
 
-export function ProductShell({ page, connection, execution, refresh, commands, children }: {
+export function ProductShell({ page, connection, execution, refresh, commands, settings, children }: {
   page: Destination;
   connection: string;
   execution: string;
   refresh: () => void;
   commands: {label:string; run:()=>void; available?:boolean|(()=>boolean)}[];
+  settings?: ReactNode;
   children: ReactNode;
 }) {
+  const [theme,chooseTheme]=useAppearance();
   const [dialog, setDialog] = useState(false);
   const [menu, setMenu] = useState(false);
   const header = useRef<HTMLElement>(null);
   const navigation = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const previousPage = useRef(page);
+  useLayoutEffect(() => {
+    if (previousPage.current === page) return;
+    previousPage.current = page;
+    const destination=main.current;
+    destination?.focus({preventScroll:true});
+    const origin=takePreviewOrigin(page);
+    if (!origin || document.hidden || matchMedia(motionQuery).matches) return;
+    const caption=destination?.querySelector<HTMLElement>(".workspace-key");
+    if (!caption?.animate) return;
+    const target=caption.getBoundingClientRect();
+    const offset=(pixels:number)=>Math.max(-24,Math.min(24,pixels));
+    const tokens=getComputedStyle(caption);
+    const duration=Number.parseFloat(tokens.getPropertyValue("--motion-route"));
+    const animation=caption.animate([
+      {transform:`translate(${offset(origin.x-target.left)}px,${offset(origin.y-target.top)}px)`},
+      {transform:"translate(0,0)"},
+    ],{duration,easing:tokens.getPropertyValue("--ease-out").trim()});
+    const media=matchMedia(motionQuery);
+    const cancel=()=>{if (media.matches || document.hidden) animation.cancel();};
+    media.addEventListener("change",cancel);
+    document.addEventListener("visibilitychange",cancel);
+    return ()=>{
+      media.removeEventListener("change",cancel);
+      document.removeEventListener("visibilitychange",cancel);
+      animation.cancel();
+    };
+  }, [page]);
   useEffect(() => watchFrame(window, "scroll", () => {
     header.current?.style.setProperty("--nav-progress", String(Math.min(1, Math.max(0, scrollY / 120))));
   }), []);
@@ -80,7 +112,7 @@ export function ProductShell({ page, connection, execution, refresh, commands, c
         </div>
       </header>
     </div>
-    <main id="workspace-main" className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
+    <main ref={main} id="workspace-main" data-destination={page} className={workspace ? "product-main" : "landing-main"} tabIndex={-1}>
       {workspacePage && workspace && <WorkspaceHeader key={page} page={workspacePage} label={workspace.section}
         heading={workspace.heading} description={workspace.description}/>}
       {children}
@@ -88,6 +120,9 @@ export function ProductShell({ page, connection, execution, refresh, commands, c
     {dialog && <dialog className="product-dialog" ref={node => { if (node && !node.open) node.showModal(); }}
       onClose={() => setDialog(false)} aria-labelledby="shell-dialog-title">
       <h2 id="shell-dialog-title">Workspace settings</h2><p>{connection}</p><p>{execution}</p>
+      <label className="appearance-field">Appearance<select aria-label="Appearance" value={theme} onChange={event=>chooseTheme(event.target.value as Theme)}>
+        <option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option>
+      </select></label>{settings}
       <button type="button" onClick={refresh}><ArrowClockwise size={15} /> Refresh connections</button>
       <form method="dialog"><button type="submit">Close</button></form>
     </dialog>}

@@ -1,13 +1,14 @@
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 import { CopyControl } from "./WorkspaceControls";
 import { useReducedMotion } from "./motion";
-import { useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Code, MagnifyingGlass, Target } from "@phosphor-icons/react";
 import { authoredDemos } from "../components/Phase12Demo";
 import { DEFAULT_CODE, examples } from "../constants/examples";
 import type { ExampleCase } from "./Intention";
 
 export type Lesson = { name:string; description:string; topic:string; level:"Beginner"|"Intermediate"|"Advanced";
-  source:string; route:"compiler"|"intention"; entry?:string; tests?:ExampleCase[] };
+  source:string; route:"compiler"|"intention"|"research"; entry?:string; tests?:ExampleCase[] };
 const demos = authoredDemos;
 const checks = (rows: (number | boolean)[][]): ExampleCase[] => rows.map(row => ({args:row.slice(0,-1),expected_return:row[row.length-1]}));
 
@@ -44,14 +45,17 @@ const learningSteps = [
 
 function CodePreview({ source, expanded = false }: { source: string; expanded?: boolean }) {
   const lines = source.trimEnd().split("\n");
-  return <pre className="lesson-code"><code>{(expanded ? lines : lines.slice(0,4)).map((line,index)=>
+  return <pre className="lesson-code" tabIndex={0}><code>{(expanded ? lines : lines.slice(0,4)).map((line,index)=>
     <span className="lesson-line" key={index}><span aria-hidden="true" className="line-number">{index+1}</span>
       <span>{line.split(/(\/\/.*|\b(?:int|float|char|bool|void|if|else|for|while|return|break|continue)\b|\b(?:\d+|true|false)\b)/g).map((part,i)=>
         i%2 ? <span className={part.startsWith("//") ? "syntax-comment" : /^(?:\d|true$|false$)/.test(part) ? "syntax-value" : "syntax-keyword"} key={i}>{part}</span> : part)}</span></span>)}
   </code></pre>;
 }
 
+const InteractiveExercises=lazy(()=>import("./InteractiveExercises").then(module=>({default:module.InteractiveExercises})));
+
 export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
+  const [showExercises,setShowExercises]=useState(false);
   const [search,setSearch] = useState("");
   const [topic,setTopic] = useState("");
   const [level,setLevel] = useState("");
@@ -108,6 +112,10 @@ export function ExamplesWorkspace({load}: {load:(example:Lesson)=>void}) {
     };
   },[search,topic,level,sort,reduced]);
   return <>
+    <details className="paper-card exercise-entrance" open={showExercises} onToggle={event=>setShowExercises(event.currentTarget.open)}>
+      <summary>Interactive exercises</summary>
+      {showExercises && <Suspense fallback={<WorkspaceSkeleton layout="learn" label="Loading interactive exercises…"/>}><InteractiveExercises load={load}/></Suspense>}
+    </details>
     <section className="paper-card example-filters" aria-label="Filter examples">
       <label><span><MagnifyingGlass size={17} /> Search examples</span><input type="search" value={search} onChange={event => setSearch(event.target.value)}
         placeholder="Search by concept or title" /></label>

@@ -1,0 +1,158 @@
+{
+  "groups": {
+    "development": [
+      {
+        "candidates": 1,
+        "exact_in_pool": 1,
+        "examples": [
+          {
+            "args": [
+              2,
+              1
+            ],
+            "expected_return": 3
+          },
+          {
+            "args": [
+              3,
+              4
+            ],
+            "expected_return": 7
+          }
+        ],
+        "family": "binary",
+        "reference": "int f(int x,int y){return x+y;}",
+        "shape": "baf50a73ad5573e356fe272117aca6189edb58b2bba47412f513aa23c599018c",
+        "source": "int f(int x,int y){return x-y;}"
+      },
+      {
+        "candidates": 1,
+        "exact_in_pool": 1,
+        "examples": [
+          {
+            "args": [
+              2
+            ],
+            "expected_return": 9
+          },
+          {
+            "args": [
+              3
+            ],
+            "expected_return": 12
+          }
+        ],
+        "family": "scale-offset",
+        "reference": "int f(int x){return x*3+3;}",
+        "shape": "b440ac9e071c4d910ac19cbabd60fc196a892a92e632c32a0b595862b8860823",
+        "source": "int f(int x){return x*2+1;}"
+      },
+      {
+        "candidates": 1,
+        "exact_in_pool": 1,
+        "examples": [
+          {
+            "args": [
+              1
+            ],
+            "expected_return": 4
+          },
+          {
+            "args": [
+              3
+            ],
+            "expected_return": 10
+          }
+        ],
+        "family": "helper-scaling",
+        "reference": "int h(int x){return x*3;} int f(int x){return h(x)+1;}",
+        "shape": "ac7b1c14043437efb62def5f231ef8f5a107744e614e2e7bd49eefbe14600c96",
+        "source": "int h(int x){return x*2;} int f(int x){return h(x)+1;}"
+      },
+      {
+        "candidates": 3,
+        "exact_in_pool": 1,
+        "examples": [
+          {
+            "args": [
+              0
+            ],
+            "expected_return": 6
+          },
+          {
+            "args": [
+              3
+            ],
+            "expected_return": 15
+          }
+        ],
+        "family": "retained-scalar",
+        "reference": "int f(int x){int a=x+2;return a*3;}",
+        "shape": "35d214d32aae4fab72ab0f138f526bfc8533cfc3a226092d896cbe5deeed9d26",
+        "source": "int f(int x){int a=x+1;return a*3;}"
+      }
+    ],
+    "selection": [
+      {
+        "candidates": 3,
+        "exact_in_pool": 1,
+        "examples": [
+          {
+            "args": [
+              -4
+            ],
+            "expected_return": 0
+          },
+          {
+            "args": [
+              5
+            ],
+            "expected_return": 1
+          }
+        ],
+        "family": "signed-remainder",
+        "reference": "int f(int x){return x%4;}",
+        "shape": "93aaa12d6aedebe9e5eb9bbe2eddc85bf39c6bd540f2cc0d772bbbeeb1030f41",
+        "source": "int f(int x){return x%3;}"
+      },
+      {
+        "candidates": 1,
+        "exact_in_pool": 1,
+        "examples": [
+          {
+            "args": [
+              0
+            ],
+            "expected_return": 2
+          },
+          {
+            "args": [
+              2
+            ],
+            "expected_return": 6
+          }
+        ],
+        "family": "symmetric-square",
+        "reference": "int f(int x){return x*x+2;}",
+        "shape": "48ace44bdd7f7dcbe284b0b2e7d3c27004b8c7d0edadf72d51a062c96b727894",
+        "source": "int f(int x){return x*x-2;}"
+      }
+    ]
+  },
+  "intercept": 0.3414505825884334,
+  "positive": 4,
+  "profile": "phase15-bounded-arithmetic-v1",
+  "python": "3.12.14",
+  "seed": 15,
+  "sklearn": "1.8.0",
+  "status": "fit",
+  "training_candidates": 6,
+  "weights": {
+    "constant": 0.44297767097526203,
+    "cost": -0.775142499440754,
+    "helpers": 0.13483054019732987,
+    "op": 0.1871596990260584,
+    "sites": 0.3490813961129055,
+    "supplied": 0.6829011651768668
+  }
+}

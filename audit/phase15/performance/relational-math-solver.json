@@ -1,0 +1,48 @@
+{
+  "scope": "20 authored six-site, 14-row integer systems per timed batch, 20 batches per pass",
+  "outcomes_sha256": "10601a75b80e133cb8e6e115601efc0ad1ffed39942accd51d82cceeab1f0149",
+  "baseline_fraction_calls": [
+    {
+      "function": "__new__",
+      "calls": 720
+    },
+    {
+      "function": "denominator",
+      "calls": 486
+    },
+    {
+      "function": "__int__",
+      "calls": 162
+    }
+  ],
+  "samples": {
+    "baseline": [
+      {
+        "median_ms": 4.92,
+        "p95_ms": 9.915
+      },
+      {
+        "median_ms": 5.101,
+        "p95_ms": 6.422
+      },
+      {
+        "median_ms": 5.044,
+        "p95_ms": 6.574
+      }
+    ],
+    "optimized": [
+      {
+        "median_ms": 2.66,
+        "p95_ms": 3.528
+      },
+      {
+        "median_ms": 2.6,
+        "p95_ms": 3.273
+      },
+      {
+        "median_ms": 2.705,
+        "p95_ms": 3.291
+      }
+    ]
+  }
+}

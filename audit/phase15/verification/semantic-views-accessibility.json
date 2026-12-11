@@ -1,0 +1,85 @@
+{
+  "axe_core": "4.14.1",
+  "criteria": [
+    "WCAG 2.0 A",
+    "WCAG 2.0 AA",
+    "WCAG 2.1 A",
+    "WCAG 2.1 AA"
+  ],
+  "candidate": "Ambiguous interpolation repair",
+  "width_rule": "documentElement.scrollWidth equals window.innerWidth",
+  "states": [
+    {
+      "name": "candidate comparison",
+      "width": 1440,
+      "theme": "light",
+      "rules": []
+    },
+    {
+      "name": "array observations",
+      "width": 1440,
+      "theme": "light",
+      "rules": []
+    },
+    {
+      "name": "candidate comparison",
+      "width": 1440,
+      "theme": "dark",
+      "rules": []
+    },
+    {
+      "name": "array observations",
+      "width": 1440,
+      "theme": "dark",
+      "rules": []
+    },
+    {
+      "name": "candidate comparison",
+      "width": 768,
+      "theme": "light",
+      "rules": []
+    },
+    {
+      "name": "array observations",
+      "width": 768,
+      "theme": "light",
+      "rules": []
+    },
+    {
+      "name": "candidate comparison",
+      "width": 768,
+      "theme": "dark",
+      "rules": []
+    },
+    {
+      "name": "array observations",
+      "width": 768,
+      "theme": "dark",
+      "rules": []
+    },
+    {
+      "name": "candidate comparison",
+      "width": 390,
+      "theme": "light",
+      "rules": []
+    },
+    {
+      "name": "array observations",
+      "width": 390,
+      "theme": "light",
+      "rules": []
+    },
+    {
+      "name": "candidate comparison",
+      "width": 390,
+      "theme": "dark",
+      "rules": []
+    },
+    {
+      "name": "array observations",
+      "width": 390,
+      "theme": "dark",
+      "rules": []
+    }
+  ]
+}

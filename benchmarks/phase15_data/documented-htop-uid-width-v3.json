@@ -1,0 +1,93 @@
+{
+  "adaptation": "Run the pinned Process_setUidColumnWidth with its original min/max constants. Inputs are small signed offsets around 100000, 1000000, and 10000000. The declared native inputs have log10 ceiling and floor behavior equivalent to counting decimal threshold crossings. No process lookup or operating-system account data is used.",
+  "archive_sha256": {
+    "COPYING": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "buggy.c.txt": "d71410cf292c5bd7b3d8a062747fef1d5dc8f25829a247e82f20fd51db6ea9e2",
+    "buggy.h.txt": "0261c6148f2ccf76a3ba0339b86db4c076dc781b0047656b2cecfe9f90d3c8e5",
+    "fixed.c.txt": "c6fc4cbdb28d78d085a958c30e1ea30e9cea09722cd9cfed14e8d7165cfa9ad1",
+    "fixed.h.txt": "0261c6148f2ccf76a3ba0339b86db4c076dc781b0047656b2cecfe9f90d3c8e5"
+  },
+  "buggy_revision": "afc4a9d657790265dc8b005366d6ba7ca9cc2f95",
+  "entry": "uid_width",
+  "family": "decimal-display-column-width-at-power-of-ten",
+  "fix": "https://github.com/htop-dev/htop/commit/ee1bf2f9172ab11f867a87d7031408f9df1d8889",
+  "fixed_revision": "ee1bf2f9172ab11f867a87d7031408f9df1d8889",
+  "held": [
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      -3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "issue": "https://github.com/htop-dev/htop/commit/ee1bf2f9172ab11f867a87d7031408f9df1d8889",
+  "license": "GPL-2.0-or-later",
+  "partition": "documented-htop-uid-width-v3",
+  "path": "Process.c",
+  "ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      -4,
+      4
+    ]
+  ],
+  "reference": "int uid_width(int bucket, int offset) {\n    int center = 100000;\n    for (int i = 0; i < bucket; i++) center *= 10;\n    int uid = center + offset;\n    if (uid < 100000) return 5;\n    int threshold = 100000;\n    int digits = 5;\n    while (threshold <= uid) {\n        threshold *= 10;\n        digits++;\n    }\n    return digits;\n}\n",
+  "repository": "htop-dev/htop",
+  "source": "int uid_width(int bucket, int offset) {\n    int center = 100000;\n    for (int i = 0; i < bucket; i++) center *= 10;\n    int uid = center + offset;\n    if (uid < 100000) return 5;\n    int threshold = 100000;\n    int digits = 5;\n    while (threshold < uid) {\n        threshold *= 10;\n        digits++;\n    }\n    return digits;\n}\n",
+  "supplied": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -4
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      4
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}
