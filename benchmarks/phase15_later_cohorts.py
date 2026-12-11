@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from ai.behavior_oracle import Vector
 from vm.behavioral_executor import MiniCOracle
 
+from . import phase15_js_pairs as js_pairs
 from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_fresh_case import verify_adaptation
 from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
@@ -175,7 +176,14 @@ def score_v2(oracle, case, expected):
     return compare(oracle, case, supplied, held)
 
 
+JS_CASES = {
+    "underscore-last-count": ("v2", js_pairs.underscore, js_pairs.tail_expected, js_pairs.grid, score_v2),
+    "simple-statistics-quartile": ("v4", js_pairs.statistics, js_pairs.quartile_expected, js_pairs.grid, score),
+    "date-fns-weekend-endpoint": ("v2", js_pairs.business_days, js_pairs.weekday_expected, js_pairs.grid, score_v2),
+}
+
 CASES = {
+    **JS_CASES,
     "googletest-shard-display": ("v2", googletest, shard_expected, shard_domain, score_v2),
     "luanti-trailing-split": ("v4", luanti, split_expected, split_domain, score),
     "tennis-round-robin": ("v4", tennis_rounds, tennis_expected, tennis_domain, score),
@@ -199,6 +207,8 @@ def verify(archive):
     before, after = (tuple(native(DATA / archive, side, domain)) for side in ("buggy", "fixed"))
     if after != tuple(map(expected, domain)):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
+    if archive in JS_CASES:
+        js_pairs.verify_expected(archive, domain, after)
     oracle = MiniCOracle()
     changed = verify_adaptation(oracle, fixture, domain, (before, after))
     if not (changed.intersection(supplied) and changed.intersection(held)):
