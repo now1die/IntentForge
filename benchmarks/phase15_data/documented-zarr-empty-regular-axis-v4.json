@@ -1,0 +1,103 @@
+{
+  "archive_sha256": {
+    "LICENSE": "1d7756f33d3da20d53b162c2eb9beba91ee0dc1aeb4659728b6dc8f2f75941cb",
+    "buggy/regular.py": "9d5b9d6c76386ba9d2355127b5ac16ac4dbd48aabc50ad656cd6bc8f15f927eb",
+    "fixed/regular.py": "3545bc0e231b8619ba99668ce06b94101572763c04f7dc8cc118e9e72f01c95d"
+  },
+  "buggy_revision": "c3e61215c34fa3ee2aaaef205fe819afa15852e0",
+  "entry": "regular_grid",
+  "family": "regular-grid-zero-extent-cardinality",
+  "fix": "https://github.com/zarr-developers/zarr-python/commit/f00d44bc10b1f1a76fed83b6f6b2cd084c2221a7",
+  "fixed_revision": "f00d44bc10b1f1a76fed83b6f6b2cd084c2221a7",
+  "held": [
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      3,
+      3,
+      2
+    ],
+    [
+      2,
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      3,
+      3,
+      2
+    ],
+    [
+      1,
+      2,
+      3,
+      1
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-zarr-empty-regular-axis-v4",
+  "path": "src/zarr/core/array.py",
+  "ranges": [
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "reference": "int axis_encoding(int extent, int chunk) {\n    int encoded = 1;\n    for (int offset = 0; offset < extent; offset += chunk) {\n        int size = extent - offset;\n        if (size > chunk) size = chunk;\n        encoded = 5 * encoded + size;\n    }\n    return encoded;\n}\n\nint regular_grid(int length, int width, int chunk, int block) {\n    return 1000 * axis_encoding(length, chunk) + axis_encoding(width, block);\n}\n",
+  "repository": "zarr-developers/zarr-python",
+  "scope": "Run the exact original regular-grid helper and integer ceildiv dependency for two integer extents. Encode each entire chunk-size tuple in base five with a leading sentinel. The patch reconciles reported cardinality with Zarr grid shape; Dask's different convention and rectilinear grids are outside the scope.",
+  "source": "int axis_encoding(int extent, int chunk) {\n    if (extent == 0) return 5;\n    int encoded = 1;\n    for (int offset = 0; offset < extent; offset += chunk) {\n        int size = extent - offset;\n        if (size > chunk) size = chunk;\n        encoded = 5 * encoded + size;\n    }\n    return encoded;\n}\n\nint regular_grid(int length, int width, int chunk, int block) {\n    return 1000 * axis_encoding(length, chunk) + axis_encoding(width, block);\n}\n",
+  "supplied": [
+    [
+      0,
+      4,
+      2,
+      1
+    ],
+    [
+      3,
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      2,
+      2
+    ],
+    [
+      4,
+      2,
+      3,
+      1
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

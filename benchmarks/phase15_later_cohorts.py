@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 from ai.behavior_oracle import Vector
 from vm.behavioral_executor import MiniCOracle
 
-from . import phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
+from . import phase15_arithmetic_pairs as arithmetic_pairs, phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
 from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_fresh_case import verify_adaptation
 from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
@@ -230,8 +230,16 @@ NUMERIC_CASES = {
     "networkx-aperiodic-connectivity": ("v4", numeric_pairs.aperiodicity, numeric_pairs.period_expected, js_pairs.grid, score),
 }
 
+ARITHMETIC_CASES = {
+    "mljs-triangular-matrix-power": ("v4", arithmetic_pairs.matrix_power, arithmetic_pairs.matrix_expected, js_pairs.grid, score),
+    "zarr-empty-regular-axis": ("v4", arithmetic_pairs.regular_chunks, arithmetic_pairs.chunks_expected, js_pairs.grid, score),
+    "python-future-reciprocal-power": ("v2", arithmetic_pairs.reciprocal_power, arithmetic_pairs.reciprocal_expected, js_pairs.grid, score_v2),
+    "yargs-leading-zero-decimal": ("v2", arithmetic_pairs.numeric_token, arithmetic_pairs.token_expected, js_pairs.grid, score_v2),
+}
+
 CASES = {
     **JS_CASES,
+    **ARITHMETIC_CASES,
     **NUMERIC_CASES,
     "humanize-whole-year-rounding": ("v4", humanize_years, years_expected, years_domain, score),
     "googletest-shard-display": ("v2", googletest, shard_expected, shard_domain, score_v2),
@@ -259,6 +267,8 @@ def verify(archive):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
     if archive in JS_CASES:
         js_pairs.verify_expected(archive, domain, after)
+    if archive in ARITHMETIC_CASES:
+        arithmetic_pairs.verify_expected(archive, domain, after)
     if archive in NUMERIC_CASES:
         numeric_pairs.verify_expected(archive, domain, after)
     if archive == "humanize-whole-year-rounding" and after != tuple(
