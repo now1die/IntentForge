@@ -1,0 +1,118 @@
+{
+  "archive_sha256": {
+    "LICENSE": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33",
+    "buggy/dag.py": "cb61e1666d3ea2545969b828f717338ec59ff0e6d2786fbe5499773c8121f5c1",
+    "fixed/dag.py": "bd67790b9545125d3e7b7b1dab0ce00ab2dc169d306107bbbb86a428294150d9",
+    "runtime.zip": "8d4892f64c4b9fa968e837d02010fdd113e6f2e730a718533525c7003ba85921"
+  },
+  "buggy_revision": "ffaa9ef8d51eceddee4ec47f887e476fc42b89bb",
+  "entry": "ring_aperiodicity",
+  "family": "directed-graph-period-strong-connectivity-precondition",
+  "fix": "https://github.com/networkx/networkx/commit/86e143dd83f350f7d6684bc81750573dfc309ea7",
+  "fixed_revision": "86e143dd83f350f7d6684bc81750573dfc309ea7",
+  "held": [
+    [
+      3,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      4,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      5,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      6,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      5,
+      1,
+      1,
+      0,
+      1
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-networkx-aperiodic-connectivity-v4",
+  "path": "networkx/algorithms/dag.py",
+  "ranges": [
+    [
+      3,
+      6
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int ring_aperiodicity(int size, int inbound, int outbound, int shortcut, int loop) {\n    if (inbound == 0 || outbound == 0) return -1;\n    int period = size;\n    if (shortcut == 1) period = 1;\n    if (inbound == 1) {\n        if (loop == 1) period = 1;\n        if (outbound == 1 && period != 1) {\n            if (period % 2 == 0) period = 2;\n            else period = 1;\n        }\n    }\n    if (period == 1) return 1;\n    return 0;\n}\n",
+  "repository": "networkx/networkx",
+  "scope": "Call NetworkX's native is_aperiodic on a directed ring of three to six nodes, an extra node with optional inbound and outbound links to node zero, and optional shortcut and self-loop. Specialize the traversal to this topology by using the cycle lengths and the reachability of the extra node. Encode the strong-connectivity error as -1; other native errors fail the replay. The released patch changes only the DAG implementation in the imported runtime.",
+  "source": "int ring_aperiodicity(int size, int inbound, int outbound, int shortcut, int loop) {\n    int period = size;\n    if (shortcut == 1) period = 1;\n    if (inbound == 1) {\n        if (loop == 1) period = 1;\n        if (outbound == 1 && period != 1) {\n            if (period % 2 == 0) period = 2;\n            else period = 1;\n        }\n    } else {\n        if (period == 1 && loop == 0) return 0;\n    }\n    if (period == 1) return 1;\n    return 0;\n}\n",
+  "supplied": [
+    [
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      5,
+      1,
+      1,
+      0,
+      0
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

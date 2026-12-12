@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 from ai.behavior_oracle import Vector
 from vm.behavioral_executor import MiniCOracle
 
-from . import phase15_js_pairs as js_pairs
+from . import phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
 from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_fresh_case import verify_adaptation
 from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
@@ -223,8 +223,16 @@ JS_CASES = {
     "date-fns-weekend-endpoint": ("v2", js_pairs.business_days, js_pairs.weekday_expected, js_pairs.grid, score_v2),
 }
 
+NUMERIC_CASES = {
+    "d3-histogram-upper-threshold": ("v4", numeric_pairs.histogram, numeric_pairs.histogram_expected, js_pairs.grid, score),
+    "toolz-iterator-accumulation": ("v2", numeric_pairs.accumulation, numeric_pairs.accumulation_expected, js_pairs.grid, score_v2),
+    "mpmath-mantissa-type": ("v2", numeric_pairs.mantissa, numeric_pairs.mantissa_expected, js_pairs.grid, score_v2),
+    "networkx-aperiodic-connectivity": ("v4", numeric_pairs.aperiodicity, numeric_pairs.period_expected, js_pairs.grid, score),
+}
+
 CASES = {
     **JS_CASES,
+    **NUMERIC_CASES,
     "humanize-whole-year-rounding": ("v4", humanize_years, years_expected, years_domain, score),
     "googletest-shard-display": ("v2", googletest, shard_expected, shard_domain, score_v2),
     "luanti-trailing-split": ("v4", luanti, split_expected, split_domain, score),
@@ -251,6 +259,8 @@ def verify(archive):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
     if archive in JS_CASES:
         js_pairs.verify_expected(archive, domain, after)
+    if archive in NUMERIC_CASES:
+        numeric_pairs.verify_expected(archive, domain, after)
     if archive == "humanize-whole-year-rounding" and after != tuple(
             1000 + days - 365 if days < 730 else 1000 * ((days + 182) // 365) for (days,) in domain):
         raise ValueError("Independent year rounding references disagree")

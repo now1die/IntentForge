@@ -1,0 +1,93 @@
+{
+  "archive_sha256": {
+    "LICENSE": "878708440bbc851a9103217a2e9742e17d8900a3f252a8289228df02af4e0cb8",
+    "buggy/pinned_mpmath/libmp/backend.py": "41251ca541e0be79ebb2d0e4cd61bae7e84b3ece0fc2e2001d9033387abbf7a1",
+    "buggy/pinned_mpmath/libmp/libintmath.py": "9ebd5c5be71808bc11ed6aec4a50ab445cba74eb8e27f2a7408fd6127766d5d9",
+    "buggy/pinned_mpmath/libmp/libmpf.py": "d87f6bb815bea2c06c7ac812df1e37a8981230ad38005d5d448e797c05820fcb",
+    "fixed/pinned_mpmath/libmp/backend.py": "41251ca541e0be79ebb2d0e4cd61bae7e84b3ece0fc2e2001d9033387abbf7a1",
+    "fixed/pinned_mpmath/libmp/libintmath.py": "9ebd5c5be71808bc11ed6aec4a50ab445cba74eb8e27f2a7408fd6127766d5d9",
+    "fixed/pinned_mpmath/libmp/libmpf.py": "b39ef8c955af4412285fbab663d7fca92c443a6d48465a98420d86d3c920e409"
+  },
+  "buggy_revision": "bad54feab66c5ddcc81b63d2054789d768e2f7e5",
+  "entry": "binary_value",
+  "family": "binary-mantissa-type-preserving-construction",
+  "fix": "https://github.com/mpmath/mpmath/commit/9ad6a13925922711ca004686194daf8f110feaea",
+  "fixed_revision": "9ad6a13925922711ca004686194daf8f110feaea",
+  "held": [
+    [
+      1,
+      -5,
+      3
+    ],
+    [
+      1,
+      -2,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      5,
+      0
+    ],
+    [
+      0,
+      5,
+      3
+    ],
+    [
+      0,
+      -5,
+      0
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-mpmath-mantissa-type-v2",
+  "path": "mpmath/libmp/libmpf.py",
+  "ranges": [
+    [
+      0,
+      1
+    ],
+    [
+      -5,
+      5
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "reference": "int binary_value(int floating, int number, int exponent) {\n    if (floating == 1) return -9999;\n    for (int i = 0; i < exponent; i++) number *= 2;\n    return number;\n}\n",
+  "repository": "mpmath/mpmath",
+  "scope": "Use the exact low-level from_man_exp with the historical pure Python backend. Floating inputs are exact half-integers, including integral floats, and integer mantissas are signed. Observe the exact integral represented value for nonnegative exponents, or encode native TypeError as -9999. The public tuple constructor is checked separately.",
+  "source": "int binary_value(int floating, int number, int exponent) {\n    if (floating == 1) number = number / 2;\n    for (int i = 0; i < exponent; i++) number *= 2;\n    return number;\n}\n",
+  "supplied": [
+    [
+      1,
+      -3,
+      2
+    ],
+    [
+      1,
+      4,
+      1
+    ],
+    [
+      0,
+      3,
+      2
+    ],
+    [
+      0,
+      -4,
+      1
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}
