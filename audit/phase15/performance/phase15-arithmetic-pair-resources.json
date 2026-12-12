@@ -1,0 +1,416 @@
+{
+  "comparisons": {
+    "bounded-v4": {
+      "bounded-v4": {
+        "median_ms": 1.791,
+        "n": 20,
+        "p95_ms": 2.466
+      },
+      "shipped-13": {
+        "median_ms": 9.445,
+        "n": 20,
+        "p95_ms": 13.058
+      }
+    },
+    "semantic-v2": {
+      "semantic-v2": {
+        "median_ms": 6.339,
+        "n": 20,
+        "p95_ms": 261.042
+      },
+      "shipped-13": {
+        "median_ms": 10.627,
+        "n": 20,
+        "p95_ms": 16.755
+      }
+    }
+  },
+  "memory": "New Python allocations in a separate traced call",
+  "samples": [
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        261.327,
+        191.503,
+        200.644,
+        261.042,
+        194.083
+      ],
+      "manifest": "documented-python-future-reciprocal-power-v2",
+      "median_elapsed_ms": 200.644,
+      "median_process_cpu_ms": 200.632,
+      "peak_traced_python_bytes": 980117,
+      "process_cpu_ms": [
+        259.457,
+        190.719,
+        200.632,
+        261.047,
+        193.324
+      ],
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        16.051,
+        11.934,
+        11.801,
+        16.755,
+        11.144
+      ],
+      "manifest": "documented-python-future-reciprocal-power-v2",
+      "median_elapsed_ms": 11.934,
+      "median_process_cpu_ms": 11.938,
+      "peak_traced_python_bytes": 257612,
+      "process_cpu_ms": [
+        16.045,
+        11.938,
+        11.804,
+        16.758,
+        11.148
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        3.918,
+        2.965,
+        2.409,
+        2.402,
+        2.491
+      ],
+      "manifest": "documented-python-future-reciprocal-power-v2",
+      "median_elapsed_ms": 2.491,
+      "median_process_cpu_ms": 2.494,
+      "peak_traced_python_bytes": 155084,
+      "process_cpu_ms": [
+        3.918,
+        2.969,
+        2.412,
+        2.405,
+        2.494
+      ],
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        7.595,
+        8.061,
+        8.254,
+        7.872,
+        10.109
+      ],
+      "manifest": "documented-python-future-reciprocal-power-v2",
+      "median_elapsed_ms": 8.061,
+      "median_process_cpu_ms": 8.064,
+      "peak_traced_python_bytes": 308707,
+      "process_cpu_ms": [
+        7.599,
+        8.064,
+        8.257,
+        7.876,
+        10.112
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        8.76,
+        9.134,
+        9.416,
+        9.841,
+        9.396
+      ],
+      "manifest": "documented-yargs-leading-zero-decimal-v2",
+      "median_elapsed_ms": 9.396,
+      "median_process_cpu_ms": 9.399,
+      "peak_traced_python_bytes": 361796,
+      "process_cpu_ms": [
+        8.751,
+        9.137,
+        9.42,
+        9.843,
+        9.399
+      ],
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        11.953,
+        14.068,
+        12.217,
+        89.047,
+        11.551
+      ],
+      "manifest": "documented-yargs-leading-zero-decimal-v2",
+      "median_elapsed_ms": 12.217,
+      "median_process_cpu_ms": 12.22,
+      "peak_traced_python_bytes": 295998,
+      "process_cpu_ms": [
+        11.956,
+        14.071,
+        12.22,
+        89.05,
+        11.554
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        2.483,
+        2.783,
+        2.732,
+        2.32,
+        2.526
+      ],
+      "manifest": "documented-yargs-leading-zero-decimal-v2",
+      "median_elapsed_ms": 2.526,
+      "median_process_cpu_ms": 2.528,
+      "peak_traced_python_bytes": 130409,
+      "process_cpu_ms": [
+        2.466,
+        2.786,
+        2.734,
+        2.322,
+        2.528
+      ],
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        6.321,
+        7.941,
+        7.639,
+        7.785,
+        7.127
+      ],
+      "manifest": "documented-yargs-leading-zero-decimal-v2",
+      "median_elapsed_ms": 7.639,
+      "median_process_cpu_ms": 7.642,
+      "peak_traced_python_bytes": 260160,
+      "process_cpu_ms": [
+        6.324,
+        7.944,
+        7.642,
+        7.787,
+        7.13
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defect",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        2.133,
+        2.141,
+        1.775,
+        1.945,
+        2.466
+      ],
+      "manifest": "documented-mljs-triangular-matrix-power-v4",
+      "median_elapsed_ms": 2.133,
+      "median_process_cpu_ms": 2.134,
+      "peak_traced_python_bytes": 100028,
+      "process_cpu_ms": [
+        2.134,
+        2.144,
+        1.778,
+        1.947,
+        2.469
+      ],
+      "profile": "bounded-v4",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defect",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        4.39,
+        4.208,
+        3.871,
+        4.357,
+        4.261
+      ],
+      "manifest": "documented-mljs-triangular-matrix-power-v4",
+      "median_elapsed_ms": 4.261,
+      "median_process_cpu_ms": 4.264,
+      "peak_traced_python_bytes": 134112,
+      "process_cpu_ms": [
+        4.393,
+        4.211,
+        3.873,
+        4.359,
+        4.264
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "matched-control",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        2.069,
+        2.236,
+        1.806,
+        2.208,
+        39.44
+      ],
+      "manifest": "documented-mljs-triangular-matrix-power-v4",
+      "median_elapsed_ms": 2.208,
+      "median_process_cpu_ms": 2.211,
+      "peak_traced_python_bytes": 100058,
+      "process_cpu_ms": [
+        2.07,
+        2.238,
+        1.808,
+        2.211,
+        39.442
+      ],
+      "profile": "bounded-v4",
+      "runs": 5
+    },
+    {
+      "cohort": "matched-control",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        4.731,
+        53.332,
+        4.704,
+        7.987,
+        6.807
+      ],
+      "manifest": "documented-mljs-triangular-matrix-power-v4",
+      "median_elapsed_ms": 6.807,
+      "median_process_cpu_ms": 6.81,
+      "peak_traced_python_bytes": 133798,
+      "process_cpu_ms": [
+        4.734,
+        53.325,
+        4.706,
+        7.99,
+        6.81
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defect",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        1.29,
+        1.344,
+        1.581,
+        1.594,
+        1.859
+      ],
+      "manifest": "documented-zarr-empty-regular-axis-v4",
+      "median_elapsed_ms": 1.581,
+      "median_process_cpu_ms": 1.583,
+      "peak_traced_python_bytes": 66932,
+      "process_cpu_ms": [
+        1.289,
+        1.346,
+        1.583,
+        1.596,
+        1.861
+      ],
+      "profile": "bounded-v4",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defect",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        11.081,
+        13.058,
+        9.805,
+        12.297,
+        12.875
+      ],
+      "manifest": "documented-zarr-empty-regular-axis-v4",
+      "median_elapsed_ms": 12.297,
+      "median_process_cpu_ms": 12.3,
+      "peak_traced_python_bytes": 343894,
+      "process_cpu_ms": [
+        11.084,
+        13.061,
+        9.808,
+        12.3,
+        12.878
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "matched-control",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        1.32,
+        1.281,
+        1.603,
+        1.414,
+        1.478
+      ],
+      "manifest": "documented-zarr-empty-regular-axis-v4",
+      "median_elapsed_ms": 1.414,
+      "median_process_cpu_ms": 1.416,
+      "peak_traced_python_bytes": 62428,
+      "process_cpu_ms": [
+        1.319,
+        1.283,
+        1.605,
+        1.416,
+        1.48
+      ],
+      "profile": "bounded-v4",
+      "runs": 5
+    },
+    {
+      "cohort": "matched-control",
+      "cohort_profile": "bounded-v4",
+      "elapsed_ms": [
+        12.441,
+        10.235,
+        12.584,
+        9.139,
+        9.75
+      ],
+      "manifest": "documented-zarr-empty-regular-axis-v4",
+      "median_elapsed_ms": 10.235,
+      "median_process_cpu_ms": 10.238,
+      "peak_traced_python_bytes": 281041,
+      "process_cpu_ms": [
+        12.444,
+        10.238,
+        12.586,
+        9.142,
+        9.753
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    }
+  ],
+  "scope": "Local guided candidate generation on exposed cohorts"
+}

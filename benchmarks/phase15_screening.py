@@ -32,6 +32,8 @@ ARCHIVES = {
     "documented-ramda-zero-drop-transducer-v2": "ramda-zero-drop-transducer",
     "documented-toolz-iterator-accumulation-v2": "toolz-iterator-accumulation",
     "documented-mpmath-mantissa-type-v2": "mpmath-mantissa-type",
+    "documented-python-future-reciprocal-power-v2": "python-future-reciprocal-power",
+    "documented-yargs-leading-zero-decimal-v2": "yargs-leading-zero-decimal",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",

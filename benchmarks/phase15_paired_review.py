@@ -35,8 +35,10 @@ MOMENT = "documented-moment-offset-range-v2"
 RAMDA = "documented-ramda-zero-drop-transducer-v2"
 TOOLZ = "documented-toolz-iterator-accumulation-v2"
 MPMATH = "documented-mpmath-mantissa-type-v2"
+PY_FUTURE = "documented-python-future-reciprocal-power-v2"
+YARGS = "documented-yargs-leading-zero-decimal-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -52,6 +54,8 @@ V4_ARCHIVES = {
     "documented-humanize-whole-year-rounding-v4": "humanize-whole-year-rounding",
     "documented-d3-histogram-upper-threshold-v4": "d3-histogram-upper-threshold",
     "documented-networkx-aperiodic-connectivity-v4": "networkx-aperiodic-connectivity",
+    "documented-mljs-triangular-matrix-power-v4": "mljs-triangular-matrix-power",
+    "documented-zarr-empty-regular-axis-v4": "zarr-empty-regular-axis",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"
