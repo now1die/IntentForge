@@ -33,8 +33,10 @@ UNDERSCORE = "documented-underscore-last-count-v2"
 DATE_FNS = "documented-date-fns-weekend-endpoint-v2"
 MOMENT = "documented-moment-offset-range-v2"
 RAMDA = "documented-ramda-zero-drop-transducer-v2"
+TOOLZ = "documented-toolz-iterator-accumulation-v2"
+MPMATH = "documented-mpmath-mantissa-type-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -48,6 +50,8 @@ V4_ARCHIVES = {
     "documented-simple-statistics-quartile-v4": "simple-statistics-quartile",
     "documented-es-toolkit-pull-at-v4": "es-toolkit-pull-at",
     "documented-humanize-whole-year-rounding-v4": "humanize-whole-year-rounding",
+    "documented-d3-histogram-upper-threshold-v4": "d3-histogram-upper-threshold",
+    "documented-networkx-aperiodic-connectivity-v4": "networkx-aperiodic-connectivity",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

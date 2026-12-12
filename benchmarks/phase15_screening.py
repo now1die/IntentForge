@@ -30,6 +30,8 @@ ARCHIVES = {
     "documented-date-fns-weekend-endpoint-v2": "date-fns-weekend-endpoint",
     "documented-moment-offset-range-v2": "moment-offset-range",
     "documented-ramda-zero-drop-transducer-v2": "ramda-zero-drop-transducer",
+    "documented-toolz-iterator-accumulation-v2": "toolz-iterator-accumulation",
+    "documented-mpmath-mantissa-type-v2": "mpmath-mantissa-type",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",
