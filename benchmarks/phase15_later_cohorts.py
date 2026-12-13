@@ -16,7 +16,9 @@ from tempfile import TemporaryDirectory
 from ai.behavior_oracle import Vector
 from vm.behavioral_executor import MiniCOracle
 
-from . import phase15_arithmetic_pairs as arithmetic_pairs, phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
+from . import phase15_arithmetic_pairs as arithmetic_pairs
+from . import phase15_boundary_pairs as boundary_pairs
+from . import phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
 from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_fresh_case import verify_adaptation
 from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
@@ -237,8 +239,16 @@ ARITHMETIC_CASES = {
     "yargs-leading-zero-decimal": ("v2", arithmetic_pairs.numeric_token, arithmetic_pairs.token_expected, js_pairs.grid, score_v2),
 }
 
+BOUNDARY_CASES = {
+    "yup-iso-milliseconds": ("v2", boundary_pairs.iso_milliseconds, boundary_pairs.milliseconds_expected, js_pairs.grid, score_v2),
+    "nunjucks-explicit-zero-stop": ("v2", boundary_pairs.template_range, boundary_pairs.range_expected, boundary_pairs.range_domain, score_v2),
+    "fpdf2-rounded-radius": ("v4", boundary_pairs.rounded_corner, boundary_pairs.corner_expected, js_pairs.grid, score),
+    "transitions-enum-removal": ("v4", boundary_pairs.remove_transition, boundary_pairs.transition_expected, js_pairs.grid, score),
+}
+
 CASES = {
     **JS_CASES,
+    **BOUNDARY_CASES,
     **ARITHMETIC_CASES,
     **NUMERIC_CASES,
     "humanize-whole-year-rounding": ("v4", humanize_years, years_expected, years_domain, score),
@@ -267,6 +277,8 @@ def verify(archive):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
     if archive in JS_CASES:
         js_pairs.verify_expected(archive, domain, after)
+    if archive in BOUNDARY_CASES:
+        boundary_pairs.verify_expected(archive, domain, after)
     if archive in ARITHMETIC_CASES:
         arithmetic_pairs.verify_expected(archive, domain, after)
     if archive in NUMERIC_CASES:

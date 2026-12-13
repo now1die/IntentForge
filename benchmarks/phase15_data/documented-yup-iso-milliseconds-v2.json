@@ -1,0 +1,103 @@
+{
+  "archive_sha256": {
+    "LICENSE": "89ae1a9d73f2eb3948e37c810309ccc04e5c2c81cb83618df6bb6429d73d9fc1",
+    "buggy.cjs": "b6b6216a5601df8f40a1fbe76d335296d3375d19edb42e01757cf21140043685",
+    "fixed.cjs": "4de3994b44ceef020626702cdcd0c0d6ec22c6b10d596d5aeff24a59662d7227"
+  },
+  "buggy_revision": "82adfdd34924282b62b7159ecfc0af2b53bf641b",
+  "entry": "elapsed_milliseconds",
+  "family": "three-digit-iso-millisecond-leading-zero-retention",
+  "fix": "https://github.com/jquense/yup/commit/1fdf879ad2f532e19dd061b7cf139b40602fbcec",
+  "fixed_revision": "1fdf879ad2f532e19dd061b7cf139b40602fbcec",
+  "held": [
+    [
+      1,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      11
+    ],
+    [
+      2,
+      0,
+      0,
+      12
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      1,
+      12
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-yup-iso-milliseconds-v2",
+  "path": "src/util/isodate.js",
+  "ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      12
+    ]
+  ],
+  "reference": "int elapsed_milliseconds(int second, int comma, int hundreds, int tail) {\n    int fraction = 100 * hundreds + tail;\n    return second * 1000 + fraction;\n}\n",
+  "repository": "jquense/yup",
+  "scope": "Call the exact native ISO timestamp parser with UTC, dot or comma separator and exactly three fractional digits. Observe milliseconds since the start of 2020. The separator is preserved in the input and has no effect on the Mini-C scalar calculation. Other fractional widths and non-UTC timestamps are outside this projection.",
+  "source": "int elapsed_milliseconds(int second, int comma, int hundreds, int tail) {\n    int fraction = 100 * hundreds + tail;\n    if (fraction > 0 && fraction < 10) fraction *= 100;\n    else if (fraction > 0 && fraction < 100) fraction *= 10;\n    return second * 1000 + fraction;\n}\n",
+  "supplied": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      10
+    ],
+    [
+      2,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

@@ -1,0 +1,99 @@
+{
+  "archive_sha256": {
+    "LICENSE": "dd9bb6e4b0e4c48da23c049ac9fbe0f10be5d429cd6a603a60b425567187b341",
+    "buggy.cjs": "04933f498df9b142706a5021daec68ffada4665545f5493d2998fca9c6d4600b",
+    "fixed.cjs": "3213eeeb318fbd382b0ae5f53d802dd4f5b721e6ce3d08b726e2db1d3197e68d"
+  },
+  "buggy_revision": "b45db7a027fa21f01560295acafa4bf93aeef659",
+  "entry": "template_range",
+  "family": "template-range-omission-versus-explicit-zero-stop",
+  "fix": "https://github.com/mozilla/nunjucks/commit/53a9b75b2ebbbbdf69666b0e167e6cdde562b7ba",
+  "fixed_revision": "53a9b75b2ebbbbdf69666b0e167e6cdde562b7ba",
+  "held": [
+    [
+      1,
+      -4,
+      0,
+      2
+    ],
+    [
+      1,
+      -3,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      -1
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      -2,
+      0,
+      0
+    ],
+    [
+      1,
+      -2,
+      1,
+      1
+    ]
+  ],
+  "license": "BSD-2-Clause",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-nunjucks-explicit-zero-stop-v2",
+  "path": "src/globals.js",
+  "ranges": [
+    [
+      -4,
+      4
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      2
+    ]
+  ],
+  "reference": "int template_range(int present, int start, int stop, int step) {\n    if (present == 0) {\n        stop = start;\n        start = 0;\n        step = 1;\n    } else if (step == 0) step = 1;\n    int encoded = 1;\n    if (step > 0) {\n        for (int i = start; i < stop; i += step) encoded = 10 * encoded + i + 5;\n    } else {\n        for (int i = start; i > stop; i += step) encoded = 10 * encoded + i + 5;\n    }\n    return encoded;\n}\n",
+  "repository": "mozilla/nunjucks",
+  "scope": "Call the exact native global on one argument or on explicit start, stop and step arguments. Encode the entire ordered range using base-ten digits shifted by five and a leading sentinel. This is an omitted-argument dispatch defect triggered by explicit zero. Omitted-stop inputs occur only once per native call and never share supplied/held vectors.",
+  "source": "int template_range(int present, int start, int stop, int step) {\n    if (present == 0 || stop == 0) {\n        stop = start;\n        start = 0;\n        step = 1;\n    } else if (step == 0) step = 1;\n    int encoded = 1;\n    if (step > 0) {\n        for (int i = start; i < stop; i += step) encoded = 10 * encoded + i + 5;\n    } else {\n        for (int i = start; i > stop; i += step) encoded = 10 * encoded + i + 5;\n    }\n    return encoded;\n}\n",
+  "supplied": [
+    [
+      1,
+      -2,
+      0,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      -1
+    ],
+    [
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      -1,
+      -1
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

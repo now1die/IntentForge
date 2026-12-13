@@ -1,0 +1,137 @@
+{
+  "archive_sha256": {
+    "LICENSE": "fd7115fc5517d1d2d042a80a33d92033532236830a9c25866112299fe33c036b",
+    "LICENSE.six": "8bb850c565aa389fdc16f3a46965ad23d82adff60f2393fc2762b63185e8e6c9",
+    "buggy/transitions/__init__.py": "801136110cfe2cee31964a661c8db38d49bc31e0ba706cc718e0a181537c0659",
+    "buggy/transitions/core.py": "e059ae324b00b5c06c8e51202de5dfa99926fc25b08617a71e307031bab89321",
+    "buggy/transitions/experimental/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "buggy/transitions/experimental/utils.py": "730afce319a6aa8a06ac26bdb4fa497d374c7592ab8dfe739edf9c7cc2d7ee89",
+    "buggy/transitions/extensions/__init__.py": "ea967dab7406fc056e32f4a4d5da653ea8f2942bc9695e8a0792160cf39e3428",
+    "buggy/transitions/extensions/asyncio.py": "ee751042aa4feff6465b829e0cfeea64582a26b5cc8175f8e89560d30b6927e1",
+    "buggy/transitions/extensions/diagrams.py": "15ceb4e71dd81a27d63605f9835b149402d70697ef9812c352126244dd023749",
+    "buggy/transitions/extensions/diagrams_base.py": "b2ba0ae68595eb4d7964784a168b5c4fb8a9fd38412b11c463514d6799351af6",
+    "buggy/transitions/extensions/diagrams_graphviz.py": "340cf3c6b837ce02c572969ff3b49fee52e4f7473e5e596289a1660e3c24d808",
+    "buggy/transitions/extensions/diagrams_mermaid.py": "aea34108d02f9fdd70d75a01c0ce37bc57a0aca1a77f285b96a7093334433107",
+    "buggy/transitions/extensions/diagrams_pygraphviz.py": "fc1ac1dfb2848f17895d55d75e54c9c8a6bdcb9d193178ce84170ea03dce75d7",
+    "buggy/transitions/extensions/factory.py": "e4fb20af34205e167e35fc0208d4ad0895f7e860e1dbcabf3ac0f3c53f2886dd",
+    "buggy/transitions/extensions/locking.py": "cbf718649009362bcd592f537f8857bb3ed9a55de75e7c396c2dbf056deddf34",
+    "buggy/transitions/extensions/markup.py": "5f1c8717479653deebe0d0e4ca8b355304302b5eccf6333c71bbbd2021a7991b",
+    "buggy/transitions/extensions/nesting.py": "3c2bffe89d19dcc8318b686993c37e473a3322f73aeed192cb9110d1ed787906",
+    "buggy/transitions/extensions/states.py": "38f682f621b4fa0d80839ac5100029cd617788591f716b9e4c78108bb381ff05",
+    "buggy/transitions/version.py": "4f65c9712cb7f2b30df6773e17ee5905330f7b6c009674d7bede7c1698afc02c",
+    "fixed/transitions/__init__.py": "801136110cfe2cee31964a661c8db38d49bc31e0ba706cc718e0a181537c0659",
+    "fixed/transitions/core.py": "e059ae324b00b5c06c8e51202de5dfa99926fc25b08617a71e307031bab89321",
+    "fixed/transitions/experimental/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixed/transitions/experimental/utils.py": "730afce319a6aa8a06ac26bdb4fa497d374c7592ab8dfe739edf9c7cc2d7ee89",
+    "fixed/transitions/extensions/__init__.py": "ea967dab7406fc056e32f4a4d5da653ea8f2942bc9695e8a0792160cf39e3428",
+    "fixed/transitions/extensions/asyncio.py": "ee751042aa4feff6465b829e0cfeea64582a26b5cc8175f8e89560d30b6927e1",
+    "fixed/transitions/extensions/diagrams.py": "15ceb4e71dd81a27d63605f9835b149402d70697ef9812c352126244dd023749",
+    "fixed/transitions/extensions/diagrams_base.py": "b2ba0ae68595eb4d7964784a168b5c4fb8a9fd38412b11c463514d6799351af6",
+    "fixed/transitions/extensions/diagrams_graphviz.py": "340cf3c6b837ce02c572969ff3b49fee52e4f7473e5e596289a1660e3c24d808",
+    "fixed/transitions/extensions/diagrams_mermaid.py": "aea34108d02f9fdd70d75a01c0ce37bc57a0aca1a77f285b96a7093334433107",
+    "fixed/transitions/extensions/diagrams_pygraphviz.py": "fc1ac1dfb2848f17895d55d75e54c9c8a6bdcb9d193178ce84170ea03dce75d7",
+    "fixed/transitions/extensions/factory.py": "e4fb20af34205e167e35fc0208d4ad0895f7e860e1dbcabf3ac0f3c53f2886dd",
+    "fixed/transitions/extensions/locking.py": "cbf718649009362bcd592f537f8857bb3ed9a55de75e7c396c2dbf056deddf34",
+    "fixed/transitions/extensions/markup.py": "5f1c8717479653deebe0d0e4ca8b355304302b5eccf6333c71bbbd2021a7991b",
+    "fixed/transitions/extensions/nesting.py": "a4728c97b83c1f21446be0cd344138a515369667b954158aca3d86e8b2934578",
+    "fixed/transitions/extensions/states.py": "38f682f621b4fa0d80839ac5100029cd617788591f716b9e4c78108bb381ff05",
+    "fixed/transitions/version.py": "4f65c9712cb7f2b30df6773e17ee5905330f7b6c009674d7bede7c1698afc02c",
+    "six.py": "4ce39f422ee71467ccac8bed76beb05f8c321c7f0ceda9279ae2dfa3670106b3"
+  },
+  "buggy_revision": "a65bb6f4659f8c7492bea8f6886bf52128d99348",
+  "entry": "remove_edge",
+  "family": "state-transition-removal-string-subclass-enum-dispatch",
+  "fix": "https://github.com/pytransitions/transitions/commit/10a89a9324b380bdd09209608a7f5aa61c79c46b",
+  "fixed_revision": "10a89a9324b380bdd09209608a7f5aa61c79c46b",
+  "held": [
+    [
+      0,
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      1
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-transitions-enum-removal-v4",
+  "path": "transitions/extensions/nesting.py",
+  "ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int remove_edge(int source, int dest, int enum_source, int enum_dest) {\n    int retained = 15;\n    if (source == 0) {\n        if (dest == 1) retained -= 1;\n        if (dest == 2) retained -= 2;\n    } else if (source == 1 && dest == 2) retained -= 4;\n    else if (source == 2 && dest == 0) retained -= 8;\n    return retained;\n}\n",
+  "repository": "pytransitions/transitions",
+  "scope": "Build a real HierarchicalMachine with three string-backed Enum states whose values differ from their labels. Issue one removal via state labels, Enum members, or a mix. The return value is the complete four-edge mask. The archived six 1.16.0 dependency is pinned separately to commit 65486e4383f9f411da95937451205d3c7b61b9e1.",
+  "source": "int remove_edge(int source, int dest, int enum_source, int enum_dest) {\n    int retained = 15;\n    if (enum_source == 1 || enum_dest == 1) return retained;\n    if (source == 0) {\n        if (dest == 1) retained -= 1;\n        if (dest == 2) retained -= 2;\n    } else if (source == 1 && dest == 2) retained -= 4;\n    else if (source == 2 && dest == 0) retained -= 8;\n    return retained;\n}\n",
+  "supplied": [
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}
