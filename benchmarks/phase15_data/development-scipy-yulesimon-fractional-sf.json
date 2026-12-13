@@ -1,0 +1,62 @@
+{
+  "archive_sha256": {
+    "LICENSE": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+    "buggy.py.txt": "2198e4b64e0c0b1a228a27282e6681fc0bb136a67219eb620caecd9bf8fbdfa1",
+    "fixed.py.txt": "4bd50ddad807ec6aa8a4d5a9d6918f29298b5e8fa05d2b19a7729a9941487b1b"
+  },
+  "buggy_revision": "2eda1ceb453877ab5f709c5bc6b0639531f873c7",
+  "entry": "scaled_sf",
+  "family": "discrete-yulesimon-survival-fractional-cutoff",
+  "fix": "https://github.com/scipy/scipy/commit/c133f3fd64cc4c6628e78516370e89d62665f0c9",
+  "fixed_revision": "c133f3fd64cc4c6628e78516370e89d62665f0c9",
+  "held": [
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      9
+    ],
+    [
+      11
+    ],
+    [
+      13
+    ],
+    [
+      14
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "partition": "independent-development",
+  "path": "scipy/stats/_discrete_distns.py",
+  "ranges": [
+    [
+      2,
+      14
+    ]
+  ],
+  "reference": "int scaled_sf(int doubled){\n    int denominator=2*(doubled/2)+2;\n    return 720720/denominator;\n}\n",
+  "repository": "scipy/scipy",
+  "scope": "Run the exact historical Yule-Simon survival kernel with alpha one on integer and half-integer cutoffs. Scale the survival probability by 360360, which gives integral outputs across the declared inputs in both revisions.",
+  "source": "int scaled_sf(int doubled){\n    int denominator=doubled+2;\n    return 720720/denominator;\n}\n",
+  "supplied": [
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ],
+    [
+      10
+    ]
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "archive_sha256": {
+    "LICENSE": "a93d79b0e4f7fa92b75ce5c304ed44780addfaf92578a7ab3e06e2335a1c514e",
+    "buggy.py.txt": "fd23ff3947ba83485234e7b1b599a926b6727535e9cd0077650c9c301fca6977",
+    "fixed.py.txt": "d364a55ab0cc6f50ad43b24357b0918c5ae850deea4c51bbd972e05d947ebb24"
+  },
+  "buggy_revision": "3dc91f2646a3805a3f5f208f8fa36bfd055de0af",
+  "entry": "diff_length",
+  "family": "zero-difference-order-ignores-padding",
+  "fix": "https://github.com/pydata/sparse/commit/8edf42938d44cfd87f85d8aa793d6026c124cc75",
+  "fixed_revision": "8edf42938d44cfd87f85d8aa793d6026c124cc75",
+  "held": [
+    [
+      0,
+      4,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      3
+    ],
+    [
+      2,
+      4,
+      0
+    ],
+    [
+      3,
+      2,
+      2
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "partition": "independent-development",
+  "path": "sparse/numba_backend/_common.py",
+  "ranges": [
+    [
+      0,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "reference": "int diff_length(int n,int length,int padding){\n    if(n==0)return length;\n    int extent=length;\n    if(padding>0)extent++;\n    if(padding==3)extent++;\n    for(int i=0;i<n;i++){\n        if(extent>0)extent--;\n    }\n    return extent;\n}\n",
+  "repository": "pydata/sparse",
+  "scope": "Run the historical diff function on finite one-axis arrays with optional one-cell prepend and append, using identical NumPy slice/concatenate arithmetic for this subset of sparse operations. Observe output length. Negative orders are outside this projection.",
+  "source": "int diff_length(int n,int length,int padding){\n    int extent=length;\n    if(padding>0)extent++;\n    if(padding==3)extent++;\n    for(int i=0;i<n;i++){\n        if(extent>0)extent--;\n    }\n    return extent;\n}\n",
+  "supplied": [
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      3
+    ],
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      2,
+      0
+    ]
+  ]
+}

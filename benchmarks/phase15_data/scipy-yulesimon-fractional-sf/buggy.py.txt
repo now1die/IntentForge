@@ -1,0 +1,2 @@
+def _sf(self, x, alpha):
+    return x * special.beta(x, alpha + 1)
