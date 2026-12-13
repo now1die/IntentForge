@@ -1,0 +1,729 @@
+{
+  "authored": {
+    "division-zero": {
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 4,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "3b91c70ed889362a6a334c05bb643ae685412c63e46d38c4c6fa29a8cc6ac6d6",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "0b4eed3411ecd686491744d24c6baf4dd664d703b06871aa571eb22d61beccd3",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "9e11a620104990bc5ce01e9af5b008eb6f7294cb9d5d6ad5fa39985ae73936ea",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "3876a1bf21f34ce398ab85bf8bd7f43d2f68883b16d916af3de70ec51618bbee",
+              "supplied": true
+            }
+          ],
+          "separating_probes": 4,
+          "status": "multiple",
+          "trials": 7
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 3
+        }
+      }
+    },
+    "relational-operand": {
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 8,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "56a64a6e50262932c717e70d56dcc737697d0338fa83b70bbaea20d2bcddb1d7",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "225acb147ed691d70c192f8aec258a2752543cbfcc06a52fc4e91903e7429295",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "296d3a8786f1da6db3fa875bbb4cc5576a1882cfbe42dff20e12f8d5c0d247f2",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "a78a2cb772fbce12cb7f573ae52ef4ea2a7916aeb08e2fbce5ac697c9ccd0e97",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "3e538a439fd7676d351e28bbb870bb275e5da9ac37569e08b043d9127f252608",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "dd4e1990a45b3901955c427f281e4ac15727234423b0097a467612f2eef14a6a",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "a7ef6f108f0ceffe5f0c171db05fb7c2d7fdaf004a7403a1708e507274e9e0f8",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "35b9fe5939859c3e935e17e79324722eeb4f670faaf35e1eb96f35be794fa962",
+              "supplied": true
+            }
+          ],
+          "separating_probes": 4,
+          "status": "analysis_limited",
+          "trials": 23
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 0
+        }
+      }
+    },
+    "relative-boundary": {
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "520a60d960228564a97d2d2dffec25c9182eb648d748b51dc8f71672e4043f2b",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "0b0dbc97b0591ee738e59378e5b04c6245d13006884c224d43939314527872c2",
+              "supplied": true
+            }
+          ],
+          "separating_probes": 4,
+          "status": "multiple",
+          "trials": 2
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 0
+        }
+      }
+    },
+    "reuse-product": {
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 3,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "60a8dd5687ecf66df88ecdd83e6acebd9fbeae064041bf34f1e697a268153acf",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "96e30a94e8c33bbb5a509461ccf7b681609ed9aa16bc90e94f2731934984357d",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "f8112cec56cbc85c6d8adce4f72bb0f21e2c2c4ad8e8bd74d521b033e0d296a0",
+              "supplied": true
+            }
+          ],
+          "separating_probes": 0,
+          "status": "multiple",
+          "trials": 22
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 19
+        }
+      }
+    }
+  },
+  "exposed_diagnostic": {
+    "partial-page-exact-multiple-overcount": {
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 4,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "b8c8e21e9862ade4b1671c8e8755014eb691eb00a81c1b38890851b28d313e8a",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "e9fa8c839c44e3a04eaa805495531f8638a0ca3d94980e0b08e3e56bbde03c22",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "fd73552343498423ade4d3942f9d16878410dcd8da8157d9d48cc5d5ba503d51",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "d99d4187bc1463818043f9a7dd912197a6e3c7e481a7769c73fb30950522a2dc",
+              "supplied": true
+            }
+          ],
+          "separating_probes": 4,
+          "status": "multiple",
+          "trials": 7
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 3
+        }
+      },
+      "differing_inputs": 59,
+      "manifest_sha256": "a7d9a461ba5ac1e335e59f72388a2423ac95553a6161e5ff5132a50450d83715",
+      "native_inputs": 297
+    }
+  },
+  "fresh_development": {
+    "audio-last-window-silence-coverage": {
+      "changed": 52,
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 14
+        }
+      },
+      "manifest_sha256": "ce93bd15fbdfef211bd1f8ae9af8f993af21cd34d381c25304519d5729b9d66d",
+      "native_inputs": 108
+    },
+    "base-representation-zero-padding-length": {
+      "changed": 9,
+      "control": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "piecewise": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": true,
+              "id": "8a6212a48ab281974ac5bf3040b5be17ec5998873fabcf6cbbee8791774b75d7",
+              "supplied": true
+            }
+          ],
+          "separating_probes": 0,
+          "status": "compatible",
+          "trials": 25
+        },
+        "previous": {
+          "code_only_candidates": 0,
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 24
+        }
+      },
+      "manifest_sha256": "a93f316d9d0ba04f04aa7af46bcd13e37bcd974efe0b363f681dd541351cc4f8",
+      "native_inputs": 180
+    }
+  }
+}

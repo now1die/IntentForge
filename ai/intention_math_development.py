@@ -12,27 +12,30 @@ from .intention_candidates import Edit
 from .intention_context import ast_children
 from .intention_phase15_bounded import bounded_models, bounded_values
 from .intention_phase15_semantic import Site, search
-from .intention_phase8 import ProjectionLimit
+from .intention_phase8 import COMPARISONS, ProjectionLimit
+from .intention_piecewise_development import ARITHMETIC, PIECEWISE, arithmetic_nodes, piecewise_sites
 
 OPERAND = "initialized_operand_substitution"
 RETURN = "alternate_return_expression"
-ARITHMETIC = {"+", "-", "*", "/", "%"}
+EXPRESSION = "reaching_expression_substitution"
 MAX_STRUCTURAL_SITES = 8
 
 
-def arithmetic_operands(expression):
-    if isinstance(expression, ast.BinaryExpression) and expression.operator in ARITHMETIC:
+def arithmetic_operands(expression, *, structural=False):
+    if isinstance(expression, ast.BinaryExpression) and (
+            expression.operator in ARITHMETIC or structural and expression.operator in COMPARISONS):
         for _, child in ast_children(expression):
             if isinstance(child, ast.Identifier):
                 yield child
-            yield from arithmetic_operands(child)
+            yield from arithmetic_operands(child, structural=structural)
 
 
-def alternatives(context, program, model):
+def alternatives(context, program, model, *, structural=False):
     """Enumerate edits using lexical bindings and facts at the target CFG block."""
     index = program.bindings
     ordinals = {id(row.node): row.node_id for row in context.nodes}
     found = []
+    expressions = []
     for item in program.functions:
         name = item.function.name
         if name not in model.models or not item.flow.complete:
@@ -54,7 +57,7 @@ def alternatives(context, program, model):
             cfg = block_identity(ordinal, block.id)
             initialized = states[block.id].must
 
-            for operand in arithmetic_operands(expression):
+            for operand in arithmetic_operands(expression, structural=structural):
                 visible = context.visible_at(operand.span.start.offset)
                 old = index.identifiers.get(id(operand))
                 if old is None or old.type != INT_TYPE or old.id in index.globals:
@@ -65,7 +68,7 @@ def alternatives(context, program, model):
                         found.append(Site(OPERAND, Edit(operand.span, symbol.name), name, cfg,
                                           (binding_identity(old.id), binding_identity(symbol.id))))
                         if len(found) == MAX_STRUCTURAL_SITES:
-                            return found
+                            return found + expressions
             if block.kind != "return" or item.function.return_type != "int":
                 continue
             visible = context.visible_at(expression.span.start.offset)
@@ -88,8 +91,44 @@ def alternatives(context, program, model):
                                   (block_identity(ordinal, donor.id),
                                    *(binding_identity(key) for key in sorted(accessed.reads)))))
                 if len(found) == MAX_STRUCTURAL_SITES:
-                    return found
-    return found
+                    return found + expressions
+            if structural and len(expressions) < MAX_STRUCTURAL_SITES:
+                expressions.extend(expression_alternatives(context, index, item, block, blocks,
+                                                           initialized, ordinal, MAX_STRUCTURAL_SITES - len(expressions)))
+    return found + expressions
+
+
+def expression_alternatives(context, index, item, target, blocks, initialized, ordinal, limit):
+    """Reuse existing arithmetic from the same scope and reaching definitions."""
+    visible = context.visible_at(target.expression.span.start.offset)
+    original = context.text(target.expression.span)
+    found = {}
+    for donor in blocks:
+        expression = donor.expression
+        if isinstance(expression, ast.VariableDeclaration):
+            expression = expression.initializer
+        elif isinstance(expression, ast.ExpressionStatement) and isinstance(expression.expression, ast.Assignment):
+            expression = expression.expression.value
+        for node in arithmetic_nodes(expression):
+            if donor is target:
+                continue
+            text = context.text(node.span)
+            if text == original or text in found:
+                continue
+            accessed = effects(node, index)
+            if (accessed.calls or accessed.writes or accessed.array_access or not accessed.reads
+                    or not all(key not in index.globals and (key, None) in initialized
+                               and visible.get(index.symbols[key].name) == index.symbols[key]
+                               and item.flow.for_binding(target.id, key) == item.flow.for_binding(donor.id, key)
+                               for key in accessed.reads)):
+                continue
+            found[text] = Site(EXPRESSION, Edit(target.expression.span, text), item.function.name,
+                               block_identity(ordinal, target.id),
+                               (block_identity(ordinal, donor.id),
+                                *(binding_identity(key) for key in sorted(accessed.reads))))
+            if len(found) == limit:
+                return list(found.values())
+    return list(found.values())
 
 
 def checked_candidate_values(model, entry, vectors, *, strict):
@@ -105,7 +144,7 @@ def checked_candidate_values(model, entry, vectors, *, strict):
     return values
 
 
-def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None):
+def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None, structural=True):
     def run(code, target, labels, *, specification_id=None, **constraints):
         def discover(context, program, model):
             entry_name = target if target is not None else context.parsed.ast.functions[0].name
@@ -116,13 +155,16 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
                 sites.extend(accumulator.accumulator_sites(context, program, entry_name, labels))
             else:
                 sites.extend(affine.affine_sites(context, program, entry_name, labels))
-            sites.extend(alternatives(context, program, model))
+            sites.extend(alternatives(context, program, model, structural=structural))
+            if structural:
+                sites.extend(piecewise_sites(context, program, model, entry_name, labels))
             return sites
 
-        operators = {affine.OPERATOR, accumulator.OPERATOR, guard.OPERATOR, OPERAND, RETURN}
+        operators = {affine.OPERATOR, accumulator.OPERATOR, guard.OPERATOR, OPERAND, RETURN, EXPRESSION, PIECEWISE}
         return search(code, target, labels, allowed=operators, augment=discover, model_for=bounded_models,
                       values_for=checked_candidate_values,
-                      specification_id=["mathematical-development", specification_id], **constraints)
+                      specification_id=["mathematical-structural-development" if structural else "mathematical-development",
+                                        specification_id], **constraints)
 
     if bounds is not None or precondition is not None or return_expression is not None:
         if bounds is None or not isinstance(return_expression, str) or (

@@ -73,6 +73,8 @@ DEVELOPMENT_ARCHIVES = {
     "development-dank-weather-display": "dank-weather-display",
     "development-fortio-recordn": "fortio-recordn",
     "development-xrayvision-page-count": "xrayvision-page-count",
+    "development-numpy-base-repr-zero": "numpy-base-repr-zero",
+    "development-pydub-final-silence-window": "pydub-final-silence-window",
 }
 
 

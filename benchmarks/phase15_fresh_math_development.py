@@ -4,7 +4,9 @@ from itertools import product
 import json
 import math
 
-from ai.intention_math_development import experiment_mathematical
+from functools import partial
+
+from ai.intention_math_development import experiment_mathematical as run_mathematical
 from vm.behavioral_executor import MiniCOracle
 
 from .phase15_extension import DATA, checked_manifest
@@ -15,6 +17,8 @@ from .phase15_semantic_data import Case
 
 ARCHIVE = "xrayvision-page-count"
 STEM = f"development-{ARCHIVE}"
+experiment_mathematical = partial(run_mathematical, structural=False)
+
 REPORT = DATA.parent / "reports" / f"phase15-{STEM}.json"
 
 

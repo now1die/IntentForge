@@ -82,3 +82,56 @@ def test_rejected_candidate_stops_after_first_typed_disagreement(monkeypatch):
     calls.clear()
     assert development.checked_candidate_values(None, "f", {(1,): 1, (3,): 3}, strict=True) == [1, 3]
     assert calls == [(1,), (3,)]
+
+
+@pytest.mark.parametrize(("source", "expected", "supplied", "held", "action"), [
+    ("int f(int n,int d){return n/d;}", lambda n,d: n//d if d else 0,
+     ((2,0),(5,0),(2,1),(7,2)), ((7,0),(9,2),(1,2)), "inferred_return_alternative"),
+    ("int f(int a,int b){return a;}", max,
+     ((1,3),(3,1),(2,2),(4,2),(2,5)), ((8,9),(9,1),(-5,-1)), "inferred_return_alternative"),
+    ("int f(int a,int b){int unused=a*b;return a+a;}", lambda a,b:a*b,
+     ((1,3),(3,1),(2,2),(4,5),(-2,5)), ((8,9),(9,1),(-5,-1)), "reaching_expression_substitution"),
+    ("int f(int n,int d){return n/d+1;}", lambda n,d:max(1,(n+d-1)//d),
+     ((0,3),(4,2),(5,3),(18,6),(27,8),(30,10)), ((0,2),(32,8),(31,7)), "inferred_return_alternative"),
+])
+def test_new_structure_is_review_only_and_recovers_disjoint_holdouts(source, expected, supplied, held, action):
+    labels = tuple(Example(args, expected(*args)) for args in supplied)
+    report = experiment_mathematical(source, "f", labels)
+    assert report["decision"] == "ABSTAIN"
+    candidate = report["candidates"][0]
+    assert candidate["edits"][0]["action"] == action
+    assert candidate["validation"] == "compiler_valid_and_static_agreement"
+    vectors = tuple(Vector(arguments=args, expected=expected(*args)) for args in held)
+    assert MiniCOracle().verify(candidate["source"], "f", vectors, ExecutionLimits()).status == Status.MATCHES_SUPPLIED_TESTS
+    restored = experiment_mathematical(candidate["source"], "f", labels)
+    assert restored["status"] == "constraints_already_agree"
+    assert not restored["candidates"]
+
+
+def test_synthesized_boundaries_surface_ambiguity_with_checked_probes():
+    source = "int f(int n,int d){return n/d+1;}"
+    labels = tuple(Example((n, d), max(1,(n+d-1)//d)) for n,d in ((0,3),(4,2),(5,3),(18,6),(27,8),(30,10)))
+    report = experiment_mathematical(source, "f", labels)
+    assert report["status"] == "multiple" and report["decision"] == "ABSTAIN"
+    assert report["probes"]
+    assert any(len(set(probe["static_predictions"].values())) > 1 for probe in report["probes"])
+    assert not experiment_mathematical(source, "f")["candidates"]
+
+
+def test_new_guard_uses_declared_precondition_and_complete_finite_contract():
+    source = "int f(int n,int d){return n/d+1;}"
+    report = experiment_mathematical(source, "f", bounds=(Bounds(minimum=0, maximum=3), Bounds(minimum=0, maximum=3)),
+                                     precondition="d==2", return_expression="(n+1)/d")
+    assert report["contract_inputs"] == 4
+    assert report["decision"] == "ABSTAIN"
+    assert any(candidate["edits"][0]["action"] == "inferred_return_alternative" for candidate in report["candidates"])
+
+
+def test_reaching_integer_can_replace_relational_operand():
+    source = "int f(int a,int b,int c){if(a<b)return 1;return 0;}"
+    rows = ((0,2,-1), (2,0,1), (2,0,3), (-1,2,-2), (1,2,1))
+    labels = tuple(Example(args, int(args[0] < args[2])) for args in rows)
+    report = experiment_mathematical(source, "f", labels)
+    assert any(candidate["edits"][0]["action"] == OPERAND and "a<c" in candidate["source"]
+               for candidate in report["candidates"])
+    assert report["decision"] == "ABSTAIN"

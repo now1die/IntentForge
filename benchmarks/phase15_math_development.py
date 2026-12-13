@@ -7,7 +7,9 @@ import tracemalloc
 
 from ai.behavior_oracle import Vector
 from ai.intention_context import Example
-from ai.intention_math_development import experiment_mathematical
+from functools import partial
+
+from ai.intention_math_development import experiment_mathematical as run_mathematical
 from vm.behavioral_executor import MiniCOracle
 
 from ai.intention_affine_returns import experiment_affine_returns
@@ -17,6 +19,8 @@ from .phase15_relational_math import AUTHORED, REPORT as PRIOR_REPORT, fahrenhei
 from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
 from .phase15_semantic_data import Case
 from .phase15_semantic_evaluate import metrics, outcomes
+
+experiment_mathematical = partial(run_mathematical, structural=False)
 
 REPORT = DATA.parent / "reports" / "phase15-math-structure-development.json"
 
