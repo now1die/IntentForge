@@ -208,3 +208,29 @@ The independent gains came from the existing engines on the weather case. Every 
 In the pinned Narwhals V2 pair, DuckDB and Mini-C agreed on 72 whole-second duration inputs per revision. Frozen V2 and profile 13 abstained in both evidence modes. Across seven guided pairs, V2 recovered one and profile 13 recovered two. The exact paired p-value was 1.0. [Narwhals pair](../benchmarks/reports/phase15-documented-narwhals-duration-seconds-v2.json) · [V2 and V3 paired results](../benchmarks/reports/phase15-paired-review.json)
 
 In the pinned tennis scheduler V4 pair, Python and Mini-C agreed on 94 ordered pairings per revision. The fixed program scheduled every unordered pair exactly once. Profile 13 recovered held-out behavior on the defect, and V4 abstained. Across five guided pairs, V4 recovered zero and profile 13 recovered one. The exact paired p-value was 1.0. [Tennis pair](../benchmarks/reports/phase15-documented-tennis-round-robin-v4.json) · [V4 paired results](../benchmarks/reports/phase15-paired-v4-review.json)
+
+## Final frozen comparisons
+
+Each profile was evaluated on 20 externally sourced defects and 20 matched controls from 20 projects and 20 families. The two entries in each cell are the frozen profile and profile 13, respectively. Exact counts are top-ranked exact repairs. Recall denotes any emitted candidate that passes the holdout.
+
+| Frozen profile | Guided top-one | Candidate recall | Exact repairs | Abstentions | Clean-control alerts | Two-sided paired p | Top-one Wilson 95% intervals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| V2 | 2/20 vs 3/20 | 2/20 vs 4/20 | 1/20 vs 2/20 | 18/20 vs 16/20 | 0/20 vs 0/20 | 1.0 | 2.8–30.1% vs 5.2–36.0% |
+| V3 | 5/20 vs 3/20 | 5/20 vs 3/20 | 1/20 vs 1/20 | 14/20 vs 16/20 | 0/20 vs 0/20 | 0.5 | 11.2–46.9% vs 5.2–36.0% |
+| V4 | 1/20 vs 2/20 | 1/20 vs 2/20 | 1/20 vs 2/20 | 18/20 vs 15/20 | 0/20 vs 0/20 | 1.0 | 0.9–23.6% vs 2.8–30.1% |
+
+All profiles abstained on all code-only defects, with zero code-only recoveries and zero clean-control alerts. Guided wins unique to the experimental profile and to profile 13 were 1 and 2 in V2, 2 and 0 in V3, and 1 and 2 in V4. The final Numeral.js case added one guided behavioral recovery for profile 13. The other three new cases produced only abstentions. Independent human adaptation review is pending.
+
+V2 and V4 fell five percentage points below profile 13. V3 met the ten-point gain threshold and missed statistical significance. All comparisons met the no-additional-alert gate. Focused source-bound and approval regressions passed, and the frozen authored reports reproduced. This evaluation did not establish zero regressions across every historical supported case. Profile 13 remains the default. [Registered protocol](phase15_dataset_and_evaluation_protocol.md)
+
+The serial guided probes measured 200 calls per comparator in each cohort. Each comparison used the same machine and cases within its probe. V3 retains its archived complete-cohort measurements.
+
+| Frozen profile | Median ms, frozen vs profile 13 | p95 ms, frozen vs profile 13 | p95 ratio |
+| --- | ---: | ---: | ---: |
+| V2 | 2.638 vs 6.993 | 161.262 vs 37.168 | 4.34× |
+| V3 | 3.406 vs 6.505 | 215.307 vs 17.571 | 12.25× |
+| V4 | 2.508 vs 7.471 | 207.354 vs 21.548 | 9.62× |
+
+All three passed the median ratio gate and exceeded the 1.5× p95 ceiling. The timing archives also record process CPU time and peak traced Python allocations. [V2 measurements](../audit/phase15/performance/frozen-v2-complete-cohort-resources.json) · [V3 measurements](../audit/phase15/performance/frozen-v3-complete-cohort-resources.json) · [V4 measurements](../audit/phase15/performance/frozen-v4-complete-cohort-resources.json)
+
+Separate reviews include all raw denominators, unsupported outcomes, uncertainty and performance gate decisions. Reproduce them with `python -m benchmarks.phase15_final_review --check`. [V2 final review](../benchmarks/reports/phase15-final-semantic-v2.json) · [V3 final review](../benchmarks/reports/phase15-final-contractual-v3.json) · [V4 final review](../benchmarks/reports/phase15-final-bounded-v4.json)

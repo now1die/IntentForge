@@ -38,6 +38,7 @@ ARCHIVES = {
     "documented-nunjucks-explicit-zero-stop-v2": "nunjucks-explicit-zero-stop",
     "documented-gsl-negative-half-sine-v2": "gsl-negative-half-sine",
     "documented-arrow-reflected-time-difference-v2": "arrow-reflected-time-difference",
+    "documented-numeral-zero-byte-suffix-v2": "numeral-zero-byte-suffix",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",

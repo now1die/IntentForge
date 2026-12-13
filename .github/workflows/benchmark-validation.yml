@@ -142,6 +142,7 @@ jobs:
       - run: python -m benchmarks.phase15_ricci_parity --check
       - run: python -m benchmarks.phase15_paired_review --check
       - run: python -m benchmarks.phase15_paired_review --v4 --check
+      - run: python -m benchmarks.phase15_final_review --check
       - run: python -m benchmarks.phase15_screening
       - run: python -m benchmarks.phase15_relational_math --check
       - run: python -m benchmarks.phase15_math_development --check

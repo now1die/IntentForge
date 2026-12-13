@@ -41,8 +41,9 @@ YUP = "documented-yup-iso-milliseconds-v2"
 NUNJUCKS = "documented-nunjucks-explicit-zero-stop-v2"
 GSL = "documented-gsl-negative-half-sine-v2"
 ARROW = "documented-arrow-reflected-time-difference-v2"
+NUMERAL = "documented-numeral-zero-byte-suffix-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS, YUP, NUNJUCKS, GSL, ARROW),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS, YUP, NUNJUCKS, GSL, ARROW, NUMERAL),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -64,6 +65,9 @@ V4_ARCHIVES = {
     "documented-transitions-enum-removal-v4": "transitions-enum-removal",
     "documented-pydantic-zero-interval-bound-v4": "pydantic-zero-interval-bound",
     "documented-xarray-signed-zero-padding-v4": "xarray-signed-zero-padding",
+    "documented-pretty-ms-minute-rollover-v4": "pretty-ms-minute-rollover",
+    "documented-pillow-zero-height-thumbnail-v4": "pillow-zero-height-thumbnail",
+    "documented-jsonschema-prefix-item-path-v4": "jsonschema-prefix-item-path",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"
