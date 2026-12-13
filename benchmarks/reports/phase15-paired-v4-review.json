@@ -1,13 +1,13 @@
 {
   "bounded-v4": {
-    "additional_defect_pairs_needed": 7,
+    "additional_defect_pairs_needed": 5,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 13,
+        "experimental": 15,
         "experimental_only": 0,
-        "pairs": 13,
-        "shipped": 13,
+        "pairs": 15,
+        "shipped": 15,
         "shipped_only": 0
       },
       "experimental_outcomes": [
@@ -23,13 +23,15 @@
         "insufficient_examples",
         "unsupported_signature",
         "unsupported_domain",
+        "unsupported_signature",
+        "insufficient_examples",
         "unsupported_signature"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -196,6 +198,24 @@
             "shipped_only": 0
           }
         },
+        "rectangle-corner-radius-geometric-clamp": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "regular-grid-zero-extent-cardinality": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -215,6 +235,24 @@
           }
         },
         "round-robin-circle-pair-offset": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "state-transition-removal-string-subclass-enum-dispatch": {
           "false_alert": {
             "exact_paired_p": 1.0,
             "experimental": 0,
@@ -273,7 +311,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -281,7 +319,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -289,7 +327,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -297,27 +335,27 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
           0,
-          0.228102
+          0.203889
         ],
         "shipped": [
           0,
-          0.228102
+          0.203889
         ]
       }
     },
     "examples": {
       "abstained": {
-        "exact_paired_p": 1.0,
-        "experimental": 11,
-        "experimental_only": 2,
-        "pairs": 13,
+        "exact_paired_p": 0.375,
+        "experimental": 13,
+        "experimental_only": 4,
+        "pairs": 15,
         "shipped": 10,
         "shipped_only": 1
       },
@@ -334,13 +372,15 @@
         "analysis_limited",
         "unsupported_signature",
         "unsupported_domain",
+        "unsupported_signature",
+        "analysis_limited",
         "unsupported_signature"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -507,6 +547,24 @@
             "shipped_only": 1
           }
         },
+        "rectangle-corner-radius-geometric-clamp": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "regular-grid-zero-extent-cardinality": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -541,6 +599,24 @@
             "pairs": 1,
             "shipped": 1,
             "shipped_only": 1
+          }
+        },
+        "state-transition-removal-string-subclass-enum-dispatch": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
           }
         },
         "triangular-matrix-power-squaring-terminal-bit": {
@@ -584,7 +660,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 2,
         "shipped_only": 2
       },
@@ -592,7 +668,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 2,
         "shipped_only": 2
       },
@@ -600,7 +676,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 2,
         "shipped_only": 2
       },
@@ -608,23 +684,23 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 13,
+        "pairs": 15,
         "shipped": 2,
         "shipped_only": 2
       },
       "top1_wilson_95": {
         "experimental": [
-          0.01371,
-          0.333145
+          0.011867,
+          0.298171
         ],
         "shipped": [
-          0.043257,
-          0.422352
+          0.03736,
+          0.378825
         ]
       }
     },
-    "families": 13,
-    "projects": 13,
+    "families": 15,
+    "projects": 15,
     "reports": [
       "phase15-documented-itertools-pad-v4.json",
       "phase15-documented-ricci-signed-parity-v4.json",
@@ -638,7 +714,9 @@
       "phase15-documented-d3-histogram-upper-threshold-v4.json",
       "phase15-documented-networkx-aperiodic-connectivity-v4.json",
       "phase15-documented-mljs-triangular-matrix-power-v4.json",
-      "phase15-documented-zarr-empty-regular-axis-v4.json"
+      "phase15-documented-zarr-empty-regular-axis-v4.json",
+      "phase15-documented-fpdf2-rounded-radius-v4.json",
+      "phase15-documented-transitions-enum-removal-v4.json"
     ],
     "target_defect_pairs": 20
   }

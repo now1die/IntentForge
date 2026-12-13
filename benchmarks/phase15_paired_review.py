@@ -37,8 +37,10 @@ TOOLZ = "documented-toolz-iterator-accumulation-v2"
 MPMATH = "documented-mpmath-mantissa-type-v2"
 PY_FUTURE = "documented-python-future-reciprocal-power-v2"
 YARGS = "documented-yargs-leading-zero-decimal-v2"
+YUP = "documented-yup-iso-milliseconds-v2"
+NUNJUCKS = "documented-nunjucks-explicit-zero-stop-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS, YUP, NUNJUCKS),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -56,6 +58,8 @@ V4_ARCHIVES = {
     "documented-networkx-aperiodic-connectivity-v4": "networkx-aperiodic-connectivity",
     "documented-mljs-triangular-matrix-power-v4": "mljs-triangular-matrix-power",
     "documented-zarr-empty-regular-axis-v4": "zarr-empty-regular-axis",
+    "documented-fpdf2-rounded-radius-v4": "fpdf2-rounded-radius",
+    "documented-transitions-enum-removal-v4": "transitions-enum-removal",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"
