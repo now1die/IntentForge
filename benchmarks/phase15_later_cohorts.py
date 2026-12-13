@@ -19,6 +19,7 @@ from vm.behavioral_executor import MiniCOracle
 from . import phase15_arithmetic_pairs as arithmetic_pairs
 from . import phase15_boundary_pairs as boundary_pairs
 from . import phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
+from . import phase15_scalar_pairs as scalar_pairs
 from .phase15_extension import DATA, checked_manifest, compare
 from .phase15_fresh_case import verify_adaptation
 from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES
@@ -246,8 +247,16 @@ BOUNDARY_CASES = {
     "transitions-enum-removal": ("v4", boundary_pairs.remove_transition, boundary_pairs.transition_expected, js_pairs.grid, score),
 }
 
+SCALAR_CASES = {
+    "gsl-negative-half-sine": ("v2", scalar_pairs.sine_pi, scalar_pairs.sine_expected, js_pairs.grid, score_v2),
+    "arrow-reflected-time-difference": ("v2", scalar_pairs.reflected_subtraction, scalar_pairs.subtraction_expected, js_pairs.grid, score_v2),
+    "pydantic-zero-interval-bound": ("v4", scalar_pairs.interval, scalar_pairs.interval_expected, js_pairs.grid, score),
+    "xarray-signed-zero-padding": ("v4", scalar_pairs.padded_text, scalar_pairs.padded_expected, js_pairs.grid, score),
+}
+
 CASES = {
     **JS_CASES,
+    **SCALAR_CASES,
     **BOUNDARY_CASES,
     **ARITHMETIC_CASES,
     **NUMERIC_CASES,
@@ -277,6 +286,8 @@ def verify(archive):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
     if archive in JS_CASES:
         js_pairs.verify_expected(archive, domain, after)
+    if archive in SCALAR_CASES:
+        scalar_pairs.verify_expected(archive, domain, after)
     if archive in BOUNDARY_CASES:
         boundary_pairs.verify_expected(archive, domain, after)
     if archive in ARITHMETIC_CASES:
