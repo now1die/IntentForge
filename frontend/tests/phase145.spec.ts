@@ -279,6 +279,7 @@ test("Classic shares Light, Dark and System preferences without losing compiler 
   await page.keyboard.press("Control+A");
   await page.keyboard.insertText("int appearance_test(){return 5;}");
   await page.getByRole("button",{name:"Analyze",exact:true}).click();
+  await expect(page.getByText("Analysis complete. All checks passed.",{exact:true})).toBeVisible();
   await page.getByRole("tab",{name:"Tokens",exact:true}).click();
   const tokens=page.getByRole("table",{name:"Compiler token stream"});
   await expect(tokens).toContainText("appearance_test");
