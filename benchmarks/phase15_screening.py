@@ -75,6 +75,8 @@ DEVELOPMENT_ARCHIVES = {
     "development-xrayvision-page-count": "xrayvision-page-count",
     "development-numpy-base-repr-zero": "numpy-base-repr-zero",
     "development-pydub-final-silence-window": "pydub-final-silence-window",
+    "development-sparse-zero-order-diff": "sparse-zero-order-diff",
+    "development-scipy-yulesimon-fractional-sf": "scipy-yulesimon-fractional-sf",
 }
 
 

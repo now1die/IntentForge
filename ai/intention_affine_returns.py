@@ -323,13 +323,13 @@ def contract_values(parameters, expression, kind, inputs, deadline):
     return values
 
 
-def experiment_affine_contract(source, entry, bounds, return_expression, *, precondition=None, examples=(), runner=None):
+def experiment_affine_contract(source, entry, bounds, return_expression, *, precondition=None, examples=(), runner=None, max_parameters=2, max_inputs=16):
     """Solve against every admitted input of a small explicit integer contract."""
     configuration = "bounded-affine-contract-development"
     empty = {"decision": "ABSTAIN", "candidates": [], "configuration": configuration}
     if not bounds or not all(isinstance(axis, Bounds) for axis in bounds):
         return empty | {"status": "unsupported_contract_domain"}
-    if len(bounds) > 2 or prod(axis.maximum - axis.minimum + 1 for axis in bounds) > 16:
+    if len(bounds) > max_parameters or prod(axis.maximum - axis.minimum + 1 for axis in bounds) > max_inputs:
         return empty | {"status": "unsupported_contract_domain"}
     deadline = monotonic() + 0.7
     try:

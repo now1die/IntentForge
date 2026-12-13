@@ -242,7 +242,7 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
 
 
 def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE,
-           augment=None, valid_input=None, pinned_inputs=(), specification_id=None,
+           augment=None, augment_pairs=None, valid_input=None, pinned_inputs=(), specification_id=None,
            prepared: IntentionContext | None = None, model_for=select_models, values_for=checked_values):
     revision = source_revision(source)
     report = {"profile": profile, "revision": revision, "trials": 0, "candidates": [], "probes": [],
@@ -291,6 +291,7 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
         sites = collect(context, program, projection, entry, Constraints(examples))
         if augment:
             sites.extend(augment(context, program, projection))
+        coordinated = augment_pairs(context, program, projection) if augment_pairs and pairs else ()
     except UnsupportedProjection:
         return report | {"status": "unsupported_domain"}
     except ProjectionLimit:
@@ -315,6 +316,8 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
         return report | {"status": "insufficient_examples",
                          "clarification": "Supply distinct inputs and expected outputs to assess these tentative alternatives."}
     choices = [(site,) for site in seeds]
+    choices.extend((a, b) for a, b in coordinated if compatible_pair(a, b)
+                   and (allowed is None or a.operator in allowed and b.operator in allowed))
     if pairs:
         choices.extend((a, b) for a, b in combinations(seeds, 2) if compatible_pair(a, b))
     accepted, seen = [], set()

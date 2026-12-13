@@ -8,6 +8,7 @@ from compiler.symbol_table import INT_TYPE
 from . import intention_accumulator_repair as accumulator
 from . import intention_affine_returns as affine
 from . import intention_guard_boundaries as guard
+from . import intention_relational_development as relational_dev
 from .intention_candidates import Edit
 from .intention_context import ast_children
 from .intention_phase15_bounded import bounded_models, bounded_values
@@ -144,8 +145,12 @@ def checked_candidate_values(model, entry, vectors, *, strict):
     return values
 
 
-def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None, structural=True):
+def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None, structural=True, relational=True):
+    use_relational = structural and relational
+
     def run(code, target, labels, *, specification_id=None, **constraints):
+        observed = {}
+
         def discover(context, program, model):
             entry_name = target if target is not None else context.parsed.ast.functions[0].name
             sites = guard.guard_sites(context, program, entry_name, labels)
@@ -156,20 +161,31 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
             else:
                 sites.extend(affine.affine_sites(context, program, entry_name, labels))
             sites.extend(alternatives(context, program, model, structural=structural))
-            if structural:
+            if use_relational:
+                observed.update(relational_dev.observe_constraints(program, model, entry_name, labels))
+                sites.extend(relational_dev.relational_sites(context, program, model, observed))
+            elif structural:
                 sites.extend(piecewise_sites(context, program, model, entry_name, labels))
             return sites
 
-        operators = {affine.OPERATOR, accumulator.OPERATOR, guard.OPERATOR, OPERAND, RETURN, EXPRESSION, PIECEWISE}
-        return search(code, target, labels, allowed=operators, augment=discover, model_for=bounded_models,
-                      values_for=checked_candidate_values,
-                      specification_id=["mathematical-structural-development" if structural else "mathematical-development",
-                                        specification_id], **constraints)
+        def bundles(context, program, model):
+            return relational_dev.coordinated_sites(context, program, model, observed)
+
+        operators = {affine.OPERATOR, accumulator.OPERATOR, guard.OPERATOR, OPERAND, RETURN, EXPRESSION, PIECEWISE,
+                     relational_dev.BOUNDARY, relational_dev.ADJUST_RETURN}
+        identity = ("mathematical-relational-development" if use_relational else
+                    "mathematical-structural-development" if structural else "mathematical-development")
+        return search(code, target, labels, allowed=operators, augment=discover,
+                      augment_pairs=bundles if use_relational else None,
+                      model_for=relational_dev.development_models if use_relational else bounded_models,
+                      values_for=checked_candidate_values, specification_id=[identity, specification_id], **constraints)
 
     if bounds is not None or precondition is not None or return_expression is not None:
         if bounds is None or not isinstance(return_expression, str) or (
                 precondition is not None and not isinstance(precondition, str)):
             return {"status": "invalid_contract", "decision": "ABSTAIN", "candidates": []}
         return affine.experiment_affine_contract(source, entry, bounds, return_expression, examples=examples,
-                                                 precondition=precondition, runner=run)
+                                                 precondition=precondition, runner=run,
+                                                 max_parameters=3 if use_relational else 2,
+                                                 max_inputs=32 if use_relational else 16)
     return run(source, entry, examples)

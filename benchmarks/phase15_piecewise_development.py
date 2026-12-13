@@ -131,9 +131,9 @@ def compare(oracle, case, expected):
     for side, source in (("defect", case.before), ("control", case.reference)):
         result[side] = {}
         for name, structural in (("previous", False), ("piecewise", True)):
-            report = experiment_mathematical(source, case.entry, labels, structural=structural)
+            report = experiment_mathematical(source, case.entry, labels, structural=structural, relational=False)
             observed = outcomes(oracle, report["candidates"], case, supplied, held)
-            code_only = experiment_mathematical(source, case.entry, structural=structural)
+            code_only = experiment_mathematical(source, case.entry, structural=structural, relational=False)
             result[side][name] = {
                 "metrics": metrics(observed, side == "control", guided=True),
                 "outcomes": observed, "trials": report["trials"], "status": report["status"],
@@ -159,7 +159,7 @@ def runtime():
         for structural in order:
             for source, entry, labels in fixtures:
                 start = perf_counter_ns()
-                experiment_mathematical(source, entry, labels, structural=structural)
+                experiment_mathematical(source, entry, labels, structural=structural, relational=False)
                 samples["piecewise" if structural else "previous"].append((perf_counter_ns() - start) / 1e6)
     return {profile: {"calls": len(rows), "median_ms": round(median(rows), 3),
                       "p95_ms": round(sorted(rows)[(95 * len(rows) + 99) // 100 - 1], 3)}

@@ -358,7 +358,7 @@ class Sample:
     issue: str | None = None
 
 
-def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None):
+def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None,observe_return=None):
     remaining = MAX_TRANSFERS
     visits, exits, helpers = defaultdict(list), defaultdict(int), defaultdict(int)
 
@@ -410,6 +410,8 @@ def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None)
                                     on_fault=inspect.fault if inspect is not None else None,
                                     on_compare=inspect.compare if inspect is not None else None)
             if kind=="return":
+                if observe_return is not None:
+                    observe_return(label, site, facts)
                 if trace:
                     exits[f"{label}:return:{site}"] += 1
                 return evaluate(action)

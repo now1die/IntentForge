@@ -1,0 +1,737 @@
+{
+  "authored": {
+    "branch-assignment": {
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 24
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 8,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "6796277c6cd4f8138e7b63838d5b95a2c8413fc160ccddd3e19d06cf7a456900",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "fc1e036cf41b45da214d4d4c3059bfd4c95509f374d132730d29b4de21dc8f20",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "e1d3ac4cec87968eafcfb21c47ba8cb7510c4630f8ea3fd28b8eb6a11b933cf4",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "94da4405d8ef1982d5add37ce9b0f8e57a4c19b7f39adfb8f190a61a5fd4fdf8",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "799c2a3807f80562717d771061e5f0e8176cd711ef84645992ae790fa3ca451e",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "fdd417d8fe1dd96553dd0aadcab7eef4427d650c01901e769d5fcfefe4f05e36",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "1df6e3fc2429a372f43513da5f7e47fc2934354f17a8f017689662a15db4bd95",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "a1838f976cd33d0af21a90ff83de316fcd8d10f07cfb807925d36d98dbf6a70d",
+              "supplied": true
+            }
+          ],
+          "probes": 4,
+          "status": "analysis_limited",
+          "trials": 40
+        }
+      }
+    },
+    "forwarded-helper": {
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 12
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "03ce1fdacfa8c748b61fc1db2f4fbb5d04cfda283218f022ee49339920fa8b7c",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "d9252c61fe9ae4e11cb82c0af15cd7e949d4e89e993a6b21930138d984aa415e",
+              "supplied": true
+            }
+          ],
+          "probes": 0,
+          "status": "multiple",
+          "trials": 18
+        }
+      }
+    },
+    "loop-exit-state": {
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 15
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "2546cbf76f22e26ead3b4bbb34268cc0836e5076fc49cd73b35d0c716ebefa44",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "683c7594ab03fba8467b24071b8cadff82194979765c2adb8fff7a6751b9d379",
+              "supplied": true
+            }
+          ],
+          "probes": 0,
+          "status": "multiple",
+          "trials": 29
+        }
+      }
+    },
+    "paired-boundary-return": {
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 6
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true,
+            "top1": true,
+            "top1_exact": true,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": true,
+              "held": true,
+              "id": "809d164df2dfea8bc0643543570a3aef5b28c8d95f55f197c893bcfec57387ec",
+              "supplied": true
+            }
+          ],
+          "probes": 0,
+          "status": "compatible",
+          "trials": 8
+        }
+      }
+    }
+  },
+  "exposed_diagnostic": {
+    "audio-last-window-silence-coverage": {
+      "changed": 52,
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        }
+      },
+      "manifest_sha256": "ce93bd15fbdfef211bd1f8ae9af8f993af21cd34d381c25304519d5729b9d66d",
+      "native_inputs": 108
+    }
+  },
+  "fresh_development": {
+    "discrete-yulesimon-survival-fractional-cutoff": {
+      "changed": 6,
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 2
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 2
+        }
+      },
+      "manifest_sha256": "b17efec8d8973acbc5a866cd4a3f3961e9f8150ff7283699fc26004e377fd798",
+      "native_inputs": 13
+    },
+    "zero-difference-order-ignores-padding": {
+      "changed": 9,
+      "control": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": true,
+            "any_supplied": false,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [],
+          "probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "previous": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 7,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": false,
+            "top1_exact": false,
+            "top3": true
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": false,
+              "id": "a2eb45b811658da117509cce4b00ce7764ae4412d0ef33e9dcbc048ada492898",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "97cb1a517d185fa2335450b60a435368dd299ccc8894014b5feb9cdabe2c59a0",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "6e0cc028654f544a28d59f9e6bb029237312366ff1fb30c93163773665c458f1",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "c140461c803d73d5a89266be2e1d7f3569d8c9a47d0d2f4f62db2c9ad6a9357f",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "2128c017f19c6c33fea4bb20871621e78b13fc9562205620c9f8e9d3d53d30d9",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "c94b52ad4e304f909f0b7ad9a22dda9812ea00329bd67fae5e20904281a18f59",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "d01c6ae8a65db7a740e8c7b414e582d36e98d8a845b1b815743e9ae03adf8e5b",
+              "supplied": true
+            }
+          ],
+          "probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "state": {
+          "decision": "ABSTAIN",
+          "metrics": {
+            "abstained": false,
+            "any_supplied": true,
+            "emitted": 8,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true,
+            "top1": false,
+            "top1_exact": false,
+            "top3": false
+          },
+          "outcomes": [
+            {
+              "exact": false,
+              "held": false,
+              "id": "edc78e663a8801533a4d6195b2c0bd4f8126011c17549d93f0d77bb1c8e5d1af",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "a2eb45b811658da117509cce4b00ce7764ae4412d0ef33e9dcbc048ada492898",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "6951479b8c8440afb51bae48aaf9bc56aeba211fcdf287fa535fec7ac8fd3857",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "22508a15f176babb73d13b9969c56125aee12f3fd0bd7aed0431d5253211c367",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "6021581effd9beb26a47df163614cf7924f87db514166a473fa876ea0b4d6f7e",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": false,
+              "id": "97cb1a517d185fa2335450b60a435368dd299ccc8894014b5feb9cdabe2c59a0",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "6e0cc028654f544a28d59f9e6bb029237312366ff1fb30c93163773665c458f1",
+              "supplied": true
+            },
+            {
+              "exact": false,
+              "held": true,
+              "id": "c140461c803d73d5a89266be2e1d7f3569d8c9a47d0d2f4f62db2c9ad6a9357f",
+              "supplied": true
+            }
+          ],
+          "probes": 4,
+          "status": "analysis_limited",
+          "trials": 16
+        }
+      },
+      "manifest_sha256": "c4448be411fc8e206271e761412207a7dc7e1a92da3dd15d7b66eecd3f0c84ce",
+      "native_inputs": 48
+    }
+  }
+}

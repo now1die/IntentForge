@@ -70,18 +70,24 @@ def local_expressions(context, program, item, block):
                 and len(definitions) == 1 and definitions[0].site == graph.entry):
             parameters[key] = Term("parameter", value=index)
             names.append(Expression(symbol.name, parameters[key], (key,)))
+    arithmetic, remainder = projected_expressions(context, program, block.expression, parameters)
+    return names, arithmetic, remainder
+
+
+def projected_expressions(context, program, expression, available):
+    """Reuse checked scalar projection for pure, locally available subexpressions."""
     projector = ScalarProjection(context, program)
     arithmetic = []
     remainder = []
-    for node in arithmetic_nodes(block.expression):
+    for node in arithmetic_nodes(expression):
         if len(arithmetic) == MAX_EXPRESSIONS:
             break
         accessed = effects(node, program.bindings)
         if (accessed.calls or accessed.writes or accessed.array_access
-                or not accessed.reads or not accessed.reads <= parameters.keys()):
+                or not accessed.reads or not accessed.reads <= available.keys()):
             continue
         try:
-            term = projector.expression(node, parameters, 0)
+            term = projector.expression(node, available, 0)
         except UnsupportedProjection:
             continue
         bindings = tuple(sorted(accessed.reads))
@@ -89,7 +95,7 @@ def local_expressions(context, program, item, block):
         if node.operator in {"/", "%"}:
             text = f"({context.text(node.left.span)}) % ({context.text(node.right.span)})"
             remainder.append(Expression(text, Term("%", term.children), bindings))
-    return names, arithmetic, remainder
+    return arithmetic, remainder
 
 
 def observed_values(expression, rows):
@@ -160,15 +166,21 @@ def piecewise_sites(context, program, model, entry, examples):
     item = next(row for row in program.functions if row.function.name == entry)
     if item.function.return_type != "int" or not item.flow.complete:
         return []
-    ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
     witnesses = return_examples(program, model, entry, examples)
+    return piecewise_from_rows(context, program, item, witnesses,
+                               lambda block: local_expressions(context, program, item, block))
+
+
+def piecewise_from_rows(context, program, item, witnesses, expressions_for):
+    ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
+    entry = item.function.name
     sites = []
     for block in item.flow.graph.blocks:
         rows = witnesses.get(block.id, ())
         mismatch = tuple(type(value) is not int or value != want for _, value, want in rows)
         if not any(mismatch) or all(mismatch):
             continue
-        names, expressions, remainder = local_expressions(context, program, item, block)
+        names, expressions, remainder = expressions_for(block)
         original = context.text(block.expression.span)
         affected = [row for row, flag in zip(rows, mismatch, strict=True) if flag]
         branches = list(dict.fromkeys(alternate_results(original, (*names, *expressions), affected)))

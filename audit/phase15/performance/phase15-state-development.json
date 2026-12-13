@@ -1,0 +1,12 @@
+{
+  "previous": {
+    "calls": 42,
+    "median_ms": 2.667,
+    "p95_ms": 119.094
+  },
+  "state": {
+    "calls": 42,
+    "median_ms": 2.716,
+    "p95_ms": 89.039
+  }
+}
