@@ -36,6 +36,8 @@ ARCHIVES = {
     "documented-yargs-leading-zero-decimal-v2": "yargs-leading-zero-decimal",
     "documented-yup-iso-milliseconds-v2": "yup-iso-milliseconds",
     "documented-nunjucks-explicit-zero-stop-v2": "nunjucks-explicit-zero-stop",
+    "documented-gsl-negative-half-sine-v2": "gsl-negative-half-sine",
+    "documented-arrow-reflected-time-difference-v2": "arrow-reflected-time-difference",
     "documented-tick-difference-v3": "micropython",
     "documented-cyberchef-median-v3": "cyberchef",
     "documented-llama-cpp-slice-v3": "llama-cpp-slice",

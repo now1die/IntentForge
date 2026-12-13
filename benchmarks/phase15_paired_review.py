@@ -39,8 +39,10 @@ PY_FUTURE = "documented-python-future-reciprocal-power-v2"
 YARGS = "documented-yargs-leading-zero-decimal-v2"
 YUP = "documented-yup-iso-milliseconds-v2"
 NUNJUCKS = "documented-nunjucks-explicit-zero-stop-v2"
+GSL = "documented-gsl-negative-half-sine-v2"
+ARROW = "documented-arrow-reflected-time-difference-v2"
 COHORTS = {
-    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS, YUP, NUNJUCKS),
+    "semantic-v2": ("documented-extension-v2", "documented-prime-cache-v2", "documented-bit-width-v2", CLOCK, CPYTHON, GOOGLETEST, NARWHALS, UNDERSCORE, DATE_FNS, MOMENT, RAMDA, TOOLZ, MPMATH, PY_FUTURE, YARGS, YUP, NUNJUCKS, GSL, ARROW),
     "contractual-v3": (CLOCK, MEDIAN, SLICE, FRACTION, BINOMIAL, MOD1, PANDAS, MATHJS, DART_LCM, RAY, SDL, QUTE, PETGRAPH, HTOP,
                        MATPLOTLIB, GNUCASH, DASK, THREE, OPENTTD, PROCESSING),
 }
@@ -60,6 +62,8 @@ V4_ARCHIVES = {
     "documented-zarr-empty-regular-axis-v4": "zarr-empty-regular-axis",
     "documented-fpdf2-rounded-radius-v4": "fpdf2-rounded-radius",
     "documented-transitions-enum-removal-v4": "transitions-enum-removal",
+    "documented-pydantic-zero-interval-bound-v4": "pydantic-zero-interval-bound",
+    "documented-xarray-signed-zero-padding-v4": "xarray-signed-zero-padding",
 }
 DEFAULT = "shipped-13"
 V4 = "bounded-v4"

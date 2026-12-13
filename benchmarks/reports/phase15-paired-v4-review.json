@@ -1,13 +1,13 @@
 {
   "bounded-v4": {
-    "additional_defect_pairs_needed": 5,
+    "additional_defect_pairs_needed": 3,
     "code_only": {
       "abstained": {
         "exact_paired_p": 1.0,
-        "experimental": 15,
+        "experimental": 17,
         "experimental_only": 0,
-        "pairs": 15,
-        "shipped": 15,
+        "pairs": 17,
+        "shipped": 17,
         "shipped_only": 0
       },
       "experimental_outcomes": [
@@ -25,13 +25,15 @@
         "unsupported_domain",
         "unsupported_signature",
         "insufficient_examples",
-        "unsupported_signature"
+        "unsupported_signature",
+        "insufficient_examples",
+        "insufficient_examples"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -109,6 +111,24 @@
           }
         },
         "empty-interval-existential-identity": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
+        "interval-validator-zero-endpoint-presence": {
           "false_alert": {
             "exact_paired_p": 1.0,
             "experimental": 0,
@@ -252,6 +272,24 @@
             "shipped_only": 0
           }
         },
+        "signed-string-zero-padding-position": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "state-transition-removal-string-subclass-enum-dispatch": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -311,7 +349,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -319,7 +357,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -327,7 +365,7 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -335,28 +373,28 @@
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 0,
         "shipped_only": 0
       },
       "top1_wilson_95": {
         "experimental": [
           0,
-          0.203889
+          0.184324
         ],
         "shipped": [
           0,
-          0.203889
+          0.184324
         ]
       }
     },
     "examples": {
       "abstained": {
         "exact_paired_p": 0.375,
-        "experimental": 13,
+        "experimental": 15,
         "experimental_only": 4,
-        "pairs": 15,
-        "shipped": 10,
+        "pairs": 17,
+        "shipped": 12,
         "shipped_only": 1
       },
       "experimental_outcomes": [
@@ -374,13 +412,15 @@
         "unsupported_domain",
         "unsupported_signature",
         "analysis_limited",
-        "unsupported_signature"
+        "unsupported_signature",
+        "analysis_limited",
+        "analysis_limited"
       ],
       "false_alert": {
         "exact_paired_p": 1.0,
         "experimental": 0,
         "experimental_only": 0,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 0,
         "shipped_only": 0
       },
@@ -475,6 +515,24 @@
             "shipped_only": 0
           }
         },
+        "interval-validator-zero-endpoint-presence": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "literal-tokenization-trailing-empty-field": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -601,6 +659,24 @@
             "shipped_only": 1
           }
         },
+        "signed-string-zero-padding-position": {
+          "false_alert": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          },
+          "top1": {
+            "exact_paired_p": 1.0,
+            "experimental": 0,
+            "experimental_only": 0,
+            "pairs": 1,
+            "shipped": 0,
+            "shipped_only": 0
+          }
+        },
         "state-transition-removal-string-subclass-enum-dispatch": {
           "false_alert": {
             "exact_paired_p": 1.0,
@@ -660,7 +736,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 2,
         "shipped_only": 2
       },
@@ -668,7 +744,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 2,
         "shipped_only": 2
       },
@@ -676,7 +752,7 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 2,
         "shipped_only": 2
       },
@@ -684,23 +760,23 @@
         "exact_paired_p": 1.0,
         "experimental": 1,
         "experimental_only": 1,
-        "pairs": 15,
+        "pairs": 17,
         "shipped": 2,
         "shipped_only": 2
       },
       "top1_wilson_95": {
         "experimental": [
-          0.011867,
-          0.298171
+          0.01046,
+          0.269825
         ],
         "shipped": [
-          0.03736,
-          0.378825
+          0.032879,
+          0.343368
         ]
       }
     },
-    "families": 15,
-    "projects": 15,
+    "families": 17,
+    "projects": 17,
     "reports": [
       "phase15-documented-itertools-pad-v4.json",
       "phase15-documented-ricci-signed-parity-v4.json",
@@ -716,7 +792,9 @@
       "phase15-documented-mljs-triangular-matrix-power-v4.json",
       "phase15-documented-zarr-empty-regular-axis-v4.json",
       "phase15-documented-fpdf2-rounded-radius-v4.json",
-      "phase15-documented-transitions-enum-removal-v4.json"
+      "phase15-documented-transitions-enum-removal-v4.json",
+      "phase15-documented-pydantic-zero-interval-bound-v4.json",
+      "phase15-documented-xarray-signed-zero-padding-v4.json"
     ],
     "target_defect_pairs": 20
   }
