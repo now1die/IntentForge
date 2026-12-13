@@ -18,6 +18,7 @@ from vm.behavioral_executor import MiniCOracle
 
 from . import phase15_arithmetic_pairs as arithmetic_pairs
 from . import phase15_boundary_pairs as boundary_pairs
+from . import phase15_final_pairs as final_pairs
 from . import phase15_js_pairs as js_pairs, phase15_numeric_pairs as numeric_pairs
 from . import phase15_scalar_pairs as scalar_pairs
 from .phase15_extension import DATA, checked_manifest, compare
@@ -254,8 +255,16 @@ SCALAR_CASES = {
     "xarray-signed-zero-padding": ("v4", scalar_pairs.padded_text, scalar_pairs.padded_expected, js_pairs.grid, score),
 }
 
+FINAL_CASES = {
+    "numeral-zero-byte-suffix": ("v2", final_pairs.byte_format, final_pairs.bytes_expected, final_pairs.byte_domain, score_v2),
+    "pretty-ms-minute-rollover": ("v4", final_pairs.minute_format, final_pairs.minutes_expected, final_pairs.pretty_domain, score),
+    "pillow-zero-height-thumbnail": ("v4", final_pairs.thumbnail, final_pairs.thumbnail_expected, js_pairs.grid, score),
+    "jsonschema-prefix-item-path": ("v4", final_pairs.prefix_paths, final_pairs.paths_expected, js_pairs.grid, score),
+}
+
 CASES = {
     **JS_CASES,
+    **FINAL_CASES,
     **SCALAR_CASES,
     **BOUNDARY_CASES,
     **ARITHMETIC_CASES,
@@ -286,6 +295,8 @@ def verify(archive):
         raise ValueError("The fixed native behavior disagrees with the independent reference")
     if archive in JS_CASES:
         js_pairs.verify_expected(archive, domain, after)
+    if archive in FINAL_CASES:
+        final_pairs.verify_expected(archive, domain, after)
     if archive in SCALAR_CASES:
         scalar_pairs.verify_expected(archive, domain, after)
     if archive in BOUNDARY_CASES:

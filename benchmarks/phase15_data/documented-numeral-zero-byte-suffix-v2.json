@@ -1,0 +1,95 @@
+{
+  "archive_sha256": {
+    "LICENSE": "6818d986917125fd321496a5b288650e1e9402b7b56be684ab51cb9d4831c33c",
+    "buggy.cjs": "e07b88d8dc1a44691f6bd3a4331f2d4cbcf7dd1f5037f8be45bf8b9adf4fb6f3",
+    "fixed.cjs": "f293efaad963eed2f6a99e73db964e8e5ec6a0037dfcb62a5e78266d2489641e"
+  },
+  "buggy_revision": "a14e0fe6eda035a3bd82fe8aa93988502361cd01",
+  "byte_values": [
+    0,
+    1,
+    17,
+    512,
+    1023,
+    1024,
+    1536,
+    2048
+  ],
+  "entry": "render_bytes",
+  "family": "zero-byte-quantity-unit-suffix",
+  "fix": "https://github.com/adamwdraper/Numeral-js/commit/9609a6c43975c336a4155767346a4263e5f610e8",
+  "fixed_revision": "9609a6c43975c336a4155767346a4263e5f610e8",
+  "held": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1536,
+      0,
+      1
+    ],
+    [
+      1,
+      2048,
+      1,
+      1
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-numeral-zero-byte-suffix-v2",
+  "path": "numeral.js",
+  "reference": "int render_bytes(int present, int bytes, int iec, int space) {\n    int value = bytes;\n    if (present == 0) value = 0;\n    int unit = 0;\n    if (value < 1024) unit = 1;\n    if (value >= 1024) {\n        value = (value + 512) / 1024;\n        unit = 2 + iec;\n    }\n    return 100 * value + 10 * unit + space;\n}\n",
+  "repository": "adamwdraper/Numeral-js",
+  "scope": "Call the complete native Numeral.js byte formatter with null, zero and representative byte-size boundaries. Encode the numeric field, byte or kilobyte suffix, and spacing. The candidate covers null/zero unit retention and the existing KiB/KB distinction.",
+  "source": "int render_bytes(int present, int bytes, int iec, int space) {\n    int value = bytes;\n    if (present == 0) value = 0;\n    int unit = 0;\n    if (value > 0 && value < 1024) unit = 1;\n    if (value >= 1024) {\n        value = (value + 512) / 1024;\n        unit = 2 + iec;\n    }\n    return 100 * value + 10 * unit + space;\n}\n",
+  "supplied": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1024,
+      1,
+      0
+    ],
+    [
+      1,
+      17,
+      0,
+      1
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}
