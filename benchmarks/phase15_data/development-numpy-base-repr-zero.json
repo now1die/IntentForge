@@ -1,0 +1,97 @@
+{
+  "archive_sha256": {
+    "LICENSE": "a71740d1db015fd7e9d03304554231e47d5bd4712d7e9d43c14164219828db20",
+    "buggy.py.txt": "a1f40363c505e8b96cdc31d975dfb0e96dbb7cd9f52e46d02b5c9d3ad342155f",
+    "fixed.py.txt": "2561514d86980957cafedfb318eaa08b7efa244865f62393f5bbf45abe184e60"
+  },
+  "buggy_revision": "75bf3e148f9d5061cce99805f41d6d3bef98bb4b",
+  "entry": "digits",
+  "family": "base-representation-zero-padding-length",
+  "fix": "https://github.com/numpy/numpy/commit/77e0c6b661c16e0bbecba13486f4b127ecdac38b",
+  "fixed_revision": "77e0c6b661c16e0bbecba13486f4b127ecdac38b",
+  "held": [
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      4,
+      2
+    ],
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      -7,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      3
+    ],
+    [
+      7,
+      3,
+      1
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "partition": "independent-development",
+  "path": "numpy/_core/numeric.py",
+  "ranges": [
+    [
+      -7,
+      7
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "reference": "int digits(int number,int base,int padding){\n    if(number==0 && padding==0)return 1;\n    int magnitude=number;\n    if(number<0)magnitude=-number;\n    int count=0;\n    count=1;\n    if(magnitude>=base)count++;\n    if(magnitude>=base*base)count++;\n    if(number<0)count++;\n    return count+padding;\n}\n",
+  "repository": "numpy/numpy",
+  "scope": "Observe the full historical base_repr function length for small signed integers, radices 2 through 4 and padding 0 through 3. The Mini-C port specializes digit counting to at most three digits.",
+  "source": "int digits(int number,int base,int padding){\n    if(number==0 && padding==0)return 1;\n    int magnitude=number;\n    if(number<0)magnitude=-number;\n    int count=0;\n    if(magnitude>0)count=1;\n    if(magnitude>=base)count++;\n    if(magnitude>=base*base)count++;\n    if(number<0)count++;\n    return count+padding;\n}\n",
+  "supplied": [
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      3
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      3,
+      2
+    ],
+    [
+      -5,
+      2,
+      0
+    ],
+    [
+      5,
+      4,
+      3
+    ]
+  ]
+}
