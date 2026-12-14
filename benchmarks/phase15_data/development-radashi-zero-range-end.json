@@ -1,0 +1,118 @@
+{
+  "archive_sha256": {
+    "LICENSE": "e3f18e7d6b946c8fd473197e364bbe6d97cc00f133319f24c40bd7d32bff1aae",
+    "buggy.ts.txt": "fa9faf15bdbc0f353b21dc487cf73f14df88263e5a790d6c14d6a5e23e2d92f4",
+    "fixed.ts.txt": "6f3a65b0b8420d122ccfc05e14ca988162293640a51f9abac466551294fb9218",
+    "isFunction.ts.txt": "276d6772002f22b2d956577c2621e80e647c488f65eaa299dfac423545e58d01"
+  },
+  "buggy_revision": "2e880d5a5eb6586c8eb16250772f800e034aedab",
+  "entry": "range_size",
+  "family": "explicit-zero-end-in-inclusive-range",
+  "fix": "https://github.com/radashi-org/radashi/commit/9c8ffa041088f1096740d1de744cd3f24ed76f1c",
+  "fixed_revision": "9c8ffa041088f1096740d1de744cd3f24ed76f1c",
+  "held": [
+    [
+      -3,
+      0,
+      1
+    ],
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      4,
+      0,
+      1
+    ],
+    [
+      -4,
+      -1,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "src/number/range.ts",
+  "ranges": [
+    [
+      -4,
+      4
+    ],
+    [
+      -4,
+      4
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int range_size(int initial,int end,int explicitEnd){\n    int final=initial;\n    if(explicitEnd!=0)final=end;\n    int start=0;\n    if(explicitEnd!=0)start=initial;\n    int count=0;\n    for(int i=start;i<=final;i++)count++;\n    return count;\n}\n",
+  "repository": "radashi-org/radashi",
+  "scope": "Compare number of yielded values at default unit step and default identity mapper. Explicit distinguishes an omitted end from a numeric end. The projection preserves selection of the start and final bounds and inclusive iteration.",
+  "source": "int range_size(int initial,int end,int explicitEnd){\n    int final=initial;\n    if(explicitEnd!=0)final=end;\n    int start=0;\n    if(explicitEnd!=0 && end!=0)start=initial;\n    int count=0;\n    for(int i=start;i<=final;i++)count++;\n    return count;\n}\n",
+  "supplied": [
+    [
+      -4,
+      0,
+      1
+    ],
+    [
+      -2,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      -1,
+      2,
+      1
+    ],
+    [
+      1,
+      3,
+      1
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      -2,
+      0,
+      0
+    ]
+  ]
+}

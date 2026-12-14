@@ -77,6 +77,8 @@ DEVELOPMENT_ARCHIVES = {
     "development-pydub-final-silence-window": "pydub-final-silence-window",
     "development-sparse-zero-order-diff": "sparse-zero-order-diff",
     "development-scipy-yulesimon-fractional-sf": "scipy-yulesimon-fractional-sf",
+    "development-decimal-negative-nearest": "decimal-negative-nearest",
+    "development-radashi-zero-range-end": "radashi-zero-range-end",
 }
 
 
