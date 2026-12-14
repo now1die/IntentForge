@@ -81,6 +81,8 @@ DEVELOPMENT_ARCHIVES = {
     "development-radashi-zero-range-end": "radashi-zero-range-end",
     "development-dayjs-negative-second": "dayjs-negative-second",
     "development-rxjs-range-resubscription": "rxjs-range-resubscription",
+    "development-pendulum-month-state": "pendulum-month-state",
+    "development-stdlib-negative-output-stride": "stdlib-negative-output-stride",
 }
 
 
