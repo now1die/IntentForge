@@ -1,0 +1,108 @@
+{
+  "archive_sha256": {
+    "LICENSE": "af62d31a0cdc1bf95d5e19428c3e0de368b727d9d5b6b6cdb466f8a52e68ad06",
+    "buggy.js.txt": "c51921a57de472db2e0b45f10f687b0ab87bc649ced9940f11e30fa20e62f2fe",
+    "common.js.txt": "d1f14674b45f7c1b4b38bf05439986e73bc2c70f01a1f3d798a8647450261c60",
+    "fixed.js.txt": "c24e963054054b5f438880d96ddbfbb6e058a29f331f8704ca6d797df27d5bb2"
+  },
+  "buggy_revision": "19b242c58f3a55f4e57e235abb13d55b0962b4a1",
+  "entry": "slerp_axis",
+  "family": "parallel-unit-vector-interpolation",
+  "fix": "https://github.com/toji/gl-matrix/commit/b5ac5273708b8e227bdc8d334039d7a340c3e398",
+  "fixed_revision": "b5ac5273708b8e227bdc8d334039d7a340c3e398",
+  "held": [
+    [
+      0,
+      0,
+      4
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      3
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      0,
+      3
+    ],
+    [
+      2,
+      1,
+      4
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "src/vec3.js",
+  "ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "reference": "int slerp_axis(int a,int b,int tick){\n    int lead=a;\n    if(tick>2)lead=b;\n    if(a==b)return a;\n    return lead;\n}\n",
+  "repository": "toji/gl-matrix",
+  "scope": "Observe the dominant component of spherical interpolation between equal or perpendicular positive unit axes at quarter ticks. Ties select the first input axis. A nonfinite vector is identified as -1, outside the axis range. The historical common module is identical in both revisions.",
+  "source": "int slerp_axis(int a,int b,int tick){\n    int lead=a;\n    if(tick>2)lead=b;\n    if(a==b)return -1;\n    return lead;\n}\n",
+  "supplied": [
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      4
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      4
+    ]
+  ]
+}

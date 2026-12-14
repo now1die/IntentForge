@@ -83,6 +83,8 @@ DEVELOPMENT_ARCHIVES = {
     "development-rxjs-range-resubscription": "rxjs-range-resubscription",
     "development-pendulum-month-state": "pendulum-month-state",
     "development-stdlib-negative-output-stride": "stdlib-negative-output-stride",
+    "development-gl-matrix-parallel-slerp": "gl-matrix-parallel-slerp",
+    "development-jstat-two-sided-probability": "jstat-two-sided-probability",
 }
 
 
