@@ -79,6 +79,8 @@ DEVELOPMENT_ARCHIVES = {
     "development-scipy-yulesimon-fractional-sf": "scipy-yulesimon-fractional-sf",
     "development-decimal-negative-nearest": "decimal-negative-nearest",
     "development-radashi-zero-range-end": "radashi-zero-range-end",
+    "development-dayjs-negative-second": "dayjs-negative-second",
+    "development-rxjs-range-resubscription": "rxjs-range-resubscription",
 }
 
 
