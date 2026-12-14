@@ -8,19 +8,21 @@ from compiler.symbol_table import INT_TYPE
 from . import intention_accumulator_repair as accumulator
 from . import intention_affine_returns as affine
 from . import intention_guard_boundaries as guard
+from . import intention_normalization_development as normalization_dev
 from . import intention_boolean_development as boolean_dev
 from . import intention_relational_development as relational_dev
 from .intention_candidates import Edit
 from .intention_context import ast_children
 from .intention_phase15_bounded import bounded_models, bounded_values
-from .intention_phase15_semantic import Site, search
+from .intention_phase15_semantic import SECONDS, Site, search
 from .intention_phase8 import COMPARISONS, ProjectionLimit
-from .intention_piecewise_development import ARITHMETIC, PIECEWISE, arithmetic_nodes, piecewise_sites
+from .intention_piecewise_development import ARITHMETIC, MAX_EXAMPLES, PIECEWISE, arithmetic_nodes, piecewise_sites
 
 OPERAND = "initialized_operand_substitution"
 RETURN = "alternate_return_expression"
 EXPRESSION = "reaching_expression_substitution"
 MAX_STRUCTURAL_SITES = 8
+REPLAY_SECONDS = 2.0
 
 
 def arithmetic_operands(expression, *, structural=False):
@@ -32,7 +34,7 @@ def arithmetic_operands(expression, *, structural=False):
             yield from arithmetic_operands(child, structural=structural)
 
 
-def alternatives(context, program, model, *, structural=False):
+def alternatives(context, program, model, *, structural=False, facts=propagate):
     """Enumerate edits using lexical bindings and facts at the target CFG block."""
     index = program.bindings
     ordinals = {id(row.node): row.node_id for row in context.nodes}
@@ -42,7 +44,7 @@ def alternatives(context, program, model, *, structural=False):
         name = item.function.name
         if name not in model.models or not item.flow.complete:
             continue
-        states, _ = propagate(item, index, program.deadline)
+        states, _ = facts(item, index, program.deadline)
         if states is None:
             raise ProjectionLimit
         blocks = [block for block in item.flow.graph.blocks if block.id in states and block.expression is not None]
@@ -147,14 +149,36 @@ def checked_candidate_values(model, entry, vectors, *, strict):
 
 
 def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None,
-                            structural=True, relational=True, multi_exit=False, boolean=False):
+                            structural=True, relational=True, multi_exit=False, boolean=False,
+                            normalize=False, reuse_facts=False, replay=False):
     use_relational = structural and relational
     use_multi_exit = use_relational and multi_exit
-    use_boolean = use_relational and boolean
+    use_boolean = use_relational and (boolean or normalize)
+    use_normalization = use_boolean and normalize
 
     def run(code, target, labels, *, specification_id=None, **constraints):
         observed = {}
         exit_bundles = []
+        state_cache = {}
+        samples = {}
+
+        def facts(item, index, deadline):
+            if not reuse_facts:
+                return propagate(item, index, deadline)
+            name = item.function.name
+            if name not in state_cache:
+                state_cache[name] = propagate(item, index, deadline)
+            return state_cache[name]
+
+        def values_for(model, entry_name, vectors, *, strict):
+            # The initial run and the relational witnesses use the same checked
+            # observer and the same inputs. Candidate checks and probes stay fresh.
+            if (reuse_facts and use_relational and not strict and 2 <= len(labels) <= MAX_EXAMPLES
+                    and all(type(row.expected_return) is int for row in labels)):
+                for args in vectors:
+                    samples[args] = relational_dev.observed_sample(model, entry_name, args)
+                return [samples[args][0].value for args in vectors]
+            return checked_candidate_values(model, entry_name, vectors, strict=strict)
 
         def discover(context, program, model):
             entry_name = target if target is not None else context.parsed.ast.functions[0].name
@@ -165,13 +189,16 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
                 sites.extend(accumulator.accumulator_sites(context, program, entry_name, labels))
             else:
                 sites.extend(affine.affine_sites(context, program, entry_name, labels))
-            sites.extend(alternatives(context, program, model, structural=structural))
+            sites.extend(alternatives(context, program, model, structural=structural, facts=facts))
             if use_boolean and labels:
-                sites.extend(boolean_dev.guard_sites(context, program, model))
+                sites.extend(boolean_dev.guard_sites(context, program, model, facts=facts))
+            if use_normalization and labels:
+                sites.extend(normalization_dev.normalization_sites(context, program, model, facts))
             if use_relational:
-                observed.update(relational_dev.observe_constraints(program, model, entry_name, labels))
+                observed.update(relational_dev.observe_constraints(program, model, entry_name, labels,
+                                                                   samples=samples or None))
                 state_sites, multi_exit_sites = relational_dev.relational_sites(
-                    context, program, model, observed, multi_exit=use_multi_exit,
+                    context, program, model, observed, multi_exit=use_multi_exit, facts=facts,
                 )
                 sites.extend(state_sites)
                 exit_bundles.extend(multi_exit_sites)
@@ -196,10 +223,17 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
             identity += "-boolean"
             operators.add(boolean_dev.OPERATOR)
             model_for = boolean_dev.boolean_models
+        if use_normalization:
+            identity += "-normalization"
+            operators.update(normalization_dev.OPERATORS)
+        if replay:
+            identity += "-replay"
         return search(code, target, labels, allowed=operators, augment=discover,
                       augment_pairs=bundles if use_relational else None,
                       model_for=model_for,
-                      values_for=checked_candidate_values, specification_id=[identity, specification_id], **constraints)
+                      values_for=values_for if reuse_facts else checked_candidate_values,
+                      seconds=REPLAY_SECONDS if replay else SECONDS,
+                      specification_id=[identity, specification_id], **constraints)
 
     if bounds is not None or precondition is not None or return_expression is not None:
         if bounds is None or not isinstance(return_expression, str) or (

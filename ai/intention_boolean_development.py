@@ -95,14 +95,14 @@ def predicate_edits(context, node, bindings, initialized):
         yield from predicate_edits(context, child, bindings, initialized)
 
 
-def guard_sites(context, program, model):
+def guard_sites(context, program, model, *, facts=propagate):
     sites = []
     ordinals = {id(row.node): row.node_id for row in context.nodes}
     for item in program.functions:
         function = item.function.name
         if function not in model.models or not item.flow.complete:
             continue
-        states, _ = propagate(item, program.bindings, program.deadline)
+        states, _ = facts(item, program.bindings, program.deadline)
         if states is None:
             raise ProjectionLimit
         for block in item.flow.graph.blocks:

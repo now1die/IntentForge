@@ -1,0 +1,3172 @@
+{
+  "authored": {
+    "loop-call-state-reset": {
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 30
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": true,
+              "held": true,
+              "id": "54baa99f5540ecd31b9d76edd42c04564b1743f80ec588bc63de4374a81ea98c",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "seed"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "54baa99f5540ecd31b9d76edd42c04564b1743f80ec588bc63de4374a81ea98c"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "54baa99f5540ecd31b9d76edd42c04564b1743f80ec588bc63de4374a81ea98c"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "54baa99f5540ecd31b9d76edd42c04564b1743f80ec588bc63de4374a81ea98c"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "compatible",
+          "trials": 39
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 30
+        }
+      }
+    },
+    "repeated-call-snapshot": {
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 3,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 17,
+              "exact": false,
+              "held": true,
+              "id": "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (live != saved) return live; return h(live); }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 19,
+              "exact": false,
+              "held": true,
+              "id": "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+              "predicate_complexity": [
+                1,
+                1,
+                0
+              ],
+              "replacements": [
+                "{ if ((live) != 0) return live; return h(live); }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 19,
+              "exact": false,
+              "held": true,
+              "id": "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e",
+              "predicate_complexity": [
+                1,
+                1,
+                1
+              ],
+              "replacements": [
+                "{ if ((saved) != 0) return live; return h(live); }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e",
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "multiple",
+          "trials": 3
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 4,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": true,
+              "held": true,
+              "id": "fa2456575a48279deb42750180c09942d7a5e22464fa03dfb0196a46f94eacb4",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "saved"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 17,
+              "exact": false,
+              "held": true,
+              "id": "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (live != saved) return live; return h(live); }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 19,
+              "exact": false,
+              "held": true,
+              "id": "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+              "predicate_complexity": [
+                1,
+                1,
+                0
+              ],
+              "replacements": [
+                "{ if ((live) != 0) return live; return h(live); }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 19,
+              "exact": false,
+              "held": true,
+              "id": "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e",
+              "predicate_complexity": [
+                1,
+                1,
+                1
+              ],
+              "replacements": [
+                "{ if ((saved) != 0) return live; return h(live); }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "fa2456575a48279deb42750180c09942d7a5e22464fa03dfb0196a46f94eacb4",
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "fa2456575a48279deb42750180c09942d7a5e22464fa03dfb0196a46f94eacb4",
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "fa2456575a48279deb42750180c09942d7a5e22464fa03dfb0196a46f94eacb4",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e",
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "multiple",
+          "trials": 4
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 3,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 17,
+              "exact": false,
+              "held": true,
+              "id": "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (live != saved) return live; return h(live); }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 19,
+              "exact": false,
+              "held": true,
+              "id": "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+              "predicate_complexity": [
+                1,
+                1,
+                0
+              ],
+              "replacements": [
+                "{ if ((live) != 0) return live; return h(live); }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 19,
+              "exact": false,
+              "held": true,
+              "id": "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e",
+              "predicate_complexity": [
+                1,
+                1,
+                1
+              ],
+              "replacements": [
+                "{ if ((saved) != 0) return live; return h(live); }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21",
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "8a16bf337f29352d9962d79a743d30d51514843e8535982ab1c11b1d872ee9b5",
+                "4fe4228a6dd17fbf5f020678d5ab6d9d196d658fd01ec671455fd11f5597b57e",
+                "366d8102e70e6d61c0eceb2bb4032da96bcb6f5bc4501d6e202a868c77f60a21"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "multiple",
+          "trials": 3
+        }
+      }
+    },
+    "repeated-direct-call": {
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": true,
+              "held": true,
+              "id": "89658115f285294f391eec27273e4461da82587003dc19700231e0bda41487da",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "seed"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "89658115f285294f391eec27273e4461da82587003dc19700231e0bda41487da"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "89658115f285294f391eec27273e4461da82587003dc19700231e0bda41487da"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "89658115f285294f391eec27273e4461da82587003dc19700231e0bda41487da"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "compatible",
+          "trials": 1
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 0
+        }
+      }
+    },
+    "shared-divisor-multiplier": {
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 39
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 1,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 16,
+              "exact": true,
+              "held": true,
+              "id": "c30e95ff166db4fb7cc08d452416f7c7317fab27f228b63dcdfa03f0f411af08",
+              "predicate_complexity": [
+                4,
+                1,
+                0
+              ],
+              "replacements": [
+                "if (unit < 0 && unit != -2147483648) unit = -unit;\n"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "c30e95ff166db4fb7cc08d452416f7c7317fab27f228b63dcdfa03f0f411af08"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "c30e95ff166db4fb7cc08d452416f7c7317fab27f228b63dcdfa03f0f411af08"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "c30e95ff166db4fb7cc08d452416f7c7317fab27f228b63dcdfa03f0f411af08"
+              ],
+              "recovery_ranks": [
+                1
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "compatible",
+          "trials": 49
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 39
+        }
+      }
+    }
+  },
+  "exposed_diagnostic": {
+    "audio-last-window-silence-coverage": {
+      "changed": 52,
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        }
+      },
+      "manifest_sha256": "ce93bd15fbdfef211bd1f8ae9af8f993af21cd34d381c25304519d5729b9d66d",
+      "native_inputs": 108
+    },
+    "negative-step-directed-nearest-multiple": {
+      "changed": 64,
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 7,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 16,
+              "exact": false,
+              "held": true,
+              "id": "a06c08050ef16a1c27aa196a21d940b43d8b2e97d3de0b2acaaa03c21d9e5871",
+              "predicate_complexity": [
+                4,
+                1,
+                0
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 37,
+              "exact": false,
+              "held": true,
+              "id": "df7e34e15a38d72a549edd9ab51ceb1980066f21e3a9bb4f3d71e44f9c0a3a03",
+              "predicate_complexity": [
+                5,
+                2,
+                1
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n",
+                "{ if (step < q) return -6; return (q+1)*step; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 37,
+              "exact": false,
+              "held": true,
+              "id": "6dbe210d9b76b0eb6cee880ebf4c81ce7e68d3f6c8c31139916e374da3d749fc",
+              "predicate_complexity": [
+                5,
+                2,
+                0
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n",
+                "{ if (step > value) return -6; return (q+1)*step; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 37,
+              "exact": false,
+              "held": true,
+              "id": "c393ffcbb45ec86e66bfa874308961254257e0a95ed947111c4a09f62cb71acc",
+              "predicate_complexity": [
+                5,
+                2,
+                0
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n",
+                "{ if (step < upward) return -6; return (q+1)*step; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 37,
+              "exact": false,
+              "held": true,
+              "id": "8cbae174286ae624922c76c371be0e6b7821c47b871d3604b8134712604652c0",
+              "predicate_complexity": [
+                5,
+                2,
+                1
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n",
+                "{ if (step < r) return -6; return (q+1)*step; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 37,
+              "exact": false,
+              "held": true,
+              "id": "a77b6c632f3913c41638a3d2f1800f0308847ea647b940b0786fa9708c886068",
+              "predicate_complexity": [
+                5,
+                3,
+                1
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n",
+                "{ if (q > value) return -6; return (q+1)*step; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 37,
+              "exact": false,
+              "held": false,
+              "id": "249dba6e9966cc79d2e1fc12ea5d2d79fa959bd3677a2d80580661b440b1019a",
+              "predicate_complexity": [
+                5,
+                3,
+                1
+              ],
+              "replacements": [
+                "if (step < 0 && step != -2147483648) step = -step;\n",
+                "{ if (q > upward) return -6; return (q+1)*step; }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "a06c08050ef16a1c27aa196a21d940b43d8b2e97d3de0b2acaaa03c21d9e5871",
+                "df7e34e15a38d72a549edd9ab51ceb1980066f21e3a9bb4f3d71e44f9c0a3a03",
+                "6dbe210d9b76b0eb6cee880ebf4c81ce7e68d3f6c8c31139916e374da3d749fc",
+                "c393ffcbb45ec86e66bfa874308961254257e0a95ed947111c4a09f62cb71acc",
+                "8cbae174286ae624922c76c371be0e6b7821c47b871d3604b8134712604652c0",
+                "a77b6c632f3913c41638a3d2f1800f0308847ea647b940b0786fa9708c886068",
+                "249dba6e9966cc79d2e1fc12ea5d2d79fa959bd3677a2d80580661b440b1019a"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "a06c08050ef16a1c27aa196a21d940b43d8b2e97d3de0b2acaaa03c21d9e5871",
+                "df7e34e15a38d72a549edd9ab51ceb1980066f21e3a9bb4f3d71e44f9c0a3a03",
+                "6dbe210d9b76b0eb6cee880ebf4c81ce7e68d3f6c8c31139916e374da3d749fc",
+                "c393ffcbb45ec86e66bfa874308961254257e0a95ed947111c4a09f62cb71acc",
+                "8cbae174286ae624922c76c371be0e6b7821c47b871d3604b8134712604652c0",
+                "a77b6c632f3913c41638a3d2f1800f0308847ea647b940b0786fa9708c886068",
+                "249dba6e9966cc79d2e1fc12ea5d2d79fa959bd3677a2d80580661b440b1019a"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "a06c08050ef16a1c27aa196a21d940b43d8b2e97d3de0b2acaaa03c21d9e5871",
+                "6dbe210d9b76b0eb6cee880ebf4c81ce7e68d3f6c8c31139916e374da3d749fc",
+                "c393ffcbb45ec86e66bfa874308961254257e0a95ed947111c4a09f62cb71acc",
+                "df7e34e15a38d72a549edd9ab51ceb1980066f21e3a9bb4f3d71e44f9c0a3a03",
+                "8cbae174286ae624922c76c371be0e6b7821c47b871d3604b8134712604652c0",
+                "a77b6c632f3913c41638a3d2f1800f0308847ea647b940b0786fa9708c886068",
+                "249dba6e9966cc79d2e1fc12ea5d2d79fa959bd3677a2d80580661b440b1019a"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        }
+      },
+      "manifest_sha256": "af77a498ab575feb10c891b099f63a73d2d7b823f487c2530858fae7fdeca708",
+      "native_inputs": 306
+    },
+    "synchronous-range-subscriber-state-reset": {
+      "changed": 210,
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 28
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": true,
+              "held": true,
+              "id": "8241e97a37cbb6a4e2de6b2c7389471fab103e37ca8ecc016f2a584d3b794e8a",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "current"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 2,
+              "exact": false,
+              "held": true,
+              "id": "e4d642fa4f282dce253e792c1b44f83e50f1dc58430ea2ec6bd90d34b09aa1e0",
+              "predicate_complexity": [
+                1,
+                1,
+                1
+              ],
+              "replacements": [
+                "current",
+                "first"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "8241e97a37cbb6a4e2de6b2c7389471fab103e37ca8ecc016f2a584d3b794e8a",
+                "e4d642fa4f282dce253e792c1b44f83e50f1dc58430ea2ec6bd90d34b09aa1e0"
+              ],
+              "recovery_ranks": [
+                1,
+                2
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "8241e97a37cbb6a4e2de6b2c7389471fab103e37ca8ecc016f2a584d3b794e8a",
+                "e4d642fa4f282dce253e792c1b44f83e50f1dc58430ea2ec6bd90d34b09aa1e0"
+              ],
+              "recovery_ranks": [
+                1,
+                2
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "8241e97a37cbb6a4e2de6b2c7389471fab103e37ca8ecc016f2a584d3b794e8a",
+                "e4d642fa4f282dce253e792c1b44f83e50f1dc58430ea2ec6bd90d34b09aa1e0"
+              ],
+              "recovery_ranks": [
+                1,
+                2
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            }
+          },
+          "separating_probes": 4,
+          "status": "multiple",
+          "trials": 37
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "no_compatible_edit",
+          "trials": 28
+        }
+      },
+      "manifest_sha256": "310ff0383fba0767d433434776265059d36de785019df2314a501909d64e3c1f",
+      "native_inputs": 252
+    }
+  },
+  "fresh_development": {
+    "anchored-period-month-day-reset": {
+      "changed": 9,
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 2,
+            "false_alert": false,
+            "pool_exact": true,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": true,
+              "held": true,
+              "id": "3622f5cb0dbb64dff06e04b888bda8c8d65d6e3648791bf7c3ec7efe3b98ba4a",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "day"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 8,
+              "exact": false,
+              "held": true,
+              "id": "285bed043553011c54db305d2fe8d20254007a014e8ee54036056588b1cb213b",
+              "predicate_complexity": [
+                1,
+                1,
+                0
+              ],
+              "replacements": [
+                "day",
+                "(month==1)"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "3622f5cb0dbb64dff06e04b888bda8c8d65d6e3648791bf7c3ec7efe3b98ba4a",
+                "285bed043553011c54db305d2fe8d20254007a014e8ee54036056588b1cb213b"
+              ],
+              "recovery_ranks": [
+                1,
+                2
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "3622f5cb0dbb64dff06e04b888bda8c8d65d6e3648791bf7c3ec7efe3b98ba4a",
+                "285bed043553011c54db305d2fe8d20254007a014e8ee54036056588b1cb213b"
+              ],
+              "recovery_ranks": [
+                1,
+                2
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "3622f5cb0dbb64dff06e04b888bda8c8d65d6e3648791bf7c3ec7efe3b98ba4a",
+                "285bed043553011c54db305d2fe8d20254007a014e8ee54036056588b1cb213b"
+              ],
+              "recovery_ranks": [
+                1,
+                2
+              ],
+              "top1": true,
+              "top1_exact": true,
+              "top3": true
+            }
+          },
+          "separating_probes": 4,
+          "status": "analysis_limited",
+          "trials": 64
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 64
+        }
+      },
+      "manifest_sha256": "235dcfda44a9044bbe6d59aafe771ace27f8feffdff02857767c97b520f7f69b",
+      "native_inputs": 35
+    },
+    "signed-output-stride-offset": {
+      "changed": 14,
+      "control": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": true,
+            "emitted": 0,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": false
+          },
+          "pool": [],
+          "ranking": {
+            "edit_cost": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "emitted": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            },
+            "predicate_complexity": {
+              "order": [],
+              "recovery_ranks": [],
+              "top1": false,
+              "top1_exact": false,
+              "top3": false
+            }
+          },
+          "separating_probes": 0,
+          "status": "constraints_already_agree",
+          "trials": 0
+        }
+      },
+      "defect": {
+        "boolean": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 8,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": false,
+              "held": true,
+              "id": "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "amplitude"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance > stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance != stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance > amplitude) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance != amplitude) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+              "predicate_complexity": [
+                1,
+                2,
+                2
+              ],
+              "replacements": [
+                "{ if (variance > index) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+              "predicate_complexity": [
+                1,
+                2,
+                2
+              ],
+              "replacements": [
+                "{ if (variance != index) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1",
+              "predicate_complexity": [
+                1,
+                2,
+                0
+              ],
+              "replacements": [
+                "{ if (offset > stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 17
+        },
+        "normalized": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 8,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": false,
+              "held": true,
+              "id": "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "amplitude"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance > stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance != stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance > amplitude) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance != amplitude) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+              "predicate_complexity": [
+                1,
+                2,
+                2
+              ],
+              "replacements": [
+                "{ if (variance > index) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+              "predicate_complexity": [
+                1,
+                2,
+                2
+              ],
+              "replacements": [
+                "{ if (variance != index) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1",
+              "predicate_complexity": [
+                1,
+                2,
+                0
+              ],
+              "replacements": [
+                "{ if (offset > stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 17
+        },
+        "reuse": {
+          "decision": "ABSTAIN",
+          "generation": {
+            "abstained": false,
+            "emitted": 8,
+            "false_alert": false,
+            "pool_exact": false,
+            "pool_recall": true
+          },
+          "pool": [
+            {
+              "edit_cost": 1,
+              "exact": false,
+              "held": true,
+              "id": "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+              "predicate_complexity": [
+                0,
+                0,
+                0
+              ],
+              "replacements": [
+                "amplitude"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance > stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance != stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance > amplitude) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+              "predicate_complexity": [
+                1,
+                2,
+                1
+              ],
+              "replacements": [
+                "{ if (variance != amplitude) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+              "predicate_complexity": [
+                1,
+                2,
+                2
+              ],
+              "replacements": [
+                "{ if (variance > index) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+              "predicate_complexity": [
+                1,
+                2,
+                2
+              ],
+              "replacements": [
+                "{ if (variance != index) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            },
+            {
+              "edit_cost": 14,
+              "exact": false,
+              "held": true,
+              "id": "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1",
+              "predicate_complexity": [
+                1,
+                2,
+                0
+              ],
+              "replacements": [
+                "{ if (offset > stride) return amplitude; return variance; }"
+              ],
+              "supplied": true
+            }
+          ],
+          "ranking": {
+            "edit_cost": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "emitted": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            },
+            "predicate_complexity": {
+              "order": [
+                "7f395c17873d1e84718ac35bcc780d52a09962929d94dcbe73f1c0769cf54660",
+                "a964416722c33b32efd8a6c7e3f0710be1dc9f49492929949919e4579cfbbea1",
+                "aff0454e36e1835b0617e5b735c88f9f6f53140d15c80d6bf13aed7120b8055c",
+                "5975dda4bd316daeb49aad3b27720497652b87af7f0b37a7eafbc84eeb2cee73",
+                "481a573e59b63ffd9adb8b3fc5b2f9a68f43cc5cc0f03502b49f95c9e08dc864",
+                "e367871616f6dc383890ec8d7b5fe854ee9296da9821c1eefa62b26904a278ec",
+                "c88ce2e9988e77dcb5ac748612e395f2f26152a2149b7519238a1eb0a6902d70",
+                "bb1a4ff29c01cb5a1528625bc5e917840d5c0ef681b135092072dd437cef8e80"
+              ],
+              "recovery_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top1": true,
+              "top1_exact": false,
+              "top3": true
+            }
+          },
+          "separating_probes": 0,
+          "status": "analysis_limited",
+          "trials": 17
+        }
+      },
+      "manifest_sha256": "4d8e514332fd470d03dd04e56881bd3495b3e93edecfb47589114888052b891d",
+      "native_inputs": 48
+    }
+  }
+}

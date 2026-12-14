@@ -243,11 +243,12 @@ def experiment_semantic(source, entry, examples, *, pairs=True, allowed=None):
 
 def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE,
            augment=None, augment_pairs=None, valid_input=None, pinned_inputs=(), specification_id=None,
-           prepared: IntentionContext | None = None, model_for=select_models, values_for=checked_values):
+           prepared: IntentionContext | None = None, model_for=select_models, values_for=checked_values,
+           seconds=SECONDS):
     revision = source_revision(source)
     report = {"profile": profile, "revision": revision, "trials": 0, "candidates": [], "probes": [],
               "hypotheses": [], "decision": "ABSTAIN"}
-    deadline = monotonic() + SECONDS
+    deadline = monotonic() + seconds
     try:
         context = prepared if prepared is not None and prepared.source == source else build_context(source)
     except (ContextLimit, RecursionError):

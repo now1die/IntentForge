@@ -1,0 +1,17 @@
+{
+  "boolean": {
+    "calls": 108,
+    "median_ms": 6.315,
+    "p95_ms": 304.367
+  },
+  "normalized": {
+    "calls": 108,
+    "median_ms": 7.455,
+    "p95_ms": 371.393
+  },
+  "reuse": {
+    "calls": 108,
+    "median_ms": 5.955,
+    "p95_ms": 338.958
+  }
+}

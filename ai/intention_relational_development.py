@@ -66,7 +66,18 @@ def forwarded_return(item, program, block):
     return None
 
 
-def witnesses(program, model, entry, examples):
+def observed_sample(model, entry, arguments):
+    visits = defaultdict(list)
+
+    def observe(name, site, facts):
+        visits[name].append((site, dict(facts)))
+
+    sample = project(model, entry, arguments, observer=BoundedProgress(model, strict=False),
+                     observe_return=observe)
+    return sample, visits
+
+
+def witnesses(program, model, entry, examples, *, samples=None):
     """Project only supplied examples and keep return facts on their observed paths."""
     entry_item = model.functions[entry]
     targets = {block.id: forwarded_return(entry_item, program, block)
@@ -74,13 +85,10 @@ def witnesses(program, model, entry, examples):
                if block.kind == "return" and block.id in entry_item.reachable}
     by_function = defaultdict(lambda: defaultdict(list))
     for example in examples:
-        visits = defaultdict(list)
-
-        def observe(name, site, facts):
-            visits[name].append((site, dict(facts)))
-
-        sample = project(model, entry, example.args, observer=BoundedProgress(model, strict=False),
-                         observe_return=observe)
+        if samples is None:
+            sample, visits = observed_sample(model, entry, example.args)
+        else:
+            sample, visits = samples[example.args]
         if len(visits[entry]) != 1:
             continue
         site, facts = visits[entry][0]
@@ -114,14 +122,14 @@ def return_expressions(context, program, model, item, block, initialized):
     return names, arithmetic, remainder
 
 
-def relational_sites(context, program, model, observed, *, multi_exit=False):
+def relational_sites(context, program, model, observed, *, multi_exit=False, facts=propagate):
     sites = []
     bundles = []
     for name, rows in observed.items():
         item = model.functions[name]
         if item.function.return_type != "int" or not item.flow.complete:
             continue
-        states, _ = propagate(item, program.bindings, program.deadline)
+        states, _ = facts(item, program.bindings, program.deadline)
         if states is None:
             raise ProjectionLimit
 
@@ -225,7 +233,7 @@ def coordinated_sites(context, program, model, observed):
     return bundles
 
 
-def observe_constraints(program, model, entry, examples):
+def observe_constraints(program, model, entry, examples, *, samples=None):
     if not 2 <= len(examples) <= MAX_EXAMPLES or any(type(row.expected_return) is not int for row in examples):
         return {}
-    return witnesses(program, model, entry, examples)
+    return witnesses(program, model, entry, examples, samples=samples)

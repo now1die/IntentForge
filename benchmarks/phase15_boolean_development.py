@@ -135,7 +135,7 @@ def generated(source, case, expected, boolean):
     return experiment_mathematical(source, case.entry, labels(case, expected), multi_exit=True, boolean=boolean)
 
 
-def evaluation(fixtures, oracle):
+def evaluation(fixtures, oracle, *, configs=CONFIGS, generate=generated):
     result = {}
     for partition, case, expected, evidence in fixtures:
         supplied, held = (tuple(Vector(arguments=args, expected=expected(*args)) for args in rows)
@@ -143,8 +143,8 @@ def evaluation(fixtures, oracle):
         record = result.setdefault(partition, {}).setdefault(case.family, dict(evidence))
         for side, source in (("defect", case.before), ("control", case.reference)):
             results = record.setdefault(side, {})
-            for name, boolean in CONFIGS.items():
-                report = generated(source, case, expected, boolean)
+            for name, configuration in configs.items():
+                report = generate(source, case, expected, configuration)
                 pool = report["candidates"]
                 orders, complexity = rank_orders(pool)
                 scored = outcomes(oracle, pool, case, supplied, held)
