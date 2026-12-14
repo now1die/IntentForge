@@ -108,14 +108,20 @@ def observed_values(expression, rows):
     return tuple(values)
 
 
-def predicates(names, remainder, rows, mismatch):
+def predicates(names, remainder, rows, mismatch, safe=None):
     """Filter guards using both affected and preserved cases before compiling edits."""
+    def covers(mask):
+        if safe is None:
+            return mask == mismatch
+        return all((flag or not affected) and (permitted or not flag)
+                   for flag, affected, permitted in zip(mask, mismatch, safe, strict=True))
+
     inputs = {name.text: observed_values(name, rows) for name in names}
     for left, right in combinations(names, 2):
         for operator in ("<", ">", "==", "!="):
             term = Term(operator, (Term("parameter", value=0), Term("parameter", value=1)))
             values = zip(inputs[left.text], inputs[right.text], strict=True)
-            if tuple(substitution(args)(term) for args in values) == mismatch:
+            if covers(tuple(substitution(args)(term) for args in values)):
                 yield f"{left.text} {operator} {right.text}", (*left.bindings, *right.bindings)
     simple = []
     for feature in (*remainder, *names):
@@ -136,13 +142,13 @@ def predicates(names, remainder, rows, mismatch):
             if not all(flag for flag, affected in zip(mask, mismatch, strict=True) if affected):
                 continue
             text = f"({feature.text}) {operator} {bound}"
-            if mask == mismatch:
+            if covers(mask):
                 yield text, feature.bindings
             elif not all(mask) and len(simple) < MAX_PREDICATES:
                 simple.append((text, feature.bindings, mask))
 
     for (left, left_keys, lhs), (right, right_keys, rhs) in combinations(simple, 2):
-        if lhs != rhs and tuple(a and b for a, b in zip(lhs, rhs, strict=True)) == mismatch:
+        if lhs != rhs and covers(tuple(a and b for a, b in zip(lhs, rhs, strict=True))):
             yield f"({left}) && ({right})", (*left_keys, *right_keys)
 
 
@@ -171,7 +177,7 @@ def piecewise_sites(context, program, model, entry, examples):
                                lambda block: local_expressions(context, program, item, block))
 
 
-def piecewise_from_rows(context, program, item, witnesses, expressions_for):
+def piecewise_from_rows(context, program, item, witnesses, expressions_for, *, equivalent=False):
     ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
     entry = item.function.name
     sites = []
@@ -183,22 +189,37 @@ def piecewise_from_rows(context, program, item, witnesses, expressions_for):
         names, expressions, remainder = expressions_for(block)
         original = context.text(block.expression.span)
         affected = [row for row, flag in zip(rows, mismatch, strict=True) if flag]
-        branches = list(dict.fromkeys(alternate_results(original, (*names, *expressions), affected)))
+        alternatives = (*names, *expressions)
+        branches = list(dict.fromkeys(alternate_results(original, alternatives, affected)))
         if not branches:
             continue
         statement = context.text(block.syntax.span)
         cfg = block_identity(ordinal, block.id)
         seen = set()
-        for condition, keys in predicates(names, remainder, rows, mismatch):
-            for value, value_keys in branches:
-                if monotonic() >= program.deadline:
-                    raise ProjectionLimit
-                edit = f"{{ if ({condition}) return {value}; {statement} }}"
-                if edit in seen:
-                    continue
-                seen.add(edit)
-                bindings = tuple(binding_identity(key) for key in sorted(set(keys + value_keys)))
-                sites.append(Site(PIECEWISE, Edit(block.syntax.span, edit), entry, cfg, bindings))
-                if len(sites) == MAX_SITES:
-                    return sites
+        if equivalent:
+            # The alternative may also take a path whose original output it preserves.
+            safe = {expression.text: tuple(got == want for got, (_, _, want)
+                                           in zip(observed_values(expression, rows), rows, strict=True))
+                    for expression in alternatives}
+            for value, keys in branches:
+                if not keys and value.lstrip("-").isdigit():
+                    safe[value] = tuple(int(value) == want for _, _, want in rows)
+            choices = ((condition, keys, value, value_keys)
+                       for value, value_keys in branches
+                       for condition, keys in predicates(names, remainder, rows, mismatch, safe.get(value)))
+        else:
+            choices = ((condition, keys, value, value_keys)
+                       for condition, keys in predicates(names, remainder, rows, mismatch)
+                       for value, value_keys in branches)
+        for condition, keys, value, value_keys in choices:
+            if monotonic() >= program.deadline:
+                raise ProjectionLimit
+            edit = f"{{ if ({condition}) return {value}; {statement} }}"
+            if edit in seen:
+                continue
+            seen.add(edit)
+            bindings = tuple(binding_identity(key) for key in sorted(set(keys + value_keys)))
+            sites.append(Site(PIECEWISE, Edit(block.syntax.span, edit), entry, cfg, bindings))
+            if len(sites) == MAX_SITES:
+                return sites
     return sites

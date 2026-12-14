@@ -1,5 +1,6 @@
 """Checked return-state witnesses and coordinated development-only edit proposals."""
 from collections import defaultdict
+from itertools import product
 from time import monotonic
 
 from analysis_evidence.dataflow import effects
@@ -14,13 +15,16 @@ from .intention_phase15_semantic import Site, select_models
 from .intention_phase8 import ProjectionLimit, Term, signed
 from .intention_phase95_flow import project
 from .intention_piecewise_development import (
-    Expression, MAX_EXAMPLES, MAX_EXPRESSIONS, piecewise_from_rows, projected_expressions,
+    Expression, MAX_EXAMPLES, MAX_EXPRESSIONS, alternate_results, piecewise_from_rows,
+    projected_expressions,
 )
 
 BOUNDARY = "coordinated_boundary"
 ADJUST_RETURN = "coordinated_return"
+PATH_RETURN = "path_return_alternative"
 INCLUSIVITY = {"<": "<=", "<=": "<", ">": ">=", ">=": ">"}
 MAX_BUNDLES = 8
+MAX_EXIT_ALTERNATIVES = 3
 
 
 class ObservedProjection(BoundedProjection):
@@ -110,8 +114,9 @@ def return_expressions(context, program, model, item, block, initialized):
     return names, arithmetic, remainder
 
 
-def relational_sites(context, program, model, observed):
+def relational_sites(context, program, model, observed, *, multi_exit=False):
     sites = []
+    bundles = []
     for name, rows in observed.items():
         item = model.functions[name]
         if item.function.return_type != "int" or not item.flow.complete:
@@ -119,11 +124,43 @@ def relational_sites(context, program, model, observed):
         states, _ = propagate(item, program.bindings, program.deadline)
         if states is None:
             raise ProjectionLimit
-        sites.extend(piecewise_from_rows(
-            context, program, item, rows,
-            lambda block: return_expressions(context, program, model, item, block, states[block.id].must),
-        ))
-    return sites
+
+        def expressions_for(block):
+            return return_expressions(context, program, model, item, block, states[block.id].must)
+
+        piecewise = piecewise_from_rows(context, program, item, rows, expressions_for, equivalent=multi_exit)
+        sites.extend(piecewise)
+        if multi_exit:
+            bundles.extend(multi_exit_bundles(context, program, item, rows, expressions_for, piecewise))
+    return sites, bundles[:MAX_BUNDLES]
+
+
+def multi_exit_bundles(context, program, item, rows, expressions_for, piecewise):
+    """Pair locally justified alternatives at two distinct, observed CFG exits."""
+    failing = [block_id for block_id, samples in rows.items()
+               if any(got != want for _, got, want in samples)]
+    if len(failing) != 2:
+        return []
+    ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
+    choices = []
+    for block_id in sorted(failing):
+        if monotonic() >= program.deadline:
+            raise ProjectionLimit
+        samples = rows[block_id]
+        if len(samples) < 2:
+            return []
+        block = item.flow.graph.blocks[block_id]
+        cfg = block_identity(ordinal, block_id)
+        names, expressions, _ = expressions_for(block)
+        original = context.text(block.expression.span)
+        alternatives = [
+            Site(PATH_RETURN, Edit(block.expression.span, value), item.function.name, cfg,
+                 tuple(binding_identity(key) for key in keys))
+            for value, keys in dict.fromkeys(alternate_results(original, (*names, *expressions), samples))
+        ]
+        guarded = [site for site in piecewise if site.evidence == cfg]
+        choices.append((alternatives + guarded)[:MAX_EXIT_ALTERNATIVES])
+    return list(product(*choices))[:MAX_BUNDLES]
 
 
 def downstream_returns(graph, branch):

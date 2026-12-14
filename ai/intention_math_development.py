@@ -145,11 +145,14 @@ def checked_candidate_values(model, entry, vectors, *, strict):
     return values
 
 
-def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None, structural=True, relational=True):
+def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None,
+                            structural=True, relational=True, multi_exit=False):
     use_relational = structural and relational
+    use_multi_exit = use_relational and multi_exit
 
     def run(code, target, labels, *, specification_id=None, **constraints):
         observed = {}
+        exit_bundles = []
 
         def discover(context, program, model):
             entry_name = target if target is not None else context.parsed.ast.functions[0].name
@@ -163,18 +166,27 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
             sites.extend(alternatives(context, program, model, structural=structural))
             if use_relational:
                 observed.update(relational_dev.observe_constraints(program, model, entry_name, labels))
-                sites.extend(relational_dev.relational_sites(context, program, model, observed))
+                state_sites, multi_exit_sites = relational_dev.relational_sites(
+                    context, program, model, observed, multi_exit=use_multi_exit,
+                )
+                sites.extend(state_sites)
+                exit_bundles.extend(multi_exit_sites)
             elif structural:
                 sites.extend(piecewise_sites(context, program, model, entry_name, labels))
             return sites
 
         def bundles(context, program, model):
-            return relational_dev.coordinated_sites(context, program, model, observed)
+            if len(exit_bundles) == relational_dev.MAX_BUNDLES:
+                return exit_bundles
+            boundary = relational_dev.coordinated_sites(context, program, model, observed)
+            return (exit_bundles + boundary)[:relational_dev.MAX_BUNDLES]
 
         operators = {affine.OPERATOR, accumulator.OPERATOR, guard.OPERATOR, OPERAND, RETURN, EXPRESSION, PIECEWISE,
-                     relational_dev.BOUNDARY, relational_dev.ADJUST_RETURN}
+                     relational_dev.BOUNDARY, relational_dev.ADJUST_RETURN, relational_dev.PATH_RETURN}
         identity = ("mathematical-relational-development" if use_relational else
                     "mathematical-structural-development" if structural else "mathematical-development")
+        if use_multi_exit:
+            identity += "-multi-exit"
         return search(code, target, labels, allowed=operators, augment=discover,
                       augment_pairs=bundles if use_relational else None,
                       model_for=relational_dev.development_models if use_relational else bounded_models,

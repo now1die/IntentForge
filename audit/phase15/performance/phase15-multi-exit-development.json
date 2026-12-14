@@ -1,0 +1,12 @@
+{
+  "multi_exit": {
+    "calls": 84,
+    "median_ms": 4.694,
+    "p95_ms": 165.942
+  },
+  "state": {
+    "calls": 84,
+    "median_ms": 5.1,
+    "p95_ms": 191.007
+  }
+}
