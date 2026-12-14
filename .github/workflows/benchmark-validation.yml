@@ -151,3 +151,4 @@ jobs:
       - run: python -m benchmarks.phase15_state_development --check
       - run: python -m benchmarks.phase15_bounded_ranking --check
       - run: python -m benchmarks.phase15_multi_exit_development --check
+      - run: python -m benchmarks.phase15_boolean_development --check

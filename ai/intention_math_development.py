@@ -8,6 +8,7 @@ from compiler.symbol_table import INT_TYPE
 from . import intention_accumulator_repair as accumulator
 from . import intention_affine_returns as affine
 from . import intention_guard_boundaries as guard
+from . import intention_boolean_development as boolean_dev
 from . import intention_relational_development as relational_dev
 from .intention_candidates import Edit
 from .intention_context import ast_children
@@ -146,9 +147,10 @@ def checked_candidate_values(model, entry, vectors, *, strict):
 
 
 def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None,
-                            structural=True, relational=True, multi_exit=False):
+                            structural=True, relational=True, multi_exit=False, boolean=False):
     use_relational = structural and relational
     use_multi_exit = use_relational and multi_exit
+    use_boolean = use_relational and boolean
 
     def run(code, target, labels, *, specification_id=None, **constraints):
         observed = {}
@@ -164,6 +166,8 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
             else:
                 sites.extend(affine.affine_sites(context, program, entry_name, labels))
             sites.extend(alternatives(context, program, model, structural=structural))
+            if use_boolean and labels:
+                sites.extend(boolean_dev.guard_sites(context, program, model))
             if use_relational:
                 observed.update(relational_dev.observe_constraints(program, model, entry_name, labels))
                 state_sites, multi_exit_sites = relational_dev.relational_sites(
@@ -187,9 +191,14 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
                     "mathematical-structural-development" if structural else "mathematical-development")
         if use_multi_exit:
             identity += "-multi-exit"
+        model_for = relational_dev.development_models if use_relational else bounded_models
+        if use_boolean:
+            identity += "-boolean"
+            operators.add(boolean_dev.OPERATOR)
+            model_for = boolean_dev.boolean_models
         return search(code, target, labels, allowed=operators, augment=discover,
                       augment_pairs=bundles if use_relational else None,
-                      model_for=relational_dev.development_models if use_relational else bounded_models,
+                      model_for=model_for,
                       values_for=checked_candidate_values, specification_id=[identity, specification_id], **constraints)
 
     if bounds is not None or precondition is not None or return_expression is not None:
