@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import combinations
 from time import monotonic
 
+from .limit_diagnostics import record_limit
 from .intention_candidates import Evidence, Proposal
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection, edit_cost
 from .intention_phase95 import sample_evidence
@@ -83,8 +84,11 @@ def synthesize(context,program,spec,enabled):
 
         def trial(edits):
             report["trials"]+=1
-            if report["trials"]>MAX_TRIALS or monotonic()>=program.deadline:
-                raise ProjectionLimit
+            if report["trials"]>MAX_TRIALS:
+                record_limit("search_budget", "legacy_trial_cap")
+                raise ProjectionLimit(recorded=True)
+            if monotonic()>=program.deadline:
+                raise ProjectionLimit("legacy_search", deadline=True)
             changed=sample(model,spec,edits)
             if changed is None:
                 return

@@ -84,7 +84,7 @@ def step_expression(projector, index, update, invariant):
 
 def body_transfer(projector, node, values, carriers, depth=0):
     if depth > MAX_BODY_NODES:
-        raise ProjectionLimit
+        raise ProjectionLimit("loop_body_depth")
     if isinstance(node, ast.Block):
         obligations = []
         for statement in node.statements:
@@ -233,11 +233,11 @@ def loop_value(loop, args, changes, deadline, on_fault=None):
             raise UnsupportedProjection
         count = (distance + magnitude - 1)//magnitude
         if count > MAX_LOOP_POINTS:
-            raise ProjectionLimit
+            raise ProjectionLimit("loop_points")
         end = signed(first + count*step)
         for index in range(first, end, step):
             if monotonic() >= deadline:
-                raise ProjectionLimit
+                raise ProjectionLimit("loop_accumulation", deadline=True)
             point = substitution((*args, index, *state), changes, on_fault=on_fault)
             for term in loop.body:
                 point(term)

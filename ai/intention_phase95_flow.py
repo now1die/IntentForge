@@ -280,14 +280,16 @@ class FlowProjection(ScalarProjection):
             raise UnsupportedProjection
         if name in self.models:
             return self.models[name]
-        if len(self.compiling)>MAX_CALL_DEPTH or len(self.models)+len(self.compiling)>=MAX_FUNCTIONS:
-            raise ProjectionLimit
+        if len(self.compiling)>MAX_CALL_DEPTH:
+            raise ProjectionLimit("compile_call_depth")
+        if len(self.models)+len(self.compiling)>=MAX_FUNCTIONS:
+            raise ProjectionLimit("projected_function_count")
         item = self.functions.get(name)
         if not item or not item.flow.complete or item.function.return_type not in {"int","bool"}:
             raise UnsupportedProjection
         graph = item.flow.graph
         if len(item.reachable)>MAX_BLOCKS:
-            raise ProjectionLimit
+            raise ProjectionLimit("projected_block_count")
         declarations = dict.fromkeys(self.bindings.declaration(node) for node in item.function.parameters)
         arrays = {}
         for block in graph.blocks:
@@ -313,7 +315,7 @@ class FlowProjection(ScalarProjection):
             for block in self.loop_sites(item):
                 loops[block.id] = self.loop_site(item,block,initializations)
             if len(loops)>3:
-                raise ProjectionLimit
+                raise ProjectionLimit("projected_loop_count")
             for block in graph.blocks:
                 if block.id not in item.reachable:
                     continue
@@ -367,7 +369,7 @@ def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None,
     def function(label,values,depth,parent=None):
         nonlocal remaining
         if depth>(observer.depth_limit if observer is not None else MAX_CALL_DEPTH):
-            raise ProjectionLimit
+            raise ProjectionLimit("projected_call_depth")
         if observer is not None:
             override = observer.enter(label, values, parent)
             if override is not None:
@@ -431,7 +433,7 @@ def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None,
                             measures[site] = observer.measure(summary, facts)
                         iterations[site] += 1
                         if iterations[site]>MAX_LOOP_POINTS:
-                            raise ProjectionLimit
+                            raise ProjectionLimit("projected_loop_iterations")
                         if trace:
                             visits[(label,site)].append(index)
                     elif trace:

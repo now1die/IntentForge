@@ -4,7 +4,7 @@ import v3 from "../../../benchmarks/reports/phase15-final-contractual-v3.json";
 import v4 from "../../../benchmarks/reports/phase15-final-bounded-v4.json";
 import ablations from "../../../benchmarks/reports/phase15-final-ablations-v1.json";
 import supplement from "../../../benchmarks/reports/phase15-final-supplement-v1.json";
-import explicitLimits from "../../../benchmarks/reports/phase15-final-explicit-limits-v1.json";
+import explicitLimits from "../../../benchmarks/reports/phase15-final-explicit-limits-v2.json";
 import supplementalResources from "../../../audit/phase15/performance/final-supplement-v1.json";
 import { saveFile } from "./graphExport";
 
@@ -145,6 +145,9 @@ export function FinalBenchmarkReports({ onBack }: { onBack: () => void }) {
     })}
     <h4>Explicit contract replay</h4>
     <p>{explicitLimits.scope}</p>
+    <p>{explicit.contracts.length}/{report.denominators.defects} pairs have a contract replay.
+      {" "}{Object.values(explicit.excluded).filter(reason => reason === "no_shared_single_return_target").length} pairs lack
+      a shared single return target. The remaining pairs lack a registered single-expression contract.</p>
     <div role="region" className="table-scroll" aria-label="Explicit contract results" tabIndex={0}>
       <table aria-label="Explicit contract results"><thead><tr><th>Source</th><th>Profile</th><th>Outcome</th>
         <th>Held-out recovery</th><th>Exact repair</th><th>Control alert</th></tr></thead>

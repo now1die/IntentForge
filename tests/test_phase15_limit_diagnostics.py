@@ -76,3 +76,15 @@ def test_projection_work_cap_cannot_be_reported_as_a_deadline(monkeypatch):
     assert {(e.kind, e.code) for e in events} == {("projection_limit", "expression_size")}
     with capture_limits() as separate:
         assert not separate
+
+
+def test_legacy_projection_caps_report_the_specific_resource(monkeypatch):
+    from ai import intention_phase95_flow as flow
+
+    monkeypatch.setattr(flow, "MAX_BLOCKS", 0)
+    with capture_limits() as events:
+        result = semantic.search(SOURCE, "f", EXAMPLES, seconds=10)
+    assert result["status"] == "analysis_limited"
+    assert {(event.kind, event.code) for event in events} == {
+        ("projection_limit", "projected_block_count")
+    }

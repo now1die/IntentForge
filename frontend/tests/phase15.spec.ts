@@ -1893,7 +1893,14 @@ test("final frozen dashboard, downloads and print agree across three cohorts", a
     await expect(view.getByRole("table",{name:"Code-only supplementary resources"})).toBeVisible();
     await expect(view.getByRole("table",{name:"Explicit contract results"})).toBeVisible();
     await expect(view.getByRole("table",{name:"Observed analysis limits"})).toBeVisible();
-    expect(exported.explicit_limits.contracts).toHaveLength(profile === "contractual-v3" ? 3 : 2);
+    const contractCount = {"semantic-v2": 5, "contractual-v3": 6, "bounded-v4": 3}[profile];
+    expect(exported.explicit_limits.contracts).toHaveLength(contractCount);
+    expect(Object.keys(exported.explicit_limits.excluded)).toHaveLength(20 - contractCount);
+    await expect(view.getByText(`${contractCount}/20 pairs have a contract replay.`)).toBeVisible();
+    for (const [index, contract] of exported.explicit_limits.contracts.entries()) {
+      await expect(view.getByRole("rowgroup").filter({hasText: contract.case})).toHaveCount(1);
+      expect(cells).toContain(`"/explicit_limits/contracts/${index}/case","${JSON.stringify(contract.case).replaceAll('"', '""')}"`);
+    }
     expect(exported.explicit_limits.limits.examples[profile].calls).toBe(40);
 
 

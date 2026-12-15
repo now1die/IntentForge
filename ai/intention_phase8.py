@@ -178,7 +178,7 @@ class Projector:
             self.locals_declared.add(binding)
             locals_[binding] = value
             self.obligations.append(value)
-        raise ProjectionLimit
+        raise ProjectionLimit("scalar_statement_count")
 
     def build(self, entry, arity):
         self.locals_declared = set()
