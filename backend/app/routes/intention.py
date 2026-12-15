@@ -21,6 +21,7 @@ from ai.intention_phase15_semantic import PROFILE as SEMANTIC_PROFILE, experimen
 from analysis_evidence.contract import Span
 from analysis_evidence.identity import candidate_identity, source_revision
 from analysis_evidence.intelligence_contract import EvidenceNetwork
+from ai.limit_diagnostics import LimitEvent, capture_limits
 from ai.specification import Domain, InvalidSpecification, PartialInputs
 
 
@@ -64,6 +65,7 @@ class IntentionRequest(BaseModel):
     requirement: RequirementRequest | None = None
     include_context: bool = False
     include_presentation: bool = Field(default=False, strict=True)
+    include_limit_diagnostics: bool = Field(default=False, strict=True)
     include_experiment: bool = Field(default=False, strict=True)
     experiment_profile: Literal[ARITHMETIC_PROFILE, SEMANTIC_PROFILE, CONTRACTUAL_PROFILE, BOUNDED_PROFILE] = ARITHMETIC_PROFILE
     input_domain: Domain | None = None
@@ -157,6 +159,7 @@ class ExperimentReport(BaseModel):
 
 
 class IntentionResponse(BaseModel):
+    limit_diagnostics: list[LimitEvent] | None = None
     presentation: EvidenceNetwork | None = None
     experiment: ExperimentReport | None = None
     finding: str
@@ -180,6 +183,15 @@ class IntentionResponse(BaseModel):
 
 @router.post("/v1/intention-analysis", response_model=IntentionResponse, response_model_exclude_unset=True)
 def intention_analysis(request: IntentionRequest) -> dict:
+    if not request.include_limit_diagnostics:
+        return analyze_request(request)
+    with capture_limits() as events:
+        result = analyze_request(request)
+        result["limit_diagnostics"] = list(events)
+        return result
+
+
+def analyze_request(request: IntentionRequest) -> dict:
     expanded = None
     if request.engine_version in {5, 55, 6, 65, 7, 75, 8, 85, 9, 95, 10, 105, 11, 115, 12, 13}:
         ranker, status = None, f"V{request.engine_version}_DETERMINISTIC"

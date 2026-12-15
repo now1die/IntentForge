@@ -1892,6 +1892,10 @@ test("final frozen dashboard, downloads and print agree across three cohorts", a
     await expect(view.getByRole("table",{name:"Code-only recommendation ablations"})).toBeVisible();
     await expect(view.getByRole("table",{name:"Code-only supplementary resources"})).toBeVisible();
     await expect(view.getByRole("table",{name:"Explicit contract results"})).toBeVisible();
+    await expect(view.getByRole("table",{name:"Observed analysis limits"})).toBeVisible();
+    expect(exported.explicit_limits.contracts).toHaveLength(profile === "contractual-v3" ? 3 : 2);
+    expect(exported.explicit_limits.limits.examples[profile].calls).toBe(40);
+
 
     await expect(view.getByRole("button",{name:"Print final report"})).toBeHidden();
     await page.emulateMedia({media:"screen"});

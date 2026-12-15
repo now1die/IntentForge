@@ -10,6 +10,7 @@ from compiler.symbol_table import SymbolKind
 from .intention_candidates import Edit, apply_edits
 from .intention_context import ContextLimit, ast_children, build_context
 from .intention_phase15_semantic import SECONDS, Site, checked_values, search, select_models
+from .limit_diagnostics import record_limit
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection, edit_cost
 from .intention_requirements import InvalidRequirement, resolve_targets
 from .specification import InvalidSpecification, includes_input, specification, typed
@@ -151,7 +152,10 @@ def check_contract(context, spec, report, deadline, *, project_values=projected,
         predictions = project_values(revised, spec, deadline, supplied, strict=True)
     except UnsupportedProjection:
         return "unsupported_domain"
-    except (ContextLimit, ProjectionLimit, RecursionError):
+    except (ContextLimit, RecursionError):
+        record_limit("projection_limit", "source_context")
+        return "analysis_limited"
+    except ProjectionLimit:
         return "analysis_limited"
     if not agrees(predictions, spec.examples):
         return "contract_conflicts_with_examples"
@@ -220,5 +224,8 @@ def experiment_contractual(source, entry, requirement=None, bounds=None, partial
         return report
     except (InvalidRequirement, InvalidSpecification):
         return report | {"status": "invalid_contract"}
-    except (ContextLimit, ProjectionLimit, RecursionError):
+    except (ContextLimit, RecursionError):
+        record_limit("projection_limit", "source_context")
+        return report | {"status": "analysis_limited"}
+    except ProjectionLimit:
         return report | {"status": "analysis_limited"}

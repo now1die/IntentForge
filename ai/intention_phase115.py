@@ -4,6 +4,7 @@ from time import monotonic
 from compiler import ast_nodes as ast
 
 from .intention_candidates import Edit, Evidence, Proposal, point
+from .limit_diagnostics import record_limit
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection, edit_cost
 from .intention_phase10 import MAX_PROPOSALS, MAX_TRIALS
 from .intention_phase10_flow import assignment, literal, walk
@@ -241,6 +242,7 @@ def synthesize(context,program,spec,enabled,prior):
                  tuple((edit.span.start.offset,edit.replacement) for edit in row.edits),row.category))
     for trial in order[:MAX_TRIALS]:
         if monotonic()>=program.deadline:
+            record_limit("analysis_deadline", "relational_search")
             return (),report | {"status":"ANALYSIS_LIMITED"}
         report["trials"]+=1
         if not accepted(context,program,spec,trial,BASE_PROJECTION):
@@ -252,6 +254,8 @@ def synthesize(context,program,spec,enabled,prior):
                              "Review the complete verified source diff before approving.",
                              "ControlFlow","reliability",type_match=True,counter_evidence=(
                                  Evidence("FINITE_DOMAIN","The candidate agrees on the supplied examples.",trial.edits[0].span),)))
+    if len(order) > MAX_TRIALS:
+        record_limit("search_budget", "relational_trials")
     report["status"]=("MULTIPLE_COMPATIBLE_EDITS" if report["compatible_candidates"]>1
                       else "COMPATIBLE_EDIT" if proposals else "AMBIGUOUS_DISCOVERY" if any(
                           fact["kind"]=="interpolation" for fact in report["facts"]) else "NO_COMPATIBLE_EDIT")

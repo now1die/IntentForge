@@ -13,6 +13,7 @@ from .intention_context import Example
 from .intention_phase12 import loop_prefixes
 from .intention_phase15_contractual import experiment_contractual, extra_sites
 from .intention_phase15_semantic import SemanticProgress, SemanticProjection, Site, select_models
+from .limit_diagnostics import record_limit
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection
 from .intention_phase95_flow import InvalidSample, Loop, project
 from .specification import typed
@@ -227,7 +228,7 @@ def logical_tail_sites(context, program, entry, examples):
         return []
     states, arrays = propagate(item, index, program.deadline)
     if states is None:
-        raise ProjectionLimit
+        raise ProjectionLimit(recorded=True)
     ordinal = next(row.node_id for row in context.nodes if row.node is item.function)
     sites = []
     for prefix, array, length, position in loop_prefixes(item, index, arrays):
@@ -267,6 +268,7 @@ def check_finite_contract(context, spec, report, deadline):
             axes.append(range(axis.minimum, axis.maximum + 1))
     count = prod(map(len, axes))
     if count > MAX_CONTRACT_INPUTS:
+        record_limit("projection_limit", "contract_domain_size")
         report["contract_domain"] = {"status": "too_large", "checked": 0, "size": count}
         return "contract_domain_limit"
     evidence = {"status": "checking", "checked": 0, "size": count, "source_revision": source_revision(context.source)}
@@ -275,7 +277,7 @@ def check_finite_contract(context, spec, report, deadline):
         _, model = bounded_models(context, spec.function, deadline)
         for arguments in product(*axes):
             if monotonic() >= deadline:
-                raise ProjectionLimit
+                raise ProjectionLimit("contract_domain", deadline=True)
             observation = project(model, spec.function, arguments, observer=BoundedProgress(model, strict=True))
             evidence["checked"] += 1
             if not typed(observation.value, spec.return_type):

@@ -96,8 +96,10 @@ class FlowProjection(ScalarProjection):
 
     def expression(self, node, locals_, call_depth, depth=0, **flags):
         self.expressions += 1
-        if self.expressions > MAX_TERMS or depth > MAX_DEPTH or monotonic() >= self.deadline:
-            raise ProjectionLimit
+        if self.expressions > MAX_TERMS or depth > MAX_DEPTH:
+            raise ProjectionLimit("expression_size")
+        if monotonic() >= self.deadline:
+            raise ProjectionLimit("expression", deadline=True)
         if isinstance(node, ast.ArrayAccess):
             array = self.binding(node.array)
             if array not in self.array_slots:
@@ -402,8 +404,10 @@ def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None,
 
         while True:
             remaining -= 1
-            if remaining<0 or monotonic()>=model.deadline:
-                raise ProjectionLimit
+            if remaining < 0:
+                raise ProjectionLimit("cfg_transfers")
+            if monotonic() >= model.deadline:
+                raise ProjectionLimit("cfg_execution", deadline=True)
             kind, action = item.steps[site]
             edges = item.edges[site]
             evaluate = substitution(facts,changes,resolve=resolve,

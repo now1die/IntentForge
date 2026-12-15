@@ -14,6 +14,7 @@ from compiler import ast_nodes as ast
 from compiler.source_location import SourceSpan
 from compiler.symbol_table import SymbolKind
 
+from .limit_diagnostics import record_limit
 from .intention_candidates import Edit, apply_edits, point
 from .intention_context import ContextLimit, IntentionContext, build_context, overlapping
 from .intention_phase11_flow import RelationalProgress, RelationalProjection
@@ -51,7 +52,7 @@ def collect(context, program, model, entry, spec):
             continue
         states, arrays = propagate(item, index, program.deadline)
         if states is None:
-            raise ProjectionLimit
+            raise ProjectionLimit(recorded=True)
         for block in item.flow.graph.blocks:
             if block.id not in states or block.expression is None:
                 continue
@@ -226,7 +227,7 @@ def checked_values(model, entry, vectors, *, strict):
 def select_models(context, entry, deadline, projection=SemanticProjection):
     analyzed = analyze_program(context, deadline)
     if analyzed.status != "AVAILABLE":
-        raise ProjectionLimit
+        raise ProjectionLimit(recorded=True)
     model = projection(context, analyzed)
     model.compile(entry)
     return analyzed, model
@@ -252,6 +253,7 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
     try:
         context = prepared if prepared is not None and prepared.source == source else build_context(source)
     except (ContextLimit, RecursionError):
+        record_limit("projection_limit", "source_context")
         return report | {"status": "analysis_limited"}
     if not context.compiler_valid:
         return report | {"status": "compiler_invalid"}
@@ -323,8 +325,15 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
         choices.extend((a, b) for a, b in combinations(seeds, 2) if compatible_pair(a, b))
     accepted, seen = [], set()
     limited = len(sites) > len(seeds)
+    if limited:
+        record_limit("search_budget", "seed_cap")
     for bundle in choices:
-        if monotonic() >= deadline or report["trials"] >= MAX_TRIALS or len(accepted) >= MAX_CANDIDATES:
+        if monotonic() >= deadline:
+            record_limit("analysis_deadline", "candidate_search")
+            limited = True
+            break
+        if report["trials"] >= MAX_TRIALS or len(accepted) >= MAX_CANDIDATES:
+            record_limit("search_budget", "trial_cap" if report["trials"] >= MAX_TRIALS else "candidate_cap")
             limited = True
             break
         report["trials"] += 1
@@ -361,7 +370,11 @@ def search(source, entry, examples, *, pairs=True, allowed=None, profile=PROFILE
         for args in probe_inputs:
             if args in unique or (valid_input is not None and not valid_input(args)):
                 continue
-            if monotonic() >= deadline or len(report["probes"]) == 4:
+            if monotonic() >= deadline:
+                record_limit("analysis_deadline", "separating_probes")
+                break
+            if len(report["probes"]) == 4:
+                record_limit("search_budget", "probe_cap")
                 break
             try:
                 predictions = {row["id"]: values_for(model, entry, (args,), strict=True)[0] for row, model in accepted}

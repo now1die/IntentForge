@@ -72,8 +72,10 @@ class ScalarProjection(Projector):
 
     def boolean(self, node, locals_, depth=0):
         self.visits += 1
-        if self.visits > MAX_NODES or depth > MAX_DEPTH or monotonic() >= self.deadline:
-            raise ProjectionLimit
+        if self.visits > MAX_NODES or depth > MAX_DEPTH:
+            raise ProjectionLimit("predicate_size")
+        if monotonic() >= self.deadline:
+            raise ProjectionLimit("predicate", deadline=True)
         if isinstance(node, ast.Literal) and type(node.value) is bool:
             return Term("literal", value=node.value)
         if isinstance(node, ast.UnaryExpression) and node.operator == "!":

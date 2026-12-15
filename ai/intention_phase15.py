@@ -9,6 +9,7 @@ from analysis_evidence.source_map import SourceMap
 
 from .intention_candidates import apply_edits
 from .intention_context import build_context
+from .limit_diagnostics import record_limit
 from .intention_phase8 import ProjectionLimit, Projector, UnsupportedProjection, edit_cost, project_changes
 
 PROFILE = "phase15-bounded-arithmetic-v1"
@@ -76,7 +77,12 @@ def experiment(source, entry, examples, *, pairs=True):
     winners, checked = [], set()
     exhausted = False
     for changes in alternatives:
-        if answer["trials"]>=MAX_TRIALS or monotonic()>=program.deadline:
+        if answer["trials"] >= MAX_TRIALS:
+            record_limit("search_budget", "arithmetic_trials")
+            exhausted = True
+            break
+        if monotonic() >= program.deadline:
+            record_limit("analysis_deadline", "arithmetic_search")
             exhausted = True
             break
         answer["trials"] += 1
@@ -97,12 +103,17 @@ def experiment(source, entry, examples, *, pairs=True):
                                "replacement":row.edit.replacement,"action":row.action} for row in changes],
                          "validation":"compiler_valid_and_static_agreement"},changes))
         if len(winners)>=MAX_CANDIDATES:
+            record_limit("search_budget", "arithmetic_candidates")
             exhausted=True
             break
     answer["candidates"]=[row for row,_ in winners]
     if len(winners)>1:
         for args in islice(product((-2,-1,0,1,2,3),repeat=len(fn.parameters)),48):
-            if monotonic()>=program.deadline or len(answer["probes"])==4:
+            if monotonic() >= program.deadline:
+                record_limit("analysis_deadline", "arithmetic_probes")
+                break
+            if len(answer["probes"]) == 4:
+                record_limit("search_budget", "arithmetic_probes")
                 break
             if args in unique:
                 continue

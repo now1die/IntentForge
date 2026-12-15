@@ -4,6 +4,7 @@ import v3 from "../../../benchmarks/reports/phase15-final-contractual-v3.json";
 import v4 from "../../../benchmarks/reports/phase15-final-bounded-v4.json";
 import ablations from "../../../benchmarks/reports/phase15-final-ablations-v1.json";
 import supplement from "../../../benchmarks/reports/phase15-final-supplement-v1.json";
+import explicitLimits from "../../../benchmarks/reports/phase15-final-explicit-limits-v1.json";
 import supplementalResources from "../../../audit/phase15/performance/final-supplement-v1.json";
 import { saveFile } from "./graphExport";
 
@@ -46,9 +47,8 @@ export function FinalBenchmarkReports({ onBack }: { onBack: () => void }) {
   const details = ablations.profiles[profile];
   const additional = supplement.profiles[profile];
   const measured = supplementalResources[profile];
-  const contractRows: Record<string, Record<string, {status: string;
-    metrics?: {top1: boolean; top1_exact: boolean; false_alert: boolean}}>> = additional.explicit_contract.results;
-  const payload = { version: 2, report, ablation_scope: ablations.scope, comparison: details,
+  const explicit = explicitLimits.profiles[profile];
+  const payload = { version: 3, explicit_limits: { version: explicitLimits.version, scope: explicitLimits.scope, ...explicit }, report, ablation_scope: ablations.scope, comparison: details,
     supplement: { version: supplement.version, training: supplement.training,
       authored_training_candidates: supplement.authored_training_candidates, step_budget: supplement.step_budget,
       resource_scope: supplement.resource_scope, status_scope: supplement.status_scope,
@@ -144,18 +144,32 @@ export function FinalBenchmarkReports({ onBack }: { onBack: () => void }) {
       </section>;
     })}
     <h4>Explicit contract replay</h4>
-    <p>{additional.explicit_contract.case} · {additional.explicit_contract.rationale}.
-      {" "}<code>{additional.explicit_contract.expression}</code> · {additional.explicit_contract.supplied} supplied input vectors and {additional.explicit_contract.held} held out.
-      {" "}The explicit expression is additional evidence specific to this mode.</p>
+    <p>{explicitLimits.scope}</p>
     <div role="region" className="table-scroll" aria-label="Explicit contract results" tabIndex={0}>
       <table aria-label="Explicit contract results"><thead><tr><th>Source</th><th>Profile</th><th>Outcome</th>
         <th>Held-out recovery</th><th>Exact repair</th><th>Control alert</th></tr></thead>
-        <tbody>{Object.entries(contractRows).flatMap(([side, rows]) =>
-          Object.entries(rows).map(([name, row]) => <tr key={`${side}/${name}`}><th scope="row">{side}</th><td>{name}</td>
+        {explicit.contracts.map(contract => <tbody key={contract.case}>
+          <tr><th colSpan={6} scope="rowgroup">{contract.case} · <code>{contract.expression}</code><br/>
+            {contract.rationale}. {contract.supplied} supplied inputs, {contract.held} held out.</th></tr>
+          {contract.rows.map(row => <tr key={`${row.side}/${row.engine}`}><th scope="row">{row.side}</th><td>{row.engine}</td>
             <td>{row.status.replaceAll("_", " ")}</td>
             <td>{row.metrics ? (row.metrics.top1 ? "Yes" : "No") : "Unavailable"}</td>
             <td>{row.metrics ? (row.metrics.top1_exact ? "Yes" : "No") : "Unavailable"}</td>
-            <td>{row.metrics && side === "control" ? (row.metrics.false_alert ? "Yes" : "No") : "—"}</td></tr>))}</tbody>
+            <td>{row.metrics && row.side === "control" ? (row.metrics.false_alert ? "Yes" : "No") : "—"}</td></tr>)}
+        </tbody>)}
+      </table>
+    </div>
+    <h4>Observed analysis limits</h4>
+    <p>Each count is the number of calls reporting that event. Calls can encounter more than one limit.
+      {" "}Verification limits are measured separately in the step-budget column above.</p>
+    <div role="region" className="table-scroll" aria-label="Observed analysis limits" tabIndex={0}>
+      <table aria-label="Observed analysis limits"><thead><tr><th>Evidence</th><th>Profile</th><th>Calls</th><th>Reported limits</th></tr></thead>
+        <tbody>{(Object.keys(modes) as (keyof typeof modes)[]).flatMap(mode =>
+          Object.entries(explicit.limits[mode]).map(([engine, observed]) =>
+            <tr key={`${mode}/${engine}`}><th scope="row">{modes[mode]}</th><td>{engine}</td><td>{observed.calls}</td>
+              <td>{Object.entries(observed.events).map(([event, count]) =>
+                `${event.replace("/", " · ").replaceAll("_", " ")} ${count}`).join(" · ") || "None reported"}</td></tr>))}
+        </tbody>
       </table>
     </div>
     <p>{supplement.resource_scope} {supplement.status_scope}</p>

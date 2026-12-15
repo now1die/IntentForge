@@ -12,6 +12,7 @@ from .intention_phase10_flow import walk
 from .intention_phase105 import Trial
 from .intention_phase11 import accepted, sample
 from .intention_phase11_flow import RelationalProjection
+from .limit_diagnostics import record_limit
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection
 from .intention_phase115 import BASE_PROJECTION
 
@@ -356,7 +357,8 @@ def synthesize(context, program, spec, enabled, inherited):
         if all(type(result.value) is type(row.expected_return) and result.value == row.expected_return
                for (result, _), row in zip(originals, spec.examples, strict=True)):
             return tuple(compatible), report | {"status": "CONSTRAINTS_ALREADY_AGREE"}
-    for trial in list(dict.fromkeys(trials))[:MAX_TRIALS]:
+    ordered_trials = list(dict.fromkeys(trials))
+    for trial in ordered_trials[:MAX_TRIALS]:
         if len({row.args for row in spec.examples}) < 3 or monotonic() >= program.deadline:
             break
         report["trials"] += 1
@@ -370,7 +372,12 @@ def synthesize(context, program, spec, enabled, inherited):
                              "Review the source diff and the limits of the sampled evidence.",
                              "ControlFlow", "semantic_state", type_match=True, counter_evidence=(
                                  Evidence("FINITE_DOMAIN", "Only supplied expectations were checked during synthesis.", span),)))
-    report["status"] = ("ANALYSIS_LIMITED" if monotonic() >= program.deadline else
+    expired = monotonic() >= program.deadline
+    if expired:
+        record_limit("analysis_deadline", "state_search")
+    if len(ordered_trials) > MAX_TRIALS and report["trials"] >= MAX_TRIALS:
+        record_limit("search_budget", "state_trials")
+    report["status"] = ("ANALYSIS_LIMITED" if expired else
                         "MULTIPLE_COMPATIBLE_EDITS" if report["compatible_candidates"] > 1 else
                         "COMPATIBLE_EDIT" if generated else
                         "INCOMPLETE_SPECIFICATION" if not spec.examples else "OBSERVATION_ONLY")

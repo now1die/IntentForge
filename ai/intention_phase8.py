@@ -11,6 +11,7 @@ from compiler import ast_nodes as ast
 from compiler.lexer import tokenize
 
 from .intention_candidates import Edit, Evidence, Proposal
+from .limit_diagnostics import record_limit
 from .specification import INT_MAX, INT_MIN
 
 COMPONENTS = frozenset({"arithmetic", "interprocedural"})
@@ -33,6 +34,11 @@ class UnsupportedProjection(ValueError):
 
 class ProjectionLimit(ValueError):
     """The static arithmetic work budget was reached."""
+
+    def __init__(self, code="static_projection", *, deadline=False, recorded=False):
+        super().__init__()
+        if not recorded:
+            record_limit("analysis_deadline" if deadline else "projection_limit", code)
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,8 +87,10 @@ class Projector:
 
     def expression(self, node, locals_, call_depth, depth=0, *, factor=False, returned=False):
         self.visits += 1
-        if self.visits > MAX_NODES or depth > MAX_DEPTH or monotonic() >= self.deadline:
-            raise ProjectionLimit
+        if self.visits > MAX_NODES or depth > MAX_DEPTH:
+            raise ProjectionLimit("expression_size")
+        if monotonic() >= self.deadline:
+            raise ProjectionLimit("expression", deadline=True)
         origin = id(node)
         if isinstance(node, ast.Literal) and type(node.value) is int:
             if "arithmetic" in self.enabled and 0 <= node.value <= 128:

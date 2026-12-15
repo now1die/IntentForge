@@ -3,6 +3,7 @@ from collections import deque
 from dataclasses import dataclass
 from time import monotonic
 
+from ai.limit_diagnostics import record_limit
 from compiler import ast_nodes as ast
 from compiler.symbol_table import SymbolKind
 
@@ -132,7 +133,8 @@ def propagate(item, index, deadline):
         if not pending:
             return incoming, arrays
         if monotonic() >= deadline:
-            break
+            record_limit("analysis_deadline", "state_propagation")
+            return None, arrays
         site = pending.popleft()
         queued.remove(site)
         block = graph.blocks[site]
@@ -151,4 +153,5 @@ def propagate(item, index, deadline):
                 if edge.target not in queued:
                     pending.append(edge.target)
                     queued.add(edge.target)
+    record_limit("projection_limit", "state_propagation_transfers")
     return None, arrays

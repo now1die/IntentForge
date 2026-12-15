@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from ai.behavior_oracle import BehaviorResult, ExecutionLimits, RuntimeIssue
 from ai.guided_evidence import OriginalEvidence, ReviewEvidence, conflicting_expectations
+from ai.limit_diagnostics import LimitEvent
 from ai.specification import Domain, includes_input
 
 Source = Annotated[str, StringConstraints(max_length=24_000)]
@@ -135,6 +136,7 @@ class CandidateReview(Message):
 
 
 class VerifyResponse(Message):
+    limit_diagnostics: tuple[LimitEvent, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
     availability: Availability
     program: str
     entry_point: Entry

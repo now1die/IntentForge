@@ -1,0 +1,578 @@
+{
+  "profiles": {
+    "bounded-v4": {
+      "contracts": [
+        {
+          "case": "documented-ricci-signed-parity-v4",
+          "expression": "n % 2 != 0",
+          "held": 8,
+          "rationale": "Odd signed integers have nonzero remainder on division by two",
+          "rows": [
+            {
+              "engine": "bounded-v4",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": true,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": true,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": true,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": true,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "bounded-v4",
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "side": "control",
+              "status": "contract_structure_matches"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 6,
+          "upstream": "https://github.com/BlackHolePerturbationToolkit/SecondOrderRicci/commit/3c64677a12014a83509ca789c15cf34ff46597ef"
+        },
+        {
+          "case": "documented-pretty-ms-minute-rollover-v4",
+          "expression": "100 * (minute + (second + (fraction + 499) / 1000) / 60) + (second + (fraction + 499) / 1000) % 60",
+          "held": 6,
+          "rationale": "Round fractional seconds above one half and carry a completed minute into the minute field",
+          "rows": [
+            {
+              "engine": "bounded-v4",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "bounded-v4",
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "side": "control",
+              "status": "contract_conflicts_with_examples"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": false,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 4,
+          "upstream": "https://github.com/sindresorhus/pretty-ms/commit/7602f88cf22c98d1c42b57eadc10d19251c0141c"
+        }
+      ],
+      "limits": {
+        "code_only": {
+          "bounded-v4": {
+            "calls": 40,
+            "events": {
+              "projection_limit/static_projection": 2
+            }
+          },
+          "shipped-13": {
+            "calls": 40,
+            "events": {}
+          }
+        },
+        "examples": {
+          "bounded-v4": {
+            "calls": 40,
+            "events": {
+              "projection_limit/static_projection": 2,
+              "search_budget/probe_cap": 1,
+              "search_budget/seed_cap": 3,
+              "search_budget/trial_cap": 8
+            }
+          },
+          "shipped-13": {
+            "calls": 40,
+            "events": {
+              "projection_limit/static_projection": 7
+            }
+          }
+        }
+      }
+    },
+    "contractual-v3": {
+      "contracts": [
+        {
+          "case": "documented-tick-difference-v3",
+          "expression": "(later - earlier + 98304) % 65536 - 32768",
+          "held": 12,
+          "rationale": "Signed modular distance on a 65536-tick ring",
+          "rows": [
+            {
+              "engine": "contractual-v3",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "contractual-v3",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 5,
+          "upstream": "micropython/micropython"
+        },
+        {
+          "case": "documented-gnucash-fiscal-quarter-v3",
+          "expression": "month - (12 + month - fiscal) % 3 + 2 * ending",
+          "held": 8,
+          "rationale": "Anchor fiscal quarters at the fiscal start month, with an optional end-month offset",
+          "rows": [
+            {
+              "engine": "contractual-v3",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "contractual-v3",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 6,
+          "upstream": "https://github.com/GnuCash/gnucash/commit/f3b08ddefb096d9607614e9ed228d1d05e6df5b3"
+        },
+        {
+          "case": "documented-openttd-road-snow-v3",
+          "expression": "(shape == 0 && base > snowline) || (shape != 0 && base + shape - 1 > snowline)",
+          "held": 8,
+          "rationale": "Compare the effective flat or sloped road height against the snowline",
+          "rows": [
+            {
+              "engine": "contractual-v3",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 2,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "contractual-v3",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "compatible_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 6,
+          "upstream": "https://github.com/OpenTTD/OpenTTD/commit/2347a56d7cca4c86b5e0731aa1057be732c15e47"
+        }
+      ],
+      "limits": {
+        "code_only": {
+          "contractual-v3": {
+            "calls": 40,
+            "events": {}
+          },
+          "shipped-13": {
+            "calls": 40,
+            "events": {}
+          }
+        },
+        "examples": {
+          "contractual-v3": {
+            "calls": 40,
+            "events": {
+              "search_budget/probe_cap": 1,
+              "search_budget/seed_cap": 4,
+              "search_budget/trial_cap": 17
+            }
+          },
+          "shipped-13": {
+            "calls": 40,
+            "events": {
+              "projection_limit/static_projection": 2
+            }
+          }
+        }
+      }
+    },
+    "semantic-v2": {
+      "contracts": [
+        {
+          "case": "documented-narwhals-duration-seconds-v2",
+          "expression": "n",
+          "held": 8,
+          "rationale": "Nonnegative elapsed whole seconds",
+          "rows": [
+            {
+              "engine": "semantic-v2",
+              "side": "defect",
+              "status": "unsupported_explicit_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "semantic-v2",
+              "side": "control",
+              "status": "unsupported_explicit_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 6,
+          "upstream": "https://github.com/narwhals-dev/narwhals/commit/a5c368e0f946f2068489605e1afd4ffe7766d036"
+        },
+        {
+          "case": "documented-arrow-reflected-time-difference-v2",
+          "expression": "60 * (left - 15 * west - (right - 15 * east))",
+          "held": 6,
+          "rationale": "Subtract the two UTC offsets in left-to-right order and convert minutes to seconds",
+          "rows": [
+            {
+              "engine": "semantic-v2",
+              "side": "defect",
+              "status": "unsupported_explicit_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "defect",
+              "status": "evaluated"
+            },
+            {
+              "engine": "semantic-v2",
+              "side": "control",
+              "status": "unsupported_explicit_contract"
+            },
+            {
+              "engine": "shipped-13",
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "side": "control",
+              "status": "evaluated"
+            }
+          ],
+          "supplied": 4,
+          "upstream": "https://github.com/arrow-py/arrow/commit/39f2762e0dfcf7913296a2a572ee505bd44fdaa4"
+        }
+      ],
+      "limits": {
+        "code_only": {
+          "semantic-v2": {
+            "calls": 40,
+            "events": {}
+          },
+          "shipped-13": {
+            "calls": 40,
+            "events": {}
+          }
+        },
+        "examples": {
+          "semantic-v2": {
+            "calls": 40,
+            "events": {
+              "analysis_deadline/cfg_execution": 1,
+              "projection_limit/static_projection": 1
+            }
+          },
+          "shipped-13": {
+            "calls": 40,
+            "events": {
+              "projection_limit/static_projection": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Mathematical expressions are based on documented upstream semantics on previously exposed cases. Both engines receive the same expression and original supplied inputs; held-out inputs are only scored.",
+  "version": 1
+}
