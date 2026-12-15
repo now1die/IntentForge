@@ -1,5 +1,5 @@
 import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { Lesson } from "./Examples";
 import phase13 from "../../../benchmarks/reports/phase13-static-v1.json";
 import phase12 from "../../../benchmarks/reports/phase12-static-v1.json";
@@ -227,7 +227,10 @@ function AblationScore({hits,total}: {hits:number;total:number}) {
   return <><span>{ratio(hits,total)}</span>{total>0 && <meter aria-label={`${hits} of ${total} cases`} value={hits} max={total}/>}</>;
 }
 
+const FinalBenchmarkReports = lazy(() => import("./FinalBenchmarkReports").then(module => ({default: module.FinalBenchmarkReports})));
+
 export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
+  const [showFinal,setShowFinal]=useState(false);
   const [dataset,setDataset]=useState<"historical"|"diagnostic"|"documented"|DevelopmentDataset|keyof typeof extensions>("historical");
   const [mode,setMode]=useState("examples");
   const [family,setFamily]=useState("");
@@ -289,7 +292,11 @@ export function ResearchDashboard({onLoad}: {onLoad:(lesson:Lesson)=>void}) {
       setExportState("Export prepared.");
     } catch {setExportState("The browser could not export this report.");}
   }
+  if (showFinal) return <Suspense fallback={<WorkspaceSkeleton layout="benchmarks" label="Loading final frozen reports…"/>}>
+    <FinalBenchmarkReports onBack={()=>setShowFinal(false)}/>
+  </Suspense>;
   return <section className="research-dashboard" aria-label="Benchmark dashboard">
+    <div className="action-row"><button type="button" onClick={()=>setShowFinal(true)}>Final frozen comparisons</button></div>
     <h3>Benchmark explorer</h3>
     <p>{dataset==="historical" ? "Phase 13 frozen replay. The historical profile IDs share the same cases and supplied examples."
       : dataset==="diagnostic" ? "Externally sourced injected diagnostics. Two cases from one project."

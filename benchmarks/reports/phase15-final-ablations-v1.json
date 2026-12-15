@@ -1,0 +1,3618 @@
+{
+  "profiles": {
+    "bounded-v4": {
+      "evidence": {
+        "code_only": {
+          "top_one": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          },
+          "top_three": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          },
+          "unique_only": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          }
+        },
+        "examples": {
+          "top_one": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.375,
+              "experimental": 18,
+              "experimental_only": 4,
+              "pairs": 20,
+              "shipped": 15,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.698962,
+                  0.972134
+                ],
+                "shipped": [
+                  0.531295,
+                  0.88814
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            }
+          },
+          "top_three": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.375,
+              "experimental": 18,
+              "experimental_only": 4,
+              "pairs": 20,
+              "shipped": 15,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.698962,
+                  0.972134
+                ],
+                "shipped": [
+                  0.531295,
+                  0.88814
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            }
+          },
+          "unique_only": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.21875,
+              "experimental": 19,
+              "experimental_only": 5,
+              "pairs": 20,
+              "shipped": 15,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.763864,
+                  0.991119
+                ],
+                "shipped": [
+                  0.531295,
+                  0.88814
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            }
+          }
+        }
+      },
+      "families": {
+        "code_only": {
+          "closed-domain-histogram-threshold-trimming": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "collection-selection-falsy-value-preservation": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "directed-graph-period-strong-connectivity-precondition": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "displayed-second-rounding-carries-minute": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "double-ended-padded-iteration": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "empty-interval-existential-identity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "interval-validator-zero-endpoint-presence": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "literal-tokenization-trailing-empty-field": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "mutating-multiple-relative-index-normalization": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "negative-integer-parity-classification": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "nonmedian-linear-order-statistic-interpolation": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "rectangle-corner-radius-geometric-clamp": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "regular-grid-zero-extent-cardinality": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "round-robin-circle-pair-offset": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "signed-string-zero-padding-position": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "state-transition-removal-string-subclass-enum-dispatch": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "thumbnail-aspect-ratio-zero-target-height": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "triangular-matrix-power-squaring-terminal-bit": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "tuple-prefix-validation-instance-error-index": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "whole-year-display-nearest-rounding": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          }
+        },
+        "examples": {
+          "closed-domain-histogram-threshold-trimming": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "collection-selection-falsy-value-preservation": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "directed-graph-period-strong-connectivity-precondition": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "displayed-second-rounding-carries-minute": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "double-ended-padded-iteration": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "empty-interval-existential-identity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "interval-validator-zero-endpoint-presence": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "literal-tokenization-trailing-empty-field": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "mutating-multiple-relative-index-normalization": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "negative-integer-parity-classification": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "nonmedian-linear-order-statistic-interpolation": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 1
+            }
+          },
+          "rectangle-corner-radius-geometric-clamp": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "regular-grid-zero-extent-cardinality": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "round-robin-circle-pair-offset": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 1
+            }
+          },
+          "signed-string-zero-padding-position": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "state-transition-removal-string-subclass-enum-dispatch": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "thumbnail-aspect-ratio-zero-target-height": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "triangular-matrix-power-squaring-terminal-bit": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "tuple-prefix-validation-instance-error-index": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "whole-year-display-nearest-rounding": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          }
+        }
+      },
+      "memory_scope": "New Python allocations in a separate traced call",
+      "original_supplied": {
+        "controls": {
+          "confirmed_mismatches": 0,
+          "recorded": 20,
+          "total": 20
+        },
+        "defects": {
+          "confirmed_mismatches": 20,
+          "recorded": 20,
+          "total": 20
+        }
+      },
+      "resource_scope": "Local guided candidate generation on exposed cohorts",
+      "resources": {
+        "bounded-v4": {
+          "cases": 40,
+          "max_peak_traced_python_bytes": 1783569,
+          "median_case_cpu_ms": 2.3845
+        },
+        "shipped-13": {
+          "cases": 40,
+          "max_peak_traced_python_bytes": 503005,
+          "median_case_cpu_ms": 7.4465
+        }
+      }
+    },
+    "contractual-v3": {
+      "evidence": {
+        "code_only": {
+          "top_one": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          },
+          "top_three": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          },
+          "unique_only": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          }
+        },
+        "examples": {
+          "top_one": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.625,
+              "experimental": 14,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 16,
+              "shipped_only": 3,
+              "wilson_95": {
+                "experimental": [
+                  0.481023,
+                  0.854525
+                ],
+                "shipped": [
+                  0.583978,
+                  0.919344
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 1,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.008881,
+                  0.236136
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 0.5,
+              "experimental": 5,
+              "experimental_only": 2,
+              "pairs": 20,
+              "shipped": 3,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.11186,
+                  0.468705
+                ],
+                "shipped": [
+                  0.052368,
+                  0.360423
+                ]
+              }
+            }
+          },
+          "top_three": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.625,
+              "experimental": 14,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 16,
+              "shipped_only": 3,
+              "wilson_95": {
+                "experimental": [
+                  0.481023,
+                  0.854525
+                ],
+                "shipped": [
+                  0.583978,
+                  0.919344
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 1,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.008881,
+                  0.236136
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 0.5,
+              "experimental": 5,
+              "experimental_only": 2,
+              "pairs": 20,
+              "shipped": 3,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.11186,
+                  0.468705
+                ],
+                "shipped": [
+                  0.052368,
+                  0.360423
+                ]
+              }
+            }
+          },
+          "unique_only": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 18,
+              "experimental_only": 3,
+              "pairs": 20,
+              "shipped": 17,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.698962,
+                  0.972134
+                ],
+                "shipped": [
+                  0.639577,
+                  0.947632
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 1,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0.008881,
+                  0.236136
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            }
+          }
+        }
+      },
+      "families": {
+        "code_only": {
+          "animation-affine-keyframe-origin-transform": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "binomial-invalid-selection-count": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "calendar-window-inclusive-endpoint": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "decimal-display-column-width-at-power-of-ten": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "display-style-one-based-position-parity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "distributed-rolling-previous-partition-lookback": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "fiscal-quarter-relative-anchor": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "font-width-table-last-glyph-inclusion": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "lcm-signed-product-normalization": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "median-sorting-guard": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "modular-clock-difference": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "negative-slice-explicit-bounds": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "one-based-signed-modulo": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "parallel-partition-known-endpoint-avoidance": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "rectangle-inclusive-hardware-scissor-edges": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "signed-rational-comparison": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "sparse-missing-cell-signed-identity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "stable-graph-empty-live-node-bound": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "stack-diagnostic-editor-line-coordinate-conversion": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "terrain-foundation-snowline-reference-height": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          }
+        },
+        "examples": {
+          "animation-affine-keyframe-origin-transform": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "binomial-invalid-selection-count": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 0
+            }
+          },
+          "calendar-window-inclusive-endpoint": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "decimal-display-column-width-at-power-of-ten": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "display-style-one-based-position-parity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 0
+            }
+          },
+          "distributed-rolling-previous-partition-lookback": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "fiscal-quarter-relative-anchor": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "font-width-table-last-glyph-inclusion": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 0
+            }
+          },
+          "lcm-signed-product-normalization": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "median-sorting-guard": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "modular-clock-difference": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "negative-slice-explicit-bounds": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "one-based-signed-modulo": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "parallel-partition-known-endpoint-avoidance": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "rectangle-inclusive-hardware-scissor-edges": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "signed-rational-comparison": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "sparse-missing-cell-signed-identity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "stable-graph-empty-live-node-bound": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "stack-diagnostic-editor-line-coordinate-conversion": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "terrain-foundation-snowline-reference-height": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          }
+        }
+      },
+      "memory_scope": "New Python allocations in a separate traced call",
+      "original_supplied": {
+        "controls": {
+          "confirmed_mismatches": 0,
+          "recorded": 20,
+          "total": 20
+        },
+        "defects": {
+          "confirmed_mismatches": 20,
+          "recorded": 20,
+          "total": 20
+        }
+      },
+      "resource_scope": "Local guided candidate generation on exposed cohorts",
+      "resources": {
+        "contractual-v3": {
+          "cases": 40,
+          "max_peak_traced_python_bytes": 2031867,
+          "median_case_cpu_ms": 3.079
+        },
+        "shipped-13": {
+          "cases": 40,
+          "max_peak_traced_python_bytes": 449721,
+          "median_case_cpu_ms": 6.5125
+        }
+      }
+    },
+    "semantic-v2": {
+      "evidence": {
+        "code_only": {
+          "top_one": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          },
+          "top_three": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          },
+          "unique_only": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 20,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 20,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0.83887,
+                  1.0
+                ],
+                "shipped": [
+                  0.83887,
+                  1.0
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            }
+          }
+        },
+        "examples": {
+          "top_one": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.625,
+              "experimental": 18,
+              "experimental_only": 3,
+              "pairs": 20,
+              "shipped": 16,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.698962,
+                  0.972134
+                ],
+                "shipped": [
+                  0.583978,
+                  0.919344
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 2,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 3,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.027866,
+                  0.301038
+                ],
+                "shipped": [
+                  0.052368,
+                  0.360423
+                ]
+              }
+            }
+          },
+          "top_three": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 0.625,
+              "experimental": 18,
+              "experimental_only": 3,
+              "pairs": 20,
+              "shipped": 16,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.698962,
+                  0.972134
+                ],
+                "shipped": [
+                  0.583978,
+                  0.919344
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 0.625,
+              "experimental": 2,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 4,
+              "shipped_only": 3,
+              "wilson_95": {
+                "experimental": [
+                  0.027866,
+                  0.301038
+                ],
+                "shipped": [
+                  0.080656,
+                  0.416022
+                ]
+              }
+            }
+          },
+          "unique_only": {
+            "control_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 0,
+              "shipped_only": 0,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0,
+                  0.16113
+                ]
+              }
+            },
+            "defect_abstention": {
+              "exact_paired_p": 1.0,
+              "experimental": 19,
+              "experimental_only": 2,
+              "pairs": 20,
+              "shipped": 18,
+              "shipped_only": 1,
+              "wilson_95": {
+                "experimental": [
+                  0.763864,
+                  0.991119
+                ],
+                "shipped": [
+                  0.698962,
+                  0.972134
+                ]
+              }
+            },
+            "exact": {
+              "exact_paired_p": 0.5,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0,
+                  0.16113
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            },
+            "held_out": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 20,
+              "shipped": 2,
+              "shipped_only": 2,
+              "wilson_95": {
+                "experimental": [
+                  0.008881,
+                  0.236136
+                ],
+                "shipped": [
+                  0.027866,
+                  0.301038
+                ]
+              }
+            }
+          }
+        }
+      },
+      "families": {
+        "code_only": {
+          "adaptive-initial-countdown-threshold": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "binary-mantissa-type-preserving-construction": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "bit-width-representability": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "business-day-exclusive-weekend-endpoint": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "decimal-token-leading-zero-classification": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "duration-seconds-lost-whole-hours": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "lookup-table-initialization-boundary": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "modular-clock-difference": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "prime-cache-growth": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "reflected-aware-datetime-subtraction-order": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "reflected-integer-power-preserves-fractional-result": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "signed-timezone-offset-field-bounds": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "sine-pi-negative-half-integer-quadrant": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "single-pass-inclusive-prefix-reduction": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "tail-count-negative-slice-origin": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "template-range-omission-versus-explicit-zero-stop": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "test-shard-message-one-based-index": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "three-digit-iso-millisecond-leading-zero-retention": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "zero-byte-quantity-unit-suffix": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "zero-capacity-tail-drop-transducer-identity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          }
+        },
+        "examples": {
+          "adaptive-initial-countdown-threshold": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "binary-mantissa-type-preserving-construction": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "bit-width-representability": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "business-day-exclusive-weekend-endpoint": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 1,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "decimal-token-leading-zero-classification": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "duration-seconds-lost-whole-hours": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "lookup-table-initialization-boundary": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 1,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 0
+            }
+          },
+          "modular-clock-difference": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "prime-cache-growth": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "reflected-aware-datetime-subtraction-order": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "reflected-integer-power-preserves-fractional-result": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "signed-timezone-offset-field-bounds": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "sine-pi-negative-half-integer-quadrant": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "single-pass-inclusive-prefix-reduction": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "tail-count-negative-slice-origin": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "template-range-omission-versus-explicit-zero-stop": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "test-shard-message-one-based-index": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 1
+            }
+          },
+          "three-digit-iso-millisecond-leading-zero-retention": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          },
+          "zero-byte-quantity-unit-suffix": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 1,
+              "shipped_only": 1
+            }
+          },
+          "zero-capacity-tail-drop-transducer-identity": {
+            "false_alert": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            },
+            "top1": {
+              "exact_paired_p": 1.0,
+              "experimental": 0,
+              "experimental_only": 0,
+              "pairs": 1,
+              "shipped": 0,
+              "shipped_only": 0
+            }
+          }
+        }
+      },
+      "memory_scope": "New Python allocations in a separate traced call",
+      "original_supplied": {
+        "controls": {
+          "confirmed_mismatches": 0,
+          "recorded": 1,
+          "total": 20
+        },
+        "defects": {
+          "confirmed_mismatches": 1,
+          "recorded": 1,
+          "total": 20
+        }
+      },
+      "resource_scope": "Local guided candidate generation on exposed cohorts",
+      "resources": {
+        "semantic-v2": {
+          "cases": 40,
+          "max_peak_traced_python_bytes": 1767326,
+          "median_case_cpu_ms": 2.2225
+        },
+        "shipped-13": {
+          "cases": 40,
+          "max_peak_traced_python_bytes": 516249,
+          "median_case_cpu_ms": 6.9405
+        }
+      }
+    }
+  },
+  "scope": "Post-generation policies on identical archived pools. No fitting or added evidence.",
+  "version": 1
+}

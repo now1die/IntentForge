@@ -1856,3 +1856,32 @@ test("pans and zooms a populated graph with emulated touch",async({browser})=>{
     await context.close();
   }
 });
+
+test("final frozen dashboard, downloads and print agree across three cohorts", async ({page})=>{
+  await page.goto("/research");
+  await page.getByRole("button",{name:"Benchmarks",exact:true}).click();
+  await page.getByRole("button",{name:"Final frozen comparisons",exact:true}).click();
+  const view=page.getByRole("region",{name:"Final frozen comparisons"});
+  for (const [profile, hits] of [["semantic-v2",2],["contractual-v3",5],["bounded-v4",1]] as const) {
+    await view.getByRole("combobox",{name:"Final cohort"}).selectOption(profile);
+    const metric=view.getByRole("table",{name:"Guided final metrics",exact:true})
+      .getByRole("row",{name:/Top-ranked held-out recovery/});
+    await expect(metric.getByRole("cell").nth(0)).toContainText(`${hits}/20`);
+    await expect(metric.getByRole("cell").nth(1)).toContainText(profile==="bounded-v4"?"2/20":"3/20");
+    const [json]=await Promise.all([page.waitForEvent("download"),view.getByRole("button",{name:"Export final JSON"}).click()]);
+    const exported=JSON.parse(await readFile((await json.path())!, "utf8"));
+    const original=JSON.parse(await readFile(new URL(`../../benchmarks/reports/phase15-final-${profile}.json`, import.meta.url),"utf8"));
+    expect(exported.report).toEqual(original);
+    expect(Object.keys(exported.comparison.families.examples)).toHaveLength(20);
+    expect(exported.comparison.evidence.examples.top_one.held_out).toEqual(original.evidence.examples.top1);
+    const [csv]=await Promise.all([page.waitForEvent("download"),view.getByRole("button",{name:"Export final CSV"}).click()]);
+    expect(await readFile((await csv.path())!, "utf8")).toContain(`"/report/evidence/examples/top1/experimental","${hits}"`);
+    await page.emulateMedia({media:"print"});
+    await expect(metric).toBeVisible();
+    await expect(metric).toContainText(`${hits}/20`);
+    await expect(view.getByRole("table",{name:"Final performance"})).toBeVisible();
+    await expect(view.getByRole("table",{name:"Code-only recommendation ablations"})).toBeVisible();
+    await expect(view.getByRole("button",{name:"Print final report"})).toBeHidden();
+    await page.emulateMedia({media:"screen"});
+  }
+});
