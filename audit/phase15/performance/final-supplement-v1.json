@@ -1,0 +1,221 @@
+{
+  "bounded-v4": {
+    "code_only": {
+      "bounded-v4": {
+        "cpu": {
+          "median_ms": 2.282,
+          "n": 40,
+          "p95_ms": 6.958
+        },
+        "generation_statuses": {
+          "analysis_limited": 2,
+          "insufficient_examples": 26,
+          "unsupported_domain": 4,
+          "unsupported_signature": 8
+        },
+        "wall": {
+          "median_ms": 2.405,
+          "n": 40,
+          "p95_ms": 6.956
+        }
+      },
+      "shipped-13": {
+        "cpu": {
+          "median_ms": 3.376,
+          "n": 40,
+          "p95_ms": 7.442
+        },
+        "generation_statuses": {
+          "unreported": 40
+        },
+        "wall": {
+          "median_ms": 3.374,
+          "n": 40,
+          "p95_ms": 7.44
+        }
+      }
+    },
+    "examples": {
+      "bounded-v4": {
+        "cpu": {
+          "median_ms": 3.732,
+          "n": 40,
+          "p95_ms": 217.653
+        },
+        "generation_statuses": {
+          "analysis_limited": 10,
+          "constraints_already_agree": 13,
+          "no_compatible_edit": 5,
+          "unsupported_domain": 4,
+          "unsupported_signature": 8
+        },
+        "wall": {
+          "median_ms": 3.732,
+          "n": 40,
+          "p95_ms": 217.721
+        }
+      },
+      "shipped-13": {
+        "cpu": {
+          "median_ms": 8.557,
+          "n": 40,
+          "p95_ms": 18.701
+        },
+        "generation_statuses": {
+          "unreported": 40
+        },
+        "wall": {
+          "median_ms": 8.556,
+          "n": 40,
+          "p95_ms": 18.699
+        }
+      }
+    }
+  },
+  "contractual-v3": {
+    "code_only": {
+      "contractual-v3": {
+        "cpu": {
+          "median_ms": 2.798,
+          "n": 40,
+          "p95_ms": 4.905
+        },
+        "generation_statuses": {
+          "insufficient_examples": 36,
+          "unsupported_domain": 2,
+          "unsupported_signature": 2
+        },
+        "wall": {
+          "median_ms": 2.796,
+          "n": 40,
+          "p95_ms": 4.903
+        }
+      },
+      "shipped-13": {
+        "cpu": {
+          "median_ms": 3.044,
+          "n": 40,
+          "p95_ms": 5.009
+        },
+        "generation_statuses": {
+          "unreported": 40
+        },
+        "wall": {
+          "median_ms": 3.042,
+          "n": 40,
+          "p95_ms": 5.007
+        }
+      }
+    },
+    "examples": {
+      "contractual-v3": {
+        "cpu": {
+          "median_ms": 4.059,
+          "n": 40,
+          "p95_ms": 255.711
+        },
+        "generation_statuses": {
+          "analysis_limited": 17,
+          "constraints_already_agree": 18,
+          "no_compatible_edit": 1,
+          "unsupported_domain": 2,
+          "unsupported_signature": 2
+        },
+        "wall": {
+          "median_ms": 4.058,
+          "n": 40,
+          "p95_ms": 256.12
+        }
+      },
+      "shipped-13": {
+        "cpu": {
+          "median_ms": 7.135,
+          "n": 40,
+          "p95_ms": 19.364
+        },
+        "generation_statuses": {
+          "unreported": 40
+        },
+        "wall": {
+          "median_ms": 7.133,
+          "n": 40,
+          "p95_ms": 19.361
+        }
+      }
+    }
+  },
+  "semantic-v2": {
+    "code_only": {
+      "semantic-v2": {
+        "cpu": {
+          "median_ms": 2.11,
+          "n": 40,
+          "p95_ms": 4.691
+        },
+        "generation_statuses": {
+          "insufficient_examples": 28,
+          "unsupported_domain": 4,
+          "unsupported_signature": 8
+        },
+        "wall": {
+          "median_ms": 2.109,
+          "n": 40,
+          "p95_ms": 4.689
+        }
+      },
+      "shipped-13": {
+        "cpu": {
+          "median_ms": 2.538,
+          "n": 40,
+          "p95_ms": 7.6
+        },
+        "generation_statuses": {
+          "unreported": 40
+        },
+        "wall": {
+          "median_ms": 2.537,
+          "n": 40,
+          "p95_ms": 7.598
+        }
+      }
+    },
+    "examples": {
+      "semantic-v2": {
+        "cpu": {
+          "median_ms": 2.549,
+          "n": 40,
+          "p95_ms": 237.142
+        },
+        "generation_statuses": {
+          "analysis_limited": 1,
+          "compatible": 1,
+          "constraints_already_agree": 14,
+          "multiple": 1,
+          "no_compatible_edit": 11,
+          "unsupported_domain": 4,
+          "unsupported_signature": 8
+        },
+        "wall": {
+          "median_ms": 2.548,
+          "n": 40,
+          "p95_ms": 239.3
+        }
+      },
+      "shipped-13": {
+        "cpu": {
+          "median_ms": 8.443,
+          "n": 40,
+          "p95_ms": 33.208
+        },
+        "generation_statuses": {
+          "unreported": 40
+        },
+        "wall": {
+          "median_ms": 8.442,
+          "n": 40,
+          "p95_ms": 33.206
+        }
+      }
+    }
+  }
+}

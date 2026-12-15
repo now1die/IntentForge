@@ -1874,13 +1874,25 @@ test("final frozen dashboard, downloads and print agree across three cohorts", a
     expect(exported.report).toEqual(original);
     expect(Object.keys(exported.comparison.families.examples)).toHaveLength(20);
     expect(exported.comparison.evidence.examples.top_one.held_out).toEqual(original.evidence.examples.top1);
+    expect(exported.supplement.results.modes.examples.summary.matched_defects).toBe(20);
+    expect(exported.supplement.results.modes.examples.summary.rankers.deterministic.top1).toBe(hits);
+    await expect(view.getByRole("table",{name:"Guided rankers"}).getByRole("row",{name:/^deterministic/}))
+      .toContainText(`${hits}/20`);
+    await expect(view.getByRole("table",{name:"Explicit contract results"})).toContainText(
+      profile === "semantic-v2" ? "unsupported explicit contract" : "compatible contract");
+
     const [csv]=await Promise.all([page.waitForEvent("download"),view.getByRole("button",{name:"Export final CSV"}).click()]);
-    expect(await readFile((await csv.path())!, "utf8")).toContain(`"/report/evidence/examples/top1/experimental","${hits}"`);
+    const cells = await readFile((await csv.path())!, "utf8");
+    expect(cells).toContain(`"/report/evidence/examples/top1/experimental","${hits}"`);
+    expect(cells).toContain(`"/supplement/results/modes/examples/summary/rankers/deterministic/top1","${hits}"`);
     await page.emulateMedia({media:"print"});
     await expect(metric).toBeVisible();
     await expect(metric).toContainText(`${hits}/20`);
     await expect(view.getByRole("table",{name:"Final performance"})).toBeVisible();
     await expect(view.getByRole("table",{name:"Code-only recommendation ablations"})).toBeVisible();
+    await expect(view.getByRole("table",{name:"Code-only supplementary resources"})).toBeVisible();
+    await expect(view.getByRole("table",{name:"Explicit contract results"})).toBeVisible();
+
     await expect(view.getByRole("button",{name:"Print final report"})).toBeHidden();
     await page.emulateMedia({media:"screen"});
   }

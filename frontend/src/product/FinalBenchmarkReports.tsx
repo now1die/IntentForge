@@ -3,6 +3,8 @@ import v2 from "../../../benchmarks/reports/phase15-final-semantic-v2.json";
 import v3 from "../../../benchmarks/reports/phase15-final-contractual-v3.json";
 import v4 from "../../../benchmarks/reports/phase15-final-bounded-v4.json";
 import ablations from "../../../benchmarks/reports/phase15-final-ablations-v1.json";
+import supplement from "../../../benchmarks/reports/phase15-final-supplement-v1.json";
+import supplementalResources from "../../../audit/phase15/performance/final-supplement-v1.json";
 import { saveFile } from "./graphExport";
 
 const reports = { "semantic-v2": v2, "contractual-v3": v3, "bounded-v4": v4 } as const;
@@ -42,7 +44,15 @@ export function FinalBenchmarkReports({ onBack }: { onBack: () => void }) {
   const [profile, setProfile] = useState<keyof typeof reports>("semantic-v2");
   const report = reports[profile];
   const details = ablations.profiles[profile];
-  const payload = { version: ablations.version, report, ablation_scope: ablations.scope, comparison: details };
+  const additional = supplement.profiles[profile];
+  const measured = supplementalResources[profile];
+  const contractRows: Record<string, Record<string, {status: string;
+    metrics?: {top1: boolean; top1_exact: boolean; false_alert: boolean}}>> = additional.explicit_contract.results;
+  const payload = { version: 2, report, ablation_scope: ablations.scope, comparison: details,
+    supplement: { version: supplement.version, training: supplement.training,
+      authored_training_candidates: supplement.authored_training_candidates, step_budget: supplement.step_budget,
+      resource_scope: supplement.resource_scope, status_scope: supplement.status_scope,
+      results: additional, performance: measured } };
   function download(kind: "json" | "csv") {
     const file = kind === "json" ? JSON.stringify(payload, null, 2) : ["path,json_value", ...csvPaths(payload)].join("\r\n");
     saveFile(new Blob([file], {type: kind === "json" ? "application/json" : "text/csv"}), `intentforge-final-${profile}.${kind}`);
@@ -98,6 +108,57 @@ export function FinalBenchmarkReports({ onBack }: { onBack: () => void }) {
         </div>
       </section>;
     })}
+    <h4>Independent ranking replay</h4>
+    <p>{supplement.training}. The ranking replay uses only complete, ID-matched archived candidate pools.
+      {" "}Empty pools count as abstentions. Paired tests compare each rule with archived deterministic order.</p>
+    {(Object.keys(modes) as (keyof typeof modes)[]).map(mode => {
+      const {summary, step_budget} = additional.modes[mode];
+      return <section key={mode}>
+        <h5>{modes[mode]} supplementary comparison</h5>
+        <p>{summary.matched_defects}/{report.denominators.defects} defect pools and {summary.matched_controls}/{report.denominators.controls} control pools matched the archive.</p>
+        <div className="table-scroll" role="region" aria-label={`${modes[mode]} rankers`} tabIndex={0}>
+          <table aria-label={`${modes[mode]} rankers`}><thead><tr><th>Ranking</th><th>Top one (95% CI)</th>
+            <th>Top three</th><th>Recall</th><th>Top exact</th><th>Abstained</th><th>Control alerts</th><th>Paired p</th></tr></thead>
+            <tbody>{Object.entries(summary.rankers).map(([name, row]) =>
+              <tr key={name}><th scope="row">{name.replaceAll("_", " ")}</th>
+                <td>{recordedRatio(row.top1, summary.matched_defects)} {row.paired_top1 && `(${interval(row.paired_top1.wilson_95.experimental)})`}</td>
+                <td>{recordedRatio(row.top3, summary.matched_defects)}</td><td>{recordedRatio(row.pool_recall, summary.matched_defects)}</td>
+                <td>{recordedRatio(row.top1_exact, summary.matched_defects)}</td><td>{recordedRatio(row.abstained, summary.matched_defects)}</td>
+                <td>{recordedRatio(row.false_alert, summary.matched_controls)}</td><td>{row.paired_top1?.exact_paired_p ?? "unavailable"}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <div className="table-scroll" role="region" aria-label={`${modes[mode]} supplementary resources`} tabIndex={0}>
+          <table aria-label={`${modes[mode]} supplementary resources`}><thead><tr><th>Profile</th><th>Calls</th>
+            <th>Wall median / p95 (ms)</th><th>CPU median / p95 (ms)</th><th>Generation outcomes</th>
+            <th>Held-out outcomes at {supplement.step_budget} steps</th></tr></thead>
+            <tbody>{Object.entries(measured[mode]).map(([name, row]) => {
+              const limits = (step_budget as Record<string, Record<string, number>>)[name];
+              const counts = (values: Record<string, number>) => Object.entries(values).map(([key, count]) =>
+                `${key.toLowerCase().replaceAll("_", " ")} ${count}`).join(" · ");
+              return <tr key={name}><th scope="row">{name}</th><td>{row.wall.n}</td>
+                <td>{row.wall.median_ms} / {row.wall.p95_ms}</td><td>{row.cpu.median_ms} / {row.cpu.p95_ms}</td>
+                <td>{counts(row.generation_statuses)}</td><td>{counts(limits)}</td></tr>;
+            })}</tbody>
+          </table>
+        </div>
+      </section>;
+    })}
+    <h4>Explicit contract replay</h4>
+    <p>{additional.explicit_contract.case} · {additional.explicit_contract.rationale}.
+      {" "}<code>{additional.explicit_contract.expression}</code> · {additional.explicit_contract.supplied} supplied input vectors and {additional.explicit_contract.held} held out.
+      {" "}The explicit expression is additional evidence specific to this mode.</p>
+    <div role="region" className="table-scroll" aria-label="Explicit contract results" tabIndex={0}>
+      <table aria-label="Explicit contract results"><thead><tr><th>Source</th><th>Profile</th><th>Outcome</th>
+        <th>Held-out recovery</th><th>Exact repair</th><th>Control alert</th></tr></thead>
+        <tbody>{Object.entries(contractRows).flatMap(([side, rows]) =>
+          Object.entries(rows).map(([name, row]) => <tr key={`${side}/${name}`}><th scope="row">{side}</th><td>{name}</td>
+            <td>{row.status.replaceAll("_", " ")}</td>
+            <td>{row.metrics ? (row.metrics.top1 ? "Yes" : "No") : "Unavailable"}</td>
+            <td>{row.metrics ? (row.metrics.top1_exact ? "Yes" : "No") : "Unavailable"}</td>
+            <td>{row.metrics && side === "control" ? (row.metrics.false_alert ? "Yes" : "No") : "—"}</td></tr>))}</tbody>
+      </table>
+    </div>
+    <p>{supplement.resource_scope} {supplement.status_scope}</p>
     <h4>Performance</h4>
     <p>{report.performance.scope}. {details.memory_scope}. Traced allocation excludes total process memory.</p>
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Final performance">
@@ -113,7 +174,7 @@ export function FinalBenchmarkReports({ onBack }: { onBack: () => void }) {
     <p>Guided original-source mismatches · {recordedRatio(details.original_supplied.defects.confirmed_mismatches, details.original_supplied.defects.recorded)}
       {" "} defects and {recordedRatio(details.original_supplied.controls.confirmed_mismatches, details.original_supplied.controls.recorded)}
       {" "}controls with recorded verdicts.</p>
-    <p>{ablations.scope} Explicit-contract comparison, independent ML reranking and full-cohort resource-limit event counts are unavailable for these frozen cohorts.
+    <p>{ablations.scope} Supplementary measurements use the already exposed cohorts.
       {" "}{report.promotion.historical_regression_evidence} {report.promotion.approval_evidence}</p>
   </section>;
 }
