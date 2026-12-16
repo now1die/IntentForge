@@ -1,0 +1,100 @@
+{
+  "adaptation": "Run the actual Vega SVG path renderer with a move from (0,0) and a single axis-aligned absolute arc. Observe no emitted segment (0), a line to the endpoint (1) or one or more finite cubic segments (2). Test integer radii and endpoints in this bounded slice.",
+  "archive_sha256": {
+    "LICENSE": "63727832aaf62004a2b249c933e327f3c90caf49e41a72f4bf436edf632cbda8",
+    "arc.js.txt": "dd690c72e034c92f2bbaef997666c0b2646b4b8454456edcc834a51698321a6f",
+    "buggy.js.txt": "d0fda9ffc3ed5866e58d2139e5014ef7b8af8ddcdb41d817f7ad2cdc2565fdb1",
+    "constants.js.txt": "6ef50d4650b0ebb87a0a914da7fce17daa231161b0e048743c2a39d753a4fae2",
+    "fixed.js.txt": "86ae58a167265acfe2d10db1a494024959648a0687b7464b31744e8d418f4744"
+  },
+  "buggy_revision": "c1ed8816b90ed12e8d2fa6a8b5bde9c119747913",
+  "eligibility": "development_and_selection_only",
+  "entry": "arc_kind",
+  "family": "svg-arc-zero-radius-segment-kind",
+  "fix": "https://github.com/vega/vega/commit/4f9d75f6edaaa5493c51d33789dca0a4e9571597",
+  "fixed_revision": "4f9d75f6edaaa5493c51d33789dca0a4e9571597",
+  "held": [
+    [
+      0,
+      0,
+      4
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      0,
+      4
+    ],
+    [
+      3,
+      2,
+      4
+    ],
+    [
+      3,
+      3,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "partition": "external-selection-vega-degenerate-arc",
+  "path": "packages/vega-scenegraph/src/path/render.js",
+  "ranges": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "reference": "int arc_kind(int rx,int ry,int end) {\n    if(end==0) return 0;\n    if(rx==0 || ry==0) return 1;\n    return 2;\n}\n",
+  "repository": "vega/vega",
+  "source": "int arc_kind(int rx,int ry,int end) {\n    if(end==0) return 0;\n    if(rx==0 || ry==0) return 0;\n    return 2;\n}\n",
+  "supplied": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      3
+    ]
+  ],
+  "upstream_file_sha256": {
+    "buggy": "d0fda9ffc3ed5866e58d2139e5014ef7b8af8ddcdb41d817f7ad2cdc2565fdb1",
+    "fixed": "86ae58a167265acfe2d10db1a494024959648a0687b7464b31744e8d418f4744"
+  },
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

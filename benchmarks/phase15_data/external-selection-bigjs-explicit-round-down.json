@@ -1,0 +1,95 @@
+{
+  "adaptation": "Run Big.toFixed with zero decimal places, literal tenth-unit nonnegative inputs and explicit modes 0 through 3. Preserve the default half-up policy when comparing the bug. Observe the returned decimal integer; other precision and sign branches are outside scope.",
+  "archive_sha256": {
+    "LICENSE": "2fa059def59d94a49032bf158e59ca88671ee51a2deca9c6797ba91ecc32fa87",
+    "buggy.js.txt": "36fcdb3aabe2e15a3e980e89b57224c2d4808ac48ca4799fb8175159899624fb",
+    "fixed.js.txt": "24698c5c305d369ff5adb7ba45002fcab4a05208d3d868184cc5b329e5ab50f0"
+  },
+  "buggy_revision": "33d43d877b0c328d9a8e404f1fde158c2431dc24",
+  "eligibility": "development_and_selection_only",
+  "entry": "rounded_integer",
+  "family": "explicit-zero-rounding-mode-versus-default",
+  "fix": "https://github.com/MikeMcl/big.js/commit/0614409f53a4522baab532cdfa20c6257ae7f63d",
+  "fixed_revision": "0614409f53a4522baab532cdfa20c6257ae7f63d",
+  "held": [
+    [
+      6,
+      0
+    ],
+    [
+      25,
+      0
+    ],
+    [
+      49,
+      0
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      25,
+      2
+    ],
+    [
+      35,
+      2
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "license": "MIT",
+  "partition": "external-selection-bigjs-explicit-round-down",
+  "path": "big.js",
+  "ranges": [
+    [
+      0,
+      49
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "reference": "int rounded_integer(int tenths,int mode) {\n    int whole=tenths/10;\n    int tail=tenths%10;\n    if(mode==3 && tail>0) return whole+1;\n    if(mode==1 && tail>=5) return whole+1;\n    if(mode==2 && (tail>5 || (tail==5 && whole%2==1))) return whole+1;\n    return whole;\n}\n",
+  "repository": "MikeMcl/big.js",
+  "source": "int rounded_integer(int tenths,int mode) {\n    int whole=tenths/10;\n    int tail=tenths%10;\n    if(mode==0) mode=1;\n    if(mode==3 && tail>0) return whole+1;\n    if(mode==1 && tail>=5) return whole+1;\n    if(mode==2 && (tail>5 || (tail==5 && whole%2==1))) return whole+1;\n    return whole;\n}\n",
+  "supplied": [
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      20,
+      0
+    ]
+  ],
+  "upstream_file_sha256": {
+    "buggy": "36fcdb3aabe2e15a3e980e89b57224c2d4808ac48ca4799fb8175159899624fb",
+    "fixed": "24698c5c305d369ff5adb7ba45002fcab4a05208d3d868184cc5b329e5ab50f0"
+  },
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

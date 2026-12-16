@@ -1,0 +1,13 @@
+def format_frac_seconds(self, num: int) -> str:
+    """ Return fractional seconds.
+
+    Truncates the time's microseconds to the number of digits passed in,
+    as specified by UTS #35.
+    """
+    micro = self.value.microsecond
+    frac = micro // 10**(6 - num) if num <= 6 else micro * 10**(num - 6)
+    return self.format(frac, num)
+
+
+def format(self, value: SupportsInt, length: int) -> str:
+    return '%0*d' % (length, value)

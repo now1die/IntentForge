@@ -1,0 +1,77 @@
+{
+  "adaptation": "Read fractional seconds at exactly three printed digits under UTS #35. The input encodes 100*n+10 microseconds, avoiding exact binary floating ties. Compare the integer representation of the printed field. Other widths and datetime fields are outside scope.",
+  "archive_sha256": {
+    "LICENSE": "86bad5758c7859ba06251f8f12eee885eca31369923dfb2b87a7c13c3634d870",
+    "buggy.py.txt": "e34d4ff88391627f40aacc5c0b9fa5ef52b9c1348c0eb45ec266634d9ca1ba14",
+    "fixed.py.txt": "b6cc73c4c23dc95c2fe2a4c9284fe592304429162e12d4fd264514f044534d15"
+  },
+  "buggy_revision": "853db81022719002147f6d6f59be1dde95dceb16",
+  "eligibility": "development_and_selection_only",
+  "entry": "fraction",
+  "family": "uts35-fractional-second-width-truncation",
+  "fix": "https://github.com/python-babel/babel/commit/d02d6a89ae476976c2c18a16edbd5b6b280b7c85",
+  "fixed_revision": "d02d6a89ae476976c2c18a16edbd5b6b280b7c85",
+  "held": [
+    [
+      1
+    ],
+    [
+      6
+    ],
+    [
+      49
+    ],
+    [
+      305
+    ],
+    [
+      710
+    ],
+    [
+      2479
+    ],
+    [
+      8675
+    ],
+    [
+      9995
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "partition": "external-selection-babel-fractional-seconds",
+  "path": "babel/dates.py",
+  "ranges": [
+    [
+      0,
+      9999
+    ]
+  ],
+  "reference": "int fraction(int units) {\n    int micro=units*100+10;\n    return micro/1000;\n}\n",
+  "repository": "python-babel/babel",
+  "source": "int fraction(int units) {\n    int micro=units*100+10;\n    return (micro+500)/1000;\n}\n",
+  "supplied": [
+    [
+      0
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      19
+    ],
+    [
+      1234
+    ],
+    [
+      9999
+    ]
+  ],
+  "upstream_file_sha256": {
+    "buggy": "637352c5a1dbb9349fffcf66c912ea941b033a50eb5b1d0723bbb34146e2aeb1",
+    "fixed": "e5c3208ab52ebc38afee245897127183495ff1ebf9aee9894b7d99c743973580"
+  },
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}
