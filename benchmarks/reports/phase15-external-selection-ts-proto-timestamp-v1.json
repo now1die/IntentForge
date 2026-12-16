@@ -1,0 +1,25 @@
+{
+  "changed_held": 6,
+  "changed_pairs": 2498,
+  "changed_supplied": 2,
+  "cohort": "external-selection-ts-proto-timestamp",
+  "family": "protobuf-timestamp-canonical-seconds-and-nanos",
+  "manifest_sha256": "49750c2b08da333e3e145a2bc6274f3b72c77b10ba328c25aa416d6ecc74ae23",
+  "native_fidelity_pairs": 5001,
+  "qualifying_labels": 0,
+  "repository": "stephenh/ts-proto",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [],
+      "status": "no_compatible_edit"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 2,
+  "top_candidate_labels": 0
+}

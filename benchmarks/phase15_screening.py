@@ -6,6 +6,7 @@ import re
 from .phase15_contractual_data import CASES
 from .phase15_extension import DATA, checked_manifest
 from .phase15_fresh_case import EXTERNAL_SELECTION_ARCHIVES
+from .phase15_math_selection_batch import DEFINITE, PREFIX, REPORTS as MATH_SELECTION_REPORTS
 from .phase15_paired_review import COHORTS, V4_ARCHIVES, V4_COHORT_LABELS, case_pair
 from .phase15_semantic_evaluate import shape_id
 
@@ -65,6 +66,7 @@ ARCHIVES = {
     "external-selection-click-eta-rounding": "click-eta-rounding",
     "external-selection-psychopy-earlier-trial": "psychopy-earlier-trial",
     "external-selection-etxt-alignment": "etxt-alignment",
+    **{stem: stem.removeprefix(PREFIX) for stem in MATH_SELECTION_REPORTS},
     **V4_ARCHIVES,
 }
 
@@ -99,7 +101,8 @@ def verify():
     final_archives = set().union(*COHORTS.values())
     v4 = set(V4_ARCHIVES)
     selection = {name.removesuffix(".json") for name in EXTERNAL_SELECTION_ARCHIVES}
-    all_selection = SELECTION_REPORTS | ADDITIONAL_SELECTION_REPORTS
+    selection.update(MATH_SELECTION_REPORTS)
+    all_selection = SELECTION_REPORTS | ADDITIONAL_SELECTION_REPORTS | MATH_SELECTION_REPORTS
     if set(ARCHIVES) != final_archives | v4 | selection or set(all_selection) != selection:
         raise ValueError("Every registered research archive needs a named partition")
     occupied = {}
@@ -125,8 +128,18 @@ def verify():
                 if report["manifest_sha256"] != digest or report["repository"] != manifest["repository"]:
                     raise ValueError(f"Report provenance mismatch in {stem}")
                 observations = [row["observations"] for row in report["rows"]]
-                if report["top_candidate_labels"] != sum(map(bool, observations)):
-                    raise ValueError(f"Incorrect candidate label count in {stem}")
+                if stem in MATH_SELECTION_REPORTS:
+                    for pool in observations:
+                        for value in pool:
+                            definite = value["supplied_status"] in DEFINITE and value["held_status"] in DEFINITE
+                            if value["qualifying_label"] != definite:
+                                raise ValueError(f"Unsupported candidate label in {stem}")
+                    qualified = sum(value["qualifying_label"] for pool in observations for value in pool)
+                    if report["qualifying_labels"] != qualified:
+                        raise ValueError(f"Incorrect qualifying candidate label count in {stem}")
+                top_labels = sum(bool(pool and pool[0].get("qualifying_label", True)) for pool in observations)
+                if report["top_candidate_labels"] != top_labels:
+                    raise ValueError(f"Incorrect top candidate label count in {stem}")
                 identities = [value["id"] for pool in observations for value in pool]
                 if len(set(identities)) != len(identities) or selection_candidates.intersection(identities):
                     raise ValueError(f"Duplicate selection candidate in {stem}")

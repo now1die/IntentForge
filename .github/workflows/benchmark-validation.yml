@@ -138,6 +138,8 @@ jobs:
           python -m pip install duckdb==1.4.3
           python -m benchmarks.phase15_narwhals_v2 --check
       - run: python -m benchmarks.phase15_external_ranking --extended --check
+      - run: python -m benchmarks.phase15_math_selection_batch --check
+      - run: python -m benchmarks.phase15_external_ranking --expanded --check
       - run: python -m benchmarks.phase15_v4_independent --check
       - run: python -m benchmarks.phase15_ricci_parity --check
       - run: python -m benchmarks.phase15_paired_review --check

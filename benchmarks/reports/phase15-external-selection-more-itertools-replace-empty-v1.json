@@ -1,0 +1,44 @@
+{
+  "changed_held": 3,
+  "changed_pairs": 6,
+  "changed_supplied": 2,
+  "cohort": "external-selection-more-itertools-replace-empty",
+  "family": "sliding-window-replace-padding-sentinel",
+  "manifest_sha256": "48c68d1abc75f8626b9a2bdbe69cc68a857c2f8de9444ef2bb0efcde3c666f58",
+  "native_fidelity_pairs": 49,
+  "qualifying_labels": 2,
+  "repository": "more-itertools/more-itertools",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [
+        {
+          "exact": false,
+          "held": true,
+          "held_status": "MATCHES_SUPPLIED_TESTS",
+          "id": "4cabbe95a966c599d8cce6f8b6cfe3cb2333d898b06761973b9c625a85c9bfaf",
+          "qualifying_label": true,
+          "supplied": true,
+          "supplied_status": "MATCHES_SUPPLIED_TESTS"
+        },
+        {
+          "exact": false,
+          "held": true,
+          "held_status": "MATCHES_SUPPLIED_TESTS",
+          "id": "819da97f37f111bef0708942ddb8c1bbfe1ac7d9b5b73648cb59f3584b2faaf9",
+          "qualifying_label": true,
+          "supplied": true,
+          "supplied_status": "MATCHES_SUPPLIED_TESTS"
+        }
+      ],
+      "status": "analysis_limited"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 2,
+  "top_candidate_labels": 1
+}

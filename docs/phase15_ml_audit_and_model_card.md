@@ -64,3 +64,21 @@ The Click ETA correction matched native and Mini-C behavior over 258 inputs. Its
 The independent ranking comparison trained only on 30 labelled authored candidates. It reproduced each external candidate identity before applying the authored-trained rankers to the same archived pools. Both logistic variants recovered 3/5 externally sourced defects at rank one. The deterministic, tree and hybrid orders each recovered 2/5. All five orders recovered three defects in their top three and produced zero control alerts. PsychoPy accounts for the difference. This small selection result leaves deterministic ranking in place. [Reproducible external ranking](../benchmarks/reports/phase15-external-selection-ranking-v1.json)
 
 The etxt follow-up adds a sixth external selection group. Native and Mini-C runs agreed on the two bounds faults and the other eight returned alignments per revision. The frozen V4 generator abstained, so qualifying top-candidate labels remain at four. On the expanded shared pools, lexical and CFG logistic recovered 3/6. Deterministic, shallow tree and hybrid recovered 2/6. All approaches had recall 3/6 and zero control alerts. Retain qualitative uncertainty and deterministic ranking. [Expanded same-pool report](../benchmarks/reports/phase15-external-selection-ranking-etxt.json)
+
+## Five additional independent selection groups
+
+The fixtures were pinned at `3627aab` before candidate generation. Both historical revisions and their Mini-C adaptations agreed on 15,330 bounded inputs per revision. Each case has a separate supplied and held-out partition with an observed upstream mismatch in each. The five repositories and repair families are distinct from the registered development and final partitions. [Fixtures and manifest links](../benchmarks/reports/phase15-external-selection-ranking-v2.json)
+
+| Selection group | Inputs per revision | Candidates | Held-out passing |
+|---|---:|---:|---:|
+| ts-proto canonical timestamp | 5,001 | 0 | 0 |
+| Babel fractional-second formatting | 10,000 | 0 | 0 |
+| more-itertools empty-window replacement | 49 | 2 | 2 |
+| Vega zero-radius arc | 80 | 0 | 0 |
+| Big.js explicit round-down mode | 200 | 0 | 0 |
+
+The like-for-like comparison used the same frozen V4 pool for each ranker and fitted models only on authorized authored training candidates. In the five new groups, every order recovered 1/5 at rank one and rank three. Four generators returned an empty pool. The two distinct more-itertools candidates passed supplied and held-out checks, and the isolated worker confirmed both holdout verdicts. Neither candidate exactly matched the reference. There were no new negative qualifying labels or control alerts. Historical supplied-only failures remain visible.
+
+Across all eleven groups, candidate recall was 4/11. The lexical and CFG logistic orders each recovered 4/11 at rank one. Deterministic, tree and hybrid recovered 3/11. Every order reached 4/11 at rank three, with one exact top-ranked recovery and no alerts across eleven controls. The sole rank-one disagreement was the previously measured PsychoPy selection case. Its two-sided exact paired p-value is 1. There are now six qualifying candidate labels, including the four previously counted top-candidate labels. The 100-label and score-range gates remain open. Keep qualitative uncertainty and deterministic ranking. [Selection comparison and uncertainty](../benchmarks/reports/phase15-external-selection-ranking-v2.json)
+
+Reproduce the native and label replay with `python -m benchmarks.phase15_math_selection_batch --check` and the ranking with `python -m benchmarks.phase15_external_ranking --expanded --check`.

@@ -146,7 +146,21 @@ CASES = {
 }
 
 
-def score(oracle, case, expected):
+def worker_check(socket, source, entry, vectors, expected_status):
+    from backend.app.routes.behavioral import wire
+    from execution_service.contracts import Batch, LocalLimits, Program
+
+    batch = Batch(entry_point=entry, vectors=tuple(row.model_dump() for row in vectors),
+                  limits=LocalLimits(), trace=False, programs=(Program(source=source),))
+    response = wire(socket, "/internal/verify", batch.model_dump_json())
+    if response["availability"].get("boundary") != "isolated-local-v1":
+        raise ValueError("The isolated Mini-C worker is unavailable")
+    actual_status = response["result"]["runs"][0]["status"]
+    if actual_status != expected_status:
+        raise ValueError(f"Isolated holdout disagrees for {entry}: {actual_status} versus {expected_status}")
+
+
+def score(oracle, case, expected, worker_socket=None):
     supplied, holdout = (
         tuple(Vector(arguments=args, expected=expected(args)) for args in inputs)
         for inputs in (case.supplied, case.held)
@@ -161,6 +175,8 @@ def score(oracle, case, expected):
             proposed = candidate["source"]
             statuses = [oracle.verify(proposed, case.entry, subset, ExecutionLimits()).status
                         for subset in (supplied, holdout)]
+            if worker_socket:
+                worker_check(worker_socket, proposed, case.entry, holdout, statuses[1])
             observations.append({
                 "id": candidate["id"],
                 "exact": signature(proposed) == target,
@@ -174,7 +190,7 @@ def score(oracle, case, expected):
     return rows
 
 
-def replay(name, *, verify_only=False):
+def replay(name, *, verify_only=False, worker_socket=None):
     from .phase15_screening import ARCHIVES, DEVELOPMENT_ARCHIVES, fingerprint
 
     stem = PREFIX + name
@@ -208,9 +224,9 @@ def replay(name, *, verify_only=False):
     if verify_only:
         return report
     case = Case(manifest["family"], stem, manifest["source"], manifest["reference"], supplied, held, manifest["entry"])
-    rows = score(oracle, case, expected)
+    rows = score(oracle, case, expected, worker_socket)
     return report | {
-        "top_candidate_labels": sum(bool(row["observations"]) for row in rows),
+        "top_candidate_labels": sum(bool(row["observations"] and row["observations"][0]["qualifying_label"]) for row in rows),
         "qualifying_labels": sum(value["qualifying_label"] for row in rows for value in row["observations"]),
         "rows": rows,
     }
@@ -222,11 +238,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--verify-native", action="store_true")
+    parser.add_argument("--worker-socket", type=Path, help="Cross-check candidate holdouts with the existing isolated worker")
     args = parser.parse_args()
     if not (args.archive or args.check or args.verify_native):
         parser.error("Choose an archive to print its report")
     for name in (args.archive,) if args.archive else ARCHIVE_NAMES:
-        report = replay(name, verify_only=args.verify_native)
+        report = replay(name, verify_only=args.verify_native, worker_socket=args.worker_socket)
         if args.check:
             if report != json.loads((DATA.parent / "reports" / REPORTS[PREFIX + name]).read_text()):
                 raise SystemExit(f"Selection replay differs for {name}")

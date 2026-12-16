@@ -654,3 +654,8 @@ The versioned explicit replay includes five V2 slots, six V3 slots and three V4 
 Checked 26 populated viewport and theme combinations. Seven axe checks passed after adding explicit row and column headers to the Ablation Studies table, which corrected four Light row contrast findings. Manually inspected the seven new screenshots. Keyboard checks returned source focus to Monaco, resized the desktop evidence splitter and restored focus after closing the mobile graph dialog. Headed Chromium paused real private playback and canceled an active graph fit on actual tab changes. The new recording and measured states were inspected. Two serial 33-round desktop runs exercised sustained typing, graph inspection, chart filtering, navigation and theme switching.
 
 The six acceptance rows remain partial. The next product verification pass needs physical devices, a manual screen-reader review, longer comparative resource observations and the remaining per-subfeature theme, screenshot and recording coverage.
+
+
+### Independent ML selection follow-through
+
+Pinned five distinct mathematical and logical groups at `3627aab` before scoring. Native and Mini-C verification agreed for 15,330 inputs per revision. The frozen generator recalled one of the five repairs, producing two more-itertools candidates that both passed independent holdouts and reproduced on the isolated worker. Four groups had no candidate. All five rankers recovered 1/5 with zero control alerts in the new batch. Cumulatively, logistic recovered 4/11 and deterministic, tree and hybrid recovered 3/11 on identical pools. Six qualifying labels leave the registered calibration gate open. [Selection comparison](../benchmarks/reports/phase15-external-selection-ranking-v2.json)
