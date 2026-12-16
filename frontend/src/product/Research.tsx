@@ -291,10 +291,10 @@ export function ResearchWorkspace({ visible, code, fullC, compiler, program, exp
       {section === "Benchmarks" && <Suspense fallback={<WorkspaceSkeleton layout="benchmarks" label="Loading benchmark datasets…"/>}>
         <ResearchDashboard onLoad={onLoadCase}/></Suspense>}
       {section === "Ablation Studies" && <><p>Phase 12 documented adaptations by enabled component, measured at freeze.</p>
-        <table><thead><tr><th>Component</th><th>Behavioral</th><th>Exact</th></tr></thead><tbody>
+        <table><thead><tr><th scope="col">Component</th><th scope="col">Behavioral</th><th scope="col">Exact</th></tr></thead><tbody>
         {(["state","logical","initialization","coordinate","12"] as const).map(version => {
           const cases = ablations.profiles[version].metrics["adapted-real-defect"];
-          return <tr key={version}><th>{version === "12" ? "Combined" : version}</th><td><ResultBar metric={cases.behavioral}/></td><td><ResultBar metric={cases.exact}/></td></tr>;
+          return <tr key={version}><th scope="row">{version === "12" ? "Combined" : version}</th><td><ResultBar metric={cases.behavioral}/></td><td><ResultBar metric={cases.exact}/></td></tr>;
         })}</tbody></table></>}
       </div>
     </div>
