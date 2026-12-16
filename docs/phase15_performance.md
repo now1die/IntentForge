@@ -114,3 +114,18 @@ Exact integer division and cached candidate columns reduced median time per batc
 ## Sustained private trace playback
 
 A built Chromium run recorded the exclusive-loop example through the isolated worker and then ran 13 playback and theme rounds over 63.9 seconds. It checked 208 keyboard scrubs, playback and pause at quarter speed, and preservation of the paused position on every Light or Dark switch. Only the initial trace made a worker request. The sampled renderer heap ranged from 15.9 to 30.2 MB and ended at 16.6 MB. The run used reduced motion at 1440 × 900 while a separate native build was active. It supplies local functional and resource observations. Physical-device results and a controlled performance comparison remain open. [Raw samples](../audit/phase15/performance/sustained-playback.json)
+
+### Sustained interaction across Compiler and Research
+
+Two serial production-preview runs each completed 33 rounds at 1440 × 900 with motion enabled. Each round typed and undid a character in Monaco, rendered and searched a 50-statement graph, interrupted a chart metric change, switched themes and navigated between Compiler and Research. The baseline ran for 60.8 seconds and the ablation-header fix ran for 60.7 seconds. The timing samples include browser interaction and assertion overhead.
+
+| Interaction | Baseline median / p95 | Header fix median / p95 |
+|---|---:|---:|
+| Typing and DOM update | 39.7 / 70.5 ms | 34.6 / 68.8 ms |
+| Graph search and selection | 242.6 / 422.1 ms | 251.3 / 374.1 ms |
+| Two chart switches and label updates | 35.6 / 73.1 ms | 39.5 / 82.9 ms |
+| Whole round | 1,731.8 / 2,460.9 ms | 1,742.4 / 2,452.1 ms |
+
+Cumulative renderer task time was 45.17 and 45.37 seconds. Sampled heap start, end and peak were 18.1, 24.2 and 47.4 MB before the fix and 23.7, 41.1 and 46.1 MB after it. The endpoint samples depend on garbage collection timing. Longer and physical-device runs are needed to characterize retained memory. The built entry, landing and particle scripts totaled 73.11 kB gzip in each run, within the 83.6 kB budget. [Baseline samples](../audit/phase15/performance/sustained-product-before-ablation-fix.json) · [Updated samples](../audit/phase15/performance/sustained-product-after-ablation-fix.json)
+
+Run `node scripts/verify-phase15-product.mjs sustained http://127.0.0.1:4173 OUTPUT_DIR` from `frontend/` against a local production preview. The `visual` mode checks the five required viewport sizes and accepts an installed axe-core script via `INTENTFORGE_AXE_SCRIPT`. The `background` mode uses a dedicated headed Chromium debug endpoint in `INTENTFORGE_HEADED_CDP` and the existing authorized loopback worker on the local runtime origin.

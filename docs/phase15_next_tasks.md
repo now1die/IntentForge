@@ -36,6 +36,8 @@ The original 111 rows currently include 97 verified, 0 awaiting verification, 13
 | 13 | 12D.1–12D.3, 12D.5 |
 | Cross-cutting | §15–§17, §19–§21, §23 |
 
+The product follow-through verified real tab interruption for Research playback and CFG fit, seven isolated visual states and keyboard source focus across all five viewport sizes. It also corrected Light ablation header contrast and measured sustained UI and chart use. Remaining work includes physical-device and screen-reader review, comparable device performance, complete isolated theme captures and remaining interruption or fallback walkthroughs. [Visual checks](../audit/phase15/verification/product-visualization-follow-through.json) · [Motion](phase15_motion_validation.md) · [Performance](phase15_performance.md)
+
 Batch 9 added development-only conditional returns and operand and expression substitutions. The previous development search recovered 0/4 authored and 0/2 fresh cases in this comparison. The new search recovered 4/4 authored and 1/2 fresh cases. Keep pydub as a negative development result. Investigate coordinated edits spanning a boundary check and a return expression, and extend guard facts beyond stable integer parameters. [Structural report](../benchmarks/reports/phase15-piecewise-development.json)
 
 Batch 10 checked live local values on actual return paths, including bounded loops and forwarded helpers. Paired edits can change a comparison’s inclusivity and its downstream return together. Fresh SciPy and Sparse development cases yielded no top-ranked recovery. Pydub’s exact minimum, single-window error and final length require edits across multiple exits in the current projection. [State report](../benchmarks/reports/phase15-state-development.json)
