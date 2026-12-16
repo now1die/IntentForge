@@ -1,6 +1,6 @@
 # Proposed IntentForge 1.0.0-rc.1
 
-The proposed version denotes the first integrated compiler, Intention, Research and Learn release candidate. It preserves the supported Mini-C and Full C boundaries and the shipped deterministic engine. The release proposal is pending maintainer review.
+The proposed version denotes the first integrated compiler, Intention, Research and Learn release candidate. It preserves the supported Mini-C and Full C boundaries and the shipped deterministic engine. Phase 15 merged at `5ee7bc2`. The proposed public research preview still requires maintainer and hosting approval.
 
 ## Changelog
 
@@ -17,7 +17,8 @@ The proposed version denotes the first integrated compiler, Intention, Research 
 - [ ] Review all acceptance rows and approve the proposed release candidate.
 - [ ] Verify an authorized analysis-only hosted preview, provider limits and rollback.
 - [ ] Arrange independent usability and external adaptation review and record actual observations.
-- [ ] Complete the preregistered documented-defect and clean-control cohorts and report calibrated ranking evidence.
+- [x] Complete the three preregistered 20-pair documented-defect and clean-control cohorts.
+- [ ] Gather sufficient independent labels and score coverage for any calibration claim. Calibration remains unfinished research.
 - [ ] Approve release publication separately from merging.
 
 ## Developer usability protocol
@@ -51,6 +52,43 @@ The scoped Dataflow follow-up exercised a populated reaching-definitions table w
 
 The Narwhals dashboard's populated abstention view passed the same automated rules at 1440, 768 and 390 px in Light and Dark. Its table stayed within the page and retained horizontal scrolling. Desktop captures show the populated panel in both themes. The automated contrast checks leave manual items unresolved. [Viewport results](../audit/phase15/verification/narwhals-dashboard-accessibility.json) · [Light](../audit/phase15/screenshots/research/narwhals-dashboard-light.jpg) · [Dark](../audit/phase15/screenshots/research/narwhals-dashboard-dark.jpg)
 
-## Current local release verification
+## Historical local release verification
 
 At `07d7b3d` a fresh TypeScript/Vite production build and all seven direct routes passed the analysis-only smoke. The test also confirmed guided compiler evidence and disabled public execution. The full private-worker Python suite passed 930 tests after the bounded helper-call extension. The entry, landing and deferred particle scripts total 73.11 kB gzip against the tracked 83.6 kB budget. The separate workbench is 75.48 kB gzip. Vite retains its size warning for the lazy editor. No provider preview or rollback was exercised. [Acceptance matrix](phase15_acceptance.md) · [Distribution inventory](../audit/phase15/verification/dependency-licenses.json)
+
+
+## Post-merge research preview handoff
+
+The Phase 15 acceptance matrix records **102 of 123 implemented and verified**. Nineteen rows are partially supported, one is implemented with verification incomplete, and one is blocked. Release stabilization does not complete the outstanding research, coverage, or human-review tasks. [Acceptance matrix](phase15_acceptance.md) · [Continuation backlog](phase15_next_tasks.md)
+
+Use Python 3.12 and Node 24 from the repository root. Start FastAPI with execution and Ollama disabled:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+INTENTFORGE_VM_GATEWAY=disabled OLLAMA_ENABLED=false \
+  python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, build and serve the website:
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+npm --prefix frontend run preview
+```
+
+Open <http://127.0.0.1:4173>. In Codespaces, forward port 4173 privately. The separate development entry uses port 5173. The cloud Codespaces session and actual forwarded HTTPS endpoint still need a live check. [Codespaces setup](phase11_5_codespaces_setup.md)
+
+Run the release smoke from a third terminal:
+
+```sh
+. .venv/bin/activate
+python -m scripts.doctor --frontend-port 4173 --backend-port 8000
+python -m scripts.phase15_smoke http://127.0.0.1:4173
+```
+
+The merged tree passed clean Python and npm installs, TypeScript and Vite build, the startup doctor, seven direct routes, five production-preview Chromium scenarios and the locally mounted Vercel API capability check. The local development server also passed the startup doctor. Both ports accepted the configured Codespaces host and reached the API bridge in local HTTP checks. Two additional Chromium scenarios verified the isolated worker, explicit approval, and source history. The application dependency audit reported zero known issues in the installed production npm tree. The build retains the existing size warning for the separately loaded editor chunk.
+
+At the post-merge check, Python and Clang Actions passed. Frontend, benchmark and isolated-worker Actions were still running. Use the checked-in `vercel.json` and the authorized preview procedure for hosted verification. [Merged CI checks](https://github.com/now1die/IntentForge/commit/5ee7bc23a2345fe09545014b2af2af5ce4c577d5/checks) The local analysis-only preview is usable. Public hosting remains pending an approved target, measured provider limits, a hosted smoke and rollback check, and the root distribution license decision. The external reviewer and manual accessibility requirements remain open. [Deployment and rollback](phase15_deployment_and_rollback.md)

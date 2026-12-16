@@ -4,16 +4,18 @@ Use the existing Vite and FastAPI architecture. The configuration serves static 
 
 ## Authorized Vercel preview
 
-The maintainer authorizes the specific team, project and review commit before creating a hosted preview. Use a clean checkout of the reviewed commit at the repository root. Link the approved project, confirm its identity and verify the Preview environment uses `INTENTFORGE_VM_GATEWAY=disabled` and `OLLAMA_ENABLED=false`. Keep worker sockets, native execution and external model credentials outside that environment.
+The maintainer authorizes the specific team, project and review commit before creating a hosted preview. Use a clean checkout of the authorized commit at the repository root. In the approved project, use the repository root as the Root Directory, Node 24 for the Vite build, and the Python version from `.python-version`. The checked-in `vercel.json` supplies the build, output directory and rewrites. In project settings, verify the Preview environment uses `INTENTFORGE_VM_GATEWAY=disabled` and `OLLAMA_ENABLED=false`. Leave `INTENTFORGE_VM_SOCKET` and `VITE_API_BASE_URL` unset. Enable authentication for the deployment while verifying it.
 
 ```sh
 git rev-parse HEAD
-vercel link
-vercel project inspect --non-interactive
-vercel pull --environment=preview
-vercel build
+: "${VERCEL_SCOPE:?Set the approved Vercel scope slug}"
+: "${VERCEL_PROJECT:?Set the approved existing Vercel project name}"
+vercel project inspect "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE"
+vercel link --yes --project "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE"
+vercel pull --yes --environment=preview --scope "$VERCEL_SCOPE"
+vercel build --scope "$VERCEL_SCOPE"
 du -sh .vercel/output
-preview_url=$(vercel deploy --prebuilt)
+preview_url=$(vercel deploy --prebuilt --scope "$VERCEL_SCOPE")
 vercel inspect "$preview_url" --wait
 vercel inspect "$preview_url" --logs
 ```
@@ -39,4 +41,4 @@ Open the authorized preview in the signed-in browser and confirm that Monaco edi
 
 Keep the last accepted hosting revision and environment settings. For an authorized preview drill, point a dedicated test alias back to the known-good deployment with `vercel alias set "$known_good_url" "$test_alias"`. Repeat the same smoke suite through that alias and record its selected deployment. For a separately authorized production rollback, use `vercel rollback "$known_good_url"` and verify the production origin. For a Git rollback, revert the merged Phase 15 commit through review and rerun CI. For private worker rollback, rebuild the worker from the same application revision and restart its supervisor.
 
-The PR includes local evidence and a release plan. Hosted access approval, provider limits and an actual hosted deployment check remain pending. Release publication, tagging and merging each require the maintainer's decision.
+The merged tree has local build and smoke evidence. Hosted access approval, provider limits and an actual hosted deployment check remain pending. Release publication, tagging and merging each require the maintainer's decision.
