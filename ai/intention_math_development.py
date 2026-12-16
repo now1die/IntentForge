@@ -11,6 +11,7 @@ from . import intention_guard_boundaries as guard
 from . import intention_normalization_development as normalization_dev
 from . import intention_boolean_development as boolean_dev
 from . import intention_relational_development as relational_dev
+from . import intention_quotient_development as quotient_dev
 from .intention_candidates import Edit
 from .intention_context import ast_children
 from .intention_phase15_bounded import bounded_models, bounded_values
@@ -150,9 +151,10 @@ def checked_candidate_values(model, entry, vectors, *, strict):
 
 def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondition=None, return_expression=None,
                             structural=True, relational=True, multi_exit=False, boolean=False,
-                            normalize=False, reuse_facts=False, replay=False):
+                            normalize=False, reuse_facts=False, replay=False, quotients=False):
     use_relational = structural and relational
     use_multi_exit = use_relational and multi_exit
+    use_quotients = use_relational and quotients
     use_boolean = use_relational and (boolean or normalize)
     use_normalization = use_boolean and normalize
 
@@ -200,6 +202,8 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
                 state_sites, multi_exit_sites = relational_dev.relational_sites(
                     context, program, model, observed, multi_exit=use_multi_exit, facts=facts,
                 )
+                if use_quotients:
+                    sites.extend(quotient_dev.quotient_sites(context, program, model, observed, facts))
                 sites.extend(state_sites)
                 exit_bundles.extend(multi_exit_sites)
             elif structural:
@@ -226,6 +230,9 @@ def experiment_mathematical(source, entry, examples=(), *, bounds=None, precondi
         if use_normalization:
             identity += "-normalization"
             operators.update(normalization_dev.OPERATORS)
+        if use_quotients:
+            identity += "-quotients"
+            operators.update(quotient_dev.OPERATORS)
         if replay:
             identity += "-replay"
         return search(code, target, labels, allowed=operators, augment=discover,

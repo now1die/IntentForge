@@ -72,6 +72,7 @@ ARCHIVES = {
 
 
 DEVELOPMENT_ARCHIVES = {
+    "development-alicevision-mask-grid-samples": "alicevision-mask-grid-samples",
     "development-dank-weather-display": "dank-weather-display",
     "development-fortio-recordn": "fortio-recordn",
     "development-xrayvision-page-count": "xrayvision-page-count",

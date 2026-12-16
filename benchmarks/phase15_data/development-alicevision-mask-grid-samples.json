@@ -1,0 +1,91 @@
+{
+  "archive_sha256": {
+    "LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "buggy-limit.cpp.txt": "34d6d9a1b71e8dd4d6d89379dc5b4ac0039742d991fc98748925ea0ded761884",
+    "fixed-helper.hpp.txt": "017b4d5e9ae9effc88c064eb3451c7896d188c453c47d152f2983aadd273ef60",
+    "fixed-limit.cpp.txt": "b22a5abf1e815e3cf503b4ce49e191bd0941c382582b61107833760b3824407b"
+  },
+  "buggy_revision": "fbc7ec59b65bb646a13d955e7cd0a0aa12c84f30",
+  "entry": "columns",
+  "family": "photogrammetry-mask-grid-column-count",
+  "fix": "https://github.com/alicevision/AliceVision/commit/ec91fabebb5645d90fa533e1756302b1f04d4b51",
+  "fixed_revision": "ec91fabebb5645d90fa533e1756302b1f04d4b51",
+  "held": [
+    [
+      2,
+      9
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      62,
+      11
+    ],
+    [
+      63,
+      7
+    ]
+  ],
+  "license": "MPL-2.0",
+  "partition": "independent-development",
+  "path": "src/aliceVision/fuseCut/DelaunayGraphCut.cpp",
+  "ranges": [
+    [
+      0,
+      63
+    ],
+    [
+      1,
+      11
+    ]
+  ],
+  "reference": "int columns(int width,int step){int count=width/step;if(width%step!=0) count++;return count;}\n",
+  "repository": "alicevision/AliceVision",
+  "scope": "Compare the native horizontal mask sample count for nonnegative width and positive step, with exact historical limit expressions and fixed native helper. Whole-image geometry is outside scope.",
+  "source": "int columns(int width,int step){int limit=width/step;return limit;}\n",
+  "supplied": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      12,
+      7
+    ]
+  ],
+  "upstream_file_sha256": {
+    "buggy.cpp": "e9ea8a5922299648c71cec384399e66a0b4fc4af85ecc6f4546ad9f006628bbf",
+    "fixed-helper.hpp": "9c42daed885bf68e52cbc3ed1d4ab9bd477ce89859229c974eca198f4fad5a5e",
+    "fixed.cpp": "42ca7a8f2432a63e670b1609cf9bf56c72d045df134b675924dd32b1a2e0595e"
+  }
+}

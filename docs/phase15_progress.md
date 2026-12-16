@@ -659,3 +659,8 @@ The six acceptance rows remain partial. The next product verification pass needs
 ### Independent ML selection follow-through
 
 Pinned five distinct mathematical and logical groups at `3627aab` before scoring. Native and Mini-C verification agreed for 15,330 inputs per revision. The frozen generator recalled one of the five repairs, producing two more-itertools candidates that both passed independent holdouts and reproduced on the isolated worker. Four groups had no candidate. All five rankers recovered 1/5 with zero control alerts in the new batch. Cumulatively, logistic recovered 4/11 and deterministic, tree and hybrid recovered 3/11 on identical pools. Six qualifying labels leave the registered calibration gate open. [Selection comparison](../benchmarks/reports/phase15-external-selection-ranking-v2.json)
+
+
+### Quotient candidate recall
+
+Compared four exposed abstentions with a development-only quotient/remainder synthesis option. Source-bound edits normalize a matched pair, adjust an existing bias or use a checked remainder guard on a direct or single-reaching returned quotient. Fresh authored recall rose to 4/4 from 2/4. The separate AliceVision case recovered at rank one after a baseline abstention. It matched 704 native vectors per revision. All five correct controls stayed silent. Measured p95 rose from 94.147 to 125.997 ms over 60 calls per variant. The exposed timestamp and fractional-second defects now recover in development. Vega and Big.js remain unresolved. [Replay](../benchmarks/reports/phase15-quotient-development-v1.json)
