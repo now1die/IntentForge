@@ -112,11 +112,7 @@ Ollama is optional. It defaults to `http://127.0.0.1:11434` and
 or put them in a root `.env` copied from `.env.example`. Leave Ollama on
 loopback or a trusted private network. The application never downloads a model.
 
-Vercel configuration serves the Vite build and mounts the FastAPI app under
-`/api`. Set `OLLAMA_ENABLED=false` on a hosted deployment without private
-Ollama connectivity. Set `CORS_ALLOWED_ORIGINS` in the API process environment
-for a separately hosted frontend. See the [deployment audit](docs/phase1_architecture_audit.md)
-and [API documentation](docs/api.md).
+Vercel serves the Vite build and mounts FastAPI under `/api`. The public research preview uses `INTENTFORGE_VM_GATEWAY=disabled` and `OLLAMA_ENABLED=false`. The V1 handoff records the launch commands, acceptance score and remaining gates. [V1 preview handoff](docs/phase15_release_readiness.md#post-merge-research-preview-handoff) · [Deployment and rollback](docs/phase15_deployment_and_rollback.md)
 
 ## Phase 1.5 verification
 
