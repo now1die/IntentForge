@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "evaluation_partition": "final-external-injected-diagnostic",
+  "frozen_experiment_commit": "4ae3a08",
+  "provenance": {
+    "project": "jkoppel/QuixBugs",
+    "version": "4257f44b0ff1181dedaedee6a447e133219fcebf",
+    "license": "MIT",
+    "upstream_defect_origin": "External algorithm benchmark with injected mutations",
+    "license_path": "quixbugs/LICENSE.txt"
+  },
+  "cases": [
+    {
+      "id": "gcd-argument-order",
+      "upstream": "gcd",
+      "family": "recursive-argument-order",
+      "source": "int gcd(int a,int b){ if(b==0)return a; return gcd(a%b,b); }",
+      "reference": "int gcd(int a,int b){ if(b==0)return a; return gcd(b,a%b); }",
+      "supplied": [
+        [
+          12,
+          8
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          12,
+          0
+        ]
+      ],
+      "held_out": [
+        [
+          5,
+          3
+        ],
+        [
+          81,
+          27
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "adaptation": "Input domain is nonnegative signed integers. The buggy Python program reaches RecursionError for positive b. The analogous restricted Mini-C outcome is CALL_DEPTH rather than a fabricated result."
+    },
+    {
+      "id": "max-sublist-nonempty-prefix",
+      "upstream": "max_sublist_sum",
+      "family": "accumulator-reset",
+      "source": "int max_sublist_sum(int x,int y,int z){ int a[3]; a[0]=x; a[1]=y; a[2]=z; int ending=0; int result=0; for(int i=0;i<3;i++){ ending=ending+a[i]; if(ending>result)result=ending; } return result; }",
+      "reference": "int max_sublist_sum(int x,int y,int z){ int a[3]; a[0]=x; a[1]=y; a[2]=z; int ending=0; int result=0; for(int i=0;i<3;i++){ ending=ending+a[i]; if(ending<0)ending=0; if(ending>result)result=ending; } return result; }",
+      "supplied": [
+        [
+          -2,
+          3,
+          2
+        ],
+        [
+          4,
+          -8,
+          7
+        ],
+        [
+          3,
+          2,
+          -5
+        ]
+      ],
+      "held_out": [
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          3,
+          -4,
+          5
+        ],
+        [
+          -3,
+          0,
+          8
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "adaptation": "The list extent is exactly three; use bounded signed inputs with no overflow. The upstream max calls are represented by ordinary Mini-C conditionals."
+    }
+  ],
+  "excluded": [
+    {
+      "upstream": "Exercism/c#74",
+      "reason": "Leap-year function family overlaps the Phase 2.5 archive. The historical revision did not expose the requested LICENSE path."
+    },
+    {
+      "upstream": "TheAlgorithms/Java#4199",
+      "reason": "Fix changes variable-length empty-input handling, outside the experimental scalar projection."
+    },
+    {
+      "upstream": "CPython issue 13496",
+      "reason": "The host word-size overflow model does not match checked Mini-C signed integer behavior."
+    },
+    {
+      "upstream": "QuixBugs possible_change",
+      "reason": "Its exceptional empty-list case would require a changed observable data model and a separately validated adaptation."
+    }
+  ],
+  "human_adjudication": "pending",
+  "developer_usability": "pending",
+  "archive_sha256": {
+    "quixbugs/LICENSE.txt": "3bb03003929be645f6557a66fcb9820f527df7ce2b51b491405d233cb191d517",
+    "quixbugs/gcd-after.py.txt": "68ed345fa14c13fa0d3b70ebfd3ab3e30ca937a52fd4a7f139630177ca005d9b",
+    "quixbugs/gcd-before.py.txt": "d68e155c2af40d787f617f03c596005edabee3d9e33626b9185d83650895636f",
+    "quixbugs/max_sublist_sum-after.py.txt": "2f2b119d49fbbe641707020b6e7cbb637affeffe9ae3ca653cccd5a3bee8d798",
+    "quixbugs/max_sublist_sum-before.py.txt": "aab26d9f3984f177adcff110fe72de97e54c5f85ad476c38e49c949a873d85b5"
+  },
+  "normalized_archive": [
+    "A redundant final blank line was trimmed from gcd-after.py.txt. Its raw upstream hash above is preserved."
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "build": "Phase 15",
+    "state": "Recorded array and variable state",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 48
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Recorded runtime fault",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 52
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Repair history with private observations",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 35,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 18
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Recorded array and variable state",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 48
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Recorded runtime fault",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 52
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Repair history with private observations",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 34,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 18
+      }
+    ]
+  }
+]

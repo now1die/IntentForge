@@ -1,0 +1,4 @@
+bool isOdd(int n)
+{
+  return n % 2;
+}

@@ -1,0 +1,84 @@
+{
+  "archive_sha256": {
+    "LICENSE": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc",
+    "buggy.js.txt": "f407d14e6b77371568c7054d0b4e3618fb6ecd2bd1355188cfea2a0dddbb2de6",
+    "constant.js.txt": "6e9f551e55a01042368c3201d65bcf319b194f3fea485ec4c7a68370a820719a",
+    "fixed.js.txt": "32b3a763a55133754367a42f10a2b7fe492c2f55e4d8aaa61d22125890c9648e"
+  },
+  "buggy_revision": "5c785d528cc08811638d7cbfc7fc158d67b32d75",
+  "entry": "duration_second",
+  "family": "negative-duration-subminute-component",
+  "fix": "https://github.com/iamkun/dayjs/commit/3f5c085608182472f20b84766b10949945663e44",
+  "fixed_revision": "3f5c085608182472f20b84766b10949945663e44",
+  "held": [
+    [
+      -123
+    ],
+    [
+      -121
+    ],
+    [
+      -117
+    ],
+    [
+      -17
+    ],
+    [
+      -5
+    ],
+    [
+      -4
+    ],
+    [
+      2
+    ],
+    [
+      5
+    ],
+    [
+      124
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "src/plugin/duration/index.js",
+  "ranges": [
+    [
+      -125,
+      125
+    ]
+  ],
+  "reference": "int duration_second(int ticks){\n    int rest=ticks%120;\n    int seconds=rest/2;\n    return seconds;\n}\n",
+  "repository": "iamkun/dayjs",
+  "scope": "Observe the historical numeric duration.seconds() for half-second units, covering both signs and two minute boundaries. Both snapshots use the identical pinned constants. The wrapper provides only locale and the canonical seconds unit lookup used by the numeric accessor.",
+  "source": "int duration_second(int ticks){\n    int rest=ticks%120;\n    int seconds=rest/2;\n    if(rest<0 && rest%2!=0)return seconds-1;\n    return seconds;\n}\n",
+  "supplied": [
+    [
+      -125
+    ],
+    [
+      -119
+    ],
+    [
+      -11
+    ],
+    [
+      -3
+    ],
+    [
+      -2
+    ],
+    [
+      -1
+    ],
+    [
+      0
+    ],
+    [
+      3
+    ],
+    [
+      121
+    ]
+  ]
+}

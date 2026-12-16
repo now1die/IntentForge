@@ -1,0 +1,20 @@
+{
+  "revision": "ea54897dee5ba23d8302bfce79e742f2448d3634",
+  "chromium": "156.0.8078.79",
+  "mode": "background",
+  "playback": {
+    "paused": 1,
+    "observedAfterReturn": 1,
+    "keyboardScrubbedTo": 2,
+    "hiddenMilliseconds": 1100,
+    "worker": "isolated-local-v1"
+  },
+  "visibility": "Browser-reported document visibility after activating another tab in headed Chromium",
+  "graph": {
+    "started": true,
+    "onVisibilityChange": {
+      "hidden": true,
+      "animations": 0
+    }
+  }
+}

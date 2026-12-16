@@ -1,0 +1,446 @@
+{
+  "memory": "New Python allocations in a separate traced call",
+  "samples": [
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-extension-v2",
+      "median_elapsed_ms": 465.488,
+      "median_process_cpu_ms": 240.07,
+      "peak_traced_python_bytes": 854674,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-extension-v2",
+      "median_elapsed_ms": 34.33,
+      "median_process_cpu_ms": 34.334,
+      "peak_traced_python_bytes": 560522,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-extension-v2",
+      "median_elapsed_ms": 6.859,
+      "median_process_cpu_ms": 6.675,
+      "peak_traced_python_bytes": 209534,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-extension-v2",
+      "median_elapsed_ms": 26.034,
+      "median_process_cpu_ms": 26.018,
+      "peak_traced_python_bytes": 401293,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-prime-cache-v2",
+      "median_elapsed_ms": 4.651,
+      "median_process_cpu_ms": 4.652,
+      "peak_traced_python_bytes": 243761,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-prime-cache-v2",
+      "median_elapsed_ms": 9.287,
+      "median_process_cpu_ms": 9.291,
+      "peak_traced_python_bytes": 394997,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-prime-cache-v2",
+      "median_elapsed_ms": 3.838,
+      "median_process_cpu_ms": 3.841,
+      "peak_traced_python_bytes": 239617,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-prime-cache-v2",
+      "median_elapsed_ms": 8.482,
+      "median_process_cpu_ms": 8.485,
+      "peak_traced_python_bytes": 374277,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-bit-width-v2",
+      "median_elapsed_ms": 40.032,
+      "median_process_cpu_ms": 40.035,
+      "peak_traced_python_bytes": 441921,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-bit-width-v2",
+      "median_elapsed_ms": 4.328,
+      "median_process_cpu_ms": 4.331,
+      "peak_traced_python_bytes": 159730,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-bit-width-v2",
+      "median_elapsed_ms": 1.318,
+      "median_process_cpu_ms": 1.32,
+      "peak_traced_python_bytes": 100992,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-bit-width-v2",
+      "median_elapsed_ms": 3.699,
+      "median_process_cpu_ms": 3.701,
+      "peak_traced_python_bytes": 173324,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 1.743,
+      "median_process_cpu_ms": 1.744,
+      "peak_traced_python_bytes": 107215,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 2.706,
+      "median_process_cpu_ms": 2.709,
+      "peak_traced_python_bytes": 121694,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 0.851,
+      "median_process_cpu_ms": 0.853,
+      "peak_traced_python_bytes": 61043,
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 2.38,
+      "median_process_cpu_ms": 2.382,
+      "peak_traced_python_bytes": 123736,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 2.551,
+      "median_process_cpu_ms": 2.551,
+      "peak_traced_python_bytes": 102195,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 2.824,
+      "median_process_cpu_ms": 2.827,
+      "peak_traced_python_bytes": 134430,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 0.761,
+      "median_process_cpu_ms": 0.763,
+      "peak_traced_python_bytes": 64797,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-tick-difference-v3",
+      "median_elapsed_ms": 2.535,
+      "median_process_cpu_ms": 2.538,
+      "peak_traced_python_bytes": 124026,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-cyberchef-median-v3",
+      "median_elapsed_ms": 158.872,
+      "median_process_cpu_ms": 152.662,
+      "peak_traced_python_bytes": 980802,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-cyberchef-median-v3",
+      "median_elapsed_ms": 6.098,
+      "median_process_cpu_ms": 6.101,
+      "peak_traced_python_bytes": 301693,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-cyberchef-median-v3",
+      "median_elapsed_ms": 1.993,
+      "median_process_cpu_ms": 1.993,
+      "peak_traced_python_bytes": 140051,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-cyberchef-median-v3",
+      "median_elapsed_ms": 7.015,
+      "median_process_cpu_ms": 7.017,
+      "peak_traced_python_bytes": 279993,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-llama-cpp-slice-v3",
+      "median_elapsed_ms": 351.98,
+      "median_process_cpu_ms": 217.821,
+      "peak_traced_python_bytes": 785178,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-llama-cpp-slice-v3",
+      "median_elapsed_ms": 48.325,
+      "median_process_cpu_ms": 25.777,
+      "peak_traced_python_bytes": 283872,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-llama-cpp-slice-v3",
+      "median_elapsed_ms": 6.52,
+      "median_process_cpu_ms": 6.523,
+      "peak_traced_python_bytes": 269844,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-llama-cpp-slice-v3",
+      "median_elapsed_ms": 53.925,
+      "median_process_cpu_ms": 17.432,
+      "peak_traced_python_bytes": 412760,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-commons-numbers-fraction-v3",
+      "median_elapsed_ms": 453.675,
+      "median_process_cpu_ms": 320.556,
+      "peak_traced_python_bytes": 1228491,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-commons-numbers-fraction-v3",
+      "median_elapsed_ms": 13.741,
+      "median_process_cpu_ms": 13.745,
+      "peak_traced_python_bytes": 351858,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-commons-numbers-fraction-v3",
+      "median_elapsed_ms": 5.638,
+      "median_process_cpu_ms": 5.473,
+      "peak_traced_python_bytes": 223580,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-commons-numbers-fraction-v3",
+      "median_elapsed_ms": 15.058,
+      "median_process_cpu_ms": 14.869,
+      "peak_traced_python_bytes": 380739,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-go-binomial-v3",
+      "median_elapsed_ms": 220.009,
+      "median_process_cpu_ms": 174.115,
+      "peak_traced_python_bytes": 996750,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-go-binomial-v3",
+      "median_elapsed_ms": 9.394,
+      "median_process_cpu_ms": 9.387,
+      "peak_traced_python_bytes": 217406,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-go-binomial-v3",
+      "median_elapsed_ms": 2.231,
+      "median_process_cpu_ms": 2.234,
+      "peak_traced_python_bytes": 120022,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-go-binomial-v3",
+      "median_elapsed_ms": 6.827,
+      "median_process_cpu_ms": 6.831,
+      "peak_traced_python_bytes": 222960,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-julia-mod1-v3",
+      "median_elapsed_ms": 198.166,
+      "median_process_cpu_ms": 148.637,
+      "peak_traced_python_bytes": 449734,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-julia-mod1-v3",
+      "median_elapsed_ms": 5.294,
+      "median_process_cpu_ms": 5.297,
+      "peak_traced_python_bytes": 213753,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-julia-mod1-v3",
+      "median_elapsed_ms": 3.289,
+      "median_process_cpu_ms": 3.059,
+      "peak_traced_python_bytes": 132010,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-julia-mod1-v3",
+      "median_elapsed_ms": 14.997,
+      "median_process_cpu_ms": 8.686,
+      "peak_traced_python_bytes": 205683,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-pandas-year-range-v3",
+      "median_elapsed_ms": 608.681,
+      "median_process_cpu_ms": 263.235,
+      "peak_traced_python_bytes": 943973,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-pandas-year-range-v3",
+      "median_elapsed_ms": 20.726,
+      "median_process_cpu_ms": 20.735,
+      "peak_traced_python_bytes": 287254,
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-pandas-year-range-v3",
+      "median_elapsed_ms": 5.004,
+      "median_process_cpu_ms": 2.426,
+      "peak_traced_python_bytes": 149419,
+      "profile": "contractual-v3",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "contractual-v3",
+      "manifest": "documented-pandas-year-range-v3",
+      "median_elapsed_ms": 11.141,
+      "median_process_cpu_ms": 7.281,
+      "peak_traced_python_bytes": 299467,
+      "profile": "shipped-13",
+      "runs": 5
+    }
+  ],
+  "scope": "Local guided candidate generation on exposed cohorts"
+}

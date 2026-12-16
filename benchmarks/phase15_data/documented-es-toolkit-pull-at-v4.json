@@ -1,0 +1,73 @@
+{
+  "archive_sha256": {
+    "LICENSE": "51f3674294d988d89dbebd31273baaeb3c697a15482d9699b14d1fded2e132a7",
+    "buggy/src/array/at.ts": "64368d9f84ad5b0987678cf2c3f92c58dc38ce692ab9e4f2dc967523cd4b7b9e",
+    "buggy/src/array/pullAt.ts": "9c766dddcc1f95839eb02e0f0f0c3bebb32bb929e8ba8fed1b7dd1392586d24e",
+    "fixed/src/array/at.ts": "64368d9f84ad5b0987678cf2c3f92c58dc38ce692ab9e4f2dc967523cd4b7b9e",
+    "fixed/src/array/pullAt.ts": "705cecf16803c6869b84b6b83cac478054f84fcf7b04fa5f54e69347099989a9"
+  },
+  "buggy_revision": "658bc937f9678f3d0a7741512bae82431f38a8e4",
+  "entry": "remaining",
+  "family": "mutating-multiple-relative-index-normalization",
+  "fix": "https://github.com/toss/es-toolkit/commit/6d18625796a93b1df527775c9631f92c48162bf3",
+  "fixed_revision": "6d18625796a93b1df527775c9631f92c48162bf3",
+  "held": [
+    [
+      -4,
+      -3
+    ],
+    [
+      -3,
+      -2
+    ],
+    [
+      2,
+      -3
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      -1,
+      -1
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-es-toolkit-pull-at-v4",
+  "path": "src/array/pullAt.ts",
+  "ranges": [
+    [
+      -4,
+      3
+    ],
+    [
+      -4,
+      3
+    ]
+  ],
+  "reference": "int remaining(int first, int second) {\n    int values[4];\n    for (int i = 0; i < 4; i++) values[i] = i + 1;\n    if (first < 0) first += 4;\n    if (second < 0) second += 4;\n    if (first < second) { int temp = first; first = second; second = temp; }\n    int length = 4;\n    int index = first;\n    if (index < 0) index += length;\n    if (index < 0) index = 0;\n    for (int j = index; j < length - 1; j++) values[j] = values[j + 1];\n    length--;\n    if (first != second) {\n        index = second;\n        if (index < 0) index += length;\n        if (index < 0) index = 0;\n        if (index < length) {\n            for (int k = index; k < length - 1; k++) values[k] = values[k + 1];\n            length--;\n        }\n    }\n    int result = 0;\n    for (int digit = 0; digit < length; digit++) result = result * 10 + values[digit];\n    return result;\n}\n",
+  "repository": "toss/es-toolkit",
+  "scope": "Dense four-element arrays and two valid index labels. Both revisions select the same removed elements before mutation. The returned base-ten integer encodes every remaining element in order.",
+  "source": "int remaining(int first, int second) {\n    int values[4];\n    for (int i = 0; i < 4; i++) values[i] = i + 1;\n    if (first < second) { int temp = first; first = second; second = temp; }\n    int length = 4;\n    int index = first;\n    if (index < 0) index += length;\n    if (index < 0) index = 0;\n    for (int j = index; j < length - 1; j++) values[j] = values[j + 1];\n    length--;\n    if (first != second) {\n        index = second;\n        if (index < 0) index += length;\n        if (index < 0) index = 0;\n        if (index < length) {\n            for (int k = index; k < length - 1; k++) values[k] = values[k + 1];\n            length--;\n        }\n    }\n    int result = 0;\n    for (int digit = 0; digit < length; digit++) result = result * 10 + values[digit];\n    return result;\n}\n",
+  "supplied": [
+    [
+      -1,
+      -2
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

@@ -1,0 +1,83 @@
+{
+  "adaptation": "Run the native replace/windowed routines on integer ranges with an always-false predicate and no substitutes. Observe the full unchanged range and distinguish the spurious None as -1. The Mini-C projection encodes the unchanged length or -1; predicate-true cases are outside scope.",
+  "archive_sha256": {
+    "LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+    "buggy.py.txt": "8c2a66e73fac5dc3c01df8c4d181a436a876ff9db5ef93a4e2939374b7c449f4",
+    "fixed.py.txt": "844816331696d0513cf3b7553f4e90100bb676288db8c2e508a7ce5f9c01d693"
+  },
+  "buggy_revision": "a4e162b0ae81863dbd06843d71966ebda6270b89",
+  "eligibility": "development_and_selection_only",
+  "entry": "replacement_count",
+  "family": "sliding-window-replace-padding-sentinel",
+  "fix": "https://github.com/more-itertools/more-itertools/commit/745d91d9c7f01080a4aa572797846fbdd3aad25c",
+  "fixed_revision": "745d91d9c7f01080a4aa572797846fbdd3aad25c",
+  "held": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "license": "MIT",
+  "partition": "external-selection-more-itertools-replace-empty",
+  "path": "more_itertools/more.py",
+  "ranges": [
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      7
+    ]
+  ],
+  "reference": "int replacement_count(int length,int width) {\n    int emitted=0;\n    for(int cursor=0;cursor<length;cursor++){emitted++;}\n    return emitted;\n}\n",
+  "repository": "more-itertools/more-itertools",
+  "source": "int replacement_count(int length,int width) {\n    if(length==0 && width>1) return -1;\n    int emitted=0;\n    for(int cursor=0;cursor<length;cursor++){emitted++;}\n    return emitted;\n}\n",
+  "supplied": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "upstream_file_sha256": {
+    "buggy": "48a1b4615aada15e1c7efb94078988ce3d251189a4ef8f292f351fa6f127d6e6",
+    "fixed": "1b8e918c3bbc7cfa8838dd31f6edff587c1f54f8cb4d79084de1ef0957d7598c"
+  },
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

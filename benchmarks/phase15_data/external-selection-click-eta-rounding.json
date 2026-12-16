@@ -1,0 +1,92 @@
+{
+  "adaptation": "Run the archived native format_eta method with known and unknown estimates. Known estimates are nonnegative, exactly representable half-second increments through 64 seconds. Decode the displayed days and HH:MM:SS to an integer, with -1 for an empty unknown estimate. Use the same integer encoding in Mini-C. Terminal output and progress timing are outside the experiment.",
+  "archive_sha256": {
+    "LICENSE": "e7745c7382f62557aee068fb47e511ad100ac528374fc28c02c53343c1d4cced",
+    "buggy.py.txt": "75e7269b1dab1fa1929767beda265cb8e8200d6bb1c0f2541846e3a9ed08ce02",
+    "fixed.py.txt": "b2f0c7c418d75e89ae43eb3c2ca9cdf5ab99a2316ac49c6ff3fec847f00614ea"
+  },
+  "buggy_revision": "e6f22c652fb537b11f7b51d77b1013d876176512",
+  "eligibility": "development_and_selection_only",
+  "entry": "eta_seconds",
+  "family": "terminal-progress-estimate-integer-display",
+  "fix": "https://github.com/pallets/click/commit/8780a763aab11f69258acccbcb9d0d97e92ebadb",
+  "fixed_revision": "8780a763aab11f69258acccbcb9d0d97e92ebadb",
+  "held": [
+    [
+      2,
+      true
+    ],
+    [
+      8,
+      false
+    ],
+    [
+      22,
+      true
+    ],
+    [
+      31,
+      true
+    ],
+    [
+      40,
+      false
+    ],
+    [
+      119,
+      true
+    ],
+    [
+      121,
+      true
+    ],
+    [
+      128,
+      true
+    ]
+  ],
+  "issue": "https://github.com/pallets/click/commit/8780a763aab11f69258acccbcb9d0d97e92ebadb",
+  "license": "BSD-3-Clause",
+  "partition": "external-selection-click-eta-rounding",
+  "path": "click/_termui_impl.py",
+  "ranges": [
+    [
+      0,
+      128
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int eta_seconds(int half, bool known) {\n    if (!known) return -1;\n    return half / 2;\n}\n",
+  "repository": "pallets/click",
+  "source": "int eta_seconds(int half, bool known) {\n    if (!known) return -1;\n    return half / 2 + 1;\n}\n",
+  "supplied": [
+    [
+      0,
+      true
+    ],
+    [
+      1,
+      true
+    ],
+    [
+      9,
+      false
+    ],
+    [
+      17,
+      true
+    ],
+    [
+      118,
+      true
+    ],
+    [
+      120,
+      true
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

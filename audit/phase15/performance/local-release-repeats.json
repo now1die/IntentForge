@@ -1,0 +1,171 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "viewport": "1440\u00d7900",
+    "motion": "reduce"
+  },
+  "revision": "6ea5d40",
+  "cold_home_lazy_loading": true,
+  "runs": [
+    {
+      "cold-home": {
+        "elapsedMilliseconds": 643,
+        "taskMilliseconds": 464,
+        "heapBytes": 6926676,
+        "heapDeltaBytes": 6315132
+      },
+      "reduced-motion-home-idle": {
+        "elapsedMilliseconds": 1501,
+        "taskMilliseconds": 1,
+        "heapBytes": 6926676,
+        "heapDeltaBytes": 0
+      },
+      "monaco-ready": {
+        "elapsedMilliseconds": 552,
+        "taskMilliseconds": 445,
+        "heapBytes": 18708388,
+        "heapDeltaBytes": 11781712
+      },
+      "repeat-navigation": {
+        "elapsedMilliseconds": 799,
+        "taskMilliseconds": 194,
+        "heapBytes": 18562308,
+        "heapDeltaBytes": -171168
+      },
+      "50-statement-graph": {
+        "elapsedMilliseconds": 151,
+        "taskMilliseconds": 79,
+        "heapBytes": 25504984,
+        "heapDeltaBytes": 1988136
+      },
+      "graph-filter-and-find": {
+        "elapsedMilliseconds": 89,
+        "taskMilliseconds": 76,
+        "heapBytes": 16694384,
+        "heapDeltaBytes": -9493652
+      },
+      "chart-filter-and-cohort": {
+        "elapsedMilliseconds": 39,
+        "taskMilliseconds": 26,
+        "heapBytes": 19557540,
+        "heapDeltaBytes": 898404
+      },
+      "ten-theme-switches": {
+        "elapsedMilliseconds": 294,
+        "taskMilliseconds": 209,
+        "heapBytes": 23011988,
+        "heapDeltaBytes": 3144620
+      }
+    },
+    {
+      "cold-home": {
+        "elapsedMilliseconds": 647,
+        "taskMilliseconds": 428,
+        "heapBytes": 7858768,
+        "heapDeltaBytes": 7247224
+      },
+      "reduced-motion-home-idle": {
+        "elapsedMilliseconds": 1502,
+        "taskMilliseconds": 3,
+        "heapBytes": 8005208,
+        "heapDeltaBytes": -1083732
+      },
+      "monaco-ready": {
+        "elapsedMilliseconds": 463,
+        "taskMilliseconds": 422,
+        "heapBytes": 18434816,
+        "heapDeltaBytes": 10429608
+      },
+      "repeat-navigation": {
+        "elapsedMilliseconds": 860,
+        "taskMilliseconds": 250,
+        "heapBytes": 19441088,
+        "heapDeltaBytes": 1006036
+      },
+      "50-statement-graph": {
+        "elapsedMilliseconds": 120,
+        "taskMilliseconds": 75,
+        "heapBytes": 25827356,
+        "heapDeltaBytes": 1575740
+      },
+      "graph-filter-and-find": {
+        "elapsedMilliseconds": 114,
+        "taskMilliseconds": 101,
+        "heapBytes": 16035004,
+        "heapDeltaBytes": -10039120
+      },
+      "chart-filter-and-cohort": {
+        "elapsedMilliseconds": 46,
+        "taskMilliseconds": 36,
+        "heapBytes": 18926548,
+        "heapDeltaBytes": 893540
+      },
+      "ten-theme-switches": {
+        "elapsedMilliseconds": 293,
+        "taskMilliseconds": 222,
+        "heapBytes": 22419564,
+        "heapDeltaBytes": 3171892
+      }
+    },
+    {
+      "cold-home": {
+        "elapsedMilliseconds": 641,
+        "taskMilliseconds": 440,
+        "heapBytes": 7384960,
+        "heapDeltaBytes": 6772296
+      },
+      "reduced-motion-home-idle": {
+        "elapsedMilliseconds": 1501,
+        "taskMilliseconds": 6,
+        "heapBytes": 7665476,
+        "heapDeltaBytes": 172732
+      },
+      "monaco-ready": {
+        "elapsedMilliseconds": 492,
+        "taskMilliseconds": 448,
+        "heapBytes": 18956096,
+        "heapDeltaBytes": 11290620
+      },
+      "repeat-navigation": {
+        "elapsedMilliseconds": 787,
+        "taskMilliseconds": 205,
+        "heapBytes": 19709444,
+        "heapDeltaBytes": 707852
+      },
+      "50-statement-graph": {
+        "elapsedMilliseconds": 171,
+        "taskMilliseconds": 115,
+        "heapBytes": 26806744,
+        "heapDeltaBytes": 2422600
+      },
+      "graph-filter-and-find": {
+        "elapsedMilliseconds": 77,
+        "taskMilliseconds": 58,
+        "heapBytes": 17100612,
+        "heapDeltaBytes": -10031132
+      },
+      "chart-filter-and-cohort": {
+        "elapsedMilliseconds": 40,
+        "taskMilliseconds": 28,
+        "heapBytes": 19982664,
+        "heapDeltaBytes": 899264
+      },
+      "ten-theme-switches": {
+        "elapsedMilliseconds": 266,
+        "taskMilliseconds": 193,
+        "heapBytes": 23442924,
+        "heapDeltaBytes": 3146084
+      }
+    }
+  ],
+  "median_elapsed_ms": {
+    "cold-home": 643,
+    "reduced-motion-home-idle": 1501,
+    "monaco-ready": 492,
+    "repeat-navigation": 799,
+    "50-statement-graph": 151,
+    "graph-filter-and-find": 89,
+    "chart-filter-and-cohort": 40,
+    "ten-theme-switches": 293
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "configuration_revision": "d218019bec8603b9cdb33de5dd41a61f6ddb7bf8",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 4,
+    "changed_pairs": 54,
+    "changed_supplied": 2,
+    "held": 6,
+    "supplied": 4,
+    "tested_pairs": 150
+  },
+  "manifest_sha256": "7152271809762a6641c6ec19ab9ba13ec2072406d16011334fc09d146f8e7de0",
+  "partition": "documented-zarr-empty-regular-axis-v4",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "zarr-developers/zarr-python",
+  "rows": [
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "unsupported_signature",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "unsupported_signature",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "unsupported_signature",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "unsupported_signature",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    }
+  ],
+  "schema_version": 1
+}

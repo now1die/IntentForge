@@ -1,0 +1,1021 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "engine_sha256": "081a04d4799799709166b485e21dd2f1f6fdcf1f816f7282720df6e32b03b951",
+  "independent_labels": 0,
+  "manifest_sha256": "fce63395432cb0ddaa017058d81ed8b52a8ceccc2528073ee066c735be27ec67",
+  "profile": "phase15-bounded-v4",
+  "scikit_learn": "1.8.0",
+  "scope": "authored development and selection only",
+  "selection": [
+    {
+      "candidates": 1,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      },
+      "family": "reverse-sign-return",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "reverse-sign-return",
+      "matches_reference": true
+    },
+    {
+      "candidates": 5,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 5,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 5,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 5,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 5,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 5,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      },
+      "family": "boolean-and-comparison",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "boolean-and-comparison",
+      "matches_reference": true
+    },
+    {
+      "candidates": 2,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      },
+      "family": "early-return-dependency",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "early-return-dependency",
+      "matches_reference": true
+    },
+    {
+      "candidates": 1,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      },
+      "family": "arithmetic-of-indexed-cells",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "arithmetic-of-indexed-cells",
+      "matches_reference": true
+    },
+    {
+      "candidates": 0,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "same-source-control",
+      "matches_reference": true
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "same-source-control",
+      "matches_reference": true
+    },
+    {
+      "candidates": 0,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "unsupported-mutating-array",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "unsupported-mutating-array",
+      "matches_reference": true
+    },
+    {
+      "candidates": 1,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        }
+      },
+      "family": "selection-scalar-vs-helper",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "selection-scalar-vs-helper",
+      "matches_reference": true
+    },
+    {
+      "candidates": 2,
+      "cohort": "mutation",
+      "comparisons": {
+        "deterministic": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "hybrid_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_cfg": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "logistic_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        },
+        "tree_lexical": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 2,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": false,
+          "top1_exact": false,
+          "top3": true
+        }
+      },
+      "family": "choice-with-missing-contract",
+      "matches_reference": false
+    },
+    {
+      "candidates": 0,
+      "cohort": "control",
+      "comparisons": {
+        "deterministic": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "hybrid_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_cfg": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "logistic_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "tree_lexical": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      },
+      "family": "choice-with-missing-contract",
+      "matches_reference": true
+    }
+  ],
+  "training_candidates": 30,
+  "training_positives": 13
+}

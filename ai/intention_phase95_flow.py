@@ -96,8 +96,10 @@ class FlowProjection(ScalarProjection):
 
     def expression(self, node, locals_, call_depth, depth=0, **flags):
         self.expressions += 1
-        if self.expressions > MAX_TERMS or depth > MAX_DEPTH or monotonic() >= self.deadline:
-            raise ProjectionLimit
+        if self.expressions > MAX_TERMS or depth > MAX_DEPTH:
+            raise ProjectionLimit("expression_size")
+        if monotonic() >= self.deadline:
+            raise ProjectionLimit("expression", deadline=True)
         if isinstance(node, ast.ArrayAccess):
             array = self.binding(node.array)
             if array not in self.array_slots:
@@ -278,14 +280,16 @@ class FlowProjection(ScalarProjection):
             raise UnsupportedProjection
         if name in self.models:
             return self.models[name]
-        if len(self.compiling)>MAX_CALL_DEPTH or len(self.models)+len(self.compiling)>=MAX_FUNCTIONS:
-            raise ProjectionLimit
+        if len(self.compiling)>MAX_CALL_DEPTH:
+            raise ProjectionLimit("compile_call_depth")
+        if len(self.models)+len(self.compiling)>=MAX_FUNCTIONS:
+            raise ProjectionLimit("projected_function_count")
         item = self.functions.get(name)
         if not item or not item.flow.complete or item.function.return_type not in {"int","bool"}:
             raise UnsupportedProjection
         graph = item.flow.graph
         if len(item.reachable)>MAX_BLOCKS:
-            raise ProjectionLimit
+            raise ProjectionLimit("projected_block_count")
         declarations = dict.fromkeys(self.bindings.declaration(node) for node in item.function.parameters)
         arrays = {}
         for block in graph.blocks:
@@ -311,7 +315,7 @@ class FlowProjection(ScalarProjection):
             for block in self.loop_sites(item):
                 loops[block.id] = self.loop_site(item,block,initializations)
             if len(loops)>3:
-                raise ProjectionLimit
+                raise ProjectionLimit("projected_loop_count")
             for block in graph.blocks:
                 if block.id not in item.reachable:
                     continue
@@ -358,14 +362,14 @@ class Sample:
     issue: str | None = None
 
 
-def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None):
+def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None,observe_return=None):
     remaining = MAX_TRANSFERS
     visits, exits, helpers = defaultdict(list), defaultdict(int), defaultdict(int)
 
     def function(label,values,depth,parent=None):
         nonlocal remaining
         if depth>(observer.depth_limit if observer is not None else MAX_CALL_DEPTH):
-            raise ProjectionLimit
+            raise ProjectionLimit("projected_call_depth")
         if observer is not None:
             override = observer.enter(label, values, parent)
             if override is not None:
@@ -402,14 +406,18 @@ def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None)
 
         while True:
             remaining -= 1
-            if remaining<0 or monotonic()>=model.deadline:
-                raise ProjectionLimit
+            if remaining < 0:
+                raise ProjectionLimit("cfg_transfers")
+            if monotonic() >= model.deadline:
+                raise ProjectionLimit("cfg_execution", deadline=True)
             kind, action = item.steps[site]
             edges = item.edges[site]
             evaluate = substitution(facts,changes,resolve=resolve,
                                     on_fault=inspect.fault if inspect is not None else None,
                                     on_compare=inspect.compare if inspect is not None else None)
             if kind=="return":
+                if observe_return is not None:
+                    observe_return(label, site, facts)
                 if trace:
                     exits[f"{label}:return:{site}"] += 1
                 return evaluate(action)
@@ -425,7 +433,7 @@ def project(model,name,args,changes=(),*,trace=False,observer=None,inspect=None)
                             measures[site] = observer.measure(summary, facts)
                         iterations[site] += 1
                         if iterations[site]>MAX_LOOP_POINTS:
-                            raise ProjectionLimit
+                            raise ProjectionLimit("projected_loop_iterations")
                         if trace:
                             visits[(label,site)].append(index)
                     elif trace:

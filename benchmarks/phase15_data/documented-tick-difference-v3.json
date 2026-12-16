@@ -1,0 +1,112 @@
+{
+  "adaptation": "Compare the extracted signed tick-difference operation on 32-bit unsigned timestamps that are multiples of 65536. The Mini-C arguments encode those timestamps as unsigned unit indices from 0 to 65535, and the return expresses the signed native difference in the same units. Scale elimination and positive modular normalization keep all Mini-C intermediates in signed 32-bit range. The translated boundary uses the original 31-bit period and the fixed full 32-bit period. The C replay uses the actual archived macro and function and checks divisions remain exact.",
+  "archive_sha256": {
+    "LICENSE": "3f326290bf4dd097c1b534c75827783b9520a633ae40f4f4b970086f37a5b304",
+    "NOTICE": "9628c275186de89b4754c5c6d59d698f49c4717b7635f0d0df96319f7b557f86",
+    "after.c.txt": "331aa3ff527dff1397381724b3921653da8772ac9325783326badf21058951e1",
+    "before.c.txt": "9bf737159da62aeeee0865ade15ab2a408789d2f54b8f4702b9839c184957a6e"
+  },
+  "buggy_revision": "de1f1dd164958273c4ab62a46fdfe8a2f40ab1cf",
+  "declared_tick_units": [
+    0,
+    1,
+    4096,
+    8192,
+    12288,
+    16384,
+    20480,
+    24576,
+    28672,
+    32768,
+    36864,
+    40960,
+    45056,
+    49152,
+    53248,
+    57344,
+    61440,
+    65535
+  ],
+  "entry": "difference",
+  "family": "modular-clock-difference",
+  "fixed_revision": "b1cdb205ec42181434b2b3699dabd72dc8834e3c",
+  "held": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      16384
+    ],
+    [
+      20480,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      0,
+      32768
+    ],
+    [
+      49152,
+      65535
+    ],
+    [
+      65535,
+      0
+    ],
+    [
+      0,
+      65535
+    ],
+    [
+      53248,
+      20480
+    ],
+    [
+      8192,
+      8192
+    ],
+    [
+      24576,
+      8192
+    ]
+  ],
+  "license": "MIT",
+  "partition": "documented-extension-MicroPython-clock-v3",
+  "path": "shared/runtime/softtimer.c",
+  "reference": "int difference(int later, int earlier) {\n    int delta = later - earlier;\n    return (delta + 98304) % 65536 - 32768;\n}\n",
+  "repository": "micropython/micropython",
+  "source": "int difference(int later, int earlier) {\n    int delta = later - earlier;\n    return (delta + 81920) % 32768 - 16384;\n}\n",
+  "supplied": [
+    [
+      0,
+      0
+    ],
+    [
+      4096,
+      0
+    ],
+    [
+      16384,
+      0
+    ],
+    [
+      0,
+      20480
+    ],
+    [
+      65535,
+      1
+    ]
+  ],
+  "v3_freeze": "ba7faf7"
+}

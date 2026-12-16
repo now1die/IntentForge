@@ -1,0 +1,79 @@
+{
+  "archive_sha256": {
+    "LICENSE": "02bae6f2aba9f527f23f7045de4422890c7ffe91a2bcca6e09764af7f1ec9ae8",
+    "buggy/source/internal/_curry1.js": "471de08b6eba9bdbda8bc3adf75a6c85579abf44b1af9b079b631680d1331bf3",
+    "buggy/source/internal/_curry2.js": "2c8ae1b2f6f1f29ae72507eb2f8affa2d29d7e6d593c74c2ab8b11ab7c077ea0",
+    "buggy/source/internal/_isPlaceholder.js": "f0e59347c4077d5b524cf87afac7f12ff5bb6d05a0664046dcc21057f4451660",
+    "buggy/source/internal/_xdropLast.js": "8ef50fcbd4b0ba885512ce7a6743d4f7fbb21a48a6827309b4a1483ce5188757",
+    "buggy/source/internal/_xfBase.js": "4940a7f86cf2e06b3864588b68b8f8dc3f5626285a71725bc23ca45204b25ba8",
+    "fixed/source/internal/_curry1.js": "471de08b6eba9bdbda8bc3adf75a6c85579abf44b1af9b079b631680d1331bf3",
+    "fixed/source/internal/_curry2.js": "2c8ae1b2f6f1f29ae72507eb2f8affa2d29d7e6d593c74c2ab8b11ab7c077ea0",
+    "fixed/source/internal/_isPlaceholder.js": "f0e59347c4077d5b524cf87afac7f12ff5bb6d05a0664046dcc21057f4451660",
+    "fixed/source/internal/_xdropLast.js": "04df0a2cce56d77e106b73f77a041d11cfd7d94eb58006ee17eb7c99ce64a44a",
+    "fixed/source/internal/_xfBase.js": "4940a7f86cf2e06b3864588b68b8f8dc3f5626285a71725bc23ca45204b25ba8"
+  },
+  "buggy_revision": "aaffe722cadcb366aadf1f547f99195cbdef31fe",
+  "entry": "retained",
+  "family": "zero-capacity-tail-drop-transducer-identity",
+  "fix": "https://github.com/ramda/ramda/commit/cd47cbd2c4debbb188ff8a165de610d325aac674",
+  "fixed_revision": "cd47cbd2c4debbb188ff8a165de610d325aac674",
+  "held": [
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-ramda-zero-drop-transducer-v2",
+  "path": "source/internal/_xdropLast.js",
+  "ranges": [
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "reference": "int retained(int size, int count) {\n    if (count == 0) return size;\n    if (size <= count) return 0;\n    return size - count;\n}\n",
+  "repository": "ramda/ramda",
+  "scope": "Feed dense short integer sequences into the actual transducer with an ordinary collecting reducer. Observe its output length, and verify every fixed output element against the independently expected prefix. Negative drop counts are outside this projection.",
+  "source": "int retained(int size, int count) {\n    if (count == 0) count = 1;\n    if (size <= count) return 0;\n    return size - count;\n}\n",
+  "supplied": [
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

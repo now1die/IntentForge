@@ -1,0 +1,82 @@
+{
+  "archive_sha256": {
+    "LICENSE": "8556288ab58b235b407d929171fd8562a153275dbc0779cf2e28c85ac895d423",
+    "buggy.cjs": "45c17d674493a53174b7e81251aaec8b4d9c301c3352450d030ffb080b20231b",
+    "fixed.cjs": "0eca86926123361cf21e94539ec47571685214098d9fe7603975b64cd8613bdd"
+  },
+  "buggy_revision": "053554503805bc0a31f313a65f2cb6a0ffc5dbea",
+  "entry": "tail_count",
+  "family": "tail-count-negative-slice-origin",
+  "fix": "https://github.com/jashkenas/underscore/commit/05c107576b0bf9ce8e0bdb4433987f70e7e82aa3",
+  "fixed_revision": "05c107576b0bf9ce8e0bdb4433987f70e7e82aa3",
+  "held": [
+    [
+      2,
+      3
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      19
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": {
+    "node": "v24.22.1",
+    "timezone": "UTC"
+  },
+  "partition": "documented-underscore-last-count-v2",
+  "path": "underscore.js",
+  "ranges": [
+    [
+      1,
+      9
+    ],
+    [
+      0,
+      19
+    ]
+  ],
+  "reference": "int tail_count(int size,int count){int start=size-count;if(start<0)start=0;return size-start;}\n",
+  "repository": "jashkenas/underscore",
+  "scope": "Observe suffix length on dense arrays with explicit nonnegative counts. The native replay also checks the returned suffix elements against independent index ranges.",
+  "source": "int tail_count(int size,int count){int start=size-count;if(start<0)start=size+start;if(start<0)start=0;return size-start;}\n",
+  "supplied": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      6,
+      8
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

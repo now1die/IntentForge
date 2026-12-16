@@ -1,0 +1,61 @@
+{
+  "archive_sha256": {
+    "LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "buggy.c": "2283332cfd7736a8a9c252053f24d98752cb4d6e3d4e9c7c0127502b671cf1a1",
+    "fixed.c": "d7135dafe37fbc051072e400bc4a04134a7311006ac601ce5266bd5dfff5cf1f"
+  },
+  "buggy_revision": "90542b9fc42acfefcd85e225727a57d02bc66723",
+  "entry": "sine_half_step",
+  "family": "sine-pi-negative-half-integer-quadrant",
+  "fix": "https://github.com/gnu-mirror-unofficial/gsl/commit/c5f218feb423b870708d1e6b667986e97300dde2",
+  "fixed_revision": "c5f218feb423b870708d1e6b667986e97300dde2",
+  "held": [
+    [
+      -3
+    ],
+    [
+      -5
+    ],
+    [
+      -11
+    ],
+    [
+      -15
+    ],
+    [
+      5
+    ],
+    [
+      0
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "native_toolchain": "cc (Debian 14.2.0-19) 14.2.0",
+  "partition": "documented-gsl-negative-half-sine-v2",
+  "path": "specfunc/sincos_pi.c",
+  "ranges": [
+    [
+      -16,
+      16
+    ]
+  ],
+  "reference": "int sine_half_step(int doubled) {\n    int quotient = doubled / 2;\n    int fraction = doubled % 2;\n    if (fraction == 0) return 0;\n    int sign = 1;\n    if (quotient % 2 != 0) sign = -1;\n    if (fraction < 0) sign = -sign;\n    return sign;\n}\n",
+  "repository": "gnu-mirror-unofficial/gsl",
+  "scope": "Compile the historical gsl_sf_sin_pi_e implementation with equivalent scalar GSL declarations and the system math library. Pass exact integer and half-integer x values encoded as 2*x. Require the native return value to be exactly -1, 0 or 1.",
+  "source": "int sine_half_step(int doubled) {\n    int quotient = doubled / 2;\n    int fraction = doubled % 2;\n    if (fraction == 0) return 0;\n    int sign = 1;\n    if (quotient % 2 != 0) sign = -1;\n    return sign;\n}\n",
+  "supplied": [
+    [
+      -1
+    ],
+    [
+      -7
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

@@ -1,0 +1,328 @@
+{
+  "revision": "ea54897dee5ba23d8302bfce79e742f2448d3634",
+  "chromium": "156.0.8078.79",
+  "mode": "visual",
+  "samples": [
+    {
+      "name": "logical-array-regions",
+      "theme": "light",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "widths": [
+        1920,
+        1920
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "light",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "widths": [
+        1920,
+        1920
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "widths": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "widths": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "widths": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "widths": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "ablation-studies",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "widths": [
+        1280,
+        1280
+      ],
+      "violations": []
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "light",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "widths": [
+        768,
+        768
+      ],
+      "violations": []
+    },
+    {
+      "name": "return-bounds",
+      "theme": "light",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "widths": [
+        768,
+        768
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ],
+      "violations": []
+    },
+    {
+      "name": "ablation-studies",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "graph-focus",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "dark",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "widths": [
+        1920,
+        1920
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "dark",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "widths": [
+        1920,
+        1920
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "widths": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "widths": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "widths": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "widths": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "ablation-studies",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "widths": [
+        1280,
+        1280
+      ],
+      "violations": []
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "dark",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "widths": [
+        768,
+        768
+      ],
+      "violations": []
+    },
+    {
+      "name": "return-bounds",
+      "theme": "dark",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "widths": [
+        768,
+        768
+      ]
+    },
+    {
+      "name": "logical-array-regions",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "return-bounds",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ],
+      "violations": []
+    },
+    {
+      "name": "ablation-studies",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "graph-focus",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "widths": [
+        390,
+        390
+      ],
+      "violations": []
+    }
+  ],
+  "frontendWithAblationHeaderFix": "3d25b92",
+  "availableInput": "Chromium keyboard and emulated viewports"
+}

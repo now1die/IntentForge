@@ -1,0 +1,4949 @@
+{
+  "authored_training_candidates": 30,
+  "profiles": {
+    "bounded-v4": {
+      "explicit_contract": {
+        "case": "documented-ricci-signed-parity-v4",
+        "expression": "n % 2 != 0",
+        "held": 8,
+        "rationale": "Odd signed integers have nonzero remainder on division by two",
+        "results": {
+          "control": {
+            "bounded-v4": {
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "status": "contract_structure_matches"
+            },
+            "shipped-13": {
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "status": "evaluated"
+            }
+          },
+          "defect": {
+            "bounded-v4": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": true,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": true,
+                "top3": true
+              },
+              "status": "compatible_contract"
+            },
+            "shipped-13": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": true,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": true,
+                "top3": true
+              },
+              "status": "evaluated"
+            }
+          }
+        },
+        "supplied": 6
+      },
+      "modes": {
+        "code_only": {
+          "cases": [
+            {
+              "case": "documented-itertools-pad-v4",
+              "family": "double-ended-padded-iteration",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-itertools-pad-v4",
+              "family": "double-ended-padded-iteration",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ricci-signed-parity-v4",
+              "family": "negative-integer-parity-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ricci-signed-parity-v4",
+              "family": "negative-integer-parity-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-phaser-zero-selection-v4",
+              "family": "collection-selection-falsy-value-preservation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-phaser-zero-selection-v4",
+              "family": "collection-selection-falsy-value-preservation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-luanti-trailing-split-v4",
+              "family": "literal-tokenization-trailing-empty-field",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-luanti-trailing-split-v4",
+              "family": "literal-tokenization-trailing-empty-field",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tennis-round-robin-v4",
+              "family": "round-robin-circle-pair-offset",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tennis-round-robin-v4",
+              "family": "round-robin-circle-pair-offset",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-hpx-empty-any-of-v4",
+              "family": "empty-interval-existential-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-hpx-empty-any-of-v4",
+              "family": "empty-interval-existential-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-simple-statistics-quartile-v4",
+              "family": "nonmedian-linear-order-statistic-interpolation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-simple-statistics-quartile-v4",
+              "family": "nonmedian-linear-order-statistic-interpolation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-es-toolkit-pull-at-v4",
+              "family": "mutating-multiple-relative-index-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-es-toolkit-pull-at-v4",
+              "family": "mutating-multiple-relative-index-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-humanize-whole-year-rounding-v4",
+              "family": "whole-year-display-nearest-rounding",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-humanize-whole-year-rounding-v4",
+              "family": "whole-year-display-nearest-rounding",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-d3-histogram-upper-threshold-v4",
+              "family": "closed-domain-histogram-threshold-trimming",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-d3-histogram-upper-threshold-v4",
+              "family": "closed-domain-histogram-threshold-trimming",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-networkx-aperiodic-connectivity-v4",
+              "family": "directed-graph-period-strong-connectivity-precondition",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-networkx-aperiodic-connectivity-v4",
+              "family": "directed-graph-period-strong-connectivity-precondition",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mljs-triangular-matrix-power-v4",
+              "family": "triangular-matrix-power-squaring-terminal-bit",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mljs-triangular-matrix-power-v4",
+              "family": "triangular-matrix-power-squaring-terminal-bit",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-zarr-empty-regular-axis-v4",
+              "family": "regular-grid-zero-extent-cardinality",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-zarr-empty-regular-axis-v4",
+              "family": "regular-grid-zero-extent-cardinality",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-fpdf2-rounded-radius-v4",
+              "family": "rectangle-corner-radius-geometric-clamp",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-fpdf2-rounded-radius-v4",
+              "family": "rectangle-corner-radius-geometric-clamp",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-transitions-enum-removal-v4",
+              "family": "state-transition-removal-string-subclass-enum-dispatch",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-transitions-enum-removal-v4",
+              "family": "state-transition-removal-string-subclass-enum-dispatch",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pydantic-zero-interval-bound-v4",
+              "family": "interval-validator-zero-endpoint-presence",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pydantic-zero-interval-bound-v4",
+              "family": "interval-validator-zero-endpoint-presence",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-xarray-signed-zero-padding-v4",
+              "family": "signed-string-zero-padding-position",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-xarray-signed-zero-padding-v4",
+              "family": "signed-string-zero-padding-position",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pretty-ms-minute-rollover-v4",
+              "family": "displayed-second-rounding-carries-minute",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pretty-ms-minute-rollover-v4",
+              "family": "displayed-second-rounding-carries-minute",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pillow-zero-height-thumbnail-v4",
+              "family": "thumbnail-aspect-ratio-zero-target-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pillow-zero-height-thumbnail-v4",
+              "family": "thumbnail-aspect-ratio-zero-target-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-jsonschema-prefix-item-path-v4",
+              "family": "tuple-prefix-validation-instance-error-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-jsonschema-prefix-item-path-v4",
+              "family": "tuple-prefix-validation-instance-error-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            }
+          ],
+          "step_budget": {
+            "bounded-v4": {
+              "no_candidate": 40
+            },
+            "shipped-13": {
+              "no_candidate": 40
+            }
+          },
+          "summary": {
+            "matched_controls": 20,
+            "matched_defects": 20,
+            "rankers": {
+              "deterministic": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "hybrid_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "logistic_cfg": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "logistic_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "tree_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              }
+            }
+          }
+        },
+        "examples": {
+          "cases": [
+            {
+              "case": "documented-itertools-pad-v4",
+              "family": "double-ended-padded-iteration",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-itertools-pad-v4",
+              "family": "double-ended-padded-iteration",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ricci-signed-parity-v4",
+              "family": "negative-integer-parity-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ricci-signed-parity-v4",
+              "family": "negative-integer-parity-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-phaser-zero-selection-v4",
+              "family": "collection-selection-falsy-value-preservation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-phaser-zero-selection-v4",
+              "family": "collection-selection-falsy-value-preservation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-luanti-trailing-split-v4",
+              "family": "literal-tokenization-trailing-empty-field",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "MISMATCHES_SUPPLIED_TESTS",
+                "shipped-13": "MISMATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-luanti-trailing-split-v4",
+              "family": "literal-tokenization-trailing-empty-field",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tennis-round-robin-v4",
+              "family": "round-robin-circle-pair-offset",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-tennis-round-robin-v4",
+              "family": "round-robin-circle-pair-offset",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-hpx-empty-any-of-v4",
+              "family": "empty-interval-existential-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-hpx-empty-any-of-v4",
+              "family": "empty-interval-existential-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-simple-statistics-quartile-v4",
+              "family": "nonmedian-linear-order-statistic-interpolation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-simple-statistics-quartile-v4",
+              "family": "nonmedian-linear-order-statistic-interpolation",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-es-toolkit-pull-at-v4",
+              "family": "mutating-multiple-relative-index-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-es-toolkit-pull-at-v4",
+              "family": "mutating-multiple-relative-index-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-humanize-whole-year-rounding-v4",
+              "family": "whole-year-display-nearest-rounding",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-humanize-whole-year-rounding-v4",
+              "family": "whole-year-display-nearest-rounding",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-d3-histogram-upper-threshold-v4",
+              "family": "closed-domain-histogram-threshold-trimming",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "MATCHES_SUPPLIED_TESTS",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-d3-histogram-upper-threshold-v4",
+              "family": "closed-domain-histogram-threshold-trimming",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-networkx-aperiodic-connectivity-v4",
+              "family": "directed-graph-period-strong-connectivity-precondition",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-networkx-aperiodic-connectivity-v4",
+              "family": "directed-graph-period-strong-connectivity-precondition",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mljs-triangular-matrix-power-v4",
+              "family": "triangular-matrix-power-squaring-terminal-bit",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mljs-triangular-matrix-power-v4",
+              "family": "triangular-matrix-power-squaring-terminal-bit",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-zarr-empty-regular-axis-v4",
+              "family": "regular-grid-zero-extent-cardinality",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-zarr-empty-regular-axis-v4",
+              "family": "regular-grid-zero-extent-cardinality",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-fpdf2-rounded-radius-v4",
+              "family": "rectangle-corner-radius-geometric-clamp",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "MISMATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-fpdf2-rounded-radius-v4",
+              "family": "rectangle-corner-radius-geometric-clamp",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-transitions-enum-removal-v4",
+              "family": "state-transition-removal-string-subclass-enum-dispatch",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "MISMATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-transitions-enum-removal-v4",
+              "family": "state-transition-removal-string-subclass-enum-dispatch",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pydantic-zero-interval-bound-v4",
+              "family": "interval-validator-zero-endpoint-presence",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pydantic-zero-interval-bound-v4",
+              "family": "interval-validator-zero-endpoint-presence",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-xarray-signed-zero-padding-v4",
+              "family": "signed-string-zero-padding-position",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-xarray-signed-zero-padding-v4",
+              "family": "signed-string-zero-padding-position",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pretty-ms-minute-rollover-v4",
+              "family": "displayed-second-rounding-carries-minute",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pretty-ms-minute-rollover-v4",
+              "family": "displayed-second-rounding-carries-minute",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pillow-zero-height-thumbnail-v4",
+              "family": "thumbnail-aspect-ratio-zero-target-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pillow-zero-height-thumbnail-v4",
+              "family": "thumbnail-aspect-ratio-zero-target-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-jsonschema-prefix-item-path-v4",
+              "family": "tuple-prefix-validation-instance-error-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-jsonschema-prefix-item-path-v4",
+              "family": "tuple-prefix-validation-instance-error-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "bounded-v4": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            }
+          ],
+          "step_budget": {
+            "bounded-v4": {
+              "MATCHES_SUPPLIED_TESTS": 1,
+              "MISMATCHES_SUPPLIED_TESTS": 1,
+              "no_candidate": 38
+            },
+            "shipped-13": {
+              "MATCHES_SUPPLIED_TESTS": 2,
+              "MISMATCHES_SUPPLIED_TESTS": 3,
+              "no_candidate": 35
+            }
+          },
+          "summary": {
+            "matched_controls": 20,
+            "matched_defects": 20,
+            "rankers": {
+              "deterministic": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 1,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 1,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.008881,
+                      0.236136
+                    ],
+                    "shipped": [
+                      0.008881,
+                      0.236136
+                    ]
+                  }
+                },
+                "pool_recall": 1,
+                "top1": 1,
+                "top1_exact": 1,
+                "top3": 1
+              },
+              "hybrid_lexical": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 1,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 1,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.008881,
+                      0.236136
+                    ],
+                    "shipped": [
+                      0.008881,
+                      0.236136
+                    ]
+                  }
+                },
+                "pool_recall": 1,
+                "top1": 1,
+                "top1_exact": 1,
+                "top3": 1
+              },
+              "logistic_cfg": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 1,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 1,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.008881,
+                      0.236136
+                    ],
+                    "shipped": [
+                      0.008881,
+                      0.236136
+                    ]
+                  }
+                },
+                "pool_recall": 1,
+                "top1": 1,
+                "top1_exact": 1,
+                "top3": 1
+              },
+              "logistic_lexical": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 1,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 1,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.008881,
+                      0.236136
+                    ],
+                    "shipped": [
+                      0.008881,
+                      0.236136
+                    ]
+                  }
+                },
+                "pool_recall": 1,
+                "top1": 1,
+                "top1_exact": 1,
+                "top3": 1
+              },
+              "tree_lexical": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 1,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 1,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.008881,
+                      0.236136
+                    ],
+                    "shipped": [
+                      0.008881,
+                      0.236136
+                    ]
+                  }
+                },
+                "pool_recall": 1,
+                "top1": 1,
+                "top1_exact": 1,
+                "top3": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "contractual-v3": {
+      "explicit_contract": {
+        "case": "documented-tick-difference-v3",
+        "expression": "(later - earlier + 98304) % 65536 - 32768",
+        "held": 12,
+        "rationale": "Signed modular distance on a 65536-tick ring",
+        "results": {
+          "control": {
+            "contractual-v3": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "status": "compatible_contract"
+            },
+            "shipped-13": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": true,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "status": "evaluated"
+            }
+          },
+          "defect": {
+            "contractual-v3": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "status": "compatible_contract"
+            },
+            "shipped-13": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "status": "evaluated"
+            }
+          }
+        },
+        "supplied": 5
+      },
+      "modes": {
+        "code_only": {
+          "cases": [
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cyberchef-median-v3",
+              "family": "median-sorting-guard",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cyberchef-median-v3",
+              "family": "median-sorting-guard",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-llama-cpp-slice-v3",
+              "family": "negative-slice-explicit-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-llama-cpp-slice-v3",
+              "family": "negative-slice-explicit-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-commons-numbers-fraction-v3",
+              "family": "signed-rational-comparison",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-commons-numbers-fraction-v3",
+              "family": "signed-rational-comparison",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-go-binomial-v3",
+              "family": "binomial-invalid-selection-count",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-go-binomial-v3",
+              "family": "binomial-invalid-selection-count",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-julia-mod1-v3",
+              "family": "one-based-signed-modulo",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-julia-mod1-v3",
+              "family": "one-based-signed-modulo",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pandas-year-range-v3",
+              "family": "calendar-window-inclusive-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pandas-year-range-v3",
+              "family": "calendar-window-inclusive-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mathjs-sparse-gcd-v3",
+              "family": "sparse-missing-cell-signed-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mathjs-sparse-gcd-v3",
+              "family": "sparse-missing-cell-signed-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dart-more-lcm-v3",
+              "family": "lcm-signed-product-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dart-more-lcm-v3",
+              "family": "lcm-signed-product-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ray-bisect-indices-v3",
+              "family": "parallel-partition-known-endpoint-avoidance",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ray-bisect-indices-v3",
+              "family": "parallel-partition-known-endpoint-avoidance",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-sdl-scissor-edges-v3",
+              "family": "rectangle-inclusive-hardware-scissor-edges",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-sdl-scissor-edges-v3",
+              "family": "rectangle-inclusive-hardware-scissor-edges",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-qutebrowser-tab-parity-v3",
+              "family": "display-style-one-based-position-parity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-qutebrowser-tab-parity-v3",
+              "family": "display-style-one-based-position-parity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-petgraph-node-bound-v3",
+              "family": "stable-graph-empty-live-node-bound",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-petgraph-node-bound-v3",
+              "family": "stable-graph-empty-live-node-bound",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-htop-uid-width-v3",
+              "family": "decimal-display-column-width-at-power-of-ten",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-htop-uid-width-v3",
+              "family": "decimal-display-column-width-at-power-of-ten",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-matplotlib-terminal-glyph-v3",
+              "family": "font-width-table-last-glyph-inclusion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-matplotlib-terminal-glyph-v3",
+              "family": "font-width-table-last-glyph-inclusion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gnucash-fiscal-quarter-v3",
+              "family": "fiscal-quarter-relative-anchor",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gnucash-fiscal-quarter-v3",
+              "family": "fiscal-quarter-relative-anchor",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dask-rolling-lookback-v3",
+              "family": "distributed-rolling-previous-partition-lookback",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dask-rolling-lookback-v3",
+              "family": "distributed-rolling-previous-partition-lookback",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-three-keyframe-origin-v3",
+              "family": "animation-affine-keyframe-origin-transform",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-three-keyframe-origin-v3",
+              "family": "animation-affine-keyframe-origin-transform",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-openttd-road-snow-v3",
+              "family": "terrain-foundation-snowline-reference-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-openttd-road-snow-v3",
+              "family": "terrain-foundation-snowline-reference-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-processing-stack-lines-v3",
+              "family": "stack-diagnostic-editor-line-coordinate-conversion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-processing-stack-lines-v3",
+              "family": "stack-diagnostic-editor-line-coordinate-conversion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            }
+          ],
+          "step_budget": {
+            "contractual-v3": {
+              "no_candidate": 40
+            },
+            "shipped-13": {
+              "no_candidate": 40
+            }
+          },
+          "summary": {
+            "matched_controls": 20,
+            "matched_defects": 20,
+            "rankers": {
+              "deterministic": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "hybrid_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "logistic_cfg": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "logistic_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "tree_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              }
+            }
+          }
+        },
+        "examples": {
+          "cases": [
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cyberchef-median-v3",
+              "family": "median-sorting-guard",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "MATCHES_SUPPLIED_TESTS",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cyberchef-median-v3",
+              "family": "median-sorting-guard",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-llama-cpp-slice-v3",
+              "family": "negative-slice-explicit-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-llama-cpp-slice-v3",
+              "family": "negative-slice-explicit-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-commons-numbers-fraction-v3",
+              "family": "signed-rational-comparison",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-commons-numbers-fraction-v3",
+              "family": "signed-rational-comparison",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-go-binomial-v3",
+              "family": "binomial-invalid-selection-count",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "STEP_LIMIT",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-go-binomial-v3",
+              "family": "binomial-invalid-selection-count",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-julia-mod1-v3",
+              "family": "one-based-signed-modulo",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "MISMATCHES_SUPPLIED_TESTS",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-julia-mod1-v3",
+              "family": "one-based-signed-modulo",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pandas-year-range-v3",
+              "family": "calendar-window-inclusive-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-pandas-year-range-v3",
+              "family": "calendar-window-inclusive-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mathjs-sparse-gcd-v3",
+              "family": "sparse-missing-cell-signed-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mathjs-sparse-gcd-v3",
+              "family": "sparse-missing-cell-signed-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dart-more-lcm-v3",
+              "family": "lcm-signed-product-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dart-more-lcm-v3",
+              "family": "lcm-signed-product-normalization",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ray-bisect-indices-v3",
+              "family": "parallel-partition-known-endpoint-avoidance",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ray-bisect-indices-v3",
+              "family": "parallel-partition-known-endpoint-avoidance",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-sdl-scissor-edges-v3",
+              "family": "rectangle-inclusive-hardware-scissor-edges",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-sdl-scissor-edges-v3",
+              "family": "rectangle-inclusive-hardware-scissor-edges",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-qutebrowser-tab-parity-v3",
+              "family": "display-style-one-based-position-parity",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "MATCHES_SUPPLIED_TESTS",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-qutebrowser-tab-parity-v3",
+              "family": "display-style-one-based-position-parity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-petgraph-node-bound-v3",
+              "family": "stable-graph-empty-live-node-bound",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "MATCHES_SUPPLIED_TESTS",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-petgraph-node-bound-v3",
+              "family": "stable-graph-empty-live-node-bound",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-htop-uid-width-v3",
+              "family": "decimal-display-column-width-at-power-of-ten",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-htop-uid-width-v3",
+              "family": "decimal-display-column-width-at-power-of-ten",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-matplotlib-terminal-glyph-v3",
+              "family": "font-width-table-last-glyph-inclusion",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "MATCHES_SUPPLIED_TESTS",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-matplotlib-terminal-glyph-v3",
+              "family": "font-width-table-last-glyph-inclusion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gnucash-fiscal-quarter-v3",
+              "family": "fiscal-quarter-relative-anchor",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gnucash-fiscal-quarter-v3",
+              "family": "fiscal-quarter-relative-anchor",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dask-rolling-lookback-v3",
+              "family": "distributed-rolling-previous-partition-lookback",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-dask-rolling-lookback-v3",
+              "family": "distributed-rolling-previous-partition-lookback",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-three-keyframe-origin-v3",
+              "family": "animation-affine-keyframe-origin-transform",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-three-keyframe-origin-v3",
+              "family": "animation-affine-keyframe-origin-transform",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-openttd-road-snow-v3",
+              "family": "terrain-foundation-snowline-reference-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "MISMATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-openttd-road-snow-v3",
+              "family": "terrain-foundation-snowline-reference-height",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-processing-stack-lines-v3",
+              "family": "stack-diagnostic-editor-line-coordinate-conversion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-processing-stack-lines-v3",
+              "family": "stack-diagnostic-editor-line-coordinate-conversion",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "contractual-v3": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            }
+          ],
+          "step_budget": {
+            "contractual-v3": {
+              "MATCHES_SUPPLIED_TESTS": 4,
+              "MISMATCHES_SUPPLIED_TESTS": 1,
+              "STEP_LIMIT": 1,
+              "no_candidate": 34
+            },
+            "shipped-13": {
+              "MATCHES_SUPPLIED_TESTS": 3,
+              "MISMATCHES_SUPPLIED_TESTS": 1,
+              "no_candidate": 36
+            }
+          },
+          "summary": {
+            "matched_controls": 20,
+            "matched_defects": 20,
+            "rankers": {
+              "deterministic": {
+                "abstained": 14,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 5,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 5,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.11186,
+                      0.468705
+                    ],
+                    "shipped": [
+                      0.11186,
+                      0.468705
+                    ]
+                  }
+                },
+                "pool_recall": 5,
+                "top1": 5,
+                "top1_exact": 1,
+                "top3": 5
+              },
+              "hybrid_lexical": {
+                "abstained": 14,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 5,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 5,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.11186,
+                      0.468705
+                    ],
+                    "shipped": [
+                      0.11186,
+                      0.468705
+                    ]
+                  }
+                },
+                "pool_recall": 5,
+                "top1": 5,
+                "top1_exact": 1,
+                "top3": 5
+              },
+              "logistic_cfg": {
+                "abstained": 14,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 5,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 5,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.11186,
+                      0.468705
+                    ],
+                    "shipped": [
+                      0.11186,
+                      0.468705
+                    ]
+                  }
+                },
+                "pool_recall": 5,
+                "top1": 5,
+                "top1_exact": 1,
+                "top3": 5
+              },
+              "logistic_lexical": {
+                "abstained": 14,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 5,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 5,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.11186,
+                      0.468705
+                    ],
+                    "shipped": [
+                      0.11186,
+                      0.468705
+                    ]
+                  }
+                },
+                "pool_recall": 5,
+                "top1": 5,
+                "top1_exact": 1,
+                "top3": 5
+              },
+              "tree_lexical": {
+                "abstained": 14,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 5,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 5,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.11186,
+                      0.468705
+                    ],
+                    "shipped": [
+                      0.11186,
+                      0.468705
+                    ]
+                  }
+                },
+                "pool_recall": 5,
+                "top1": 5,
+                "top1_exact": 1,
+                "top3": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    "semantic-v2": {
+      "explicit_contract": {
+        "case": "documented-narwhals-duration-seconds-v2",
+        "expression": "n",
+        "held": 8,
+        "rationale": "Nonnegative elapsed whole seconds",
+        "results": {
+          "control": {
+            "semantic-v2": {
+              "status": "unsupported_explicit_contract"
+            },
+            "shipped-13": {
+              "metrics": {
+                "abstained": true,
+                "any_supplied": false,
+                "emitted": 0,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": false,
+                "top1": false,
+                "top1_exact": false,
+                "top3": false
+              },
+              "status": "evaluated"
+            }
+          },
+          "defect": {
+            "semantic-v2": {
+              "status": "unsupported_explicit_contract"
+            },
+            "shipped-13": {
+              "metrics": {
+                "abstained": false,
+                "any_supplied": true,
+                "emitted": 1,
+                "false_alert": false,
+                "pool_exact": false,
+                "pool_recall": true,
+                "top1": true,
+                "top1_exact": false,
+                "top3": true
+              },
+              "status": "evaluated"
+            }
+          }
+        },
+        "supplied": 6
+      },
+      "modes": {
+        "code_only": {
+          "cases": [
+            {
+              "case": "documented-extension-v2",
+              "family": "lookup-table-initialization-boundary",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-extension-v2",
+              "family": "lookup-table-initialization-boundary",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-prime-cache-v2",
+              "family": "prime-cache-growth",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-prime-cache-v2",
+              "family": "prime-cache-growth",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-bit-width-v2",
+              "family": "bit-width-representability",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-bit-width-v2",
+              "family": "bit-width-representability",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cpython-tier-thresholds-v2",
+              "family": "adaptive-initial-countdown-threshold",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cpython-tier-thresholds-v2",
+              "family": "adaptive-initial-countdown-threshold",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-googletest-shard-display-v2",
+              "family": "test-shard-message-one-based-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-googletest-shard-display-v2",
+              "family": "test-shard-message-one-based-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-narwhals-duration-seconds-v2",
+              "family": "duration-seconds-lost-whole-hours",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-narwhals-duration-seconds-v2",
+              "family": "duration-seconds-lost-whole-hours",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-underscore-last-count-v2",
+              "family": "tail-count-negative-slice-origin",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-underscore-last-count-v2",
+              "family": "tail-count-negative-slice-origin",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-date-fns-weekend-endpoint-v2",
+              "family": "business-day-exclusive-weekend-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-date-fns-weekend-endpoint-v2",
+              "family": "business-day-exclusive-weekend-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-moment-offset-range-v2",
+              "family": "signed-timezone-offset-field-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-moment-offset-range-v2",
+              "family": "signed-timezone-offset-field-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ramda-zero-drop-transducer-v2",
+              "family": "zero-capacity-tail-drop-transducer-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ramda-zero-drop-transducer-v2",
+              "family": "zero-capacity-tail-drop-transducer-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-toolz-iterator-accumulation-v2",
+              "family": "single-pass-inclusive-prefix-reduction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-toolz-iterator-accumulation-v2",
+              "family": "single-pass-inclusive-prefix-reduction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mpmath-mantissa-type-v2",
+              "family": "binary-mantissa-type-preserving-construction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mpmath-mantissa-type-v2",
+              "family": "binary-mantissa-type-preserving-construction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-python-future-reciprocal-power-v2",
+              "family": "reflected-integer-power-preserves-fractional-result",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-python-future-reciprocal-power-v2",
+              "family": "reflected-integer-power-preserves-fractional-result",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yargs-leading-zero-decimal-v2",
+              "family": "decimal-token-leading-zero-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yargs-leading-zero-decimal-v2",
+              "family": "decimal-token-leading-zero-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yup-iso-milliseconds-v2",
+              "family": "three-digit-iso-millisecond-leading-zero-retention",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yup-iso-milliseconds-v2",
+              "family": "three-digit-iso-millisecond-leading-zero-retention",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-nunjucks-explicit-zero-stop-v2",
+              "family": "template-range-omission-versus-explicit-zero-stop",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-nunjucks-explicit-zero-stop-v2",
+              "family": "template-range-omission-versus-explicit-zero-stop",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gsl-negative-half-sine-v2",
+              "family": "sine-pi-negative-half-integer-quadrant",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gsl-negative-half-sine-v2",
+              "family": "sine-pi-negative-half-integer-quadrant",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-arrow-reflected-time-difference-v2",
+              "family": "reflected-aware-datetime-subtraction-order",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-arrow-reflected-time-difference-v2",
+              "family": "reflected-aware-datetime-subtraction-order",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-numeral-zero-byte-suffix-v2",
+              "family": "zero-byte-quantity-unit-suffix",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-numeral-zero-byte-suffix-v2",
+              "family": "zero-byte-quantity-unit-suffix",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            }
+          ],
+          "step_budget": {
+            "semantic-v2": {
+              "no_candidate": 40
+            },
+            "shipped-13": {
+              "no_candidate": 40
+            }
+          },
+          "summary": {
+            "matched_controls": 20,
+            "matched_defects": 20,
+            "rankers": {
+              "deterministic": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "hybrid_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "logistic_cfg": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "logistic_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              },
+              "tree_lexical": {
+                "abstained": 20,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 0,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 0,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0,
+                      0.16113
+                    ],
+                    "shipped": [
+                      0,
+                      0.16113
+                    ]
+                  }
+                },
+                "pool_recall": 0,
+                "top1": 0,
+                "top1_exact": 0,
+                "top3": 0
+              }
+            }
+          }
+        },
+        "examples": {
+          "cases": [
+            {
+              "case": "documented-extension-v2",
+              "family": "lookup-table-initialization-boundary",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": false,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "STEP_LIMIT",
+                "shipped-13": "STEP_LIMIT"
+              }
+            },
+            {
+              "case": "documented-extension-v2",
+              "family": "lookup-table-initialization-boundary",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-prime-cache-v2",
+              "family": "prime-cache-growth",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-prime-cache-v2",
+              "family": "prime-cache-growth",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-bit-width-v2",
+              "family": "bit-width-representability",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-bit-width-v2",
+              "family": "bit-width-representability",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-tick-difference-v3",
+              "family": "modular-clock-difference",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cpython-tier-thresholds-v2",
+              "family": "adaptive-initial-countdown-threshold",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-cpython-tier-thresholds-v2",
+              "family": "adaptive-initial-countdown-threshold",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-googletest-shard-display-v2",
+              "family": "test-shard-message-one-based-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-googletest-shard-display-v2",
+              "family": "test-shard-message-one-based-index",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-narwhals-duration-seconds-v2",
+              "family": "duration-seconds-lost-whole-hours",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-narwhals-duration-seconds-v2",
+              "family": "duration-seconds-lost-whole-hours",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-underscore-last-count-v2",
+              "family": "tail-count-negative-slice-origin",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-underscore-last-count-v2",
+              "family": "tail-count-negative-slice-origin",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-date-fns-weekend-endpoint-v2",
+              "family": "business-day-exclusive-weekend-endpoint",
+              "rankings": {
+                "deterministic": true,
+                "hybrid_lexical": true,
+                "logistic_cfg": true,
+                "logistic_lexical": true,
+                "tree_lexical": true
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "MATCHES_SUPPLIED_TESTS",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-date-fns-weekend-endpoint-v2",
+              "family": "business-day-exclusive-weekend-endpoint",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-moment-offset-range-v2",
+              "family": "signed-timezone-offset-field-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-moment-offset-range-v2",
+              "family": "signed-timezone-offset-field-bounds",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-ramda-zero-drop-transducer-v2",
+              "family": "zero-capacity-tail-drop-transducer-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "MISMATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-ramda-zero-drop-transducer-v2",
+              "family": "zero-capacity-tail-drop-transducer-identity",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-toolz-iterator-accumulation-v2",
+              "family": "single-pass-inclusive-prefix-reduction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-toolz-iterator-accumulation-v2",
+              "family": "single-pass-inclusive-prefix-reduction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mpmath-mantissa-type-v2",
+              "family": "binary-mantissa-type-preserving-construction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-mpmath-mantissa-type-v2",
+              "family": "binary-mantissa-type-preserving-construction",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-python-future-reciprocal-power-v2",
+              "family": "reflected-integer-power-preserves-fractional-result",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-python-future-reciprocal-power-v2",
+              "family": "reflected-integer-power-preserves-fractional-result",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yargs-leading-zero-decimal-v2",
+              "family": "decimal-token-leading-zero-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yargs-leading-zero-decimal-v2",
+              "family": "decimal-token-leading-zero-classification",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yup-iso-milliseconds-v2",
+              "family": "three-digit-iso-millisecond-leading-zero-retention",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-yup-iso-milliseconds-v2",
+              "family": "three-digit-iso-millisecond-leading-zero-retention",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-nunjucks-explicit-zero-stop-v2",
+              "family": "template-range-omission-versus-explicit-zero-stop",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-nunjucks-explicit-zero-stop-v2",
+              "family": "template-range-omission-versus-explicit-zero-stop",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gsl-negative-half-sine-v2",
+              "family": "sine-pi-negative-half-integer-quadrant",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-gsl-negative-half-sine-v2",
+              "family": "sine-pi-negative-half-integer-quadrant",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-arrow-reflected-time-difference-v2",
+              "family": "reflected-aware-datetime-subtraction-order",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-arrow-reflected-time-difference-v2",
+              "family": "reflected-aware-datetime-subtraction-order",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            },
+            {
+              "case": "documented-numeral-zero-byte-suffix-v2",
+              "family": "zero-byte-quantity-unit-suffix",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "defect",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "MATCHES_SUPPLIED_TESTS"
+              }
+            },
+            {
+              "case": "documented-numeral-zero-byte-suffix-v2",
+              "family": "zero-byte-quantity-unit-suffix",
+              "rankings": {
+                "deterministic": false,
+                "hybrid_lexical": false,
+                "logistic_cfg": false,
+                "logistic_lexical": false,
+                "tree_lexical": false
+              },
+              "side": "control",
+              "step_budget_outcomes": {
+                "semantic-v2": "no_candidate",
+                "shipped-13": "no_candidate"
+              }
+            }
+          ],
+          "step_budget": {
+            "semantic-v2": {
+              "MATCHES_SUPPLIED_TESTS": 1,
+              "STEP_LIMIT": 1,
+              "no_candidate": 38
+            },
+            "shipped-13": {
+              "MATCHES_SUPPLIED_TESTS": 2,
+              "MISMATCHES_SUPPLIED_TESTS": 1,
+              "STEP_LIMIT": 1,
+              "no_candidate": 36
+            }
+          },
+          "summary": {
+            "matched_controls": 20,
+            "matched_defects": 20,
+            "rankers": {
+              "deterministic": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 2,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 2,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.027866,
+                      0.301038
+                    ],
+                    "shipped": [
+                      0.027866,
+                      0.301038
+                    ]
+                  }
+                },
+                "pool_recall": 2,
+                "top1": 2,
+                "top1_exact": 1,
+                "top3": 2
+              },
+              "hybrid_lexical": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 2,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 2,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.027866,
+                      0.301038
+                    ],
+                    "shipped": [
+                      0.027866,
+                      0.301038
+                    ]
+                  }
+                },
+                "pool_recall": 2,
+                "top1": 2,
+                "top1_exact": 1,
+                "top3": 2
+              },
+              "logistic_cfg": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 1,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 2,
+                  "shipped_only": 1,
+                  "wilson_95": {
+                    "experimental": [
+                      0.008881,
+                      0.236136
+                    ],
+                    "shipped": [
+                      0.027866,
+                      0.301038
+                    ]
+                  }
+                },
+                "pool_recall": 2,
+                "top1": 1,
+                "top1_exact": 0,
+                "top3": 2
+              },
+              "logistic_lexical": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 2,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 2,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.027866,
+                      0.301038
+                    ],
+                    "shipped": [
+                      0.027866,
+                      0.301038
+                    ]
+                  }
+                },
+                "pool_recall": 2,
+                "top1": 2,
+                "top1_exact": 0,
+                "top3": 2
+              },
+              "tree_lexical": {
+                "abstained": 18,
+                "false_alert": 0,
+                "paired_top1": {
+                  "exact_paired_p": 1.0,
+                  "experimental": 2,
+                  "experimental_only": 0,
+                  "pairs": 20,
+                  "shipped": 2,
+                  "shipped_only": 0,
+                  "wilson_95": {
+                    "experimental": [
+                      0.027866,
+                      0.301038
+                    ],
+                    "shipped": [
+                      0.027866,
+                      0.301038
+                    ]
+                  }
+                },
+                "pool_recall": 2,
+                "top1": 2,
+                "top1_exact": 1,
+                "top3": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "resource_scope": "One local generation call per source and mode. Step budget applies to held-out verification of the archived top candidate.",
+  "status_scope": "Timed generation uses a two-second local watchdog. Analysis-limited remains a combined engine status. Total-process memory was not measured.",
+  "step_budget": 256,
+  "training": "Existing bounded ranking recipe refit on authored development only",
+  "version": 1
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "build": "Phase 15",
+    "state": "Scoped dataflow and collapsed dependency component",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 28
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Scoped dataflow and collapsed dependency component",
+    "theme": "light",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 26
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Scoped dataflow and collapsed dependency component",
+    "theme": "light",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 27
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Scoped dataflow and collapsed dependency component",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 28
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Scoped dataflow and collapsed dependency component",
+    "theme": "dark",
+    "width": [
+      768,
+      768
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 26
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Scoped dataflow and collapsed dependency component",
+    "theme": "dark",
+    "width": [
+      390,
+      390
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 27
+      }
+    ]
+  }
+]

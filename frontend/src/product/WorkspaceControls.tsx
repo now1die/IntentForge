@@ -1,3 +1,4 @@
+import type { ExperimentProfile } from "../types/intelligence";
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowsOut, Copy, X } from "@phosphor-icons/react";
 
@@ -114,4 +115,14 @@ export function Splitter({ label, layout, align = "end" }: { label: string; layo
       if (origin) update(origin.size + direction * (event.clientX - origin.x) * 100 / origin.width);
     }}
     onLostPointerCapture={() => { start.current = null; save(); }}/>;
+}
+
+
+export function ExperimentProfileSelect({value,onChange}:{
+  value:ExperimentProfile; onChange:(value:ExperimentProfile)=>void;
+}) {
+  return <label>Experimental profile <select aria-label="Experimental profile" value={value} onChange={event=>onChange(event.target.value as ExperimentProfile)}>
+    <option value="phase15-contractual-v3">Contractual v3</option>
+    <option value="phase15-bounded-v4">Bounded v4</option>
+  </select></label>;
 }

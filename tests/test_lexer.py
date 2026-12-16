@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -235,3 +236,14 @@ def test_supported_escape_sequences_decode_correctly(source: str, expected: str)
     assert errors == []
     assert len(tokens) == 1
     assert tokens[0].value == expected
+
+
+
+def test_reused_tokenizer_does_not_keep_other_inputs_or_errors():
+    inputs = ("\nfirst @", "second", "\n\nthird", "\nfirst @") * 16
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        results = list(workers.map(tokenize, inputs))
+    for source, (tokens, errors) in zip(inputs, results, strict=True):
+        assert [token.lexeme for token in tokens] == [source.strip().split()[0]]
+        assert tokens[0].line == 1 + source.count("\n")
+        assert bool(errors) == ("@" in source)

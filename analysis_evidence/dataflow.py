@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from time import monotonic
 
 from ai.intention_context import ast_children
+from ai.limit_diagnostics import record_limit
 from compiler import ast_nodes as ast
 from compiler.symbol_table import SymbolKind
 
@@ -123,7 +124,11 @@ class Reaching:
                    for definition in sorted(self.use_defs(site, binding))]
         found = set()
         while pending:
-            if len(found) >= MAX_SLICE or monotonic() >= deadline:
+            if len(found) >= MAX_SLICE:
+                record_limit("projection_limit", "return_slice_size")
+                return tuple(sorted(found)), False
+            if monotonic() >= deadline:
+                record_limit("analysis_deadline", "return_slice")
                 return tuple(sorted(found)), False
             definition = pending.pop()
             if definition not in found:
@@ -153,8 +158,11 @@ def reaching_definitions(graph, function, bindings, deadline):
     work, queued = deque([graph.entry]), {graph.entry}
     visited = set()
     for _ in range(MAX_TRANSFERS):
-        if not work or monotonic() >= deadline:
+        if not work:
             break
+        if monotonic() >= deadline:
+            record_limit("analysis_deadline", "reaching_definitions")
+            return Reaching(graph, block_effects, incoming, False)
         site = work.popleft()
         queued.remove(site)
         before = frozenset().union(*(results[parent] for parent in predecessors[site]))
@@ -167,4 +175,6 @@ def reaching_definitions(graph, function, bindings, deadline):
                 if edge.target not in queued:
                     work.append(edge.target)
                     queued.add(edge.target)
+    if work:
+        record_limit("projection_limit", "reaching_definition_transfers")
     return Reaching(graph, block_effects, incoming, not work)

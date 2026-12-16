@@ -1,0 +1,79 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "viewport": "1440×900 and 390×900",
+    "motion": "reduce"
+  },
+  "samples": {
+    "authored-family-1440-1": {
+      "elapsedMilliseconds": 190,
+      "taskMilliseconds": 120,
+      "heapBytes": 17152924,
+      "heapDeltaBytes": 310328
+    },
+    "authored-family-1440-2": {
+      "elapsedMilliseconds": 115,
+      "taskMilliseconds": 90,
+      "heapBytes": 19712092,
+      "heapDeltaBytes": 2559168
+    },
+    "authored-family-1440-3": {
+      "elapsedMilliseconds": 118,
+      "taskMilliseconds": 97,
+      "heapBytes": 16132044,
+      "heapDeltaBytes": -3580048
+    },
+    "authored-family-1440-4": {
+      "elapsedMilliseconds": 112,
+      "taskMilliseconds": 91,
+      "heapBytes": 18691256,
+      "heapDeltaBytes": 2559212
+    },
+    "authored-family-1440-5": {
+      "elapsedMilliseconds": 115,
+      "taskMilliseconds": 84,
+      "heapBytes": 21214352,
+      "heapDeltaBytes": 2523096
+    },
+    "authored-family-390-1": {
+      "elapsedMilliseconds": 100,
+      "taskMilliseconds": 76,
+      "heapBytes": 16891540,
+      "heapDeltaBytes": 2714040
+    },
+    "authored-family-390-2": {
+      "elapsedMilliseconds": 97,
+      "taskMilliseconds": 64,
+      "heapBytes": 19219432,
+      "heapDeltaBytes": 2327892
+    },
+    "authored-family-390-3": {
+      "elapsedMilliseconds": 83,
+      "taskMilliseconds": 62,
+      "heapBytes": 15157984,
+      "heapDeltaBytes": -4061448
+    },
+    "authored-family-390-4": {
+      "elapsedMilliseconds": 74,
+      "taskMilliseconds": 54,
+      "heapBytes": 17433248,
+      "heapDeltaBytes": 2275264
+    },
+    "authored-family-390-5": {
+      "elapsedMilliseconds": 84,
+      "taskMilliseconds": 65,
+      "heapBytes": 19720716,
+      "heapDeltaBytes": 2287468
+    }
+  },
+  "print": {
+    "390": {
+      "populatedPages": 2,
+      "verifiedFamilyRows": 18
+    },
+    "1440": {
+      "populatedPages": 2,
+      "verifiedFamilyRows": 18
+    }
+  }
+}

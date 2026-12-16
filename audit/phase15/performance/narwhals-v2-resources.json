@@ -1,0 +1,116 @@
+{
+  "comparisons": {
+    "semantic-v2": {
+      "semantic-v2": {
+        "median_ms": 5.835,
+        "n": 10,
+        "p95_ms": 16.611
+      },
+      "shipped-13": {
+        "median_ms": 41.384,
+        "n": 10,
+        "p95_ms": 82.028
+      }
+    }
+  },
+  "memory": "New Python allocations in a separate traced call",
+  "samples": [
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        16.611,
+        12.633,
+        10.267,
+        10.777,
+        14.847
+      ],
+      "manifest": "documented-narwhals-duration-seconds-v2",
+      "median_elapsed_ms": 12.633,
+      "median_process_cpu_ms": 6.756,
+      "peak_traced_python_bytes": 149010,
+      "process_cpu_ms": [
+        7.428,
+        6.352,
+        6.285,
+        6.803,
+        6.756
+      ],
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "documented-defects",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        81.635,
+        80.206,
+        81.863,
+        82.028,
+        74.39
+      ],
+      "manifest": "documented-narwhals-duration-seconds-v2",
+      "median_elapsed_ms": 81.635,
+      "median_process_cpu_ms": 23.513,
+      "peak_traced_python_bytes": 202840,
+      "process_cpu_ms": [
+        23.278,
+        23.513,
+        24.862,
+        23.93,
+        21.983
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        1.404,
+        1.183,
+        1.221,
+        1.056,
+        1.367
+      ],
+      "manifest": "documented-narwhals-duration-seconds-v2",
+      "median_elapsed_ms": 1.221,
+      "median_process_cpu_ms": 1.184,
+      "peak_traced_python_bytes": 40975,
+      "process_cpu_ms": [
+        1.402,
+        1.184,
+        0.788,
+        1.057,
+        1.368
+      ],
+      "profile": "semantic-v2",
+      "runs": 5
+    },
+    {
+      "cohort": "correct-controls",
+      "cohort_profile": "semantic-v2",
+      "elapsed_ms": [
+        3.731,
+        8.377,
+        3.0,
+        2.596,
+        6.668
+      ],
+      "manifest": "documented-narwhals-duration-seconds-v2",
+      "median_elapsed_ms": 3.731,
+      "median_process_cpu_ms": 3.003,
+      "peak_traced_python_bytes": 90898,
+      "process_cpu_ms": [
+        3.733,
+        4.17,
+        3.003,
+        2.6,
+        2.653
+      ],
+      "profile": "shipped-13",
+      "runs": 5
+    }
+  ],
+  "scope": "Local guided candidate generation on exposed cohorts"
+}

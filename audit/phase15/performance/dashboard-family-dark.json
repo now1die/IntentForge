@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "viewport": "1440×900 and 390×900",
+    "motion": "reduce",
+    "colorScheme": "dark"
+  },
+  "samples": {
+    "authored-family-1440-1": {
+      "elapsedMilliseconds": 322,
+      "taskMilliseconds": 220,
+      "heapBytes": 16757784,
+      "heapDeltaBytes": 738812
+    },
+    "authored-family-1440-2": {
+      "elapsedMilliseconds": 171,
+      "taskMilliseconds": 144,
+      "heapBytes": 19332384,
+      "heapDeltaBytes": 2574600
+    },
+    "authored-family-1440-3": {
+      "elapsedMilliseconds": 194,
+      "taskMilliseconds": 177,
+      "heapBytes": 15923584,
+      "heapDeltaBytes": -3408800
+    },
+    "authored-family-1440-4": {
+      "elapsedMilliseconds": 186,
+      "taskMilliseconds": 147,
+      "heapBytes": 18485888,
+      "heapDeltaBytes": 2562304
+    },
+    "authored-family-1440-5": {
+      "elapsedMilliseconds": 141,
+      "taskMilliseconds": 120,
+      "heapBytes": 21004960,
+      "heapDeltaBytes": 2519072
+    },
+    "authored-family-390-1": {
+      "elapsedMilliseconds": 144,
+      "taskMilliseconds": 96,
+      "heapBytes": 16537612,
+      "heapDeltaBytes": 2771024
+    },
+    "authored-family-390-2": {
+      "elapsedMilliseconds": 136,
+      "taskMilliseconds": 64,
+      "heapBytes": 18884704,
+      "heapDeltaBytes": 2347092
+    },
+    "authored-family-390-3": {
+      "elapsedMilliseconds": 105,
+      "taskMilliseconds": 57,
+      "heapBytes": 14766072,
+      "heapDeltaBytes": -4118632
+    },
+    "authored-family-390-4": {
+      "elapsedMilliseconds": 94,
+      "taskMilliseconds": 74,
+      "heapBytes": 17046096,
+      "heapDeltaBytes": 2280024
+    },
+    "authored-family-390-5": {
+      "elapsedMilliseconds": 109,
+      "taskMilliseconds": 74,
+      "heapBytes": 19341564,
+      "heapDeltaBytes": 2295468
+    }
+  },
+  "print": {
+    "390": {
+      "populatedPages": 2,
+      "verifiedFamilyRows": 18
+    },
+    "1440": {
+      "populatedPages": 2,
+      "verifiedFamilyRows": 18
+    }
+  }
+}

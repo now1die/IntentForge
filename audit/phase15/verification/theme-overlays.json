@@ -1,0 +1,162 @@
+[
+  {
+    "build": "Phase 15",
+    "state": "Populated command palette",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 20,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "build": "Phase 15",
+    "state": "Editor focus dialog",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 18,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Clipboard feedback",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Compiler offline",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Learning hint and retry",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Populated command palette",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 20,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "build": "Phase 15",
+    "state": "Editor focus dialog",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 18,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Clipboard feedback",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Compiler offline",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 28,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Learning hint and retry",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 29,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ]
+  }
+]

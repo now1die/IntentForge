@@ -1,0 +1,79 @@
+{
+  "browser": "156.0.8078.79",
+  "measurements": [
+    {
+      "name": "home with sculpture offscreen",
+      "samples": [
+        {
+          "Timestamp": 42487.261028,
+          "JSEventListeners": 288,
+          "Nodes": 1376,
+          "TaskDuration": 0.000044,
+          "JSHeapUsedSize": 8716400,
+          "sculptureFrame": "7"
+        },
+        {
+          "Timestamp": 42507.31078,
+          "JSEventListeners": 328,
+          "Nodes": 1376,
+          "TaskDuration": 0.038101,
+          "JSHeapUsedSize": 8990084,
+          "sculptureFrame": "7"
+        },
+        {
+          "Timestamp": 42527.343715,
+          "JSEventListeners": 218,
+          "Nodes": 697,
+          "TaskDuration": 0.111982,
+          "JSHeapUsedSize": 5461464,
+          "sculptureFrame": "7"
+        },
+        {
+          "Timestamp": 42547.374421,
+          "JSEventListeners": 218,
+          "Nodes": 697,
+          "TaskDuration": 0.120852,
+          "JSHeapUsedSize": 5500804,
+          "sculptureFrame": "7"
+        }
+      ]
+    },
+    {
+      "name": "compiler with Monaco idle",
+      "samples": [
+        {
+          "Timestamp": 42550.104869,
+          "JSEventListeners": 428,
+          "Nodes": 896,
+          "TaskDuration": 0.000022,
+          "JSHeapUsedSize": 13561072,
+          "sculptureFrame": null
+        },
+        {
+          "Timestamp": 42570.513669,
+          "JSEventListeners": 428,
+          "Nodes": 896,
+          "TaskDuration": 0.014421,
+          "JSHeapUsedSize": 13730896,
+          "sculptureFrame": null
+        },
+        {
+          "Timestamp": 42590.917092,
+          "JSEventListeners": 282,
+          "Nodes": 550,
+          "TaskDuration": 0.162891,
+          "JSHeapUsedSize": 11584656,
+          "sculptureFrame": null
+        },
+        {
+          "Timestamp": 42611.356189,
+          "JSEventListeners": 282,
+          "Nodes": 550,
+          "TaskDuration": 0.189356,
+          "JSHeapUsedSize": 11752260,
+          "sculptureFrame": null
+        }
+      ]
+    }
+  ]
+}

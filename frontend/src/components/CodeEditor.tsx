@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Editor, { loader, type OnMount } from "@monaco-editor/react";
 // Editor core plus a visual colorizer only. No language services are imported.
 import * as monaco from "monaco-editor/editor/editor.api";
@@ -6,8 +6,13 @@ import "monaco-editor/languages/definitions/cpp/register";
 // The hover widget renders messages attached to backend-owned markers. It does
 // not register a language service or infer diagnostics in the browser.
 import "monaco-editor/editor/contrib/hover/browser/hoverContribution";
+import "monaco-editor/editor/contrib/codelens/browser/codelensController";
+import "monaco-editor/editor/contrib/gotoSymbol/browser/goToCommands";
+import "monaco-editor/editor/standalone/browser/referenceSearch/standaloneReferenceSearch";
+import { registerEvidence, type EditorEvidence, type InlinePreview } from "./editorEvidence";
 import EditorWorker from "monaco-editor/editor/editor.worker?worker";
 import type { ClangDiagnostic } from "../types/clang";
+import type { RuntimeSpan } from "../product/ExecutionPlayback";
 import type { Diagnostic } from "../types/compiler";
 
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
@@ -50,12 +55,15 @@ monaco.editor.defineTheme("intentforge-dark", {
     "editor.lineHighlightBackground": "#23272f",
     "editor.selectionBackground": "#253B66",
     "editorCursor.foreground": "#ABC2FF",
+    "editorHoverWidget.background": "#23272F",
+    "editorHoverWidget.foreground": "#E6EDF9",
     "editorIndentGuide.background1": "#303B50",
     "editorError.foreground": "#EAA097",
     "editorWarning.foreground": "#DCC58F",
   },
 });
 export type EditorHandle = monaco.editor.IStandaloneCodeEditor;
+export type EditorChanges = monaco.editor.IModelContentChangedEvent;
 export function CodeEditor({
   code,
   onChange,
@@ -66,10 +74,10 @@ export function CodeEditor({
   clangDiagnostics,
   editorial = false,
   appliedLines,
-  traceLine,
+  traceSpan, evidence, bookmarks, minimap, preview,
 }: {
   code: string;
-  onChange?: (value: string) => void;
+  onChange?: (value: string, event: EditorChanges) => void;
   diagnostics?: Diagnostic[];
   onReady?: (editor: EditorHandle) => void;
   readOnly?: boolean;
@@ -77,9 +85,48 @@ export function CodeEditor({
   clangDiagnostics?: ClangDiagnostic[];
   editorial?: boolean;
   appliedLines?: number[];
-  traceLine?: number;
+  traceSpan?: RuntimeSpan;
+  evidence?: EditorEvidence;
+  bookmarks?: number[];
+  minimap?: boolean;
+  preview?: InlinePreview;
 }) {
   const editorRef = useRef<EditorHandle | null>(null);
+  const command = useId();
+  const [mounted,setMounted] = useState(false);
+  useEffect(()=>{
+    const editor=editorRef.current;
+    if (!mounted || !editor || !evidence || evidence.code!==code || fullC || readOnly) return;
+    return registerEvidence(editor,evidence,`intentforge.editor.${command}`);
+  },[mounted,code,evidence,fullC,readOnly,command]);
+  useEffect(()=>{
+    const editor=editorRef.current;
+    if (!mounted || !editor) return;
+    const limit=editor.getModel()?.getLineCount() ?? 0;
+    const decorations=editor.createDecorationsCollection([
+      ...(bookmarks ?? []).filter(line=>line<=limit).map(line=>({
+        range:new monaco.Range(line,1,line,1),options:{isWholeLine:true,linesDecorationsClassName:"editor-bookmark"},
+      })),
+      ...(preview?.source===code ? preview.edits.slice(0,12) : []).map(edit=>{
+        const firstLine=edit.proposed.split(/\r?\n/,1)[0];
+        const shortened=firstLine.length<edit.proposed.length || firstLine.length>64;
+        return {
+          range:new monaco.Range(edit.span.start.line,edit.span.start.column,edit.span.end.line,edit.span.end.column),
+          options:{
+            inlineClassName:"inline-repair-preview",
+            showIfCollapsed:true,
+            hoverMessage:{value:"Proposed edit from the selected repair. Review the complete change in Intention.",isTrusted:false,supportHtml:false},
+            after:edit.proposed ? {
+              content:` + ${firstLine.slice(0,64)}${shortened ? "…" : ""} `,
+              inlineClassName:"inline-repair-addition",
+              cursorStops:monaco.editor.InjectedTextCursorStops.None,
+            } : undefined,
+          },
+        };
+      }),
+    ]);
+    return ()=>decorations.clear();
+  },[code,mounted,bookmarks,preview]);
   const safeDiagnostics = diagnostics ?? [];
   const markers = (editor: EditorHandle) => {
     const model = editor.getModel();
@@ -133,17 +180,23 @@ export function CodeEditor({
     return ()=>{clearTimeout(timer);decorations.clear();};
   },[code,appliedLines]);
   useEffect(()=>{
-    const editor=editorRef.current;
-    if (!editor || !traceLine || traceLine<1 || traceLine>(editor.getModel()?.getLineCount() ?? 0)) return;
-    const decorations=editor.createDecorationsCollection([{
-      range:new monaco.Range(traceLine,1,traceLine,1),
-      options:{isWholeLine:true,className:"trace-source-line"},
-    }]);
-    editor.revealLineInCenterIfOutsideViewport(traceLine,monaco.editor.ScrollType.Immediate);
+    const editor=editorRef.current, model=editor?.getModel();
+    if (!model || !traceSpan || !editor) return;
+    const {start,end}=traceSpan;
+    if (start.line<1 || end.line>model.getLineCount()) return;
+    const range=model.validateRange(new monaco.Range(start.line,start.column,end.line,end.column));
+    const decorations=editor.createDecorationsCollection([
+      {range:new monaco.Range(start.line,1,start.line,1),options:{isWholeLine:true,className:"trace-source-line"}},
+      {range,options:{inlineClassName:"trace-source-span",
+        hoverMessage:{value:"Source location for the current recorded Mini-C event. Inspect the timeline for observed values.",
+          isTrusted:false,supportHtml:false}}},
+    ]);
+    editor.revealLineInCenterIfOutsideViewport(start.line,monaco.editor.ScrollType.Immediate);
     return ()=>decorations.clear();
-  },[traceLine,code]);
+  },[mounted,traceSpan,code]);
   const onMount: OnMount = (editor) => {
     editorRef.current = editor;
+    setMounted(true);
     markers(editor);
     onReady?.(editor);
   };
@@ -152,7 +205,7 @@ export function CodeEditor({
       value={code}
       language="cpp"
       theme={editorial ? "intentforge-dark" : "minic-dark"}
-      onChange={(value) => onChange?.(value ?? "")}
+      onChange={(value,event) => onChange?.(value ?? "",event)}
       onMount={onMount}
       loading={<div className="empty">Loading code editor…</div>}
       options={{
@@ -168,7 +221,7 @@ export function CodeEditor({
         tabSize: 4,
         insertSpaces: true,
         lineNumbers: "on",
-        minimap: { enabled: false },
+        minimap: { enabled: !!minimap },
         scrollBeyondLastLine: false,
         overviewRulerLanes: 0,
         renderLineHighlight: "line",
@@ -180,7 +233,7 @@ export function CodeEditor({
         parameterHints: { enabled: false },
         inlineSuggest: { enabled: false },
         lightbulb: { enabled: monaco.editor.ShowLightbulbIconMode.Off },
-        codeLens: false,
+        codeLens: !!evidence && !readOnly,
         autoClosingBrackets: "never",
         autoClosingQuotes: "never",
         autoClosingComments: "never",

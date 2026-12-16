@@ -1,0 +1,117 @@
+{
+  "archive_sha256": {
+    "LICENSE": "a0df2307b32880324fc5f42def582b5c1fa2058a30bbab90731c948241a5c7c2",
+    "buggy.js.txt": "2a4c51ce5931a32fbd95963225f66ea89bff17f320dbdb92eef8555f3bfe722a",
+    "fixed.js.txt": "a8d00fa74ab8ed85b6b9716fe99a95442bfc85deaf180ae657dc9d9ac153ed3a"
+  },
+  "buggy_revision": "5df38fa037d99f8b508628a0193d0e8cbbb67a2b",
+  "entry": "nearest_multiple",
+  "family": "negative-step-directed-nearest-multiple",
+  "fix": "https://github.com/MikeMcl/decimal.js/commit/43ce9d67bb49beb2079e04598dc7d91523a07dd5",
+  "fixed_revision": "43ce9d67bb49beb2079e04598dc7d91523a07dd5",
+  "held": [
+    [
+      8,
+      -3,
+      1
+    ],
+    [
+      -8,
+      -3,
+      0
+    ],
+    [
+      -1,
+      -2,
+      1
+    ],
+    [
+      1,
+      -4,
+      0
+    ],
+    [
+      0,
+      -2,
+      1
+    ],
+    [
+      7,
+      4,
+      0
+    ],
+    [
+      -4,
+      3,
+      1
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "decimal.js",
+  "ranges": [
+    [
+      -8,
+      8
+    ],
+    [
+      -4,
+      4
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int nearest_multiple(int value,int step,int upward){\n    if(step==0)return 0;\n    if(step<0)step=-step;\n    int q=value/step;\n    int r=value%step;\n    if(r==0)return value;\n    if(upward!=0){\n        if((value<0)==(step<0))return (q+1)*step;\n    }else{\n        if((value<0)!=(step<0))return (q-1)*step;\n    }\n    return q*step;\n}\n",
+  "repository": "MikeMcl/decimal.js",
+  "scope": "Project integer value and step, with direction 1 for ROUND_CEIL and 0 for ROUND_FLOOR. Observe integer result, identifying both signed zeros with zero. Checked remainder and quotient branch on the quotient sign; the fixed path uses a positive divisor. Other modes and noninteger steps are outside scope.",
+  "source": "int nearest_multiple(int value,int step,int upward){\n    if(step==0)return 0;\n    int q=value/step;\n    int r=value%step;\n    if(r==0)return value;\n    if(upward!=0){\n        if((value<0)==(step<0))return (q+1)*step;\n    }else{\n        if((value<0)!=(step<0))return (q-1)*step;\n    }\n    return q*step;\n}\n",
+  "supplied": [
+    [
+      -7,
+      -3,
+      1
+    ],
+    [
+      5,
+      -3,
+      1
+    ],
+    [
+      -5,
+      -2,
+      0
+    ],
+    [
+      7,
+      -2,
+      0
+    ],
+    [
+      3,
+      2,
+      1
+    ],
+    [
+      -3,
+      2,
+      0
+    ],
+    [
+      6,
+      -3,
+      1
+    ],
+    [
+      4,
+      0,
+      0
+    ]
+  ]
+}

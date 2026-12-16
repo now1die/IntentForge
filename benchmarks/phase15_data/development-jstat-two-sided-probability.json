@@ -1,0 +1,97 @@
+{
+  "archive_sha256": {
+    "LICENSE": "b33c7183b335a7581d2b8b340e4a62bda59c3183dfc12dc36427ecd243936d98",
+    "buggy.js.txt": "1f5b5955b08aa258c5a411b68b3e7a0ad34a68299f46dfcaffc5711b24b1eb99",
+    "fixed.js.txt": "cb320aa434b39428e54644a32ac95162fe45b1c25fd2a64e6823f96da692945c"
+  },
+  "buggy_revision": "9c3a11d4fbb5804275e5988b14bb1933a931acf5",
+  "entry": "tail_probability",
+  "family": "signed-two-sided-ztest-probability",
+  "fix": "https://github.com/jstat/jstat/commit/42b9228218c97e413e911c4cbe032b53cdb8865c",
+  "fixed_revision": "42b9228218c97e413e911c4cbe032b53cdb8865c",
+  "held": [
+    [
+      51,
+      2
+    ],
+    [
+      64,
+      2
+    ],
+    [
+      75,
+      2
+    ],
+    [
+      92,
+      2
+    ],
+    [
+      99,
+      2
+    ],
+    [
+      100,
+      1
+    ],
+    [
+      68,
+      1
+    ],
+    [
+      86,
+      1
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "src/test.js",
+  "ranges": [
+    [
+      50,
+      100
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "reference": "int tail_probability(int cdf,int sides){\n    int probability=cdf;\n    if(sides==1)return 100-probability;\n    return 200-probability*2;\n}\n",
+  "repository": "jstat/jstat",
+  "scope": "Observe the sign and magnitude of probability in integer hundredths at the historical ztest normal-CDF boundary. The compatibility fixture supplies a CDF in the upper half and invokes both sides modes on the historical wrapper. This checks tail arithmetic outside the continuous CDF approximation.",
+  "source": "int tail_probability(int cdf,int sides){\n    int probability=cdf;\n    if(sides==1)return 100-probability;\n    return 2*probability-200;\n}\n",
+  "supplied": [
+    [
+      50,
+      2
+    ],
+    [
+      58,
+      2
+    ],
+    [
+      67,
+      2
+    ],
+    [
+      91,
+      2
+    ],
+    [
+      100,
+      2
+    ],
+    [
+      50,
+      1
+    ],
+    [
+      78,
+      1
+    ],
+    [
+      99,
+      1
+    ]
+  ]
+}

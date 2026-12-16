@@ -18,6 +18,7 @@ from ai.guided_evidence import OriginalEvidence, ReviewEvidence, classify_origin
 from ai.intention_context import ContextLimit, Example, Requirement, UnsupportedContext
 from ai.intention_engine import analyze_intention
 from ai.intention_requirements import InvalidRequirement
+from ai.limit_diagnostics import capture_limits, record_limit, verification_events
 from ai.specification import InvalidSpecification, includes_input
 from ai.intention_uncertainty import classify
 from execution_service.contracts import (
@@ -160,6 +161,7 @@ def verify_local(path, payload):
     if isinstance(path, Availability):
         return response(payload.engine_version, availability=path, **identity)
     if not GATEWAY_SLOTS.acquire(blocking=False):
+        record_limit("verification_limit", "gateway_capacity")
         return response(payload.engine_version, availability=Availability(status="capacity_reached",
                               detail="The local verification gateway is busy."), **identity)
     try:
@@ -234,6 +236,9 @@ def compare(path, payload, identity):
         validate_identity(batch, returned)
     except (ConnectionError, FileNotFoundError):
         return response(payload.engine_version, availability=unavailable_socket(), **identity)
+    except TimeoutError:
+        record_limit("verification_limit", "worker_transport_deadline")
+        return response(payload.engine_version, availability=unhealthy(), **identity)
     except (OSError, ValueError, KeyError, TypeError, RecursionError, http.client.HTTPException):
         return response(payload.engine_version, availability=unhealthy(), **identity)
     original, *alternatives = returned.runs
@@ -288,10 +293,23 @@ async def capability(request: Request):
 
 
 @router.post("/v1/behavioral-verification", response_model=Phase9Response | Phase8Response | Phase7Response | VerifyResponse)
-async def verification(request: Request):
+async def verification(request: Request, include_limit_diagnostics: bool = False):
     raw = await bounded_body(request, 300_000)
     try:
         payload = VerifyRequest.model_validate_json(raw)
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail="Invalid Mini-C source, vectors, entry point or execution limits.") from exc
-    return await run_in_threadpool(verify_local, gateway(request), payload)
+    path = gateway(request)
+    if not include_limit_diagnostics:
+        return await run_in_threadpool(verify_local, path, payload)
+
+    def verified_with_limits():
+        with capture_limits() as events:
+            result = verify_local(path, payload)
+            if result.availability.status == "deadline_exceeded":
+                record_limit("verification_limit", "worker_deadline")
+            for event in verification_events(result.original, result.candidates):
+                events[event] = None
+            return result.model_copy(update={"limit_diagnostics": tuple(events)})
+
+    return await run_in_threadpool(verified_with_limits)

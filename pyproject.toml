@@ -16,7 +16,7 @@ dependencies = [
 legacy-groq = ["groq==1.7.0"]
 
 [tool.setuptools.packages.find]
-include = ["ai*", "api*", "backend*", "compiler*"]
+include = ["ai*", "analysis_evidence*", "api*", "backend*", "clang_backend*", "compiler*", "execution_service*", "vm*"]
 namespaces = true
 
 [tool.vercel]

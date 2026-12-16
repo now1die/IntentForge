@@ -1,0 +1,4 @@
+def total_seconds(self) -> DuckDBExpr:
+    return self.compliant._with_elementwise(
+        lambda expr: F("epoch_us", expr) // lit(US_PER_SECOND)
+    )

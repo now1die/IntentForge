@@ -2,6 +2,7 @@
 from itertools import combinations, product
 from time import monotonic
 
+from .limit_diagnostics import record_limit
 from .intention_candidates import Evidence, Proposal
 from .intention_phase8 import Projector, ProjectionLimit, UnsupportedProjection, edit_cost, substitution
 from .intention_phase85 import (
@@ -57,8 +58,11 @@ def cross_pairs(variants, observations, expected, collect, report, deadline):
     output = []
     for left, right in combinations(groups.values(), 2):
         for (a, fixed_a), (b, fixed_b) in product(left, right):
-            if monotonic() >= deadline or report["pair_trials"] >= MAX_PAIR_TRIALS:
-                raise ProjectionLimit
+            if monotonic() >= deadline:
+                raise ProjectionLimit("legacy_search", deadline=True)
+            if report["pair_trials"] >= MAX_PAIR_TRIALS:
+                record_limit("search_budget", "legacy_trial_cap")
+                raise ProjectionLimit(recorded=True)
             if fixed_a & fixed_b or {observations[i][2] for i in fixed_a} & {observations[i][2] for i in fixed_b}:
                 continue
             first, last = sorted((a, b), key=lambda change: change.edit.span.start.offset)
@@ -126,7 +130,7 @@ def synthesize(context, program, links, helpers, spec, enabled):
             rows = []
             for example in examples:
                 if monotonic() >= deadline:
-                    raise ProjectionLimit
+                    raise ProjectionLimit("legacy_projection", deadline=True)
                 try:
                     rows.append(sample(example.args, edits))
                 except LocalizedArithmetic as fault:
@@ -176,8 +180,11 @@ def synthesize(context, program, links, helpers, spec, enabled):
 
         matches, variants = [], []
         for change in changes:
-            if report["single_trials"] >= MAX_SINGLE_TRIALS or monotonic() >= deadline:
-                raise ProjectionLimit
+            if report["single_trials"] >= MAX_SINGLE_TRIALS:
+                record_limit("search_budget", "legacy_trial_cap")
+                raise ProjectionLimit(recorded=True)
+            if monotonic() >= deadline:
+                raise ProjectionLimit("legacy_search", deadline=True)
             report["single_trials"] += 1
             checked = collect((change,))
             if checked is not None:

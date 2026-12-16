@@ -106,7 +106,7 @@ function Story() {
     <div className="story-grid">
       <div className="story-rail" ref={rail}>{chapters.map((item,i)=><article key={item.to} data-current={i===active}>
         <span className="technical-label">{destinationsForPreview[item.to]}</span><h3>{item.title}</h3><p>{item.text}</p>
-        <Link to={item.to}>Open {destinationsForPreview[item.to]} <ArrowUpRight size={15}/></Link>
+        <Link to={item.to} fromPreview>Open {destinationsForPreview[item.to]} <ArrowUpRight size={15}/></Link>
       </article>)}</div>
       <div className="story-preview" aria-label="Illustrative workspace preview">
         <div className="demo-caption"><span><i/> {destinationsForPreview[chapter.to]}</span><small>Workflow preview</small></div>

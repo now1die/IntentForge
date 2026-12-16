@@ -1,0 +1,64 @@
+{
+  "adaptation": "Range endpoints are already ordered small signed integers. Map the two immutable native endpoint fields to scalar parameters. Exclude reversed bounds and null or non-integer arguments.",
+  "archive_sha256": {
+    "LICENSE.txt": "22b08004bbde4c77958c99904e7db5fb1f0e3b4bdd1fb42e319edf22c723fca5",
+    "after.java.txt": "2d75e1361a7ef9b8da099cd4d26f8ea5229cc35dee9fcf9c493efdf929c3074f",
+    "before.java.txt": "e535279d8a7f7317981ec024ab13ef853e099edb297f219fad47c8e356f39fd2"
+  },
+  "buggy_revision": "96a4ec95a7504db40639b5b6fe1a4e06d0e61824",
+  "eligibility": "development_and_selection_only",
+  "entry": "max_bound",
+  "family": "numeric-range-endpoint-accessor",
+  "fix": "https://github.com/apache/commons-lang/commit/1cb025f0c01395fea1fb98e61dc7d683e8865457",
+  "fixed_revision": "1cb025f0c01395fea1fb98e61dc7d683e8865457",
+  "held": [
+    [
+      -5,
+      5
+    ],
+    [
+      -5,
+      -3
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "license": "Apache-1.1",
+  "partition": "external-selection",
+  "path": "src/java/org/apache/commons/lang/NumberRange.java",
+  "range": [
+    -5,
+    5
+  ],
+  "reference": "int max_bound(int lower,int upper){return upper;}",
+  "repository": "apache/commons-lang",
+  "source": "int max_bound(int lower,int upper){return lower;}",
+  "supplied": [
+    [
+      -4,
+      -1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      0,
+      5
+    ]
+  ]
+}

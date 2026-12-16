@@ -1,0 +1,101 @@
+{
+  "adaptation": "Explicit start and stop, negative steps and six distinct values numbered 1 through 6. The result encodes the selected subsequence as distinct nonzero decimal digits. Scope excludes omitted bounds, stop -1 and starts less than negative length because those require distinct default and clamp semantics.",
+  "archive_sha256": {
+    "LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "after.cpp.txt": "a638d88704bb404353332bc4ca9001905b6fac08d33adb40e4cf7734d7457361",
+    "before.cpp.txt": "c5e0816d349271ab02fdf0df0360fa9a771e88947ba2bd4d9b8eadef5c2ebd28"
+  },
+  "buggy_revision": "e8067a8b3624aa40cc88ecb2940060e5d65b7532",
+  "entry": "select_indices",
+  "family": "negative-slice-explicit-bounds",
+  "fix": "https://github.com/ggml-org/llama.cpp/pull/24580",
+  "fixed_revision": "f05cf4676af46c2f017c0e6ba25b6e20204f700e",
+  "held": [
+    [
+      7,
+      3,
+      -1
+    ],
+    [
+      -4,
+      -5,
+      -1
+    ],
+    [
+      5,
+      3,
+      -3
+    ],
+    [
+      1,
+      -2,
+      -2
+    ],
+    [
+      3,
+      7,
+      -2
+    ],
+    [
+      5,
+      -7,
+      -3
+    ]
+  ],
+  "issue": "https://github.com/ggml-org/llama.cpp/issues/24556",
+  "license": "MIT",
+  "partition": "documented-llama-cpp-slice-v3",
+  "path": "common/jinja/value.cpp",
+  "reference": "int select_indices(int start,int stop,int step){\n    int length=6;\n    int first=start;\n    if(first<0){ first=length+first; if(first<0){ first=0; } }\n    else { if(first>=length){ first=length-1; } }\n    int last=stop;\n    if(last<-1){ last=length+last; if(last<-1){ last=-1; } }\n    else { if(last>=length){ last=length-1; } }\n    int result=0;\n    for(int i=first;i>last;i+=step){\n        if(i>=0 && i<length){ result=result*10+i+1; }\n    }\n    return result;\n}",
+  "repository": "ggml-org/llama.cpp",
+  "source": "int select_indices(int start,int stop,int step){\n    int length=6;\n    int first=length-1;\n    int last=-1;\n    int result=0;\n    for(int i=first;i>last;i+=step){\n        if(i>=0 && i<length){ result=result*10+i+1; }\n    }\n    return result;\n}",
+  "starts": [
+    -6,
+    -4,
+    -2,
+    -1,
+    0,
+    1,
+    3,
+    5,
+    7
+  ],
+  "steps": [
+    -3,
+    -2,
+    -1
+  ],
+  "stops": [
+    -7,
+    -5,
+    -2,
+    0,
+    1,
+    3,
+    5,
+    7
+  ],
+  "supplied": [
+    [
+      3,
+      0,
+      -1
+    ],
+    [
+      -1,
+      1,
+      -2
+    ],
+    [
+      0,
+      3,
+      -1
+    ],
+    [
+      5,
+      -7,
+      -1
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

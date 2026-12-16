@@ -1,0 +1,46 @@
+// Copyright 2017 Fortio Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Counter is a type whose instances record values
+// and calculate stats (count, average, min, max, and stddev).
+type Counter struct {
+	Count        int64
+	Min          float64
+	Max          float64
+	Sum          float64
+	sumOfSquares float64
+}
+
+// Record records a data point.
+func (c *Counter) Record(v float64) {
+	c.RecordN(v, 1)
+}
+
+// RecordN efficiently records the same value N times.
+func (c *Counter) RecordN(v float64, n int) {
+	isFirst := (c.Count == 0)
+	c.Count += int64(n)
+	switch {
+	case isFirst:
+		c.Min = v
+		c.Max = v
+	case v < c.Min:
+		c.Min = v
+	case v > c.Max:
+		c.Max = v
+	}
+	s := v * float64(n)
+	c.Sum += s
+	c.sumOfSquares += (s * s)
+}

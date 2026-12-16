@@ -1,0 +1,52 @@
+[
+  {
+    "name": "01-homepage",
+    "frames": 29,
+    "status": "captured"
+  },
+  {
+    "name": "02-navigation-themes",
+    "frames": 38,
+    "status": "captured"
+  },
+  {
+    "name": "03-execution",
+    "frames": 45,
+    "status": "captured"
+  },
+  {
+    "name": "04-research-graph",
+    "frames": 38,
+    "status": "captured"
+  },
+  {
+    "name": "05-intention-evidence",
+    "frames": 44,
+    "status": "captured"
+  },
+  {
+    "name": "06-editor",
+    "frames": 33,
+    "status": "captured"
+  },
+  {
+    "name": "07-repair-history",
+    "frames": 38,
+    "status": "captured"
+  },
+  {
+    "name": "08-learning",
+    "frames": 34,
+    "status": "captured"
+  },
+  {
+    "name": "09-dashboard",
+    "frames": 29,
+    "status": "captured"
+  },
+  {
+    "name": "10-accessibility",
+    "frames": 12,
+    "status": "captured"
+  }
+]

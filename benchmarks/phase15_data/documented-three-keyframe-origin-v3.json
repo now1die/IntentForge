@@ -1,0 +1,109 @@
+{
+  "adaptation": "Invoke the pinned shift and scale methods on a synthetic three-key track with integer times base, base+2 and base+5. Observe both endpoints after shifting and then scaling. Encode as 128 times the first time plus the last time, injectively over the declared domain. Rendering, interpolation, and the separate getAt change in the patch are outside the experiment.",
+  "archive_sha256": {
+    "LICENSE": "bd37d733c30a94713762578a9c0039e4da0c123f242559e48c06609608a74b64",
+    "buggy.js.txt": "b344cd1c94d06ec9de7f56766d38e88a572da67ef26d7cdd540f24a5b048e326",
+    "fixed.js.txt": "7969cb450434f62a868483af547b16f0d81589fee7b01cdf24bd8e334c0a379f"
+  },
+  "buggy_revision": "8b071b918e75aaeed02fb2dd3fc6c8426028958e",
+  "entry": "transform_track",
+  "family": "animation-affine-keyframe-origin-transform",
+  "fix": "https://github.com/mrdoob/three.js/commit/8b5f0d5b63697558e8a101cad9b3e765b6e38bdc",
+  "fixed_revision": "8b5f0d5b63697558e8a101cad9b3e765b6e38bdc",
+  "held": [
+    [
+      1,
+      -2,
+      1
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      0,
+      3
+    ],
+    [
+      3,
+      -2,
+      2
+    ],
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      4,
+      0,
+      1
+    ],
+    [
+      4,
+      2,
+      2
+    ]
+  ],
+  "issue": "https://github.com/mrdoob/three.js/commit/8b5f0d5b63697558e8a101cad9b3e765b6e38bdc",
+  "license": "MIT",
+  "partition": "documented-three-keyframe-origin-v3",
+  "path": "src/animation/KeyframeTrack.js",
+  "ranges": [
+    [
+      1,
+      4
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "reference": "int transform_track(int base, int offset, int scale) {\n    int keys[3];\n    keys[0] = base;\n    keys[1] = base + 2;\n    keys[2] = base + 5;\n    if (offset != 0) {\n        for (int i = 0; i < 3; i++) keys[i] += offset;\n    }\n    if (scale != 1) {\n        for (int i = 0; i < 3; i++) keys[i] *= scale;\n    }\n    return keys[0] * 128 + keys[2];\n}\n",
+  "repository": "mrdoob/three.js",
+  "source": "int transform_track(int base, int offset, int scale) {\n    int keys[3];\n    keys[0] = base;\n    keys[1] = base + 2;\n    keys[2] = base + 5;\n    if (offset != 0) {\n        for (int i = 1; i < 3; i++) keys[i] += offset;\n    }\n    if (scale != 1) {\n        for (int i = 1; i < 3; i++) keys[i] *= scale;\n    }\n    return keys[0] * 128 + keys[2];\n}\n",
+  "supplied": [
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      -1,
+      3
+    ],
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      4,
+      -2,
+      2
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

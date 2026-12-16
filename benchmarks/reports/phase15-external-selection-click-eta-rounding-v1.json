@@ -1,0 +1,44 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "changed_held": 6,
+  "changed_pairs": 129,
+  "changed_supplied": 5,
+  "cohort": "external-selection-click-eta-rounding",
+  "family": "terminal-progress-estimate-integer-display",
+  "manifest_sha256": "1575d9740d2d50bebd66a87f47abb09f79b9e2b55ed077926e9e756f2d355325",
+  "native_fidelity_pairs": 258,
+  "repository": "pallets/click",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [
+        {
+          "exact": false,
+          "held": true,
+          "id": "a49e40837322ea6f9892f69b9565bf3cf7b2df17b9c05a54bddf8114f01ecfad",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": true,
+          "id": "17781799956094b7844fd1fb8fd00fab5d4d37feb5da610458abda00be3ddc10",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": true,
+          "id": "f77fd335d3f36c1ef78e99b7f9015185b3c82d7d7a683acbe583fa456765e16f",
+          "supplied": true
+        }
+      ],
+      "status": "multiple"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 1,
+  "top_candidate_labels": 1
+}

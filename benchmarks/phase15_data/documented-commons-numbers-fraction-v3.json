@@ -1,0 +1,111 @@
+{
+  "adaptation": "Fix the positive left denominator to 3 so the entry takes three scalar inputs. Restrict the domain to small coprime fractions with positive denominators. Cross products fit checked int and signum is translated directly. Use the same normalization invariants in the native Java wrapper.",
+  "archive_sha256": {
+    "LICENSE": "4d4b3a82608fb93fba1a42e825185f4315e07f2c59fc0e65cff765efaf0ce91a",
+    "NOTICE": "e8cfd91c3dba359714563f82f01edca2e99ccf0dd5766b03872cf0a536aa7e05",
+    "after.java.txt": "8de07344ef3ed4e317b32f866f3c29f6c38929a0598f980d027217d5b3a613b6",
+    "before.java.txt": "b539b0e5a21975bcb31322c60436ce0efe5cce0441c2eb6dd7f5bba06d5d4245"
+  },
+  "buggy_revision": "bb0f16e4fc0fdc3ee9a79a40920dea5108cd8907",
+  "entry": "compare_fraction",
+  "family": "signed-rational-comparison",
+  "fix": "https://github.com/apache/commons-numbers/commit/e429d6378ca4070623c3abe147b96d0e7e577f70",
+  "fixed_revision": "e429d6378ca4070623c3abe147b96d0e7e577f70",
+  "held": [
+    [
+      -5,
+      -3,
+      2
+    ],
+    [
+      -1,
+      -2,
+      3
+    ],
+    [
+      -4,
+      -3,
+      4
+    ],
+    [
+      -1,
+      -1,
+      5
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      5,
+      1,
+      1
+    ]
+  ],
+  "issue": "https://issues.apache.org/jira/browse/NUMBERS-207",
+  "left_numerators": [
+    -5,
+    -4,
+    -2,
+    -1,
+    1,
+    2,
+    4,
+    5
+  ],
+  "license": "Apache-2.0",
+  "partition": "documented-commons-numbers-fraction-v3",
+  "path": "commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+  "reference": "int signum(int x){if(x<0)return -1;if(x>0)return 1;return 0;}\nint compare_int(int a,int b){if(a<b)return -1;if(a>b)return 1;return 0;}\nint compare_fraction(int numerator,int right_num,int right_den){\n    int lns=signum(numerator);\n    int rns=signum(right_num);\n    if(lns!=rns)return compare_int(lns,rns);\n    if(lns==0)return 0;\n    int nOd=numerator*lns*right_den;\n    int dOn=3*right_num*rns;\n    if(lns>0)return compare_int(nOd,dOn);\n    return compare_int(dOn,nOd);\n}",
+  "repository": "apache/commons-numbers",
+  "right_denominators": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "right_numerators": [
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "source": "int signum(int x){if(x<0)return -1;if(x>0)return 1;return 0;}\nint compare_int(int a,int b){if(a<b)return -1;if(a>b)return 1;return 0;}\nint compare_fraction(int numerator,int right_num,int right_den){\n    int lns=signum(numerator);\n    int rns=signum(right_num);\n    if(lns!=rns)return compare_int(lns,rns);\n    if(lns==0)return 0;\n    int nOd=numerator*lns*right_den;\n    int dOn=3*right_num*rns;\n    return compare_int(nOd,dOn);\n}",
+  "supplied": [
+    [
+      -2,
+      -1,
+      1
+    ],
+    [
+      -4,
+      -1,
+      1
+    ],
+    [
+      -2,
+      -2,
+      3
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      2
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

@@ -5,6 +5,7 @@ from ai.behavior_oracle import BehaviorResult, ExecutionDetails, ExecutionLimits
 from analysis_evidence.source_map import SourceMap
 
 from .interpreter import Execution, LIMITS, MAX_BYTES, Trace, interpret, prepare
+from .playback import Playback
 from .runtime import INT_MAX, INT_MIN, RuntimeFault, WorkBudget
 
 LOG = logging.getLogger(__name__)
@@ -19,8 +20,9 @@ def compatible(value, type_name):
 
 
 class MiniCOracle:
-    def __init__(self, *, trace: bool = False, budget: WorkBudget | None = None):
+    def __init__(self, *, trace: bool = False, playback: bool = False, budget: WorkBudget | None = None):
         self.trace = trace
+        self.playback = playback and trace
         self.budget = budget
 
     def verify(
@@ -46,13 +48,16 @@ class MiniCOracle:
         observations = []
         samples = []
         issue = None
-        execution = None
+        execution = playback = None
         active_vector = None
         status = Status.BEHAVIOR_UNKNOWN
         try:
             if too_many:
                 raise RuntimeFault("VERIFICATION_BUDGET", "At most twelve vectors are allowed.")
-            program = prepare(source)
+            record = self.playback and candidate_id is None
+            program = prepare(source, retain_context=record)
+            if record:
+                playback = Playback(program.context, mapper, digest)
             entry = program.functions.get(entry_point)
             if entry is None:
                 raise RuntimeFault("MISSING_ENTRY", "The selected Mini-C function does not exist.")
@@ -66,9 +71,9 @@ class MiniCOracle:
                     active_vector = index
                     raise RuntimeFault("INVALID_VECTOR", "Test vector types, values or arity do not match the entry signature.", entry)
             for active_vector, vector in enumerate(vectors):
-                execution = Execution(program, limits, budget, trace, active_vector)
+                execution = Execution(program, limits, budget, trace, active_vector, playback)
                 try:
-                    value = interpret(execution.start(entry, vector.arguments))
+                    value = interpret(execution.start(entry, vector.arguments), execution.record_fault if playback else None)
                     if not compatible(value, entry.return_type):
                         raise RuntimeFault("INTERNAL_FAILURE", "The VM produced an invalid entry return value.", entry)
                     observations.append(Observation(vector=vector, actual=value))
@@ -92,4 +97,5 @@ class MiniCOracle:
                               diagnostics=(issue.message,) if issue else (),
                               unsupported=(issue.code,) if issue and status == Status.EXECUTION_UNSUPPORTED else (),
                               execution=ExecutionDetails(vectors=vectors, samples=tuple(samples), issue=issue,
-                                                         trace=tuple(trace.events), trace_truncated=trace.truncated))
+                                                         trace=tuple(trace.events), trace_truncated=trace.truncated,
+                                                         playback=playback.report() if playback else None))

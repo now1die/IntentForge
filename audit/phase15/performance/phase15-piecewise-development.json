@@ -1,0 +1,12 @@
+{
+  "piecewise": {
+    "calls": 42,
+    "median_ms": 4.45,
+    "p95_ms": 87.288
+  },
+  "previous": {
+    "calls": 42,
+    "median_ms": 1.439,
+    "p95_ms": 65.372
+  }
+}

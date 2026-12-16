@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Playback } from "../product/ExecutionPlayback";
 import recorded from "../data/phase4-demonstrations.json";
 
 type Scalar = number | boolean;
@@ -6,6 +7,7 @@ type Vector = { arguments: Scalar[]; expected: Scalar };
 export type Span = { start: { line: number; column: number } };
 export type BehaviorEvidence = {
   status: string;
+  program?: string;
   entry_point: string;
   observations: { vector: Vector; actual: Scalar }[];
   diagnostics: string[];
@@ -14,6 +16,7 @@ export type BehaviorEvidence = {
     issue: { code: string; message: string; vector: number | null; span: Span | null } | null;
     trace: { kind: string; vector: number; step: number; span: Span | null }[];
     trace_truncated: boolean;
+    playback?: Playback;
     samples?: { steps: number; peak_cells: number; call_depth: number }[];
   } | null;
 };

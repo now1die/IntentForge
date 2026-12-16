@@ -1,0 +1,89 @@
+{
+  "archive_sha256": {
+    "LICENSE": "4cee96286c5b7da9763a4694868bb1853b33bb1558821e0c609ad2eabd426bfa",
+    "after.js.txt": "a048525d8143b4a53d0e10af9ff037ea68d9a46bc257c8599cc2c02a3d917b5e",
+    "before.js.txt": "6a37aa1ab8f63a56994b3f7ec41f0236d2c9b23f3175d426c164063d82a03797"
+  },
+  "buggy_revision": "c0ae3ef58b9f38bced03de33e0a733df43c2e103",
+  "entry": "temperature",
+  "family": "celsius-fahrenheit-display-double-unit-assumption",
+  "fix": "https://github.com/AvengeMedia/DankMaterialShell/commit/bcfa508da5e68935f5502240a0bd8d2216615d64",
+  "fixed_revision": "bcfa508da5e68935f5502240a0bd8d2216615d64",
+  "held": [
+    [
+      -7,
+      1
+    ],
+    [
+      -6,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      0
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "quickshell/Services/WeatherService.qml",
+  "ranges": [
+    [
+      -8,
+      10
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "reference": "int temperature(int units, int fahrenheit){return units * 9 + 32;}\n",
+  "repository": "AvengeMedia/DankMaterialShell",
+  "scope": "Evaluate the upstream pure current temperature binding with Celsius supplied at multiples of five Celsius degrees. The adapter takes that five-degree unit as its first input and uses 0 or 1 as the settings flag. Weather network, UI rendering, and apparent or forecast readings are outside scope.",
+  "source": "int temperature(int units, int fahrenheit){if(fahrenheit == 1) return units * 5;return units * 9 + 32;}\n",
+  "supplied": [
+    [
+      -8,
+      1
+    ],
+    [
+      -3,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      8,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "archive_sha256": {
+    "LICENSE": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61",
+    "buggy/rounded.py": "1a8c24cc8bc9d005b9abf05e5e1e7aa6730ee7ce23f4d87639df58d9346a06a7",
+    "fixed/rounded.py": "9bb82251e3656deefc30b12b34753e7acae18880e5272ab2b81c533ca83052e3"
+  },
+  "buggy_revision": "68862825bff98a9358bb4a9b89118a2ec06ec91c",
+  "entry": "corner_radius",
+  "family": "rectangle-corner-radius-geometric-clamp",
+  "fix": "https://github.com/PyFPDF/fpdf2/commit/3c6b8d926aa6b6510aaf21a8ba6f5f81c31bebae",
+  "fixed_revision": "3c6b8d926aa6b6510aaf21a8ba6f5f81c31bebae",
+  "held": [
+    [
+      0,
+      0,
+      12
+    ],
+    [
+      2,
+      0,
+      6
+    ],
+    [
+      1,
+      2,
+      10
+    ],
+    [
+      1,
+      1,
+      11
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      7
+    ]
+  ],
+  "license": "LGPL-3.0-only",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-fpdf2-rounded-radius-v4",
+  "path": "fpdf/fpdf.py",
+  "ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      12
+    ]
+  ],
+  "reference": "int corner_radius(int a, int b, int requested) {\n    int shorter = a;\n    if (b < shorter) shorter = b;\n    int side = 10;\n    for (int i = 0; i < shorter; i++) side *= 2;\n    if (requested == 0) return 200 * side;\n    if (2 * requested >= side) return 500 * side;\n    return 1000 * requested;\n}\n",
+  "repository": "PyFPDF/fpdf2",
+  "scope": "Observe each corner arc diameter from the exact native rounded-rectangle method on 10, 20 and 40 unit sides. Scale half the observed diameter by 1000 and check that all four arcs agree. This projection tests the radius at the drawing boundary rather than rendering pixels and reproduces both full FPDF rect calls.",
+  "source": "int corner_radius(int a, int b, int requested) {\n    int shorter = a;\n    if (b < shorter) shorter = b;\n    int side = 10;\n    for (int i = 0; i < shorter; i++) side *= 2;\n    if (requested == 0) return 200 * side;\n    if (2 * requested >= side) return 1000 * requested / side;\n    return 1000 * requested;\n}\n",
+  "supplied": [
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      1,
+      0,
+      8
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      1,
+      3
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

@@ -1,0 +1,93 @@
+{
+  "archive_sha256": {
+    "LICENSE": "79d76bbec3899d16482163a365c7f65e87a729993a1d65f960f4181e2ecb81a0",
+    "buggy.py.txt": "29f00f6a5bd1b68a1ead7adeb6f412585831782e48b7eecf5d612796e4a43688",
+    "fixed.py.txt": "5b374d8dc8c2a720781c362bcabf613ec23a588391a35e49b3c242585a8266fc"
+  },
+  "buggy_revision": "660c6b9dc7cb27da4229af6c16e0f8eee89abe8f",
+  "entry": "last_month_day",
+  "family": "anchored-period-month-day-reset",
+  "fix": "https://github.com/python-pendulum/pendulum/commit/1fabeba4e4edb6efd9121d67aa2b6e0585b3bd61",
+  "fixed_revision": "1fabeba4e4edb6efd9121d67aa2b6e0585b3bd61",
+  "held": [
+    [
+      26,
+      4
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      29,
+      4
+    ],
+    [
+      30,
+      2
+    ],
+    [
+      30,
+      4
+    ],
+    [
+      31,
+      1
+    ],
+    [
+      31,
+      4
+    ]
+  ],
+  "license": "MIT",
+  "partition": "independent-development",
+  "path": "pendulum/period.py",
+  "ranges": [
+    [
+      25,
+      31
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "reference": "int month_day(int day,int month){\n    if(month==1 && day>28)return 28;\n    if(month==3 && day>30)return 30;\n    return day;\n}\nint last_month_day(int day,int months){\n    int current=day;\n    for(int month=1;month<=months;month++)current=month_day(day,month);\n    return current;\n}\n",
+  "repository": "python-pendulum/pendulum",
+  "scope": "Observe the last day of the month yielded by the historical Period.xrange method for a forward January-to-May 2017 period. The receiver uses Gregorian month addition with clipping and date comparison. Other years, reverse ranges, time zones, hours and DST are outside scope.",
+  "source": "int month_day(int day,int month){\n    if(month==1 && day>28)return 28;\n    if(month==3 && day>30)return 30;\n    return day;\n}\nint last_month_day(int day,int months){\n    int current=day;\n    for(int month=1;month<=months;month++)current=month_day(current,month);\n    return current;\n}\n",
+  "supplied": [
+    [
+      25,
+      2
+    ],
+    [
+      28,
+      3
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      30,
+      1
+    ],
+    [
+      30,
+      3
+    ],
+    [
+      31,
+      0
+    ],
+    [
+      31,
+      2
+    ],
+    [
+      31,
+      3
+    ]
+  ]
+}

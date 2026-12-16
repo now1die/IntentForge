@@ -1,0 +1,103 @@
+{
+  "archive_sha256": {
+    "LICENSE": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2",
+    "buggy/reflected.py": "d773eee575f4794bed85f31f2af330f995af4778e65546978802e94c0bc3610c",
+    "fixed/reflected.py": "1cbdf6e788f0621c957b96013d3cc2f4961ace415c624b294907f308ac18857d"
+  },
+  "buggy_revision": "2c7088d5eda920861680630a12c004b1fd782816",
+  "entry": "elapsed_seconds",
+  "family": "reflected-aware-datetime-subtraction-order",
+  "fix": "https://github.com/arrow-py/arrow/commit/39f2762e0dfcf7913296a2a572ee505bd44fdaa4",
+  "fixed_revision": "39f2762e0dfcf7913296a2a572ee505bd44fdaa4",
+  "held": [
+    [
+      2,
+      0,
+      -1,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1,
+      -1
+    ]
+  ],
+  "license": "Apache-2.0",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-arrow-reflected-time-difference-v2",
+  "path": "arrow/arrow.py",
+  "ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "reference": "int elapsed_seconds(int left, int right, int west, int east) {\n    int utc_left = left - 15 * west;\n    int utc_right = right - 15 * east;\n    return 60 * (utc_left - utc_right);\n}\n",
+  "repository": "arrow-py/arrow",
+  "scope": "Use a standard aware datetime on the left and an Arrow object on the right. Archive both native subtraction bodies and verify against complete historical Arrow packages. Compare exact signed seconds at quarter-hour offsets.",
+  "source": "int elapsed_seconds(int left, int right, int west, int east) {\n    int utc_left = left - 15 * west;\n    int utc_right = right - 15 * east;\n    return 60 * (utc_right - utc_left);\n}\n",
+  "supplied": [
+    [
+      0,
+      2,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      -1
+    ],
+    [
+      2,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      -1
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

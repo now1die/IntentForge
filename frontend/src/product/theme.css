@@ -1,0 +1,167 @@
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --canvas:#11141b;
+  --background-paper:#191e28;
+  --surface-warm:#202633;
+  --ink:#eef2fc;
+  --ink-muted:#aebbd1;
+  --border-rose:#3b465a;
+  --border-subtle:#333d50;
+  --line:#333d50;
+  --rose:#203b70;
+  --hover-paper:#253654;
+  --focus-ink:#94b6ff;
+  --brand-primary:#8aafff;
+  --brand-accent:#94b6ff;
+  --action-ink:#11141b;
+  --action-hover:#c1d1fc;
+  --graph-path:#a3b2c9;
+  --graph-active:#9bb9ff;
+  --graph-observed:#78d5a2;
+  --success-ink:#94dfb8;
+  --success-paper:#17382e;
+  --error-ink:#ffb5c2;
+  --error-paper:#422631;
+  --warning-ink:#ffdc93;
+  --warning-paper:#42351d;
+}
+:root[data-theme=dark] body { background:var(--canvas); }
+:root[data-theme=dark] .product { background:var(--canvas); color-scheme:dark; }
+:root[data-theme=dark] .product-header {
+  background:rgb(17 20 27 / calc(1 - var(--nav-progress)*.12));
+  border-color:var(--border-subtle);
+}
+:root[data-theme=dark] .product .product-top-nav a {color:var(--ink);}
+:root[data-theme=dark] .product .product-top-nav a:hover {background:var(--hover-paper);}
+:root[data-theme=dark] .product .product-top-nav a[aria-current],
+:root[data-theme=dark] .product .launch-link,
+:root[data-theme=dark] .product button.primary {color:var(--action-ink);background:var(--ink);}
+:root[data-theme=dark] .product button.primary:hover,
+:root[data-theme=dark] .product .launch-link:hover {background:var(--action-hover);}
+:root[data-theme=dark] :is(.product-connectivity,.technical-label,.particle-leaders,.capability-strip li > span,.repair-pair .diff-line-number) {
+  color:var(--ink-muted);
+}
+:root[data-theme=dark] :is(.landing-main,.landing-hero,.flow-canvas) {background-color:var(--canvas);}
+:root[data-theme=dark] :is(.landing-hero,.workspace-art) {background-image:
+  linear-gradient(#90a5cb16 1px,transparent 1px),linear-gradient(90deg,#90a5cb16 1px,transparent 1px);}
+:root[data-theme=dark] .landing-hero::before {background:linear-gradient(90deg,var(--canvas),#11141bbb 35%,transparent 70%);}
+:root[data-theme=dark] .landing-hero-copy > p:not(.hero-label) {color:var(--ink-muted);}
+:root[data-theme=dark] :is(.workspace-code,.story-section,.story-preview,.demo-frame,.demo-caption,.workflow-art:not(.workflow-source),
+  .product .particle-controls button,.product .editor-heading,.intention-steps span,.repair-pair :is(.added,.removed),
+  .p14-table tr:nth-child(even),.landing-footer,.product .mobile-nav-toggle,.product .focus-region) {
+  background:var(--background-paper);color:var(--ink);border-color:var(--border-subtle);
+}
+:root[data-theme=dark] :is(.product .particle-controls button[aria-pressed=true],.story-rail article[data-current=true],
+  .demo-stages button[aria-current],.intention-steps li[aria-current],.intention-steps li[aria-current] span){
+  background:var(--hover-paper);color:var(--focus-ink);border-color:var(--focus-ink);
+}
+:root[data-theme=dark] .workspace-art::after {background:linear-gradient(90deg,var(--canvas),transparent 24%,transparent 90%,var(--canvas));}
+:root[data-theme=dark] .wave-ink {stroke:var(--graph-path);}
+:root[data-theme=dark] .wave-ink-2 {stroke:var(--brand-primary);}
+:root[data-theme=dark] :is(.workflow-art svg rect,.preview-graph rect) {fill:var(--surface-warm);stroke:var(--brand-primary);}
+:root[data-theme=dark] :is(.demo-diff code,.repair-pair .removed strong,.repair-pair .removed [data-changed=true]) {
+  background:var(--error-paper);color:var(--error-ink);
+}
+:root[data-theme=dark] :is(.demo-diff code + code,.repair-pair .added strong,.repair-pair .added [data-changed=true]){
+  background:var(--success-paper);color:var(--success-ink);}
+:root[data-theme=dark] .demo-checks li {color:var(--success-ink);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block] :is(rect,polygon) {
+  fill:var(--surface-warm);stroke:var(--graph-path);
+}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=entry] rect,
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=exit] rect {fill:#263758;}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=loop_latch] rect {fill:#204039;}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block] .graph-conditional {fill:#392c54;stroke:#c8aae8;}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-kind=loop_latch] rect {stroke:var(--success-ink);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block][data-relation] :is(rect,polygon) {stroke:var(--focus-ink);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block]:focus-visible :is(rect,polygon) {
+  stroke:var(--graph-active);stroke-width:3.5;stroke-dasharray:5 2;
+}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block][data-selected=true] :is(rect,polygon) {stroke:var(--graph-active);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block][data-trace] :is(rect,polygon) {stroke:var(--graph-observed);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-edge] path {stroke:var(--graph-path);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-edge][data-linked=true] path {stroke:var(--graph-active);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-edge=back][data-linked=true] path {stroke:#c8aae8;}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-traversed] path {stroke:var(--graph-observed);}
+:root[data-theme=dark] .flow-canvas [data-cfg] [data-block] text {stroke:none;}
+:root[data-theme=dark] .flow-canvas [data-edge] text {stroke:var(--canvas);fill:var(--ink);}
+:root[data-theme=dark] .flow-canvas [data-edge=true] text {fill:var(--success-ink);}
+:root[data-theme=dark] .flow-canvas [data-edge=false] text {fill:var(--error-ink);}
+:root[data-theme=dark] .flow-canvas marker path {fill:var(--graph-path);}
+:root[data-theme=dark] .startup-experience {
+  background-color:var(--canvas); color:var(--ink);
+  background-image:linear-gradient(#91a9d320 1px,transparent 1px),linear-gradient(90deg,#91a9d320 1px,transparent 1px);
+}
+:root[data-theme=dark] .startup-status {color:var(--ink-muted);}
+:root[data-theme=dark] .startup-braces {stroke:var(--ink);}
+:root[data-theme=dark] .startup-experience circle {fill:var(--ink);}
+:root[data-theme=dark] .startup-experience circle:nth-of-type(3n) {fill:var(--brand-primary);}
+.appearance-field {display:grid;gap:.3rem;margin:.7rem 0;}
+@media (prefers-reduced-motion:no-preference) {
+  .product,.product-header,.paper-card,.landing-main,.landing-hero,.product-dialog,.flow-canvas {
+    transition:background-color 170ms ease,color 170ms ease,border-color 170ms ease;
+  }
+  .product :is([data-cfg] [data-block] :is(rect,polygon),[data-cfg] [data-edge] :is(path,text),
+    .evidence-graph :is(rect,text,.evidence-link),.scoped-graph :is(rect,text,.evidence-link),
+    .benchmark-chart :is(text,.benchmark-track),.workspace-art :is(rect,polygon,text,.wave-ink,.wave-ink-2)) {
+    transition:fill 170ms ease,stroke 170ms ease;
+  }
+  .product .benchmark-chart .benchmark-bar {transition:width var(--motion-page),fill 170ms ease;}
+}
+
+:root[data-theme=dark] :is(.route-loading,.product .command-palette,.product .mobile-nav-toggle) {color:var(--ink);}
+:root[data-theme=dark] :is(.route-loading i,.product .command-palette,.product .product-top-nav[data-open=true],
+  .product .focus-region:modal) {background:var(--background-paper);}
+:root[data-theme=dark] :is(.paper-card,.product .source-column,.intention-steps,.graph-legend,.block-detail,
+  .flow-diagram:not(.flow-compact) .graph-tools,.product .editor-footer,.landing-feature,
+  .product .quiet-link,.hero-scroll,.learning-number,.landing-flow li span) {
+  background:var(--background-paper);
+  color:var(--ink);
+  border-color:var(--border-subtle);
+}
+:root[data-theme=dark] :is(.bench-metrics > div,.overview-metrics > div,.practice-destination,
+  .token-inspector tr:nth-child(even),.lesson-meta .p14-badge,.lesson-art) {
+  background:var(--surface-warm);
+  border-color:var(--border-subtle);
+  color:var(--ink);
+}
+:root[data-theme=dark] :is(.product .research-sections button[aria-pressed=true],.product .diff-toolbar [aria-pressed=true],
+  .command-list [role=option][aria-selected=true],.product .guided-learning li button:hover) {
+  background:var(--hover-paper);
+  color:var(--focus-ink);
+}
+:root[data-theme=dark] :is(.product .token-location,.block-detail dd button,.lesson-card > button,.feature-visual code) {
+  color:var(--focus-ink);
+}
+:root[data-theme=dark] .intention-steps li[data-complete=true] {color:var(--success-ink);}
+:root[data-theme=dark] .graph-legend i {background:var(--surface-warm);border-color:var(--graph-path);}
+:root[data-theme=dark] .graph-legend i[data-kind=entry] {background:#263758;border-color:var(--graph-active);}
+:root[data-theme=dark] .graph-legend i[data-kind=branch] {background:#392c54;border-color:#c8aae8;}
+:root[data-theme=dark] .graph-legend i[data-kind=loop_latch] {background:#204039;border-color:var(--success-ink);}
+:root[data-theme=dark] .particle-leaders circle {fill:var(--background-paper);}
+:root[data-theme=dark] .workflow-art svg path {stroke:var(--graph-path);}
+:root[data-theme=dark] .product .token-lexeme {background:var(--surface-warm);color:var(--ink);}
+:root[data-theme=dark] .product .token-lexeme[data-class=Keyword] {background:var(--rose);color:var(--focus-ink);}
+:root[data-theme=dark] .product .token-lexeme[data-class=Literal] {background:var(--success-paper);color:var(--success-ink);}
+:root[data-theme=dark] .product .token-lexeme[data-class=Identifier] {background:#392c54;color:#e1cbfc;}
+:root[data-theme=dark] .product .token-lexeme[data-class=Operator] {background:var(--warning-paper);color:var(--warning-ink);}
+:root[data-theme=dark] .repair-pair [data-sign="−"] {background:var(--error-paper);}
+:root[data-theme=dark] .repair-pair [data-sign="+"] {background:var(--success-paper);}
+:root[data-theme=dark] .product {
+  --line:#333d50;
+  --border-subtle:var(--line);
+  --surface-warm:#202633;
+}
+:root[data-theme=dark] .product .inspector-tabs [aria-selected=true] {
+  color:var(--focus-ink);
+  background:var(--hover-paper);
+  border-color:var(--focus-ink);
+}
+:root[data-theme=dark] .heading-icon {background:var(--hover-paper);color:var(--focus-ink);}
+:root[data-theme=dark] .workspace-art :is(rect,polygon):not([fill=none]) {fill:var(--surface-warm);stroke:var(--graph-path);}
+:root[data-theme=dark] .workspace-art text {fill:var(--ink);}
+:root[data-theme=dark] .engine-comparison tbody tr:first-child {background:var(--hover-paper);}
+:root[data-theme=dark] :is(.landing-finish,.lesson-meta code) {
+  background:var(--surface-warm);color:var(--ink);
+}
+:root[data-theme=dark] .product thead th {background:var(--surface-warm);}

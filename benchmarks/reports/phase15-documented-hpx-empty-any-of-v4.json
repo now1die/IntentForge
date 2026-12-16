@@ -1,0 +1,161 @@
+{
+  "configuration_revision": "d218019bec8603b9cdb33de5dd41a61f6ddb7bf8",
+  "denominators": {
+    "clean_controls": 1,
+    "documented_defects": 1,
+    "families": 1,
+    "projects": 1
+  },
+  "fidelity": {
+    "changed_held": 3,
+    "changed_pairs": 50,
+    "changed_supplied": 2,
+    "held": 6,
+    "native_pairs": 750,
+    "supplied": 5,
+    "tested_pairs": 150
+  },
+  "manifest_sha256": "09f6f1a68081aa40de47fb63d19663fc6c0e8f9e0efa233dfba86cd1ef90cbd7",
+  "partition": "documented-hpx-empty-any-of-v4",
+  "promotion": "sample_below_preregistered_threshold",
+  "repository": "TheHPXProject/hpx",
+  "rows": [
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "unsupported_domain",
+      "mode": "examples",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "documented-defect",
+      "experimental_status": "unsupported_domain",
+      "mode": "code_only",
+      "original_supplied": "MISMATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "unsupported_domain",
+      "mode": "examples",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    },
+    {
+      "cohort": "matched-control",
+      "experimental_status": "unsupported_domain",
+      "mode": "code_only",
+      "original_supplied": "MATCHES_SUPPLIED_TESTS",
+      "outcomes": {
+        "bounded-v4": [],
+        "shipped-13": []
+      },
+      "profiles": {
+        "bounded-v4": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "shipped-13": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        }
+      }
+    }
+  ],
+  "schema_version": 1
+}

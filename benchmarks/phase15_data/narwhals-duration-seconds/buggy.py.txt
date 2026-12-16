@@ -1,0 +1,7 @@
+def total_seconds(self) -> DuckDBExpr:
+    return self.compliant._with_elementwise(
+        lambda expr: (
+            lit(SECONDS_PER_MINUTE) * F("datepart", lit("minute"), expr)
+            + F("datepart", lit("second"), expr)
+        )
+    )

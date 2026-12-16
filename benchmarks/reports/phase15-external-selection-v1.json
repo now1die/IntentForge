@@ -1,0 +1,29 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "cohort": "external-selection",
+  "family": "numeric-range-endpoint-accessor",
+  "manifest_sha256": "b1e8d7d000085981c460d1000c1410acad0934332cfb09442206652fb82a7063",
+  "native_fidelity_pairs": 66,
+  "repository": "apache/commons-lang",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [
+        {
+          "exact": true,
+          "held": true,
+          "id": "40069a68538dbd6b970d1f2a659e066a2c0fc63d018903f7e2937d673c59bfc7",
+          "supplied": true
+        }
+      ],
+      "status": "compatible"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 1,
+  "top_candidate_labels": 1
+}

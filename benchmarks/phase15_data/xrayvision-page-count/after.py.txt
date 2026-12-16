@@ -1,0 +1,1 @@
+math.ceil(total / PAGE_SIZE) if total else 1

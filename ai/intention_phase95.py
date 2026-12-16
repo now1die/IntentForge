@@ -5,6 +5,7 @@ from time import monotonic
 
 from compiler.source_location import SourceSpan
 
+from .limit_diagnostics import record_limit
 from .intention_candidates import Edit, Evidence, Proposal, point
 from .intention_phase8 import ProjectionLimit, UnsupportedProjection, edit_cost
 from .intention_phase95_flow import FlowProjection, Loop, MAX_LOOP_POINTS, RANGE, WINDOW, project
@@ -114,8 +115,11 @@ def synthesize(context, program, spec, enabled):
             return (),report | {"status":"INSUFFICIENT_SUCCESSFUL_SAMPLES"}
         if "domain" in enabled:
             for guard in guard_choices(model,item,spec,rows):
-                if report["trials"]>=MAX_TRIALS or monotonic()>=program.deadline:
-                    raise ProjectionLimit
+                if report["trials"]>=MAX_TRIALS:
+                    record_limit("search_budget", "legacy_trial_cap")
+                    raise ProjectionLimit(recorded=True)
+                if monotonic()>=program.deadline:
+                    raise ProjectionLimit("legacy_search", deadline=True)
                 report["trials"] += 1
                 # The guard affects only examples with trusted sentinel outputs.
                 if all(spec.examples[i-1].expected_return==guard.value for i in guard.affected):
@@ -129,8 +133,11 @@ def synthesize(context, program, spec, enabled):
         changes = sorted(model.changes.values(), key=lambda change:
                          (edit_cost(context,change.edit),change.edit.span.start.offset,change.edit.replacement))
         for change in changes:
-            if report["trials"]>=MAX_TRIALS or monotonic()>=program.deadline:
-                raise ProjectionLimit
+            if report["trials"]>=MAX_TRIALS:
+                record_limit("search_budget", "legacy_trial_cap")
+                raise ProjectionLimit(recorded=True)
+            if monotonic()>=program.deadline:
+                raise ProjectionLimit("legacy_search", deadline=True)
             report["trials"] += 1
             results = []
             for row in spec.examples:

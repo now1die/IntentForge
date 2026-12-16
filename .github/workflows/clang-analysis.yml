@@ -25,9 +25,12 @@ jobs:
       - name: Extract the pinned libclang into the runner workspace
         working-directory: ${{ runner.temp }}
         run: |
-          curl --fail --silent --show-error --location --retry 2 --connect-timeout 10 --max-time 60 \
-            'https://azure.archive.ubuntu.com/ubuntu/pool/universe/l/llvm-toolchain-19/libclang1-19_19.1.1-1ubuntu1~24.04.2_amd64.deb' \
-            --output intentforge-libclang.deb
+          package_path='ubuntu/pool/universe/l/llvm-toolchain-19/libclang1-19_19.1.1-1ubuntu1~24.04.2_amd64.deb'
+          if ! curl --fail --silent --show-error --location --connect-timeout 10 --max-time 120 \
+            "https://azure.archive.ubuntu.com/$package_path" --output intentforge-libclang.deb; then
+            curl --fail --silent --show-error --location --connect-timeout 10 --max-time 120 \
+              "https://archive.ubuntu.com/$package_path" --output intentforge-libclang.deb
+          fi
           echo 'ca0340e157ab40939d40b88eb17bb14532854df631bd6fa7c6fe538401d2080e  intentforge-libclang.deb' | sha256sum --check
           dpkg-deb --extract intentforge-libclang.deb "$RUNNER_TEMP/intentforge-clang"
           libclang=$(find "$RUNNER_TEMP/intentforge-clang" -type f -name 'libclang-19.so.*' -print -quit)

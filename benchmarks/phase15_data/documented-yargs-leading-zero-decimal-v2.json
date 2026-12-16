@@ -1,0 +1,89 @@
+{
+  "archive_sha256": {
+    "LICENSE": "365496ca1f56da40b23c9815fc40fa9005847b2f8f8fd1c1a4929ef25ec8cd1d",
+    "buggy/lib/string-utils.ts": "fd9f1cb281cb9792eb13f105bee94ed6907aaa7cb84d0321bf364c0262d78d9d",
+    "fixed/lib/string-utils.ts": "24c480fc15ba346668cf9b40199fd911e73a27392ab3caf1deb26ba6312f3e53"
+  },
+  "buggy_revision": "49cf368aff80aca5341b04c30d9e017c6d0cd650",
+  "entry": "decimal_token",
+  "family": "decimal-token-leading-zero-classification",
+  "fix": "https://github.com/yargs/yargs-parser/commit/efcc32c2d6b09aba31abfa2db9bd947befe5586b",
+  "fixed_revision": "efcc32c2d6b09aba31abfa2db9bd947befe5586b",
+  "held": [
+    [
+      48,
+      46,
+      48
+    ],
+    [
+      48,
+      46,
+      50
+    ],
+    [
+      46,
+      49,
+      51
+    ],
+    [
+      48,
+      48,
+      48
+    ],
+    [
+      49,
+      47,
+      50
+    ],
+    [
+      50,
+      50,
+      51
+    ]
+  ],
+  "license": "ISC",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-yargs-leading-zero-decimal-v2",
+  "path": "lib/string-utils.ts",
+  "ranges": [
+    [
+      46,
+      50
+    ],
+    [
+      46,
+      50
+    ],
+    [
+      48,
+      51
+    ]
+  ],
+  "reference": "int decimal_token(int first, int middle, int last) {\n    if (first == 48 && middle != 46) return 0;\n    if (last < 48 || last > 57) return 0;\n    if (first == 46) {\n        if (middle >= 48 && middle <= 57) return 1;\n        return 0;\n    }\n    if (first < 48 || first > 57) return 0;\n    if (middle == 46 || (middle >= 48 && middle <= 57)) return 1;\n    return 0;\n}\n",
+  "repository": "yargs/yargs-parser",
+  "scope": "Call the exact native looksLikeNumber classifier on three-byte ASCII tokens with final digit. Preserve the distinction between zero before a decimal point and leading zeros on integer-like text; the period, digits and invalid slash exercise its syntax rules. Hexadecimal, minus signs and exponent syntax are outside this projection.",
+  "source": "int decimal_token(int first, int middle, int last) {\n    if (first == 48) return 0;\n    if (last < 48 || last > 57) return 0;\n    if (first == 46) {\n        if (middle >= 48 && middle <= 57) return 1;\n        return 0;\n    }\n    if (first < 48 || first > 57) return 0;\n    if (middle == 46 || (middle >= 48 && middle <= 57)) return 1;\n    return 0;\n}\n",
+  "supplied": [
+    [
+      48,
+      46,
+      49
+    ],
+    [
+      48,
+      46,
+      51
+    ],
+    [
+      48,
+      49,
+      49
+    ],
+    [
+      49,
+      46,
+      50
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

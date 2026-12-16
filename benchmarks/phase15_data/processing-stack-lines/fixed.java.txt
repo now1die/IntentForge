@@ -1,0 +1,65 @@
+/* -*- mode: java; c-basic-offset: 2; indent-tabs-mode: nil -*- */
+
+/*
+ Part of the Processing project - http://processing.org
+
+ Copyright (c) 2009-10 Ben Fry and Casey Reas
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License version 2
+ as published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software Foundation,
+ Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ */
+
+private static final Pattern LOCATION = Pattern
+    .compile("\\(([^:]+):(\\d+)\\)");
+private static final Pattern EXCEPTION_PARSER = Pattern.compile(
+  "^([a-z]+(?:\\.[a-z]+)+)(?:: (.+))?$", Pattern.CASE_INSENSITIVE);
+
+/**
+ * Currently figures out the first relevant stack trace line
+ * by looking for the telltale presence of "processing.android"
+ * in the package. If the packaging for droid sketches changes,
+ * this method will have to change too.
+ */
+public void stacktrace(final List<String> trace) {
+  final Iterator<String> frames = trace.iterator();
+  final String exceptionLine = frames.next();
+
+  final Matcher m = EXCEPTION_PARSER.matcher(exceptionLine);
+  if (!m.matches()) {
+    System.err.println("Can't parse this exception line:");
+    System.err.println(exceptionLine);
+    editor.statusError("Unknown exception");
+    return;
+  }
+  final String exceptionClass = m.group(1);
+  final String message = m.group(2);
+  if (Runner.handleCommonErrors(exceptionClass, message, editor)) {
+    return;
+  }
+
+  while (frames.hasNext()) {
+    final String line = frames.next();
+    if (line.contains("processing.android")) {
+      final Matcher lm = LOCATION.matcher(line);
+      if (lm.find()) {
+        final String filename = lm.group(1);
+        final int lineNumber = Integer.parseInt(lm.group(2)) - 1;
+        final RunnerException rex = editor.getSketch().placeException(
+          message, filename, lineNumber);
+        editor.statusError(rex == null ? new RunnerException(message, false)
+            : rex);
+      }
+    }
+
+  }
+}

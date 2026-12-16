@@ -6,6 +6,7 @@ from time import monotonic
 from compiler import ast_nodes as ast
 from compiler.source_location import SourceSpan
 
+from .limit_diagnostics import record_limit
 from .intention_candidates import Evidence, Proposal
 from .intention_phase8 import (
     COMPARISONS, MAX_DEPTH, MAX_NODES, Change, Projector, ProjectionLimit, Term,
@@ -72,8 +73,10 @@ class ScalarProjection(Projector):
 
     def boolean(self, node, locals_, depth=0):
         self.visits += 1
-        if self.visits > MAX_NODES or depth > MAX_DEPTH or monotonic() >= self.deadline:
-            raise ProjectionLimit
+        if self.visits > MAX_NODES or depth > MAX_DEPTH:
+            raise ProjectionLimit("predicate_size")
+        if monotonic() >= self.deadline:
+            raise ProjectionLimit("predicate", deadline=True)
         if isinstance(node, ast.Literal) and type(node.value) is bool:
             return Term("literal", value=node.value)
         if isinstance(node, ast.UnaryExpression) and node.operator == "!":
@@ -114,15 +117,17 @@ def branches(projector, item):
     def walk(site, locals_, definitions, obligations):
         nonlocal visits, paths
         visits += 1
-        if visits > MAX_BLOCK_VISITS or monotonic() >= projector.deadline:
-            raise ProjectionLimit
+        if visits > MAX_BLOCK_VISITS:
+            raise ProjectionLimit("branch_visits")
+        if monotonic() >= projector.deadline:
+            raise ProjectionLimit("branch_walk", deadline=True)
         block = graph.blocks[site]
         node = block.syntax
         edges = outgoing[site]
         if block.kind == "return" and block.expression is not None:
             paths += 1
             if paths > MAX_PATHS:
-                raise ProjectionLimit
+                raise ProjectionLimit("branch_paths")
             output = (projector.boolean(block.expression, locals_) if item.function.return_type == "bool"
                       else projector.expression(block.expression, locals_, 0))
             reaching = tuple((projector.bindings.symbols[binding].name, definition)
@@ -261,7 +266,7 @@ def count_value(loop, args, changes):
     inclusive = substitution((bound, bound), changes)(loop.comparison)
     size = max(0, (distance + inclusive + abs(step) - 1) // abs(step))
     if size > MAX_LOOP_POINTS:
-        raise ProjectionLimit
+        raise ProjectionLimit("loop_points")
     # The latch runs even when the next guard will exit.
     end = signed(first + size * step)
     matches = sum(bool(substitution((*args, index), changes)(loop.predicate))
@@ -283,8 +288,11 @@ def paired_coefficients(formula, evaluate, original, expected, report, deadline)
         return []
     groups = {}
     for change in formula.changes:
-        if report["single_trials"] >= MAX_SINGLE_TRIALS or monotonic() >= deadline:
-            raise ProjectionLimit
+        if report["single_trials"] >= MAX_SINGLE_TRIALS:
+            record_limit("search_budget", "legacy_trial_cap")
+            raise ProjectionLimit(recorded=True)
+        if monotonic() >= deadline:
+            raise ProjectionLimit("legacy_search", deadline=True)
         report["single_trials"] += 1
         values = evaluate((change,))
         if values == expected:
@@ -297,8 +305,11 @@ def paired_coefficients(formula, evaluate, original, expected, report, deadline)
     results = []
     for left, right in combinations(groups.values(), 2):
         for (a, effect_a), (b, effect_b) in product(left, right):
-            if report["pair_trials"] >= MAX_PAIR_TRIALS or monotonic() >= deadline:
-                raise ProjectionLimit
+            if report["pair_trials"] >= MAX_PAIR_TRIALS:
+                record_limit("search_budget", "legacy_trial_cap")
+                raise ProjectionLimit(recorded=True)
+            if monotonic() >= deadline:
+                raise ProjectionLimit("legacy_search", deadline=True)
             if not independent(effect_a, effect_b):
                 continue
             if a.edit.span.start.offset > b.edit.span.start.offset:
@@ -381,7 +392,7 @@ def synthesize(context, program, links, helpers, specification, enabled):
             rows = []
             for example in examples:
                 if monotonic() >= program.deadline:
-                    raise ProjectionLimit
+                    raise ProjectionLimit("legacy_projection", deadline=True)
                 rows.append(sample(example.args, changes))
             return rows
 
@@ -410,8 +421,11 @@ def synthesize(context, program, links, helpers, specification, enabled):
         else:
             matches = []
             for change in projector.changes.values():
-                if report["single_trials"] >= MAX_SINGLE_TRIALS or monotonic() >= program.deadline:
-                    raise ProjectionLimit
+                if report["single_trials"] >= MAX_SINGLE_TRIALS:
+                    record_limit("search_budget", "legacy_trial_cap")
+                    raise ProjectionLimit(recorded=True)
+                if monotonic() >= program.deadline:
+                    raise ProjectionLimit("legacy_search", deadline=True)
                 report["single_trials"] += 1
                 if evaluate((change,)) == expected:
                     matches.append((change,))

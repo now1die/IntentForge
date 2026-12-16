@@ -35,16 +35,16 @@ export function DiagnosticList({
                 {phase.toUpperCase()} <span>{group.length}</span>
               </h3>
               {group.map((d, i) => (
-                <article className="diagnostic-item" key={`${d.code}-${i}`}>
+                <article className="diagnostic-item" key={`${d.code}-${i}`} data-severity={d.severity ?? "error"}>
                   <button
                     className="diagnostic-row"
                     onClick={() => onSelect(d)}
                   >
-                    <WarningCircle size={18} />
+                    <WarningCircle size={18} aria-hidden="true" />
                     <span>
                       <strong>{diagnosticSummary(d)}</strong>
                       <span>
-                        {d.code} · {d.phase}
+                        {d.code} · {d.phase} · {d.severity ?? "error"}
                       </span>
                     </span>
                     <code>

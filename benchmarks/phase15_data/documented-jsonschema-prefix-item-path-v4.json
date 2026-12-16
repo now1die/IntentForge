@@ -1,0 +1,103 @@
+{
+  "archive_sha256": {
+    "LICENSE": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439",
+    "buggy/paths.py": "24547392b7504529db218c48ab7ebb1d8ecb62aef6b9b13c295ce079b78caee3",
+    "fixed/paths.py": "5476eff203e8f74abc46c23482cd0a29d98e63571d1cd96faca0cf6af1ace4bd"
+  },
+  "buggy_revision": "2cf3dc20dffca01335c806db48b4a584baf8583f",
+  "entry": "prefix_paths",
+  "family": "tuple-prefix-validation-instance-error-index",
+  "fix": "https://github.com/python-jsonschema/jsonschema/commit/ff1a2bfdf49abb20e6eb3888f8ffe53d8a678b33",
+  "fixed_revision": "ff1a2bfdf49abb20e6eb3888f8ffe53d8a678b33",
+  "held": [
+    [
+      3,
+      3,
+      4,
+      4
+    ],
+    [
+      2,
+      0,
+      4,
+      3
+    ],
+    [
+      3,
+      0,
+      2,
+      4
+    ],
+    [
+      2,
+      4,
+      3,
+      0
+    ],
+    [
+      2,
+      1,
+      2,
+      4
+    ],
+    [
+      3,
+      1,
+      2,
+      3
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-jsonschema-prefix-item-path-v4",
+  "path": "jsonschema/_validators.py",
+  "ranges": [
+    [
+      1,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "reference": "int prefix_paths(int count, int first, int middle, int last) {\n    int packed = 1;\n    if (first > 1) packed = 10 * packed + 2;\n    if (count > 1 && middle > 2) packed = 10 * packed + 3;\n    if (count > 2 && last > 3) packed = 10 * packed + 4;\n    return packed;\n}\n",
+  "repository": "python-jsonschema/jsonschema",
+  "scope": "Run the original prefixItems and maximum validators on three integer array entries and one to three maximum schemas. Observe the complete ordered sequence of instance-path indices, keeping root-only errors distinct. Check both projections against full historical Draft202012Validator runs.",
+  "source": "int prefix_paths(int count, int first, int middle, int last) {\n    int packed = 1;\n    if (first > 1) packed = 10 * packed + 1;\n    if (count > 1 && middle > 2) packed = 10 * packed + 1;\n    if (count > 2 && last > 3) packed = 10 * packed + 1;\n    return packed;\n}\n",
+  "supplied": [
+    [
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      3,
+      1,
+      3,
+      4
+    ],
+    [
+      1,
+      1,
+      4,
+      4
+    ],
+    [
+      2,
+      0,
+      0,
+      1
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

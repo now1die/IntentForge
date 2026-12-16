@@ -1,0 +1,88 @@
+{
+  "archive_sha256": {
+    "LICENSE": "64419cc68debfd9b7c27e9cd926c756181e0857709d2701094874e0fb1a41d28",
+    "buggy/abs-floor.js": "d725f49259deb0789facd20d0f92520f92fc3b5f1a1f0c317756261a0e7f5198",
+    "buggy/offset.js": "f22f164ec2b11d31047ae1560f2a7ef9d5d90309f5e220db57153d113ec4ffbb",
+    "buggy/to-int.js": "654e99362f5e8743d31fdd593d05ce7ea86631410706c44581f2c5dc06f5f00a",
+    "fixed/abs-floor.js": "d725f49259deb0789facd20d0f92520f92fc3b5f1a1f0c317756261a0e7f5198",
+    "fixed/offset.js": "832c29fa561cc703e29286bfc23c4505fa4a90d8fc5839d6724626d65a2796e4",
+    "fixed/to-int.js": "654e99362f5e8743d31fdd593d05ce7ea86631410706c44581f2c5dc06f5f00a"
+  },
+  "buggy_revision": "136b441794a3bb207d593add3b59e9de0e062523",
+  "entry": "zone_offset",
+  "family": "signed-timezone-offset-field-bounds",
+  "fix": "https://github.com/moment/moment/commit/f6eefc5fc7b44ceccbd007aeffc48ebc5eac30fa",
+  "fixed_revision": "f6eefc5fc7b44ceccbd007aeffc48ebc5eac30fa",
+  "held": [
+    [
+      1,
+      15,
+      61
+    ],
+    [
+      0,
+      13,
+      60
+    ],
+    [
+      1,
+      11,
+      59
+    ],
+    [
+      0,
+      15,
+      59
+    ],
+    [
+      1,
+      12,
+      59
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-moment-offset-range-v2",
+  "path": "src/lib/units/offset.js",
+  "ranges": [
+    [
+      0,
+      1
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      58,
+      61
+    ]
+  ],
+  "reference": "int zone_offset(int negative, int hours, int minutes) {\n    int magnitude = 60 * hours + minutes;\n    if (minutes > 59) return -9999;\n    if (negative == 1) {\n        if (magnitude > 720) return -9999;\n        return -magnitude;\n    }\n    if (magnitude > 840) return -9999;\n    return magnitude;\n}\n",
+  "repository": "moment/moment",
+  "scope": "Replay the original offset parser with the exact short-offset matcher and integer conversion helpers on signed HH:MM tokens. Encode native null as -9999 and accepted offsets as signed minutes. Full date parsing is outside this projection.",
+  "source": "int zone_offset(int negative, int hours, int minutes) {\n    int magnitude = 60 * hours + minutes;\n    if (negative == 1) return -magnitude;\n    return magnitude;\n}\n",
+  "supplied": [
+    [
+      0,
+      14,
+      58
+    ],
+    [
+      1,
+      12,
+      58
+    ],
+    [
+      0,
+      11,
+      58
+    ],
+    [
+      1,
+      11,
+      60
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

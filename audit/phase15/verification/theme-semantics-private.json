@@ -1,0 +1,324 @@
+[
+  {
+    "build": "Phase 15",
+    "state": "Compiler diagnostics",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 30,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Diagnostic text",
+        "ratio": 7.75,
+        "minimum": 4.5,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Selected token",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 35,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Selected token type",
+        "ratio": 6.42,
+        "minimum": 4.5,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Control flow with loop and condition",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 42
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Condition outline",
+        "ratio": 4.34,
+        "minimum": 3,
+        "passed": true
+      },
+      {
+        "label": "Loop update outline",
+        "ratio": 3.9,
+        "minimum": 3,
+        "passed": true
+      },
+      {
+        "label": "Selected block outline",
+        "ratio": 4.59,
+        "minimum": 3,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Private match and mismatch",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 46
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Verified badge",
+        "ratio": 6.97,
+        "minimum": 4.5,
+        "passed": true
+      },
+      {
+        "label": "Mismatch outline",
+        "ratio": 6.66,
+        "minimum": 3,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Private repair dialog",
+    "theme": "light",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 16,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 1
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Removed diff text",
+        "ratio": 6.63,
+        "minimum": 4.5,
+        "passed": true
+      },
+      {
+        "label": "Added diff text",
+        "ratio": 6.86,
+        "minimum": 4.5,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Compiler diagnostics",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 30,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 11
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Diagnostic text",
+        "ratio": 10.05,
+        "minimum": 4.5,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Selected token",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 35,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "count": 12
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Selected token type",
+        "ratio": 7.03,
+        "minimum": 4.5,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Control flow with loop and condition",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 36,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 42
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Condition outline",
+        "ratio": 6.24,
+        "minimum": 3,
+        "passed": true
+      },
+      {
+        "label": "Loop update outline",
+        "ratio": 7.29,
+        "minimum": 3,
+        "passed": true
+      },
+      {
+        "label": "Selected block outline",
+        "ratio": 6.09,
+        "minimum": 3,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Private match and mismatch",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 32,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 46
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Verified badge",
+        "ratio": 8.23,
+        "minimum": 4.5,
+        "passed": true
+      },
+      {
+        "label": "Mismatch outline",
+        "ratio": 8.14,
+        "minimum": 3,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "build": "Phase 15",
+    "state": "Private repair dialog",
+    "theme": "dark",
+    "width": [
+      1440,
+      1440
+    ],
+    "passed": 16,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 1
+      }
+    ],
+    "contrast": [
+      {
+        "label": "Removed diff text",
+        "ratio": 8.14,
+        "minimum": 4.5,
+        "passed": true
+      },
+      {
+        "label": "Added diff text",
+        "ratio": 8.23,
+        "minimum": 4.5,
+        "passed": true
+      }
+    ]
+  }
+]

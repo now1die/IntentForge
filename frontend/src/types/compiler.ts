@@ -594,6 +594,9 @@ export type FlowGraph = {
 };
 
 export interface IntentionResponse {
+  presentation?: import("./intelligence").EvidenceNetwork;
+  experiment?: import("./intelligence").Experiment;
+  source_fingerprint?: string;
   guided_evidence?: "POSSIBLE_REPAIR" | "INSUFFICIENT_SPECIFICATION";
   recommendation?: "ABSTAIN" | "REVIEW_WITH_EVIDENCE" | null;
   requirement_status?: string | null;

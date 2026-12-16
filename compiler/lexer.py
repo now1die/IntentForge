@@ -6,6 +6,7 @@ import ast
 import math
 import re
 from dataclasses import dataclass
+from threading import local
 from typing import Any, Iterator
 
 import ply.lex as lex
@@ -390,7 +391,16 @@ class MiniCLexer:
         token.lexer.skip(1)
 
 
-def tokenize(source: str) -> tuple[list[TokenInfo], list[LexicalError]]:
-    """Convenience function for one-shot lexical analysis."""
+_LEXER_LOCAL = local()
 
-    return MiniCLexer().scan(source)
+
+def tokenize(source: str) -> tuple[list[TokenInfo], list[LexicalError]]:
+    """Scan in the calling thread without retaining the preceding input."""
+    lexer = getattr(_LEXER_LOCAL, "lexer", None)
+    if lexer is None:
+        lexer = MiniCLexer()
+        _LEXER_LOCAL.lexer = lexer
+    try:
+        return lexer.scan(source)
+    finally:
+        lexer.input("")

@@ -1,0 +1,91 @@
+{
+  "adaptation": "Observe the first local scheduling round for an indexed list of 3\u20139 revisions and concurrency 1\u20139. Measure exact chosen indices as a bit mask. Replace the external test-run function with a spy returning no outcomes and halt after capturing its first index set. No job launches, external test calls, or later rounds are involved. In Mini-C the chosen indices are monotone, allowing duplicate suppression and bit-mask assembly without native shifts or external services.",
+  "archive_sha256": {
+    "LICENSE": "311adcfdd15f96196c5969820d6971cdf8baea128049e6cede140a1a971c4cac",
+    "after.py.txt": "4c7f624d3a625538128523a6e66a309c098ab4e5fb30787d9211df3fc39e32df",
+    "before.py.txt": "2e7fe93ed6d9c71be1d513ce13535bab5d8d693efacfd56ddd3c6982f72c90cf"
+  },
+  "buggy_revision": "b42d9679472a7e392d4309cf60c110d56b7e0adf",
+  "entry": "first_schedule",
+  "family": "parallel-partition-known-endpoint-avoidance",
+  "fix": "https://github.com/ray-project/ray/commit/905966c37594bce1c2eb476ee8ca37630cf48797",
+  "fixed_revision": "905966c37594bce1c2eb476ee8ca37630cf48797",
+  "held": [
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      4
+    ]
+  ],
+  "issue": "https://github.com/ray-project/ray/pull/34686",
+  "license": "Apache-2.0",
+  "partition": "documented-ray-bisect-indices-v3",
+  "path": "release/ray_release/scripts/ray_bisect.py",
+  "ranges": [
+    [
+      3,
+      9
+    ],
+    [
+      1,
+      9
+    ]
+  ],
+  "reference": "int first_schedule(int length, int concurrency) {\n    int last = -1;\n    int weight = 1;\n    int mask = 0;\n    for (int position = 1; position <= concurrency; position++) {\n        int index = length * position / (concurrency + 1);\n        if (index < 1) index = 1;\n        if (index > length - 2) index = length - 2;\n        if (index != last) {\n            for (int step = last + 1; step < index; step++) weight *= 2;\n            mask += weight;\n            weight *= 2;\n            last = index;\n        }\n    }\n    return mask;\n}\n",
+  "repository": "ray-project/ray",
+  "source": "int first_schedule(int length, int concurrency) {\n    int last = -1;\n    int weight = 1;\n    int mask = 0;\n    for (int position = 1; position <= concurrency; position++) {\n        int index = length * position / (concurrency + 1);\n        if (index != last) {\n            for (int step = last + 1; step < index; step++) weight *= 2;\n            mask += weight;\n            weight *= 2;\n            last = index;\n        }\n    }\n    return mask;\n}\n",
+  "supplied": [
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      9
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

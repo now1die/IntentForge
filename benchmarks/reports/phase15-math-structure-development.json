@@ -1,0 +1,455 @@
+{
+  "authored": {
+    "ambiguous-helper-offset": {
+      "control": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 0
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "constraints_already_agree"
+      },
+      "defect": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 0
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "no_compatible_edit"
+      }
+    },
+    "branch-reassignment": {
+      "control": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 2
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "constraints_already_agree"
+      },
+      "defect": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 2
+        },
+        "guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "guided_trials": 10,
+        "outcomes": [
+          {
+            "exact": true,
+            "held": true,
+            "id": "f43d3d6b940fb109c9325509aed39564c20d71946187fe254bd1db8cd910217c",
+            "supplied": true
+          }
+        ],
+        "previous_development_guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "review_status": "compatible"
+      }
+    },
+    "coupled-quadratic-accumulator": {
+      "control": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 6
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "constraints_already_agree"
+      },
+      "defect": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 6
+        },
+        "guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "guided_trials": 22,
+        "outcomes": [
+          {
+            "exact": true,
+            "held": true,
+            "id": "99ec504b91fa95f0b90c83f08268552082902b83951eb8168dc5e1d4955f64bb",
+            "supplied": true
+          }
+        ],
+        "previous_development_guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "review_status": "compatible"
+      }
+    },
+    "two-call-return": {
+      "control": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 0
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "constraints_already_agree"
+      },
+      "defect": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 0
+        },
+        "guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "guided_trials": 3,
+        "outcomes": [
+          {
+            "exact": false,
+            "held": true,
+            "id": "b5b19fee4355d684371676625477c2f63eabdd86412a8cf751be1ab03b5efc0a",
+            "supplied": true
+          }
+        ],
+        "previous_development_guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "review_status": "compatible"
+      }
+    }
+  },
+  "independently_sourced_development": {
+    "development-dank-weather-display": {
+      "control": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 1
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "constraints_already_agree"
+      },
+      "defect": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 4
+        },
+        "guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 1,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": false,
+          "top3": true
+        },
+        "guided_trials": 8,
+        "outcomes": [
+          {
+            "exact": false,
+            "held": true,
+            "id": "7017234a7cbde76acb43afac5ae2a8c62d76a29aa595f5ba2d5c27eb62ff1f6c",
+            "supplied": true
+          }
+        ],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "compatible"
+      }
+    },
+    "development-fortio-recordn": {
+      "control": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 6
+        },
+        "guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "guided_trials": 0,
+        "outcomes": [],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "constraints_already_agree"
+      },
+      "defect": {
+        "code_only": {
+          "abstained": true,
+          "candidate_count": 0,
+          "hypothesis_count": 6
+        },
+        "guided": {
+          "abstained": false,
+          "any_supplied": true,
+          "emitted": 4,
+          "false_alert": false,
+          "pool_exact": true,
+          "pool_recall": true,
+          "top1": true,
+          "top1_exact": true,
+          "top3": true
+        },
+        "guided_trials": 19,
+        "outcomes": [
+          {
+            "exact": true,
+            "held": true,
+            "id": "11323fb39aded85b641ed9487becfb1fc54b9533f5119a1aaf811cbec946687f",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "eb3ff409538cbf565909411b1510ca862197bc70defce2c08e93ef835b96b9e2",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "5754f130d181b0885864a7f1a0c17117d6cfbe3b6bee6e5b970357519bb91e91",
+            "supplied": true
+          },
+          {
+            "exact": false,
+            "held": true,
+            "id": "3405fc4b5ebb757af640c19462cf80ea40b34c876e04b969feb816a480ad671e",
+            "supplied": true
+          }
+        ],
+        "previous_development_guided": {
+          "abstained": true,
+          "any_supplied": false,
+          "emitted": 0,
+          "false_alert": false,
+          "pool_exact": false,
+          "pool_recall": false,
+          "top1": false,
+          "top1_exact": false,
+          "top3": false
+        },
+        "review_status": "multiple"
+      }
+    }
+  }
+}

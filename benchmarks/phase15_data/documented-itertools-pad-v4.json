@@ -1,0 +1,86 @@
+{
+  "adaptation": "Call next once and then next_back once on a length-zero-to-seven sequence of 1 through count. Pad to at most seven using the value 20 plus the index. Encode the two outputs in separate digit positions, using zero for None. The fixed adapter subtracts the already consumed front element.",
+  "archive_sha256": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545",
+    "after.rs.txt": "ff1e0fd1355367df079b3dabb0fc7b6df4db3c515bcb42225697f527ba1762f9",
+    "before.rs.txt": "e6bb5b086478600b0dbb8726cae8364bf83ab36d989ef467e1264eea43933b50",
+    "debug_macro.rs.txt": "9d31c30497af608ddacd8caacd9a574fffe704ef6905e27745eed248c361b0fd",
+    "size_hint.rs.txt": "bfc6da72b88d62138649b0b1377d59f6c66d4d78b1c321be37219fa13821a33b"
+  },
+  "buggy_revision": "417b526a06d22ba0dad863d2924d47163effacb4",
+  "entry": "front_back",
+  "family": "double-ended-padded-iteration",
+  "fix": "https://github.com/rust-itertools/itertools/commit/6c2e8f611d1d75ca4033dae2bc64ade8c1ac05e1",
+  "fixed_revision": "6c2e8f611d1d75ca4033dae2bc64ade8c1ac05e1",
+  "held": [
+    [
+      1,
+      1
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      7
+    ]
+  ],
+  "issue": "https://github.com/rust-itertools/itertools/issues/1065",
+  "license": "MIT OR Apache-2.0",
+  "partition": "documented-itertools-pad-v4",
+  "path": "src/pad_tail.rs",
+  "ranges": [
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      7
+    ]
+  ],
+  "reference": "int front_back(int count,int minimum){\n    int first=0;\n    int remaining=count;\n    if(count>0){first=1;remaining-=1;}\n    else if(minimum>0)first=20;\n    int last=0;\n    int consumed=0;\n    if(first!=0)consumed=1;\n    if(remaining<minimum-consumed)last=19+minimum;\n    else if(remaining>0)last=count;\n    return 100*first+last;\n}",
+  "repository": "rust-itertools/itertools",
+  "source": "int front_back(int count,int minimum){\n    int first=0;\n    int remaining=count;\n    if(count>0){first=1;remaining-=1;}\n    else if(minimum>0)first=20;\n    int last=0;\n    if(remaining<minimum)last=19+minimum;\n    else if(remaining>0)last=count;\n    return 100*first+last;\n}",
+  "supplied": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

@@ -1,0 +1,44 @@
+class Bits:
+    '''
+    An immutable bit-string or bit-array object.
+    Provides list-like access to bits as bools,
+    as well as bitwise masking and shifting operators.
+    Bits also make it easy to convert between many
+    different useful representations:
+
+    * bytes -- good for serializing raw binary data
+    * int -- good for incrementing (e.g. to try all possible values)
+    * list of bools -- good for iterating over or treating as flags
+    * hex/bin string -- good for human readability
+
+    '''
+    __slots__ = ('val', 'len')
+
+    def __init__(self, val=0, len_=None):
+        if type(val) is not int:
+            if type(val) is list:
+                val = ''.join(['1' if e else '0' for e in val])
+            if type(val) is bytes:
+                val = val.decode('ascii')
+            if type(val) is str:
+                if len_ is None:
+                    len_ = len(val)
+                    if val.startswith('0x'):
+                        len_ = (len_ - 2) * 4
+                if val.startswith('0x'):
+                    val = int(val, 16)
+                else:
+                    if val:
+                        val = int(val, 2)
+                    else:
+                        val = 0
+            if type(val) is not int:
+                raise TypeError(f'initialized with bad type: {type(val).__name__}')
+        if val < 0:
+            raise ValueError('Bits cannot represent negative values')
+        if len_ is None:
+            len_ = len(f'{val:b}')
+        if val > 2 ** len_:
+            raise ValueError(f'value {val} cannot be represented with {len_} bits')
+        self.val = val  # data is stored internally as integer
+        self.len = len_

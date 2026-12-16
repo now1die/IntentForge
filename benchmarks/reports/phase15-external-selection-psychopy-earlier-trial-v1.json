@@ -1,0 +1,50 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "changed_held": 4,
+  "changed_pairs": 40,
+  "changed_supplied": 4,
+  "cohort": "external-selection-psychopy-earlier-trial",
+  "family": "trial-history-retrospective-eligibility",
+  "manifest_sha256": "765d43674a3fc1e2ac99e6975ad3a78c05cda76a0979188364be8389d8aa60dd",
+  "native_fidelity_pairs": 120,
+  "repository": "PsychoPy/psychopy",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [
+        {
+          "exact": false,
+          "held": false,
+          "id": "dc6054c22b37cacf408521ed81b930beb90956aa8f1fdb099735ed0bc3c53d12",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "87394b7a3c136ac9f00e0f8a040920920d589064fdd52b38409c8e40f120de32",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": true,
+          "id": "e8a4604d72adf29dda2ae0ac9cce42a842b0b2c2e81a6ee7fde5af85b0ae85b2",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": true,
+          "id": "cf620129dd9d52c6d4c04b6c61839af4b53412e54fe93b333a439fe2b2253abd",
+          "supplied": true
+        }
+      ],
+      "status": "analysis_limited"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 1,
+  "top_candidate_labels": 1
+}

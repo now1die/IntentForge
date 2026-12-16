@@ -1,0 +1,21 @@
+def _bisect(test: Test, commit_list: List[str], concurrency: int) -> str:
+    while len(commit_list) > 2:
+        logger.info(
+            f"Bisecting between {len(commit_list)} commits: "
+            f"{commit_list[0]} to {commit_list[-1]} with concurrency {concurrency}"
+        )
+        idx_to_commit = {}
+        for i in range(concurrency):
+            idx = len(commit_list) * (i + 1) // (concurrency + 1)
+            idx_to_commit[idx] = commit_list[idx]
+        outcomes = _run_test(test, set(idx_to_commit.values()))
+        passing_idx = 0
+        failing_idx = len(commit_list) - 1
+        for idx, commit in idx_to_commit.items():
+            is_passing = outcomes[commit] == "passed"
+            if is_passing and idx > passing_idx:
+                passing_idx = idx
+            if not is_passing and idx < failing_idx:
+                failing_idx = idx
+        commit_list = commit_list[passing_idx : failing_idx + 1]
+    return commit_list[-1]

@@ -1,0 +1,89 @@
+{
+  "archive_sha256": {
+    "LICENSE": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b",
+    "buggy/dimensions.py": "752380d947fbe852a47d58cb55b2abec45efd8679e261762989704f0bebe172c",
+    "fixed/dimensions.py": "7f291433e3d764e47dd4af8ca219b20ebc7ac2bd10639ae609fbd95cfd21b908"
+  },
+  "buggy_revision": "688d01d11ccb3cb1742a94e76bf4a9f735666119",
+  "entry": "thumbnail_shape",
+  "family": "thumbnail-aspect-ratio-zero-target-height",
+  "fix": "https://github.com/python-pillow/Pillow/commit/4b9766b5ec7f827d68ffc2c5dd0fd75ae41a5264",
+  "fixed_revision": "4b9766b5ec7f827d68ffc2c5dd0fd75ae41a5264",
+  "held": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      3,
+      0
+    ],
+    [
+      3,
+      4,
+      0
+    ],
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      2,
+      4,
+      1
+    ]
+  ],
+  "license": "HPND",
+  "native_toolchain": "Python 3.12.14",
+  "partition": "documented-pillow-zero-height-thumbnail-v4",
+  "path": "src/PIL/Image.py",
+  "ranges": [
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "reference": "int thumbnail_shape(int original, int half_width, int height) {\n    if (half_width >= original && height >= original) return 201 * original;\n    if (height == 0) return 200 * half_width;\n    int fitted = half_width;\n    if (height < fitted) fitted = height;\n    return 201 * fitted;\n}\n",
+  "repository": "python-pillow/Pillow",
+  "scope": "Replay the native nested aspect-ratio helper and full Image.thumbnail for positive two-to-one source shapes, even target widths and nonnegative target heights. Encode both resulting dimensions or native division by zero.",
+  "source": "int thumbnail_shape(int original, int half_width, int height) {\n    if (half_width >= original && height >= original) return 201 * original;\n    if (height == 0) return -1;\n    int fitted = half_width;\n    if (height < fitted) fitted = height;\n    return 201 * fitted;\n}\n",
+  "supplied": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      3,
+      2,
+      0
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      3,
+      4,
+      3
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

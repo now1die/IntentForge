@@ -1,0 +1,77 @@
+{
+  "adaptation": "Observe the actual generated toTimestamp helper at integer millisecond offsets. Encode seconds and nanoseconds (in milliseconds) as 2000*seconds+milliseconds, preserving the two fields over this domain. The JavaScript Date constructor receives exact epoch milliseconds.",
+  "archive_sha256": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "buggy.ts.txt": "64ad3e66dfe9dc81d2ebbd392cd73e318abb760b4ce9ca2d8eda608deb7cbe31",
+    "fixed.ts.txt": "8cba8022fe478095abde3967184bad4f8656edea05db7c566e000085e3c18121"
+  },
+  "buggy_revision": "2ee2e32fb73b625bc4f49cb1e975ac58744f74fe",
+  "eligibility": "development_and_selection_only",
+  "entry": "stamp",
+  "family": "protobuf-timestamp-canonical-seconds-and-nanos",
+  "fix": "https://github.com/stephenh/ts-proto/commit/fc15cee222cf64b2d3f72ccca590b650bef199e8",
+  "fixed_revision": "fc15cee222cf64b2d3f72ccca590b650bef199e8",
+  "held": [
+    [
+      -2500
+    ],
+    [
+      -2001
+    ],
+    [
+      -1701
+    ],
+    [
+      -1001
+    ],
+    [
+      -999
+    ],
+    [
+      -301
+    ],
+    [
+      1
+    ],
+    [
+      1001
+    ]
+  ],
+  "license": "Apache-2.0",
+  "partition": "external-selection-ts-proto-timestamp",
+  "path": "integration/emit-default-values-json/test.ts",
+  "ranges": [
+    [
+      -2500,
+      2500
+    ]
+  ],
+  "reference": "int stamp(int ms) {\n    int seconds=ms/1000;\n    int fraction=ms%1000;\n    if(fraction<0){seconds--;fraction+=1000;}\n    return 2000*seconds+fraction;\n}\n",
+  "repository": "stephenh/ts-proto",
+  "source": "int stamp(int ms) {\n    int seconds=ms/1000;\n    int fraction=ms%1000;\n    return 2000*seconds+fraction;\n}\n",
+  "supplied": [
+    [
+      -1999
+    ],
+    [
+      -1000
+    ],
+    [
+      -1
+    ],
+    [
+      0
+    ],
+    [
+      999
+    ],
+    [
+      1000
+    ]
+  ],
+  "upstream_file_sha256": {
+    "buggy": "0056c2ecb49996eaa7f9d1ee7bede7ce430d2eaf9f7d42fbbeb747d62c405321",
+    "fixed": "9f77b1cd502d3b1438470a565b579eb20652c8c595a5c1d4bb3cfb4ab6026592"
+  },
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

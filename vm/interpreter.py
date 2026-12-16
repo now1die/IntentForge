@@ -25,9 +25,10 @@ LIMITS = {"STEP_LIMIT", "CALL_DEPTH", "MEMORY_CELLS", "VERIFICATION_BUDGET", "SO
 class Prepared:
     program: ast.Program
     functions: dict[str, ast.FunctionDefinition]
+    context: object | None = None
 
 
-def prepare(source: str) -> Prepared:
+def prepare(source: str, *, retain_context=False) -> Prepared:
     if len(source) > 24_000 or len(source.encode()) > MAX_BYTES:
         raise RuntimeFault("SOURCE_LIMIT", "Mini-C source exceeds the VM input limit.")
     try:
@@ -57,7 +58,7 @@ def prepare(source: str) -> Prepared:
         if any(isinstance(arm, (ast.VariableDeclaration, ast.ArrayDeclaration)) for arm in arms):
             raise RuntimeFault("UNSUPPORTED_CONSTRUCT", "Wrap control-body declarations in a block.", node)
     program = context.parsed.ast
-    return Prepared(program, {function.name: function for function in program.functions})
+    return Prepared(program, {function.name: function for function in program.functions}, context if retain_context else None)
 
 
 class Trace:
@@ -92,7 +93,7 @@ class Flow:
     value: int | bool | None = None
 
 
-def interpret(root):
+def interpret(root, on_fault=None):
     """Run child generators without using Python's recursive call stack."""
     tasks = [root]
     value = None
@@ -107,13 +108,17 @@ def interpret(root):
                 tasks.append(child)
                 value = None
         return value
+    except RuntimeFault as fault:
+        if on_fault:
+            on_fault(fault)
+        raise
     finally:
         for task in reversed(tasks):
             task.close()
 
 
 class Execution:
-    def __init__(self, program: Prepared, limits: ExecutionLimits, budget: WorkBudget, trace: Trace, vector: int):
+    def __init__(self, program: Prepared, limits: ExecutionLimits, budget: WorkBudget, trace: Trace, vector: int, playback=None):
         self.program = program
         self.limits = limits
         self.budget = budget
@@ -125,6 +130,14 @@ class Execution:
         self.live_cells = 0
         self.peak_cells = 0
         self.deepest_call = 0
+        self.playback = playback
+        self.recorded_frames = []
+        self.bindings = {}
+        self.arrays = {}
+        self.frame_counter = self.value_counter = 0
+
+    def record_fault(self, fault):
+        self.playback.add(self, "fault", fault.node, detail=fault.code)
 
     def step(self, node, count=1):
         if self.steps + count > self.limits.steps:
@@ -143,6 +156,8 @@ class Execution:
         self.peak_cells = max(self.peak_cells, self.live_cells)
 
     def release(self, scope):
+        if self.playback:
+            self.playback.release(self, scope)
         self.live_cells -= scope.cells
 
     def start(self, entry, arguments):
@@ -173,6 +188,13 @@ class Execution:
         elif node.initializer is not None:
             scope.values[node.name] = yield self.expression(node.initializer, scope)
         self.event("DECLARATION", node)
+        if self.playback:
+            value = scope.values[node.name]
+            if type(value) is list:
+                self.playback.register(self, node, scope, value, length=len(value),
+                                       default=None if value[0] is UNINITIALIZED else value[0])
+            else:
+                self.playback.register(self, node, scope, None if value is UNINITIALIZED else value)
 
     def call(self, function, arguments, site):
         self.step(site)
@@ -181,23 +203,40 @@ class Execution:
         self.frames.append(function.name)
         self.deepest_call = max(self.deepest_call, len(self.frames))
         scope = Environment(self.globals)
+        if self.playback:
+            self.playback.enter(self, function, arguments, site)
         try:
             for parameter, actual in zip(function.parameters, arguments, strict=True):
                 self.step(parameter)
                 self.allocate(scope, 1, parameter)
                 scope.values[parameter.name] = actual
+                if self.playback:
+                    self.playback.register(self, parameter, scope, actual)
             self.event("FUNCTION_ENTER", function)
             flow = yield self.statement(function.body, scope, share_scope=True)
             if flow is None and function.return_type != "void":
                 raise RuntimeFault("MISSING_RETURN", "A non-void function reached the end without returning.", function)
             self.event("FUNCTION_RETURN", function)
-            return flow.value if flow is not None else None
+            value = flow.value if flow is not None else None
+            if self.playback:
+                self.playback.transition(self, "exit", function)
+                self.playback.add(self, "return", function, outcome=value)
+            return value
         finally:
             self.release(scope)
+            if self.playback:
+                self.playback.add(self, "leave", function)
+                self.recorded_frames.pop()
             self.frames.pop()
 
     def statement(self, node, scope, *, share_scope=False):
         self.step(node)
+        if self.playback and not isinstance(node, (ast.Block, ast.ForStatement, ast.WhileStatement)):
+            kind = ("branch" if isinstance(node, ast.IfStatement) else
+                    "return" if isinstance(node, ast.ReturnStatement) else
+                    "break" if isinstance(node, ast.BreakStatement) else
+                    "continue" if isinstance(node, ast.ContinueStatement) else "statement")
+            self.playback.transition(self, kind, node)
         if isinstance(node, ast.Block):
             local = scope if share_scope else Environment(scope)
             try:
@@ -216,6 +255,8 @@ class Execution:
         elif isinstance(node, ast.IfStatement):
             value = yield self.expression(node.condition, scope)
             self.event("CONDITION_TRUE" if truth(value, node.condition) else "CONDITION_FALSE", node.condition)
+            if self.playback:
+                self.playback.branch(self, node.condition, bool(value))
             branch = node.then_branch if value else node.else_branch
             if branch is not None:
                 return (yield self.statement(branch, scope))
@@ -241,13 +282,21 @@ class Execution:
                 if isinstance(init, (ast.VariableDeclaration, ast.ArrayDeclaration)):
                     yield self.statement(init, scope)
                 else:
+                    if self.playback:
+                        self.playback.transition(self, "statement", init)
                     yield self.expression(init, scope)
             while True:
+                if self.playback:
+                    self.playback.transition(self, "loop_header", node)
                 if node.condition is not None:
                     value = yield self.expression(node.condition, scope)
                     self.event("CONDITION_TRUE" if truth(value, node.condition) else "CONDITION_FALSE", node.condition)
+                    if self.playback:
+                        self.playback.branch(self, node.condition, bool(value))
                     if not value:
                         return None
+                elif self.playback:
+                    self.playback.branch(self, node, True)
                 self.step(node)
                 self.event("LOOP_ITERATION", node)
                 flow = yield self.statement(node.body, scope)
@@ -256,8 +305,11 @@ class Execution:
                         return flow
                     if flow.kind == "break":
                         return None
-                if is_for and node.update is not None:
-                    yield self.expression(node.update, scope)
+                update = node.update if is_for else None
+                if self.playback:
+                    self.playback.transition(self, "loop_latch", update or node)
+                if update is not None:
+                    yield self.expression(update, scope)
         finally:
             if is_for:
                 self.release(scope)
@@ -283,12 +335,20 @@ class Execution:
         if isinstance(node, ast.Identifier):
             return load(scope.locate(node.name, node), node)
         if isinstance(node, ast.ArrayAccess):
-            return load((yield self.location(node, scope)), node)
+            location = yield self.location(node, scope)
+            value = load(location, node)
+            if self.playback:
+                self.playback.observe(self, "read", node, location, value)
+            return value
         if isinstance(node, ast.BinaryExpression):
             left = yield self.expression(node.left, scope)
             if node.operator == "&&" and not truth(left, node.left):
+                if self.playback:
+                    self.playback.add(self, "expression", node, outcome=False, detail="Short circuit")
                 return False
             if node.operator == "||" and truth(left, node.left):
+                if self.playback:
+                    self.playback.add(self, "expression", node, outcome=True, detail="Short circuit")
                 return True
             right = yield self.expression(node.right, scope)
             return truth(right, node.right) if node.operator in {"&&", "||"} else binary(node.operator, left, right, node)
@@ -314,6 +374,8 @@ class Execution:
             storage, key = location
             storage[key] = value
             self.event("ARRAY_UPDATED" if isinstance(storage, list) else "ASSIGNED", node)
+            if self.playback:
+                self.playback.observe(self, "write", node, location, value)
             return old if isinstance(node, ast.UpdateExpression) and not node.prefix else value
         if isinstance(node, ast.FunctionCall):
             arguments = []

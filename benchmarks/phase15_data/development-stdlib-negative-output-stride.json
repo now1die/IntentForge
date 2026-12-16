@@ -1,0 +1,107 @@
+{
+  "archive_sha256": {
+    "LICENSE": "ea63d43bedbb262afacc79e1c3c45d011ebc6a59fcd74ea37f83dba184652345",
+    "buggy.c.txt": "c0ee28fa0c01a9731243a463d720d1675c0d15c7262c6c8c9db46690327679bc",
+    "fixed.c.txt": "bb00fab091e402c7b30019384a0d280db8811397f7f1459ca76554a1aa8a5aa1"
+  },
+  "buggy_revision": "4f37391df8570463bc64e4507b9998fda5f7c256",
+  "entry": "reported_deviation",
+  "family": "signed-output-stride-offset",
+  "fix": "https://github.com/stdlib-js/stdlib/commit/b09c612f9be0a34d98f1363ef795cb26d4b0525b",
+  "fixed_revision": "b09c612f9be0a34d98f1363ef795cb26d4b0525b",
+  "held": [
+    [
+      2,
+      -1,
+      2
+    ],
+    [
+      3,
+      -2,
+      3
+    ],
+    [
+      5,
+      -2,
+      2
+    ],
+    [
+      5,
+      -1,
+      3
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      4,
+      1,
+      3
+    ],
+    [
+      5,
+      -2,
+      1
+    ]
+  ],
+  "license": "Apache-2.0",
+  "partition": "independent-development",
+  "path": "lib/node_modules/@stdlib/stats/strided/dmeanstdevpn/src/main.c",
+  "ranges": [
+    [
+      2,
+      5
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "reference": "int reported_deviation(int offset,int stride,int amplitude){\n    int index=offset+stride;\n    int variance=amplitude*amplitude;\n    if(index==offset+stride)return amplitude;\n    return variance;\n}\n",
+  "repository": "stdlib-js/stdlib",
+  "scope": "Observe the designated deviation element for a valid eight-element output array and inputs [0, 2 * amplitude]. The compatibility wrapper implements the mean/variance dependency on this two-sample population domain and uses the C math library for square root. Every tested stride and offset stays within bounds.",
+  "source": "int reported_deviation(int offset,int stride,int amplitude){\n    int index=offset+stride;\n    if(stride<0)index=0;\n    int variance=amplitude*amplitude;\n    if(index==offset+stride)return amplitude;\n    return variance;\n}\n",
+  "supplied": [
+    [
+      2,
+      -2,
+      2
+    ],
+    [
+      2,
+      -1,
+      3
+    ],
+    [
+      3,
+      -2,
+      2
+    ],
+    [
+      4,
+      -1,
+      2
+    ],
+    [
+      4,
+      -2,
+      1
+    ],
+    [
+      5,
+      2,
+      3
+    ],
+    [
+      3,
+      1,
+      2
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+const tempF = SettingsData.useFahrenheit ? tempC : (tempC * 9/5 + 32)

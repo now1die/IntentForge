@@ -1,0 +1,25 @@
+{
+  "changed_held": 6,
+  "changed_pairs": 5000,
+  "changed_supplied": 3,
+  "cohort": "external-selection-babel-fractional-seconds",
+  "family": "uts35-fractional-second-width-truncation",
+  "manifest_sha256": "16b2b4cb69a1b93bfc9dd767bc2b67575c7ac370618573ad5e434d743870ea5c",
+  "native_fidelity_pairs": 10000,
+  "qualifying_labels": 0,
+  "repository": "python-babel/babel",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [],
+      "status": "no_compatible_edit"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 2,
+  "top_candidate_labels": 0
+}

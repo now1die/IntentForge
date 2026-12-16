@@ -1,0 +1,76 @@
+{
+  "adaptation": "Replay n from zero to twelve and k from minus four to fourteen. Use the same multiplicative recurrence and symmetry. Both the intermediates and results fit checked signed 32-bit Mini-C on the declared domain.",
+  "archive_sha256": {
+    "LICENSE": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "after.go.txt": "4b52242b46bae3f4e0ba085a40921c80a122f7ac72d13f5a18718f067d16f750",
+    "before.go.txt": "c8dae3b3c16110677f581ac5f8bc16379926d0083f9a789b6e5d489546906598"
+  },
+  "buggy_revision": "6f662188c2e2640712af74a01f589ee31ba0282f",
+  "entry": "choose",
+  "family": "binomial-invalid-selection-count",
+  "fix": "https://github.com/golang/go/commit/e3b3216242691ab0e02164458bda98346ce36adf",
+  "fixed_revision": "e3b3216242691ab0e02164458bda98346ce36adf",
+  "held": [
+    [
+      12,
+      -4
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      12,
+      12
+    ]
+  ],
+  "license": "BSD-3-Clause",
+  "partition": "documented-go-binomial-v3",
+  "path": "src/math/big/int.go",
+  "range_k": [
+    -4,
+    14
+  ],
+  "range_n": [
+    0,
+    12
+  ],
+  "reference": "int choose(int n,int k){\n    if(k>n || k<0)return 0;\n    if(k>n-k)k=n-k;\n    int result=1;\n    for(int i=0;i<k;i+=1){result=result*(n-i)/(i+1);}\n    return result;\n}",
+  "repository": "golang/go",
+  "source": "int choose(int n,int k){\n    if(k>n)return 0;\n    if(k>n-k)k=n-k;\n    int result=1;\n    for(int i=0;i<k;i+=1){result=result*(n-i)/(i+1);}\n    return result;\n}",
+  "supplied": [
+    [
+      5,
+      -1
+    ],
+    [
+      2,
+      -3
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "v3_freeze": "c702279d3a6066e8c93f73b032bbb7b511148f692f99cc193ff5449d144bbbfa"
+}

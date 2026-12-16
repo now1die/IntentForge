@@ -1,0 +1,144 @@
+{
+  "baseline_revision": "011a41b",
+  "command": "OPENBLAS_NUM_THREADS=1 python -m benchmarks.phase15_contractual_evaluate --latency",
+  "decision": "Discarded after tail latency moved above the baseline sample.",
+  "runs": {
+    "after": [
+      {
+        "contractual-v3": {
+          "median": 0.913,
+          "n": 72,
+          "p95": 26.376
+        },
+        "semantic-v2": {
+          "median": 0.812,
+          "n": 72,
+          "p95": 7.482
+        },
+        "shipped-13": {
+          "median": 1.389,
+          "n": 72,
+          "p95": 3.187
+        },
+        "v3-single": {
+          "median": 0.909,
+          "n": 72,
+          "p95": 8.556
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 0.968,
+          "n": 72,
+          "p95": 27.746
+        },
+        "semantic-v2": {
+          "median": 0.76,
+          "n": 72,
+          "p95": 7.236
+        },
+        "shipped-13": {
+          "median": 1.461,
+          "n": 72,
+          "p95": 3.182
+        },
+        "v3-single": {
+          "median": 0.916,
+          "n": 72,
+          "p95": 8.017
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 0.891,
+          "n": 72,
+          "p95": 27.321
+        },
+        "semantic-v2": {
+          "median": 0.749,
+          "n": 72,
+          "p95": 9.424
+        },
+        "shipped-13": {
+          "median": 1.432,
+          "n": 72,
+          "p95": 3.389
+        },
+        "v3-single": {
+          "median": 0.956,
+          "n": 72,
+          "p95": 8.162
+        }
+      }
+    ],
+    "before": [
+      {
+        "contractual-v3": {
+          "median": 0.934,
+          "n": 72,
+          "p95": 25.416
+        },
+        "semantic-v2": {
+          "median": 0.809,
+          "n": 72,
+          "p95": 7.921
+        },
+        "shipped-13": {
+          "median": 1.392,
+          "n": 72,
+          "p95": 3.542
+        },
+        "v3-single": {
+          "median": 0.938,
+          "n": 72,
+          "p95": 8.284
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 0.957,
+          "n": 72,
+          "p95": 26.434
+        },
+        "semantic-v2": {
+          "median": 0.835,
+          "n": 72,
+          "p95": 7.131
+        },
+        "shipped-13": {
+          "median": 1.367,
+          "n": 72,
+          "p95": 3.142
+        },
+        "v3-single": {
+          "median": 0.927,
+          "n": 72,
+          "p95": 8.409
+        }
+      },
+      {
+        "contractual-v3": {
+          "median": 0.988,
+          "n": 72,
+          "p95": 24.612
+        },
+        "semantic-v2": {
+          "median": 0.821,
+          "n": 72,
+          "p95": 8.076
+        },
+        "shipped-13": {
+          "median": 1.396,
+          "n": 72,
+          "p95": 3.143
+        },
+        "v3-single": {
+          "median": 0.916,
+          "n": 72,
+          "p95": 9.731
+        }
+      }
+    ]
+  },
+  "variant": "Resolve only the requested name along the lexical scope chain instead of assembling visible bindings."
+}

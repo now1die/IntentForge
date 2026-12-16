@@ -1,0 +1,25 @@
+{
+  "changed_held": 3,
+  "changed_pairs": 25,
+  "changed_supplied": 1,
+  "cohort": "external-selection-bigjs-explicit-round-down",
+  "family": "explicit-zero-rounding-mode-versus-default",
+  "manifest_sha256": "b6edbde973123162ebf84797b94d8770285db3ea30ee9a3812231753d8b72799",
+  "native_fidelity_pairs": 200,
+  "qualifying_labels": 0,
+  "repository": "MikeMcl/big.js",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [],
+      "status": "analysis_limited"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 2,
+  "top_candidate_labels": 0
+}

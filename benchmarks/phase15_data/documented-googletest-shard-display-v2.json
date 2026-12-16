@@ -1,0 +1,91 @@
+{
+  "adaptation": "Execute the pinned sharding-message block using local environment lookup and print stubs. Only valid zero-based shard inputs index < total are included. Match the visible ordinal and total, encoded as ordinal times 16 plus total. Single-shard settings produce no note and map to -1. No user environment or test processes are changed.",
+  "archive_sha256": {
+    "COPYING": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+    "buggy.cc.txt": "4876a77a6a944548998de2564ac96b0d044d387f38f9cf8aae11803ecc59fd61",
+    "fixed.cc.txt": "fd2176415541053b6a0dc6b59cae382f47e431360138ef015bb1744fc8e668d4"
+  },
+  "buggy_revision": "6642ca8cd46cf905b45e8f71532922df4d03800d",
+  "entry": "display_shard",
+  "family": "test-shard-message-one-based-index",
+  "fix": "https://github.com/google/googletest/commit/0980b4bd66b496074d9e34d9f05244e700e9406d",
+  "fixed_revision": "0980b4bd66b496074d9e34d9f05244e700e9406d",
+  "held": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "issue": "https://github.com/google/googletest/commit/0980b4bd66b496074d9e34d9f05244e700e9406d",
+  "license": "BSD-3-Clause",
+  "partition": "documented-googletest-shard-display-v2",
+  "path": "src/gtest.cc",
+  "ranges": [
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      7
+    ]
+  ],
+  "reference": "int display_shard(int index,int total) {\n    if (total == 1) return -1;\n    return (index + 1) * 16 + total;\n}\n",
+  "repository": "google/googletest",
+  "source": "int display_shard(int index,int total) {\n    if (total == 1) return -1;\n    return index * 16 + total;\n}\n",
+  "supplied": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      6
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

@@ -8,6 +8,9 @@
 !ai/
 !ai/intention_context.py
 !ai/behavior_oracle.py
+!ai/guided_evidence.py
+!ai/specification.py
+!ai/limit_diagnostics.py
 !backend/
 !backend/app/
 !backend/app/routes/

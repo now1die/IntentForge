@@ -1,0 +1,74 @@
+{
+  "calibration": "insufficient_independent_labels",
+  "changed_held": 4,
+  "changed_pairs": 10,
+  "changed_supplied": 6,
+  "cohort": "external-selection-ethiocal-new-year",
+  "family": "calendar-conversion-leap-day-accounting",
+  "manifest_sha256": "62865de51362ad435bd1033f24662d797bf09a0d949e069f7fa96dc57bbcde1a",
+  "native_fidelity_pairs": 20,
+  "repository": "yinebebt/ethiocal",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [
+        {
+          "exact": false,
+          "held": false,
+          "id": "fe8b04549b1fa7dd50e938d33982ee69d17dbd1c547138515d9987c0748b07dd",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "ab8659b26a562724745e93268a749cec3fb944523c9bb499ef1540c7ac1a6ee2",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "78e1cd1cbb9388e98b6966b4b816ca9baa91589fcf5ef505e36b79670ffc1afb",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "0058844cf3d63cfba10ba564fb732bcde226ea8c19288c07bf6d1152945737b3",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "3d2d12303d7d8725b43d34c951bbc36cad6028fd5bc212bddacf8e026f214b49",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "bb1fa2af66e4e723cb6f1d5d75a460f9138d8e67b2c557a3fd927065ae1ac394",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "23b2d1c99374352def85ff7cd946ebb6caf4d7c0b3438efcfd7bca69e2f183f3",
+          "supplied": true
+        },
+        {
+          "exact": false,
+          "held": false,
+          "id": "cef83e31d2bfcc73d27cc857ebcc77d68b3be4a5829cc0b2db67088c79fa7835",
+          "supplied": true
+        }
+      ],
+      "status": "analysis_limited"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 1,
+  "top_candidate_labels": 1
+}

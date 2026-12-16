@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "evaluation_partition": "documented-pilot",
+  "cases": [
+    {
+      "id": "dateutil-leap-ordinal",
+      "family": "calendar-boundary",
+      "project": "dateutil/dateutil",
+      "before": "5391455e7c7839e300b63649041806fb5219432e",
+      "after": "d23ff760f8448b51579016d96f39590018445724",
+      "patch": "https://github.com/dateutil/dateutil/pull/1583",
+      "path": "src/dateutil/relativedelta.py",
+      "archive": "dateutil",
+      "license": "Apache-2.0 or BSD-3-Clause",
+      "entry": "f",
+      "source": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59)value--; return value;}",
+      "reference": "int f(int leap,int day){int value=day; if(day>365)value=365; if(leap==1 && day>59)value++; if(leap==1 && day>59 && day<366)value--; return value;}",
+      "supplied": [
+        [
+          1,
+          366
+        ],
+        [
+          1,
+          365
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "held_out": [
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          150
+        ],
+        [
+          0,
+          365
+        ],
+        [
+          1,
+          59
+        ],
+        [
+          1,
+          364
+        ]
+      ],
+      "adaptation": "Represent the output date by its ordinal from January 1. Replace the upstream common-year day-to-month conversion and calendar clamp with their numeric projection; leap-year status is supplied by the harness. The existing adjustment predicate is retained exactly.",
+      "archive_sha256": {
+        "LICENSE.txt": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+        "after.py.txt": "c34718731d43c1e7346136c772d38f92764c50b071b29c1351a8391f13adc8e4",
+        "before.py.txt": "1b9b23cdd03f6132a36e614a6f43fd77f53e8d72ceb3839151041b32c851cb3a"
+      },
+      "upstream_sha256": {
+        "before": "f668cc14a557fa0e100ac4d105bbd8a9f5bfaa1240b78920bbeb13efac3fbc47",
+        "after": "73dc3c523083fb4a1b8300fb428a6196b4948caaaa0800789230c7fa360bf992"
+      }
+    },
+    {
+      "id": "more-itertools-reverse-range",
+      "family": "reverse-slice-defaults",
+      "project": "more-itertools/more-itertools",
+      "before": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+      "after": "a51da8244b6f9ec59ec05f81f1555f943d9506b2",
+      "patch": "https://github.com/more-itertools/more-itertools/pull/1128",
+      "path": "more_itertools/more.py",
+      "archive": "more-itertools",
+      "license": "MIT",
+      "entry": "f",
+      "source": "int f(int n,int stride){int first=0;int stop=n;int result=0;for(int i=first;i>stop;i-=stride){result=result*10+i+1;}return result;}",
+      "reference": "int f(int n,int stride){int first=n-1;int stop=-1;int result=0;for(int i=first;i>stop;i-=stride){result=result*10+i+1;}return result;}",
+      "supplied": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "held_out": [
+        [
+          1,
+          3
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "adaptation": "Specialize to integer numeric_range(n) for n from 0 through 7 and negative slice step with omitted bounds. Encode the complete output sequence with decimal digits value+1. Preserve the original omitted bounds and the fixed length-dependent slice bounds.",
+      "archive_sha256": {
+        "LICENSE.txt": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+        "after.py.txt": "7dc94f09d88a4e43d87af2c1815d011b28c28f7de2b04ae007be6524772df108",
+        "before.py.txt": "ba23cefc2e5b574c73e01d8bdbf0f6cd901c616b3f90d0e0a537b1575e780f1e"
+      },
+      "upstream_sha256": {
+        "before": "ad220813c9c668f1752b069e83e6be1dc8464599c8d0fc21e77c14f5832c141f",
+        "after": "bdf3c9361d11776b6dccf3780b997d47d2b4bf1e63e9a58c069d5050345b11b1"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from time import monotonic
 
+from ai.limit_diagnostics import record_limit
 from compiler import ast_nodes as ast
 
 from .control_flow import FlowLimit, build_graph
@@ -37,22 +38,30 @@ def analyze_program(context, deadline):
     if not context.compiler_valid:
         return ProgramFlow(None, (), "INCOMPLETE_COMPILER_EVIDENCE", bounded_deadline)
     if len(context.nodes) > MAX_AST:
+        record_limit("projection_limit", "cfg_ast_size")
         return ProgramFlow(None, (), "ANALYSIS_LIMITED", bounded_deadline)
     bindings = BindingIndex.from_context(context)
     functions = []
     count = 0
     complete = True
     for function in context.parsed.ast.functions:
-        if len(functions) >= MAX_FUNCTIONS or monotonic() >= bounded_deadline:
+        if len(functions) >= MAX_FUNCTIONS:
+            record_limit("projection_limit", "cfg_function_count")
+            complete = False
+            break
+        if monotonic() >= bounded_deadline:
+            record_limit("analysis_deadline", "cfg_analysis")
             complete = False
             break
         try:
             graph = build_graph(function)
         except (FlowLimit, RecursionError):
+            record_limit("projection_limit", "cfg_construction")
             complete = False
             continue
         count += len(graph.blocks)
         if count > MAX_PROGRAM_BLOCKS:
+            record_limit("projection_limit", "cfg_block_count")
             complete = False
             break
         definitions = reaching_definitions(graph, function, bindings, bounded_deadline)

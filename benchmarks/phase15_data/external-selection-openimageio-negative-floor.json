@@ -1,0 +1,77 @@
+{
+  "adaptation": "Encode one float input as a small signed count of half units. Every native input is exactly representable in binary32. The original cast truncates; on negative inputs it always subtracts one, including negative integers. The corrected Mini-C computation applies that adjustment only to non-integral negative inputs. Scope is the scalar floor helper, excluding SIMD and out-of-range conversions.",
+  "archive_sha256": {
+    "LICENSE": "72e4a7e9828f660bedef5e21aef10fa128d81db2ace1382a5a84d70029cc1d8f",
+    "after.cpp.txt": "1ebee5a8d8c2151197ad5715d2c5a4a37dabedd94fbf4aac10aa3adf52741c30",
+    "before.cpp.txt": "994d90221a15e1528951cae29050cab19c1840f316a92a1065eaf06279906958"
+  },
+  "buggy_revision": "ee7bd6f6b3310717f343204b524c23e64e9e04b7",
+  "eligibility": "development_and_selection_only",
+  "entry": "floor_half",
+  "family": "fixed-point-floor-integral-endpoint",
+  "fix": "https://github.com/AcademySoftwareFoundation/OpenImageIO/commit/5c9dc68391e9a9d6a2a0a7b4eeab4d9529b30ac0",
+  "fixed_revision": "5c9dc68391e9a9d6a2a0a7b4eeab4d9529b30ac0",
+  "held": [
+    [
+      -22
+    ],
+    [
+      -19
+    ],
+    [
+      -16
+    ],
+    [
+      -8
+    ],
+    [
+      -2
+    ],
+    [
+      -1
+    ],
+    [
+      1
+    ],
+    [
+      8
+    ],
+    [
+      24
+    ]
+  ],
+  "issue": "https://github.com/AcademySoftwareFoundation/OpenImageIO/pull/1766",
+  "license": "BSD-3-Clause",
+  "partition": "external-selection-openimageio-negative-floor",
+  "path": "src/include/OpenImageIO/fmath.h",
+  "range": [
+    -24,
+    24
+  ],
+  "reference": "int floor_half(int units) {\n    int integral = units / 2;\n    if (units < 0 && units % 2 != 0) return integral - 1;\n    return integral;\n}\n",
+  "repository": "AcademySoftwareFoundation/OpenImageIO",
+  "source": "int floor_half(int units) {\n    int integral = units / 2;\n    if (units < 0) return integral - 1;\n    return integral;\n}\n",
+  "supplied": [
+    [
+      -24
+    ],
+    [
+      -11
+    ],
+    [
+      -10
+    ],
+    [
+      -3
+    ],
+    [
+      0
+    ],
+    [
+      5
+    ],
+    [
+      10
+    ]
+  ]
+}

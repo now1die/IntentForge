@@ -1,0 +1,5 @@
+    pub fn node_indices(&self) -> NodeIndices<N, Ix> {
+        NodeIndices {
+            iter: self.g.nodes.iter().enumerate(),
+        }
+    }

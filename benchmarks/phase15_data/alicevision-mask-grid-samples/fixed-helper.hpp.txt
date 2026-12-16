@@ -1,0 +1,20 @@
+// This file is part of the AliceVision project.
+// Copyright (c) 2016 AliceVision contributors.
+// Copyright (c) 2012 openMVG contributors.
+// Copyright (c) 2007 libmv contributors.
+// This Source Code Form is subject to the terms of the Mozilla Public License,
+// v. 2.0. If a copy of the MPL was not distributed with this file,
+// You can obtain one at https://mozilla.org/MPL/2.0/.
+template<class T>
+constexpr T divideRoundUp(T x, T y)
+{
+    static_assert(std::is_integral<T>::value, "divideRoundUp only works with integer arguments");
+    const auto xPos = x >= 0;
+    const auto yPos = y >= 0;
+    if (xPos == yPos) {
+        return x / y + T((x % y) != 0);
+    } else {
+        // negative result, rounds towards zero anyways
+        return x / y;
+    }
+}

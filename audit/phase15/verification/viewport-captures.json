@@ -1,0 +1,182 @@
+[
+  {
+    "name": "/",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "light"
+  },
+  {
+    "name": "/compiler",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "light"
+  },
+  {
+    "name": "/intention",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "light"
+  },
+  {
+    "name": "/research",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "light"
+  },
+  {
+    "name": "/learn",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "light"
+  },
+  {
+    "name": "/",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "light"
+  },
+  {
+    "name": "/compiler",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "light"
+  },
+  {
+    "name": "/intention",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "light"
+  },
+  {
+    "name": "/research",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "light"
+  },
+  {
+    "name": "/learn",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "light"
+  },
+  {
+    "name": "/",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "light"
+  },
+  {
+    "name": "/compiler",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "light"
+  },
+  {
+    "name": "/intention",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "light"
+  },
+  {
+    "name": "/research",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "light"
+  },
+  {
+    "name": "/learn",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "light"
+  },
+  {
+    "name": "/",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "dark"
+  },
+  {
+    "name": "/compiler",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "dark"
+  },
+  {
+    "name": "/intention",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "dark"
+  },
+  {
+    "name": "/research",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "dark"
+  },
+  {
+    "name": "/learn",
+    "width": 1440,
+    "contentWidth": 1440,
+    "theme": "dark"
+  },
+  {
+    "name": "/",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "dark"
+  },
+  {
+    "name": "/compiler",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "dark"
+  },
+  {
+    "name": "/intention",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "dark"
+  },
+  {
+    "name": "/research",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "dark"
+  },
+  {
+    "name": "/learn",
+    "width": 768,
+    "contentWidth": 768,
+    "theme": "dark"
+  },
+  {
+    "name": "/",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "dark"
+  },
+  {
+    "name": "/compiler",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "dark"
+  },
+  {
+    "name": "/intention",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "dark"
+  },
+  {
+    "name": "/research",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "dark"
+  },
+  {
+    "name": "/learn",
+    "width": 390,
+    "contentWidth": 390,
+    "theme": "dark"
+  }
+]

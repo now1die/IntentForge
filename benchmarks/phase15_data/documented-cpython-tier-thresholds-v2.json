@@ -1,0 +1,91 @@
+{
+  "adaptation": "Observe the first triggering event of the pinned countdown helpers for a loop jump or a side exit. Zero means the supplied event budget ended first. On the declared budgets 12\u201368, the counters use their initial non-sentinel values, check for zero before advancing, and stop at the first trigger. The adapter preserves that countdown, omitting bit fields outside this domain and all interpreter or optimizer activity.",
+  "archive_sha256": {
+    "LICENSE": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb",
+    "after.h.txt": "e07b8f3c64bc610a0c3d4dc2cdfbe9630e4cf5f8775f4dc0a86f9189db75f462",
+    "before.h.txt": "455e880fda1145c0657443bf5d0e8e26dc5386ae6da11c1b004c18f1b9570313"
+  },
+  "buggy_revision": "9c7657f09914254724683d91177aed7947637be5",
+  "entry": "first_trigger",
+  "family": "adaptive-initial-countdown-threshold",
+  "fix": "https://github.com/python/cpython/commit/26a74203f08c59922b4889931c108b34c4ee8e72",
+  "fixed_revision": "26a74203f08c59922b4889931c108b34c4ee8e72",
+  "held": [
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      0,
+      32
+    ],
+    [
+      0,
+      65
+    ],
+    [
+      1,
+      55
+    ],
+    [
+      1,
+      63
+    ],
+    [
+      1,
+      65
+    ],
+    [
+      1,
+      67
+    ]
+  ],
+  "issue": "https://github.com/python/cpython/issues/118093",
+  "license": "PSF-2.0",
+  "partition": "documented-cpython-tier-thresholds-v2",
+  "path": "Include/internal/pycore_backoff.h",
+  "ranges": [
+    [
+      0,
+      1
+    ],
+    [
+      12,
+      68
+    ]
+  ],
+  "reference": "int first_trigger(int site, int budget) {\n    int remaining = 15;\n    if (site == 1) remaining = 63;\n    for (int event = 1; event <= budget; event++) {\n        if (remaining == 0) return event;\n        remaining -= 1;\n    }\n    return 0;\n}\n",
+  "repository": "python/cpython",
+  "source": "int first_trigger(int site, int budget) {\n    int remaining = 16;\n    if (site == 1) remaining = 64;\n    for (int event = 1; event <= budget; event++) {\n        if (remaining == 0) return event;\n        remaining -= 1;\n    }\n    return 0;\n}\n",
+  "supplied": [
+    [
+      0,
+      15
+    ],
+    [
+      0,
+      16
+    ],
+    [
+      0,
+      21
+    ],
+    [
+      1,
+      62
+    ],
+    [
+      1,
+      64
+    ],
+    [
+      1,
+      68
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

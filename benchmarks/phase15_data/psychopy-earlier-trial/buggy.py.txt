@@ -1,0 +1,13 @@
+def getEarlierTrial(self, n=-1):
+    """Returns the condition information from n trials previously.
+    Useful for comparisons in n-back tasks. Returns 'None' if trying
+    to access a trial prior to the first.
+    """
+    # treat positive offset values as equivalent to negative ones:
+    if n > 0:
+        n = n * -1
+    # return None if requesting before first trial
+    if self.upcomingTrials is None or abs(n) > len(self.upcomingTrials):
+        return None
+    # return the corresponding trial from elapsed trials array
+    return self.elapsedTrials[n]

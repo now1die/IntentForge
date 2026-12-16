@@ -1,0 +1,25 @@
+{
+  "changed_held": 3,
+  "changed_pairs": 28,
+  "changed_supplied": 2,
+  "cohort": "external-selection-vega-degenerate-arc",
+  "family": "svg-arc-zero-radius-segment-kind",
+  "manifest_sha256": "f070d6a5c69d19a8012c2dc26d7d836974cecaacc2302806fa9bcb1b929f2a45",
+  "native_fidelity_pairs": 80,
+  "qualifying_labels": 0,
+  "repository": "vega/vega",
+  "rows": [
+    {
+      "cohort": "defect",
+      "observations": [],
+      "status": "analysis_limited"
+    },
+    {
+      "cohort": "control",
+      "observations": [],
+      "status": "constraints_already_agree"
+    }
+  ],
+  "schema_version": 2,
+  "top_candidate_labels": 0
+}

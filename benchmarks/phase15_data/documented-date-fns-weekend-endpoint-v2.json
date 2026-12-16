@@ -1,0 +1,92 @@
+{
+  "archive_sha256": {
+    "LICENSE": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a",
+    "buggy/src/compareAsc/index.js": "118d250b6ee5feeacd0d2af9d571e647a3513b32c7bb8115d22381d5a16fa65c",
+    "buggy/src/differenceInBusinessDays/index.js": "c4d679d6083c918841824bb920f867e76711e0f0e2970d9f6bd5c8c0cb1e9a90",
+    "buggy/src/eachDayOfInterval/index.js": "6003273e2b8058bafa4c31a882f1c05264610a6281c4d71dcb26dce621a5d34f",
+    "buggy/src/isValid/index.js": "26d7ded1b99d9bd78571f9cca02bf0f777c23027a26781f3f2dda8afaa905c6f",
+    "buggy/src/isWeekend/index.js": "013884dc9d76f79d765336c1a415b8e902c4082d7bd8b66d354a860add1edb63",
+    "buggy/src/toDate/index.js": "ca829378d829ba9637c6f980e240db4a92c7d93ead49b3bab9e4207139fc16b6",
+    "fixed/src/compareAsc/index.js": "118d250b6ee5feeacd0d2af9d571e647a3513b32c7bb8115d22381d5a16fa65c",
+    "fixed/src/differenceInBusinessDays/index.js": "f78fc561aaa7300aa90ad23c0c2928474ce1cf14ac3bb860c7581a9a5e6e499b",
+    "fixed/src/eachDayOfInterval/index.js": "6003273e2b8058bafa4c31a882f1c05264610a6281c4d71dcb26dce621a5d34f",
+    "fixed/src/isValid/index.js": "26d7ded1b99d9bd78571f9cca02bf0f777c23027a26781f3f2dda8afaa905c6f",
+    "fixed/src/isWeekend/index.js": "013884dc9d76f79d765336c1a415b8e902c4082d7bd8b66d354a860add1edb63",
+    "fixed/src/toDate/index.js": "ca829378d829ba9637c6f980e240db4a92c7d93ead49b3bab9e4207139fc16b6"
+  },
+  "buggy_revision": "c3502f691ef362a83ad2c5f3fa9c47acef7201e5",
+  "entry": "business_days",
+  "family": "business-day-exclusive-weekend-endpoint",
+  "fix": "https://github.com/date-fns/date-fns/commit/838c09a8228a565e338820fd089578fa9843e0da",
+  "fixed_revision": "838c09a8228a565e338820fd089578fa9843e0da",
+  "held": [
+    [
+      6,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      4,
+      0
+    ]
+  ],
+  "license": "MIT",
+  "native_toolchain": {
+    "node": "v24.22.1",
+    "timezone": "UTC"
+  },
+  "partition": "documented-date-fns-weekend-endpoint-v2",
+  "path": "src/differenceInBusinessDays/index.js",
+  "ranges": [
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      12
+    ]
+  ],
+  "reference": "int business_days(int left,int right){if(left==right)return 0;int low=left;int high=right;int sign=-1;if(left>=right){low=right;high=left;sign=1;}int count=0;for(int day=low;day<=high;day++){if(day%7<5)count++;}if(left%7<5)count--;return sign*count;}\n",
+  "repository": "date-fns/date-fns",
+  "scope": "Replay the pinned JavaScript functions and their exact imports in UTC at noon. Input is a day offset from Monday 2019-07-15. Observe the signed count of weekdays from the second date toward the first, excluding the first date.",
+  "source": "int business_days(int left,int right){if(left==right)return 0;int low=left;int high=right;int sign=-1;if(left>=right){low=right;high=left;sign=1;}int count=0;for(int day=low;day<=high;day++){if(day%7<5)count++;}return sign*(count-1);}\n",
+  "supplied": [
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "v2_freeze": "b9ac7ff14bb5e928f3475a691545332b7a406f1101ad92f7f6230249b6f89875"
+}

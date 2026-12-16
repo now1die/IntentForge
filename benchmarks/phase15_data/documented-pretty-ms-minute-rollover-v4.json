@@ -1,0 +1,89 @@
+{
+  "archive_sha256": {
+    "LICENSE": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+    "LICENSE.parse-ms": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+    "buggy/pretty.cjs": "625d32ddd7cc31a0c73e5731ffbb3edcfb030597e4bba09ac34870a1db33aae0",
+    "fixed/pretty.cjs": "92affc31b676c678facbea4f6d3a49ba0db6ee6b6430b60085c5dd38d5feeeeb",
+    "parse-ms.cjs": "e80e848fc825881e962b519072bbe4290df69492fca0442e7470d474f38a29f3"
+  },
+  "buggy_revision": "ef7523b9d5ccdf74b61dcdaef64ae17d7e281ce5",
+  "entry": "render_minutes",
+  "family": "displayed-second-rounding-carries-minute",
+  "fix": "https://github.com/sindresorhus/pretty-ms/commit/7602f88cf22c98d1c42b57eadc10d19251c0141c",
+  "fixed_revision": "7602f88cf22c98d1c42b57eadc10d19251c0141c",
+  "fractions": [
+    0,
+    499,
+    501,
+    999
+  ],
+  "held": [
+    [
+      0,
+      59,
+      999
+    ],
+    [
+      1,
+      59,
+      501
+    ],
+    [
+      2,
+      59,
+      501
+    ],
+    [
+      3,
+      59,
+      999
+    ],
+    [
+      2,
+      59,
+      499
+    ],
+    [
+      1,
+      2,
+      999
+    ]
+  ],
+  "license": "MIT",
+  "minutes": 3,
+  "native_toolchain": "v24.22.1",
+  "partition": "documented-pretty-ms-minute-rollover-v4",
+  "path": "index.js",
+  "reference": "int render_minutes(int minute, int second, int fraction) {\n    int rounded_seconds = second;\n    if (fraction > 500) rounded_seconds++;\n    if (rounded_seconds == 60) {\n        minute++;\n        rounded_seconds = 0;\n    }\n    return 100 * minute + rounded_seconds;\n}\n",
+  "repository": "sindresorhus/pretty-ms",
+  "scope": "Call the native minute/second string formatter with secDecimalDigits set to zero and an exact millisecond input. Exclude the exact 500 ms tie and encode both fields to distinguish 60 seconds from a carry. Resolve the unmodified historical parse-ms v1.0.1 dependency locally.",
+  "seconds": [
+    2,
+    58,
+    59
+  ],
+  "source": "int render_minutes(int minute, int second, int fraction) {\n    int rounded_seconds = second;\n    if (fraction > 500) rounded_seconds++;\n    return 100 * minute + rounded_seconds;\n}\n",
+  "supplied": [
+    [
+      0,
+      59,
+      501
+    ],
+    [
+      1,
+      59,
+      999
+    ],
+    [
+      2,
+      58,
+      501
+    ],
+    [
+      3,
+      2,
+      0
+    ]
+  ],
+  "v4_freeze": "531cab6fef884df92e9282157e431cab030c82fbd0b1c1a8ef6fe949b3ae1d7d"
+}

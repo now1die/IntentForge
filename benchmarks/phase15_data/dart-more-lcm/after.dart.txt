@@ -1,0 +1,6 @@
+extension LcmIntegerExtension on int {
+  /// Returns the least common multiple (LCM) of this [int] and [other]. This is
+  /// the smallest positive integer that is divisible by both numbers.
+  int lcm(int other) =>
+      (this == 0 || other == 0) ? 0 : (this ~/ gcd(other) * other).abs();
+}

@@ -1,0 +1,61 @@
+{
+  "calls_per_pass": 60,
+  "passes_ms": {
+    "previous": [
+      {
+        "median_ms": 1.501,
+        "p95_ms": 7.486
+      },
+      {
+        "median_ms": 1.347,
+        "p95_ms": 6.667
+      },
+      {
+        "median_ms": 1.365,
+        "p95_ms": 7.067
+      },
+      {
+        "median_ms": 1.516,
+        "p95_ms": 7.006
+      },
+      {
+        "median_ms": 1.384,
+        "p95_ms": 7.394
+      },
+      {
+        "median_ms": 1.574,
+        "p95_ms": 6.998
+      }
+    ],
+    "structural": [
+      {
+        "median_ms": 1.658,
+        "p95_ms": 45.664
+      },
+      {
+        "median_ms": 1.588,
+        "p95_ms": 48.667
+      },
+      {
+        "median_ms": 1.92,
+        "p95_ms": 47.203
+      },
+      {
+        "median_ms": 2.012,
+        "p95_ms": 45.694
+      },
+      {
+        "median_ms": 1.923,
+        "p95_ms": 46.345
+      },
+      {
+        "median_ms": 1.778,
+        "p95_ms": 49.945
+      }
+    ]
+  },
+  "peak_traced_python_bytes": {
+    "previous": 475871,
+    "structural": 768761
+  }
+}
